@@ -5,12 +5,14 @@ import { ChevronLeft } from "lucide-react";
 import { BadgeRoom } from "@/components/badge-room";
 import { PositionChip } from "@/components/position-chip";
 import { Stat } from "@/components/stat";
+import { MiniCard } from "@/components/mini-card";
 import { SellerCard } from "@/components/seller-card";
 import { getBadges } from "@/lib/badges";
-import { CARD_MONTH, getCardPosition, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
+import { CARD_MONTH, getCardHistory, getCardPosition, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
 import { CURRENT_MONTH, getSeller } from "@/lib/data";
 import { formatMoney, formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
 import { getCareer, getSellerIds } from "@/lib/trophies";
+import { Garage } from "./_components/garage";
 import { PhotoPicker } from "./_components/photo-picker";
 
 export function generateStaticParams() {
@@ -34,6 +36,8 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
   const badges = getBadges(seller.id);
   const earnedCount = badges.filter((status) => status.times > 0).length;
   const current = career.months.find((line) => line.isCurrent);
+  const defaults = getDefaultSettings();
+  const history = getCardHistory(seller.id);
 
   return (
     <div className="flex flex-col gap-6">
@@ -48,7 +52,7 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
           position={getCardPosition(seller.id)}
           gpLabel={gpName(CARD_MONTH)}
           numbers={getSellerNumbers(seller.id)}
-          defaults={getDefaultSettings()}
+          defaults={defaults}
         />
         <PhotoPicker sellerId={seller.id} />
         <Link
@@ -75,7 +79,49 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
         </section>
       )}
 
-      <section className="flex flex-col gap-3">
+      <nav aria-label="Seções do perfil" className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none]">
+        {[
+          ["#garagem", "Garagem"],
+          ["#cartas", "Cartas"],
+          ["#trofeus", "Troféus"],
+          ["#carreira", "Carreira"],
+        ].map(([href, label]) => (
+          <a
+            key={href}
+            href={href}
+            className="flex h-11 shrink-0 -skew-x-10 items-center rounded-sm border border-line px-4 text-sm font-semibold"
+          >
+            <span className="skew-x-10">{label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section id="garagem" className="flex scroll-mt-4 flex-col gap-3">
+        <h2 className="race text-xl">Garagem</h2>
+        <Garage seller={seller} history={history} defaults={defaults} />
+      </section>
+
+      <section id="cartas" className="flex scroll-mt-4 flex-col gap-3">
+        <div className="flex items-baseline justify-between">
+          <h2 className="race text-xl">Galeria de cartas</h2>
+          <span className="text-sm text-muted">uma por GP</span>
+        </div>
+        <ul className="grid grid-cols-3 gap-2">
+          {history.map((card) => (
+            <li key={card.month}>
+              <MiniCard
+                seller={seller}
+                numbers={card.numbers}
+                defaults={defaults}
+                label={monthName(card.month).slice(0, 3)}
+                sublabel={`P${card.position}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="trofeus" className="flex scroll-mt-4 flex-col gap-3">
         <div className="flex items-baseline justify-between">
           <h2 className="race text-xl">Sala de troféus</h2>
           <span className="text-sm text-muted tabular-nums">
@@ -85,7 +131,7 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
         <BadgeRoom badges={badges} />
       </section>
 
-      <section className="grid grid-cols-2 gap-2">
+      <section id="carreira" className="grid scroll-mt-4 grid-cols-2 gap-2">
         <Stat label="Carros na carreira" value={String(career.totalCars)} />
         <Stat label="Acessórios na carreira" value={formatMoneyShort(career.totalAccessories)} />
         <Stat label="Vitórias" value={String(career.wins)} />

@@ -4,3 +4,7 @@ export const SETTINGS_KEY = "pole:regras";
 export function photoKey(sellerId: string) {
   return `pole:foto:${sellerId}`;
 }
+
+export function carKey(sellerId: string) {
+  return `pole:carro:${sellerId}`;
+}

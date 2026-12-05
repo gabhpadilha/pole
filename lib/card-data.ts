@@ -25,8 +25,9 @@ export function getDefaultSettings(): ScoreSettings {
 
 export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): SellerNumbers {
   const result = getResults(month).get(sellerId);
+  const from = Math.max(0, closedMonths.findIndex((closed) => closed === month));
   const recentCars = closedMonths
-    .slice(0, CONSTANCY_MONTHS)
+    .slice(from, from + CONSTANCY_MONTHS)
     .map((closed) => getResults(closed).get(sellerId)?.cars ?? 0);
   return {
     cars: result?.cars ?? 0,
@@ -39,4 +40,19 @@ export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): 
 /** Posição na corrida de carros do GP da carta. */
 export function getCardPosition(sellerId: string, month: string = CARD_MONTH): number {
   return getStandings(month, "cars").find((row) => row.seller.id === sellerId)?.position ?? 0;
+}
+
+export type CardMonth = {
+  month: string;
+  position: number;
+  numbers: SellerNumbers;
+};
+
+/** Uma carta por GP encerrado, do mais novo ao mais antigo: a galeria do vendedor. */
+export function getCardHistory(sellerId: string): CardMonth[] {
+  return closedMonths.map((month) => ({
+    month,
+    position: getCardPosition(sellerId, month),
+    numbers: getSellerNumbers(sellerId, month),
+  }));
 }

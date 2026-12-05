@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { getDefaultSettings } from "@/lib/card-data";
 import { RulesForm } from "./_components/rules-form";
 
@@ -6,6 +8,10 @@ export const metadata = { title: "Regras da nota · Pole" };
 export default function RulesPage() {
   return (
     <div className="flex flex-col gap-4">
+      <Link href="/gestao" className="-ml-1 flex h-11 w-fit items-center gap-1 text-sm font-medium text-muted">
+        <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
+        Voltar à gestão
+      </Link>
       <header className="flex flex-col gap-2">
         <h1 className="race text-2xl">Regras da nota</h1>
         <p className="text-base text-muted">

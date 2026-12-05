@@ -80,7 +80,15 @@ export default function HistoryPage() {
       <ol className="flex flex-col gap-4">
         {history.map((gp) => (
           <li key={gp.month} className="rounded-lg bg-surface-1 p-4 shadow-panel">
-            <h2 className="race text-xl">{gpName(gp.month)}</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="race text-xl">{gpName(gp.month)}</h2>
+              <Link
+                href={`/historico/${gp.month}`}
+                className="flex h-11 -skew-x-10 items-center rounded-sm bg-kerb-red px-3 text-sm font-semibold text-on-red"
+              >
+                <span className="skew-x-10">Ver pódio</span>
+              </Link>
+            </div>
             <div className="mt-3 grid grid-cols-2 gap-4">
               <Podium
                 title="Carros"

@@ -6,6 +6,8 @@ import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
 import { STATS, type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
+import { carForScore } from "@/lib/garage";
+import { ClassBadge } from "./class-badge";
 import { liveryFill } from "./livery";
 
 type SellerCardProps = {
@@ -70,7 +72,10 @@ export function SellerCard({ seller, position, gpLabel, numbers, defaults }: Sel
 
       <div className="absolute top-[2.5%] right-[6%] z-40 text-right text-white [text-shadow:0_4px_20px_rgb(0_0_0/0.35)]">
         <span className="race block text-[26cqw] leading-[0.85] font-black tabular-nums">{score}</span>
-        <span className="text-xs font-bold tracking-[0.14em] uppercase">nota</span>
+        <span className="mt-1 flex items-center justify-end gap-2">
+          <span className="text-xs font-bold tracking-[0.14em] uppercase">nota</span>
+          <ClassBadge car={carForScore(score)} size="sm" />
+        </span>
       </div>
 
       <dl className="card-rail absolute top-[27%] right-[4.5%] z-40 w-[13.5cqw] rounded-t-lg border-2 border-b-0 border-white/90 pt-1.5 pb-6 backdrop-blur-sm">

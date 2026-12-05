@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flag, History, SlidersHorizontal, Upload, type LucideIcon } from "lucide-react";
+import { Flag, History, Settings2, Users, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
 const items: NavItem[] = [
   { href: "/", label: "GP do mês", icon: Flag },
+  { href: "/pilotos", label: "Pilotos", icon: Users },
   { href: "/historico", label: "Histórico", icon: History },
-  { href: "/importar", label: "Importar", icon: Upload },
-  { href: "/regras", label: "Regras", icon: SlidersHorizontal },
+  { href: "/gestao", label: "Gestão", icon: Settings2 },
 ];
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/" || pathname.startsWith("/vendedores");
+  if (href === "/") return pathname === "/";
+  if (href === "/pilotos") return pathname.startsWith("/pilotos") || pathname.startsWith("/vendedores");
+  if (href === "/gestao") return ["/gestao", "/importar", "/regras", "/equipe"].some((path) => pathname.startsWith(path));
   return pathname.startsWith(href);
 }
 
