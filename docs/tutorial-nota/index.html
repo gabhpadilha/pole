@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como sai a nota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@1,110..150,600..800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday: um professor paciente fazendo a conta no quadro, como nota de escola
+   IDEA um "vídeo" de cenas curtas; cada cena tem uma conta só, com números grandes
+   PICTURE a régua da escola: 0 → meta (70, passou de ano) → recorde (100)
+   COLOUR noite #0b1630 do Pole, asfalto #122044, ink #f2f4f8, vermelho #e1252f para o que muda, ouro #f5c542 para o resultado
+   TYPE Anybody itálica e larga para números, Barlow para texto
+   LAYOUT uma tela que cabe no celular: cena no meio, controles embaixo */
+:root{color-scheme:dark;--bg:#0b1630;--s1:#122044;--s2:#1a2b57;--line:#2c4074;--ink:#f2f4f8;--mut:#93a0ba;--red:#e1252f;--gold:#f5c542;--gain:#3dd68c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.num,h1,h2{font-family:Anybody,"Arial Black",system-ui,sans-serif;font-style:italic;font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.zebra{height:8px;background:repeating-linear-gradient(45deg,var(--red) 0 16px,var(--ink) 16px 32px)}
+header{padding:20px 0 4px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.mut{color:var(--mut)}
+.small{font-size:15px}
+.screen{background:var(--s1);margin:14px 0 0;padding:22px 18px;min-height:460px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.scene{display:none}
+.scene.on{display:block}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-family:Anybody,sans-serif;font-style:italic;font-weight:800;font-size:14px;padding:2px 10px;transform:skewX(-10deg);border-radius:3px;margin-bottom:12px}
+h2{font-size:clamp(24px,4.5vw,32px);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+.scene p{margin:0 0 10px;max-width:56ch}
+.eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em;font-family:Anybody,sans-serif;font-style:italic;font-stretch:125%;font-weight:800;font-size:clamp(30px,7vw,50px);line-height:1.1;margin:12px 0}
+.eq .op{color:var(--mut);font-size:.65em}
+.eq .r{color:var(--red)}
+.eq .g{color:var(--gold)}
+.eq.sm{font-size:clamp(24px,5.5vw,38px)}
+.pop{opacity:0;transform:translateY(8px)}
+.scene.on .pop{animation:pop .45s ease-out forwards;animation-delay:var(--d,0s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.why{border-left:3px solid var(--gold);padding:4px 0 4px 12px;color:var(--mut);font-size:16px;margin-top:12px}
+/* régua da escola */
+.scale{position:relative;margin:34px 0 46px;height:16px;display:flex}
+.scale .a{flex:70;background:#3a4d80}
+.scale .b{flex:30;background:var(--gold)}
+.scale .mark{position:absolute;top:-30px;transform:translateX(-50%);font-family:Anybody,sans-serif;font-style:italic;font-weight:800;font-size:22px;white-space:nowrap}
+.scale .lab{position:absolute;top:22px;transform:translateX(-50%);font-size:14px;color:var(--mut);white-space:nowrap;text-align:center;line-height:1.25}
+.scale .tick{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.controls{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+button{font:inherit;font-weight:600;font-size:16px;min-height:44px;min-width:44px;padding:8px 14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:3px;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:4px;flex:1}
+.dots span{flex:1;height:6px;background:var(--line);position:relative;overflow:hidden}
+.dots span i{position:absolute;inset:0 auto 0 0;background:var(--ink);width:0}
+table{width:100%;border-collapse:collapse;font-size:17px;margin-top:8px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.key td{color:var(--gold);font-weight:700}
+/* faça você */
+.try{background:var(--s1);margin-top:28px;padding:20px 18px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.try h2{margin-bottom:4px}
+fieldset{border:0;padding:0;margin:16px 0 0}
+legend{font-family:Anybody,sans-serif;font-style:italic;font-weight:800;font-size:20px;margin-bottom:8px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.fields label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input[type=number]{font:inherit;font-size:16px;width:100%;padding:10px;background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.calc{display:grid;gap:8px;margin-top:12px}
+.calc div{background:var(--s2);padding:10px 12px;border-radius:3px;font-size:16px}
+.calc b{font-family:Anybody,sans-serif;font-style:italic;font-weight:800;font-size:20px}
+.calc .res{color:var(--gold)}
+.warn{color:#ff8a8a;font-weight:600}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.total .num{font-size:clamp(48px,11vw,72px);line-height:.95;color:var(--gold)}
+footer{padding:20px 0 40px;font-size:15px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.pop{opacity:1;transform:none}.scene.on .pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="zebra"></div>
+<header class="wrap">
+  <h1>Como sai a nota do vendedor</h1>
+  <p class="mut small">As cenas passam sozinhas. Pause quando quiser e use as setas para voltar ou avançar. Embaixo, você faz a conta com os seus números.</p>
+</header>
+
+<main class="wrap">
+  <div class="screen" aria-live="polite">
+
+    <section class="scene" data-time="10000">
+      <span class="kicker">A regra</span>
+      <h2>É igual nota de escola</h2>
+      <p class="pop" style="--d:.3s">Na escola, quem tira a média <b>passa de ano</b>. No Pole, a média é a <b>meta da loja</b>: bateu a meta, tirou <b>70</b>.</p>
+      <p class="pop" style="--d:1.8s">Quem vai além da meta continua subindo, até o <b>recorde da loja</b>, que vale <b>100</b>.</p>
+      <div class="scale pop" style="--d:3.2s" aria-hidden="true">
+        <span class="a"></span><span class="b"></span>
+        <span class="mark" style="left:0">0</span>
+        <span class="mark" style="left:70%">70</span>
+        <span class="mark" style="left:100%;transform:translateX(-100%)">100</span>
+        <span class="tick" style="left:70%"></span>
+        <span class="lab" style="left:70%">meta</span>
+        <span class="lab" style="left:100%;transform:translateX(-100%)">recorde</span>
+      </div>
+    </section>
+
+    <section class="scene" data-time="8000">
+      <span class="kicker">O exemplo</span>
+      <h2>Uma loja com meta de 20 carros</h2>
+      <p class="pop" style="--d:.3s"><b>Meta:</b> 20 carros no mês. Vale <b>70</b>.</p>
+      <p class="pop" style="--d:1.3s"><b>Recorde da loja:</b> 40 carros. Vale <b>100</b>.</p>
+      <p class="pop" style="--d:2.6s">A conta tem duas partes: <b>até a meta</b> e <b>depois da meta</b>.</p>
+    </section>
+
+    <section class="scene" data-time="11000">
+      <span class="kicker">Parte 1</span>
+      <h2>Até a meta: quanto vale cada carro?</h2>
+      <p class="pop" style="--d:.3s">São 70 pontos para dividir entre os 20 carros da meta:</p>
+      <div class="eq pop" style="--d:1s"><span>70</span><span class="op">÷</span><span>20</span><span class="op">=</span><span class="g">3,5</span></div>
+      <p class="pop" style="--d:2.2s">Cada carro até a meta vale <b>3,5 pontos</b>. Quem vendeu 10 carros:</p>
+      <div class="eq pop" style="--d:3.4s"><span class="r">10</span><span class="op">×</span><span>3,5</span><span class="op">=</span><span class="g">35</span></div>
+    </section>
+
+    <section class="scene" data-time="12000">
+      <span class="kicker">Parte 2</span>
+      <h2>Passou da meta: quanto vale cada carro a mais?</h2>
+      <p class="pop" style="--d:.3s">Faltam 30 pontos para o 100. Da meta ao recorde são 40 − 20 = 20 carros:</p>
+      <div class="eq pop" style="--d:1.4s"><span>30</span><span class="op">÷</span><span>20</span><span class="op">=</span><span class="g">1,5</span></div>
+      <p class="pop" style="--d:2.6s">Cada carro depois da meta vale <b>1,5 ponto</b>. Quem vendeu 25 carros passou 5 da meta:</p>
+      <div class="eq sm pop" style="--d:3.8s"><span>70</span><span class="op">+</span><span class="r">5</span><span class="op">×</span><span>1,5</span><span class="op">=</span><span class="g">77,5</span></div>
+    </section>
+
+    <section class="scene" data-time="11000">
+      <span class="kicker">A tabela</span>
+      <h2>Meta 20, recorde 40</h2>
+      <table>
+        <thead><tr><th class="n">Carros</th><th>Conta</th><th class="n">Nota</th></tr></thead>
+        <tbody>
+          <tr class="pop" style="--d:.3s"><td class="n">5</td><td>5 × 3,5</td><td class="n">17,5</td></tr>
+          <tr class="pop" style="--d:.8s"><td class="n">10</td><td>10 × 3,5</td><td class="n">35</td></tr>
+          <tr class="pop" style="--d:1.3s"><td class="n">15</td><td>15 × 3,5</td><td class="n">52,5</td></tr>
+          <tr class="key pop" style="--d:1.8s"><td class="n">20</td><td>meta</td><td class="n">70</td></tr>
+          <tr class="pop" style="--d:2.3s"><td class="n">25</td><td>70 + 5 × 1,5</td><td class="n">77,5</td></tr>
+          <tr class="pop" style="--d:2.8s"><td class="n">30</td><td>70 + 10 × 1,5</td><td class="n">85</td></tr>
+          <tr class="pop" style="--d:3.3s"><td class="n">35</td><td>70 + 15 × 1,5</td><td class="n">92,5</td></tr>
+          <tr class="key pop" style="--d:3.8s"><td class="n">40</td><td>recorde</td><td class="n">100</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="scene" data-time="10000">
+      <span class="kicker">Recorde</span>
+      <h2>E quem passar de 40?</h2>
+      <p class="pop" style="--d:.3s">Quem bate o recorde tira <b>100</b>, a nota de lenda, e ganha o selo de <b>recorde da loja</b>.</p>
+      <p class="pop" style="--d:2s">O recorde novo só passa a valer na <b>virada do ano</b>. Assim ninguém perde nota no meio do ano porque um colega foi bem.</p>
+    </section>
+
+    <section class="scene" data-time="12000">
+      <span class="kicker">Acessórios</span>
+      <h2>A mesma regra, em reais</h2>
+      <p class="pop" style="--d:.3s">Meta de <b>R$ 10.000</b> vale 70. Recorde de <b>R$ 25.000</b> vale 100.</p>
+      <p class="pop" style="--d:1.4s">Até a meta: 70 ÷ 10 mil = cada <b>R$ 1.000</b> vale <b>7 pontos</b>.<br>Depois: 30 ÷ 15 mil = cada <b>R$ 1.000</b> a mais vale <b>2 pontos</b>.</p>
+      <p class="pop" style="--d:3.2s">Quem vendeu R$ 16.000 passou R$ 6.000 da meta:</p>
+      <div class="eq sm pop" style="--d:4.2s"><span>70</span><span class="op">+</span><span class="r">6</span><span class="op">×</span><span>2</span><span class="op">=</span><span class="g">82</span></div>
+    </section>
+
+    <section class="scene" data-time="13000">
+      <span class="kicker">A nota geral</span>
+      <h2>Carros pesam 70%, acessórios 30%</h2>
+      <p class="pop" style="--d:.3s">O vendedor de 25 carros (nota 77,5) e R$ 16.000 em acessórios (nota 82):</p>
+      <div class="eq sm pop" style="--d:1.4s"><span>77,5</span><span class="op">×</span><span>0,7</span><span class="op">=</span><span>54,3</span></div>
+      <div class="eq sm pop" style="--d:2.6s"><span>82</span><span class="op">×</span><span>0,3</span><span class="op">=</span><span>24,6</span></div>
+      <div class="eq pop" style="--d:3.8s"><span>54,3</span><span class="op">+</span><span>24,6</span><span class="op">=</span><span class="g">79</span></div>
+      <p class="pop" style="--d:5s">A nota da carta dele é <b>79</b>.</p>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button type="button" id="prev" aria-label="Cena anterior">◀</button>
+    <button type="button" id="play" class="main" aria-label="Pausar">❚❚</button>
+    <button type="button" id="next" aria-label="Próxima cena">▶</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <p class="mut small" id="where"></p>
+
+  <section class="try" aria-labelledby="try-title">
+    <h2 id="try-title">Agora faça a conta</h2>
+    <p class="mut small">Troque qualquer número. O gerente vai preencher a meta e o recorde no app do mesmo jeito.</p>
+
+    <fieldset>
+      <legend>Carros</legend>
+      <div class="fields">
+        <label for="c-meta">Meta do mês<input id="c-meta" type="number" min="1" value="20"></label>
+        <label for="c-rec">Recorde da loja<input id="c-rec" type="number" min="1" value="40"></label>
+        <label for="c-val">Vendidos pelo vendedor<input id="c-val" type="number" min="0" value="25"></label>
+      </div>
+      <div class="calc" id="c-calc"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Acessórios (R$)</legend>
+      <div class="fields">
+        <label for="a-meta">Meta do mês<input id="a-meta" type="number" min="1" step="500" value="10000"></label>
+        <label for="a-rec">Recorde da loja<input id="a-rec" type="number" min="1" step="500" value="25000"></label>
+        <label for="a-val">Vendidos pelo vendedor<input id="a-val" type="number" min="0" step="500" value="16000"></label>
+      </div>
+      <div class="calc" id="a-calc"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pesos</legend>
+      <div class="fields">
+        <label for="w-cars">Carros (%)<input id="w-cars" type="number" min="0" max="100" value="70"></label>
+        <label>Acessórios (%)<input id="w-acc" type="number" value="30" disabled></label>
+      </div>
+      <div class="calc" id="g-calc"></div>
+    </fieldset>
+
+    <div class="total"><span class="mut">Nota da carta</span><span class="num" id="g-total"></span></div>
+  </section>
+</main>
+
+<footer class="wrap">Pole · números de exemplo. Regra: até a meta, a nota sobe em linha reta de 0 a 70; da meta ao recorde, de 70 a 100; passou do recorde, 100. Nota da carta = carros × peso + acessórios × peso.</footer>
+
+<script>
+{
+/* Vídeo: cenas que passam sozinhas */
+const scenes = [...document.querySelectorAll(".scene")];
+const dots = document.getElementById("dots");
+dots.innerHTML = scenes.map(() => "<span><i></i></span>").join("");
+const bars = [...dots.children];
+const playBtn = document.getElementById("play");
+let index = 0, playing = true, elapsed = 0, last = performance.now();
+
+const setPlaying = (p) => {
+  playing = p;
+  playBtn.textContent = p ? "❚❚" : "▶︎";
+  playBtn.setAttribute("aria-label", p ? "Pausar" : "Continuar");
+  last = performance.now();
+};
+const show = (i) => {
+  index = Math.max(0, Math.min(scenes.length - 1, i));
+  elapsed = 0;
+  scenes.forEach((s, k) => s.classList.toggle("on", k === index));
+  bars.forEach((b, k) => { b.firstChild.style.width = k < index ? "100%" : "0"; });
+  document.getElementById("prev").disabled = index === 0;
+  document.getElementById("next").disabled = index === scenes.length - 1;
+  document.getElementById("where").textContent = `Cena ${index + 1} de ${scenes.length}`;
+};
+const tick = (now) => {
+  if (playing) {
+    elapsed += now - last;
+    const time = Number(scenes[index].dataset.time);
+    bars[index].firstChild.style.width = Math.min(100, (elapsed / time) * 100) + "%";
+    if (elapsed >= time) {
+      if (index === scenes.length - 1) setPlaying(false);
+      else show(index + 1);
+    }
+  }
+  last = now;
+  requestAnimationFrame(tick);
+};
+playBtn.addEventListener("click", () => {
+  if (!playing && index === scenes.length - 1 && elapsed >= Number(scenes[index].dataset.time)) show(0);
+  setPlaying(!playing);
+});
+document.getElementById("prev").addEventListener("click", () => show(index - 1));
+document.getElementById("next").addEventListener("click", () => show(index + 1));
+
+/* A conta */
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 1) => v.toLocaleString("pt-BR", { maximumFractionDigits: d });
+const money = (v) => "R$ " + v.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+
+/* Até a meta: 0 → 70. Da meta ao recorde: 70 → 100. Passou do recorde: 100. */
+const score = (value, meta, record) => {
+  if (value >= record) return 100;
+  if (value <= meta) return (value / meta) * 70;
+  return 70 + ((value - meta) / (record - meta)) * 30;
+};
+
+/* Explica a conta de uma habilidade; unit = 1 para carros, 1000 para acessórios */
+const explain = (target, meta, record, value, unit, show) => {
+  const el = $(target);
+  if (!(meta > 0) || !(record > meta)) {
+    el.innerHTML = `<div class="warn">O recorde precisa ser maior que a meta.</div>`;
+    return null;
+  }
+  const per = unit === 1 ? "carro" : "R$ 1.000";
+  const below = 70 / (meta / unit);
+  const above = 30 / ((record - meta) / unit);
+  const s = score(value, meta, record);
+  let how;
+  if (value >= record) how = `${show(value)} chegou no recorde (${show(record)}): <b class="res">100</b>`;
+  else if (value <= meta) how = `${fmt(value / unit, 2)} × ${fmt(below, 2)} = <b class="res">${fmt(s)}</b>`;
+  else how = `Passou ${show(value - meta)} da meta: 70 + ${fmt((value - meta) / unit, 2)} × ${fmt(above, 2)} = <b class="res">${fmt(s)}</b>`;
+  el.innerHTML = `
+    <div>Até a meta, cada ${per} vale 70 ÷ ${fmt(meta / unit, 2)} = <b>${fmt(below, 2)}</b> pontos</div>
+    <div>Depois da meta, cada ${per} vale 30 ÷ ${fmt((record - meta) / unit, 2)} = <b>${fmt(above, 2)}</b> pontos</div>
+    <div>${how}</div>`;
+  return s;
+};
+
+const draw = () => {
+  const n = (id) => Math.max(0, Number($(id).value) || 0);
+  const wc = Math.min(100, n("w-cars"));
+  $("w-acc").value = 100 - wc;
+  const sc = explain("c-calc", n("c-meta"), n("c-rec"), n("c-val"), 1, (v) => `${fmt(v, 0)} ${v === 1 ? "carro" : "carros"}`);
+  const sa = explain("a-calc", n("a-meta"), n("a-rec"), n("a-val"), 1000, money);
+  if (sc === null || sa === null) {
+    $("g-calc").innerHTML = "";
+    $("g-total").textContent = "–";
+    return;
+  }
+  const pc = sc * wc / 100, pa = sa * (100 - wc) / 100;
+  $("g-calc").innerHTML = `
+    <div>Carros: ${fmt(sc)} × ${fmt(wc / 100, 2)} = <b>${fmt(pc)}</b></div>
+    <div>Acessórios: ${fmt(sa)} × ${fmt((100 - wc) / 100, 2)} = <b>${fmt(pa)}</b></div>
+    <div>${fmt(pc)} + ${fmt(pa)} = <b class="res">${fmt(pc + pa)}</b>, arredondado: <b class="res">${Math.round(pc + pa)}</b></div>`;
+  $("g-total").textContent = Math.round(pc + pa);
+};
+document.querySelector(".try").addEventListener("input", draw);
+draw();
+
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+show(0);
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
