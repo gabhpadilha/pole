@@ -14,12 +14,13 @@ Decidido em 2026-12-05: **3 tiers para começar** (6 era demais); dá para abrir
 
 | Tier | Abre com | Ideia |
 |---|---|---|
-| **Rua** | todo mundo começa aqui | o primeiro carro é dado, para todo mundo ter com o que correr |
+| **Rua** | todo mundo começa aqui | a garagem de entrada |
 | **Pista** | nota 70 num GP (bateu a meta) | casa com a regra da escola: passou de ano, subiu de tier |
-| **Elite** | nota 90 num GP | só para quem foi muito além da meta |
+| **Elite** | nota 80 num GP | para quem foi bem além da meta (era 90; baixou para 80 em 2026-12-05 para ser alcançável no começo) |
 
 - Chegou num tier num GP, ele fica liberado para sempre e abre a **garagem daquele tier**.
-- **3 carros por tier** (9 no total, mais o carro inicial dentro dos 3 da Rua).
+- **3 carros por tier, um objetivo por carro** (9 carros, 9 objetivos).
+- Fora da garagem, todo vendedor ganha um **carro de largada** ao entrar, para ter com o que correr desde o primeiro dia. Ele não conta entre os 9.
 
 ## Conquistar os carros: objetivos
 
@@ -27,14 +28,14 @@ Decidido em 2026-12-05: **objetivos, sem moeda**, como os objetivos do Cancha Cl
 
 | Tier | Carro | Objetivo |
 |---|---|---|
-| Rua | 1 | dado ao entrar |
-| Rua | 2 | vender 10 carros num mês |
-| Rua | 3 | bater a meta de acessórios uma vez |
+| Rua | 1 | vender 10 carros num mês |
+| Rua | 2 | bater a meta de acessórios uma vez |
+| Rua | 3 | 50% dos carros com acessório num mês |
 | Pista | 1 | bater a meta de carros em 2 GPs seguidos |
 | Pista | 2 | terminar um GP no pódio |
 | Pista | 3 | 70% dos carros com acessório num mês |
 | Elite | 1 | vencer um GP |
-| Elite | 2 | nota 90 em 3 GPs |
+| Elite | 2 | nota 80 em 3 GPs |
 | Elite | 3 | quebrar um recorde da loja |
 
 ## Plano de contingência
