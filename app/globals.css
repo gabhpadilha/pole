@@ -57,6 +57,39 @@
   );
 }
 
+/* Painel de jogo: cantos cortados em diagonal. */
+@utility chamfer {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+@utility chamfer-sm {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+@utility hex {
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+@utility metal-bronze {
+  background: linear-gradient(135deg, #f0b27a, #d08c4e 50%, #7a4a22);
+}
+
+@utility metal-silver {
+  background: linear-gradient(135deg, #ffffff, #c5cedb 50%, #6c7891);
+}
+
+@utility metal-gold {
+  background: linear-gradient(135deg, #fff1b3, #f5c542 50%, #9a6b06);
+}
+
+/* Fundo: noite com a luz dos holofotes vindo de cima. */
+@utility floodlight {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(46, 196, 230, 0.16), transparent 60%),
+    radial-gradient(80% 40% at 100% 30%, rgba(225, 37, 47, 0.1), transparent 70%),
+    var(--color-night);
+}
+
 html {
   background: var(--color-night);
   color: var(--color-ink);

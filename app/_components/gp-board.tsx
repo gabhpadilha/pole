@@ -1,46 +1,59 @@
 "use client";
 
 import { useState } from "react";
-import { Circuit } from "@/components/circuit";
 import { Tower } from "@/components/tower";
 import { formatMoneyShort, pluralize } from "@/lib/format";
 import type { Race, StandingRow } from "@/lib/standings";
+import { RaceBoard } from "./race-board";
 
 type GpBoardProps = {
   standings: Record<Race, StandingRow[]>;
 };
 
-const RACES: { id: Race; label: string }[] = [
-  { id: "cars", label: "Carros" },
-  { id: "accessories", label: "Acessórios" },
+const RACES: { id: Race; label: string; hint: string }[] = [
+  { id: "cars", label: "Carros", hint: "1 casa = 1 carro" },
+  { id: "accessories", label: "Acessórios", hint: "1 casa = R$ 1 mil" },
 ];
 
 const RACE_COPY: Record<
   Race,
-  { legend: string; value: (value: number) => string; gap: (gap: number) => string }
+  {
+    value: (value: number) => string;
+    gap: (gap: number) => string;
+    milestones: { square: number; tier: "bronze" | "silver" | "gold"; label: string }[];
+  }
 > = {
   cars: {
-    legend: "1 casa = 1 carro",
     value: (value) => String(value),
     gap: (gap) => `${pluralize(gap, "carro", "carros")} atrás`,
+    milestones: [
+      { square: 10, tier: "bronze", label: "10" },
+      { square: 15, tier: "silver", label: "15" },
+      { square: 20, tier: "gold", label: "20" },
+    ],
   },
   accessories: {
-    legend: "1 casa = R$ 1 mil",
     value: formatMoneyShort,
     gap: (gap) => `${formatMoneyShort(gap)} atrás`,
+    milestones: [
+      { square: 10, tier: "bronze", label: "10" },
+      { square: 15, tier: "silver", label: "15" },
+      { square: 20, tier: "gold", label: "20" },
+    ],
   },
 };
 
-/** As duas corridas do GP: circuito em cima, torre de classificação embaixo. */
+/** As duas corridas do GP: o tabuleiro em cima, a classificação embaixo. */
 export function GpBoard({ standings }: GpBoardProps) {
   const [race, setRace] = useState<Race>("cars");
   const rows = standings[race];
   const copy = RACE_COPY[race];
   const leader = rows[0];
+  const current = RACES.find((item) => item.id === race);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label="Corrida" className="grid grid-cols-2 gap-2 px-1">
+    <div className="flex flex-col gap-3">
+      <div role="tablist" aria-label="Corrida" className="grid grid-cols-2 gap-2">
         {RACES.map((item) => {
           const selected = item.id === race;
           return (
@@ -50,28 +63,30 @@ export function GpBoard({ standings }: GpBoardProps) {
               type="button"
               aria-selected={selected}
               onClick={() => setRace(item.id)}
-              className={`h-11 -skew-x-10 rounded-sm border text-base font-semibold transition-colors ${
-                selected
-                  ? "border-kerb-red bg-kerb-red text-on-red"
-                  : "border-line bg-transparent text-ink"
+              className={`chamfer-sm flex h-12 flex-col items-center justify-center transition-colors ${
+                selected ? "bg-kerb-red text-on-red" : "bg-surface-1 text-muted"
               }`}
             >
-              <span className="inline-block skew-x-10">{item.label}</span>
+              <span className="race text-base leading-none">{item.label}</span>
             </button>
           );
         })}
       </div>
+      <p className="text-center text-xs font-medium text-muted">
+        {current?.hint}. Passou pelo hexágono, ganhou a insígnia.
+      </p>
 
-      <Circuit
+      <RaceBoard
         rows={rows}
-        legend={copy.legend}
+        milestones={copy.milestones}
         caption={
           leader
             ? `${leader.seller.name} lidera a corrida de ${race === "cars" ? "carros" : "acessórios"} com ${copy.value(leader.value)}.`
-            : "Circuito do GP"
+            : "Tabuleiro do GP"
         }
       />
 
+      <h2 className="race mt-2 text-xl">Classificação</h2>
       <Tower rows={rows} formatValue={copy.value} formatGap={copy.gap} />
     </div>
   );

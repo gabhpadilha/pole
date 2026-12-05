@@ -39,7 +39,7 @@ export function formatMoney(value: number): string {
 export function formatMoneyShort(value: number): string {
   if (Math.abs(value) < 1000) return currency.format(value);
   const thousands = (value / 1000).toLocaleString("pt-BR", {
-    maximumFractionDigits: 1,
+    maximumFractionDigits: Math.abs(value) >= 100000 ? 0 : 1,
   });
   return `R$ ${thousands} mil`;
 }

@@ -10,32 +10,29 @@ type TowerProps = {
   formatGap: (gap: number) => string;
 };
 
-/** Torre de classificação, como a de uma transmissão de corrida. */
+/** Torre de classificação: uma placa por piloto, como num jogo de corrida. */
 export function Tower({ rows, formatValue, formatGap }: TowerProps) {
   return (
-    <ol className="overflow-hidden border-y border-line">
+    <ol className="flex flex-col gap-1.5">
       {rows.map((row) => {
         const isLeader = row.position === 1;
         return (
-          <li key={row.seller.id} className="relative border-b border-line last:border-b-0">
+          <li key={row.seller.id}>
             <Link
               href={`/vendedores/${row.seller.id}`}
-              className={`flex min-h-14 items-center gap-3 px-1 py-2 active:bg-surface-2 ${
-                isLeader ? "bg-surface-1 pb-3" : ""
+              className={`chamfer-sm relative flex min-h-14 items-center gap-3 overflow-hidden py-2 pr-3 pl-0 active:brightness-125 ${
+                isLeader ? "bg-surface-2" : "bg-surface-1"
               }`}
             >
+              <span aria-hidden className={`h-14 w-1.5 shrink-0 ${liveryClass(row.seller.livery)}`} />
               <PositionChip position={row.position} />
-              <span
-                className={`race flex h-7 w-9 shrink-0 items-center justify-center rounded-full text-sm leading-none ${liveryClass(
-                  row.seller.livery,
-                )}`}
-              >
+              <span className="race w-8 shrink-0 text-center text-base leading-none">
                 {row.seller.raceNumber}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-base font-semibold">{row.seller.name}</span>
                 <span className="block text-xs font-medium text-muted tabular-nums">
-                  {isLeader ? "Líder" : formatGap(row.gapToLeader)}
+                  {isLeader ? "Na liderança" : formatGap(row.gapToLeader)}
                 </span>
               </span>
               {row.gained > 0 && (
@@ -45,11 +42,11 @@ export function Tower({ rows, formatValue, formatGap }: TowerProps) {
                   <span className="sr-only"> posição ganha hoje</span>
                 </span>
               )}
-              <span className="race w-20 shrink-0 text-right text-lg leading-none tabular-nums">
+              <span className="race w-20 shrink-0 text-right text-xl leading-none tabular-nums">
                 {formatValue(row.value)}
               </span>
+              {isLeader && <span aria-hidden className="zebra absolute inset-x-0 bottom-0 h-1" />}
             </Link>
-            {isLeader && <span aria-hidden className="zebra absolute inset-x-0 bottom-0 h-1.5" />}
           </li>
         );
       })}

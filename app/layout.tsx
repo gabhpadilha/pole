@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${anybody.variable} ${barlow.variable} antialiased`}
     >
-      <body className="min-h-dvh bg-night text-ink">
+      <body className="floodlight min-h-dvh text-ink">
         <div className="mx-auto flex min-h-dvh max-w-md flex-col">
           <AppHeader />
           <main className="flex-1 px-4 pb-28">{children}</main>
