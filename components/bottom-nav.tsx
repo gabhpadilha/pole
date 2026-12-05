@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flag, History, Upload, type LucideIcon } from "lucide-react";
+import { Flag, History, SlidersHorizontal, Upload, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -10,6 +10,7 @@ const items: NavItem[] = [
   { href: "/", label: "GP do mês", icon: Flag },
   { href: "/historico", label: "Histórico", icon: History },
   { href: "/importar", label: "Importar", icon: Upload },
+  { href: "/regras", label: "Regras", icon: SlidersHorizontal },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -22,7 +23,7 @@ export function BottomNav() {
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-night/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <ul className="mx-auto grid max-w-md grid-cols-3">
+      <ul className="mx-auto grid max-w-md grid-cols-4">
         {items.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (

@@ -17,6 +17,8 @@ export type MonthResult = {
   cars: number;
   /** Acessórios vendidos no mês, em reais. */
   accessories: number;
+  /** Quantos desses carros saíram com pelo menos um acessório. */
+  carsWithAccessories: number;
 };
 
 export const DEALERSHIP_NAME = "Concessionária Exemplo";
@@ -74,6 +76,13 @@ const accessoriesByMonth: Record<string, number[]> = {
   "2026-12": [7400, 11800, 5600, 8300, 6100, 4900, 3800, 4200],
 };
 
+/** Parte dos carros de cada vendedor que sai com acessório, na ordem de `sellers`. */
+const accessoryAttachRate = [0.55, 0.8, 0.45, 0.7, 0.5, 0.6, 0.4, 0.65];
+
+function withAttach(index: number, cars: number) {
+  return Math.round(cars * (accessoryAttachRate[index] ?? 0.5));
+}
+
 /** Como estava o GP atual ontem: é daqui que sai a seta de quem ganhou posição. */
 const yesterdayCars = [9, 8, 8, 7, 7, 6, 5, 4];
 const yesterdayAccessories = [7400, 10600, 5600, 8300, 6100, 4900, 3800, 4200];
@@ -84,7 +93,12 @@ export function getResults(month: string): Map<string, MonthResult> {
   return new Map(
     sellers.map((seller, index) => [
       seller.id,
-      { month, cars: cars[index] ?? 0, accessories: accessories[index] ?? 0 },
+      {
+        month,
+        cars: cars[index] ?? 0,
+        accessories: accessories[index] ?? 0,
+        carsWithAccessories: withAttach(index, cars[index] ?? 0),
+      },
     ]),
   );
 }
@@ -97,6 +111,7 @@ export function getYesterdayResults(): Map<string, MonthResult> {
         month: CURRENT_MONTH,
         cars: yesterdayCars[index] ?? 0,
         accessories: yesterdayAccessories[index] ?? 0,
+        carsWithAccessories: withAttach(index, yesterdayCars[index] ?? 0),
       },
     ]),
   );

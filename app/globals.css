@@ -37,6 +37,7 @@
 @theme inline {
   --font-sans: var(--font-barlow), system-ui, sans-serif;
   --font-race: var(--font-anybody), "Arial Black", system-ui, sans-serif;
+  --font-script: var(--font-yellowtail), cursive;
 }
 
 /* O número de corrida: Anybody itálica, larga e pesada. */
@@ -88,6 +89,58 @@
     radial-gradient(120% 60% at 50% -10%, rgba(46, 196, 230, 0.16), transparent 60%),
     radial-gradient(80% 40% at 100% 30%, rgba(225, 37, 47, 0.1), transparent 70%),
     var(--color-night);
+}
+
+/* Carta do vendedor, no estilo das cartas de piloto. A cor vem de --livery. */
+@utility card-face {
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--livery) 45%, white) 0%,
+    var(--livery) 42%,
+    color-mix(in oklab, var(--livery) 45%, #0b1630) 100%
+  );
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+    0 0 0 6px color-mix(in oklab, var(--livery) 30%, transparent),
+    0 20px 50px -12px color-mix(in oklab, var(--livery) 70%, transparent);
+}
+
+@utility card-panel {
+  background: linear-gradient(
+    170deg,
+    color-mix(in oklab, var(--livery) 70%, #0b1630),
+    color-mix(in oklab, var(--livery) 40%, #0b1630)
+  );
+}
+
+/* O número de corrida em contorno, atrás da foto. */
+@utility card-ghost {
+  color: transparent;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.22);
+}
+
+@utility card-streak {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  filter: drop-shadow(0 0 6px #fff);
+}
+
+/* Coluna de estatísticas com o bico embaixo. */
+@utility card-rail {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px));
+  background: color-mix(in oklab, var(--color-night) 35%, transparent);
+}
+
+@utility card-fade {
+  background: linear-gradient(to top, color-mix(in oklab, var(--livery) 30%, #0b1630) 10%, transparent);
+}
+
+@utility card-photo-mask {
+  mask-image: linear-gradient(to bottom, black 72%, transparent);
+}
+
+/* O sobrenome diminui sozinho quando é longo (--len = letras). */
+@utility card-surname {
+  font-size: min(19cqw, calc(100cqw / var(--len) * 1.05));
 }
 
 html {

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Barlow } from "next/font/google";
+import { Anybody, Barlow, Yellowtail } from "next/font/google";
 import { AppHeader } from "@/components/app-header";
 import { BottomNav } from "@/components/bottom-nav";
 import "./globals.css";
@@ -7,7 +7,7 @@ import "./globals.css";
 const anybody = Anybody({
   variable: "--font-anybody",
   subsets: ["latin"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   axes: ["wdth"],
 });
 
@@ -15,6 +15,13 @@ const barlow = Barlow({
   variable: "--font-barlow",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+/** A assinatura do primeiro nome na carta. */
+const yellowtail = Yellowtail({
+  variable: "--font-yellowtail",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${anybody.variable} ${barlow.variable} antialiased`}
+      className={`${anybody.variable} ${barlow.variable} ${yellowtail.variable} antialiased`}
     >
       <body className="floodlight min-h-dvh text-ink">
         <div className="mx-auto flex min-h-dvh max-w-md flex-col">

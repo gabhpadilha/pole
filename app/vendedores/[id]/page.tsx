@@ -3,14 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { BadgeRoom } from "@/components/badge-room";
-import { liveryClass, liveryFill } from "@/components/livery";
 import { PositionChip } from "@/components/position-chip";
 import { Stat } from "@/components/stat";
-import { TopCar } from "@/components/top-car";
+import { SellerCard } from "@/components/seller-card";
 import { getBadges } from "@/lib/badges";
+import { CARD_MONTH, getCardPosition, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
 import { CURRENT_MONTH, getSeller } from "@/lib/data";
-import { formatMoney, formatMoneyShort, monthName, pluralize } from "@/lib/format";
+import { formatMoney, formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
 import { getCareer, getSellerIds } from "@/lib/trophies";
+import { PhotoPicker } from "./_components/photo-picker";
 
 export function generateStaticParams() {
   return getSellerIds().map((id) => ({ id }));
@@ -33,7 +34,6 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
   const badges = getBadges(seller.id);
   const earnedCount = badges.filter((status) => status.times > 0).length;
   const current = career.months.find((line) => line.isCurrent);
-  const paint = liveryFill(seller.livery);
 
   return (
     <div className="flex flex-col gap-6">
@@ -42,37 +42,27 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
         Voltar ao GP
       </Link>
 
-      {/* Garagem: o carro do piloto sob a luz da própria cor */}
-      <section className="chamfer relative -mt-3 overflow-hidden bg-surface-1">
-        <span
-          aria-hidden
-          className={`absolute top-0 -right-10 h-full w-24 -skew-x-[20deg] opacity-90 ${liveryClass(seller.livery)}`}
+      <section className="-mt-3 flex flex-col gap-3">
+        <SellerCard
+          seller={seller}
+          position={getCardPosition(seller.id)}
+          gpLabel={gpName(CARD_MONTH)}
+          numbers={getSellerNumbers(seller.id)}
+          defaults={getDefaultSettings()}
         />
-        <span
-          aria-hidden
-          className={`absolute top-0 right-16 h-full w-4 -skew-x-[20deg] opacity-60 ${liveryClass(seller.livery)}`}
-        />
-        <div className="relative flex items-center gap-2 p-4 pb-2">
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="race text-7xl leading-[0.8]" style={{ color: paint }}>
-              {seller.raceNumber}
-            </span>
-            <h1 className="race mt-2 text-2xl leading-tight">{seller.name}</h1>
-          </div>
-          <svg viewBox="-60 -40 120 80" className="h-28 w-40 shrink-0" aria-hidden>
-            <defs>
-              <filter id="garage-glow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="9" />
-              </filter>
-            </defs>
-            <ellipse rx={46} ry={26} fill={paint} opacity={0.6} filter="url(#garage-glow)" />
-            <g transform="rotate(90) scale(2.2)">
-              <TopCar livery={seller.livery} />
-            </g>
-          </svg>
-        </div>
-        {current && (
-          <dl className="relative grid grid-cols-2 gap-2 border-t border-line p-4 pt-3 text-sm font-medium">
+        <PhotoPicker sellerId={seller.id} />
+        <Link
+          href="/regras"
+          className="flex h-11 items-center justify-center gap-1 text-sm font-semibold text-muted underline underline-offset-4"
+        >
+          Como sai a nota
+        </Link>
+      </section>
+
+      {current && (
+        <section className="chamfer-sm flex flex-col gap-2 bg-surface-1 p-3">
+          <h2 className="text-sm font-semibold text-muted">{gpName(CURRENT_MONTH)}, em andamento</h2>
+          <dl className="grid grid-cols-2 gap-2 text-sm font-medium">
             <div className="flex items-center gap-2">
               <PositionChip position={current.positions.cars} />
               <dt>em carros</dt>
@@ -82,8 +72,8 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
               <dt>em acessórios</dt>
             </div>
           </dl>
-        )}
-      </section>
+        </section>
+      )}
 
       <section className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between">
