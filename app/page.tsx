@@ -1,7 +1,8 @@
 import { type ReactNode, Suspense } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { ChevronRight, Flag, Trophy, UserRound } from "lucide-react";
+import { ChartColumn, ChevronRight, Flag, Target, Trophy, UserRound } from "lucide-react";
+import { CardSummary } from "@/components/card-summary";
 import { ConquestModal } from "@/components/profile/conquest-modal";
 import {
   CARD_MONTH,
@@ -16,9 +17,10 @@ import { CARS, LAUNCHES } from "@/lib/garage";
 import { ME_COOKIE } from "@/lib/me";
 import { getStandings } from "@/lib/standings";
 import { getStoreRecords } from "@/lib/trophies";
-import { MyCardSummary } from "./_components/my-card-summary";
 import { type NewsItem, NewsSlider } from "./_components/news-slider";
 import { Scoreboard } from "./_components/scoreboard";
+
+const ACTION = "chamfer-sm flex h-11 items-center justify-center gap-2 bg-surface-2 text-sm font-semibold";
 
 function daysLeft(today: Date) {
   const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
@@ -96,14 +98,27 @@ async function HomeContent() {
       <NowSection me={me} />
 
       {me ? (
-        <MyCardSummary
+        <CardSummary
           seller={me}
+          kicker="Minha carta"
           numbers={getSellerNumbers(me.id)}
           defaults={defaults}
           cardLabel={monthName(CARD_MONTH).slice(0, 3)}
           cardPosition={getCardPosition(me.id)}
           cardGpName={gpName(CARD_MONTH)}
           stats={myStats(me, carsRace, accessoriesRace)}
+          actions={
+            <div className="grid grid-cols-2 gap-2">
+              <Link href={`/vendedores/${me.id}`} className={ACTION}>
+                <ChartColumn className="size-4" strokeWidth={1.5} aria-hidden />
+                Carreira
+              </Link>
+              <Link href={`/objetivos?vendedor=${me.id}`} className={ACTION}>
+                <Target className="size-4" strokeWidth={1.5} aria-hidden />
+                Objetivos
+              </Link>
+            </div>
+          }
         />
       ) : (
         <Link href="/eu" className="chamfer flex items-center gap-3 bg-surface-1 p-4">

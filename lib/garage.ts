@@ -5,6 +5,9 @@
  * garagem dele sozinho, para sempre.
  */
 
+import type { CardMonth } from "./card-data";
+import { type ScoreSettings, cardScore, displayScore } from "./score";
+
 export type TierId = "rua" | "pista" | "elite";
 
 export type Tier = {
@@ -171,6 +174,19 @@ export type CarStatus = {
   isWaitingTier: boolean;
 };
 
+/** O que a garagem precisa saber de cada GP, com a nota pelas regras dadas. */
+export function toMonthFacts(history: CardMonth[], settings: ScoreSettings): MonthFacts[] {
+  return history.map(({ month, position, numbers, isStoreRecord }) => ({
+    month,
+    position,
+    isStoreRecord,
+    cars: numbers.cars,
+    accessories: numbers.accessories,
+    penetration: numbers.cars ? (numbers.carsWithAccessories / numbers.cars) * 100 : 0,
+    score: displayScore(cardScore(numbers, settings).overall),
+  }));
+}
+
 /** Passa pelos GPs em ordem e vê o que cada carro já tem: progresso, objetivo e entrega. */
 export function evaluateGarage(history: MonthFacts[], goals: Goals): CarStatus[] {
   const chronological = [...history].sort((a, b) => a.month.localeCompare(b.month));
@@ -205,6 +221,11 @@ export function evaluateGarage(history: MonthFacts[], goals: Goals): CarStatus[]
       isWaitingTier: isDone && !deliveredMonth,
     };
   });
+}
+
+/** Quantos carros dos objetivos já caíram na garagem (sem o de largada). */
+export function deliveredCount(statuses: CarStatus[]): number {
+  return statuses.filter((status) => status.deliveredMonth).length;
 }
 
 export type OwnedCar = { id: string; name: string; tier: TierId };

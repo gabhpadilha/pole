@@ -59,7 +59,9 @@ export function Garage({ seller, history, defaults }: GarageProps) {
                   isSelected ? "bg-surface-2 ring-2 ring-kerb-red ring-inset" : "bg-surface-1"
                 }`}
               >
-                <TierBadge tier={getTier(car.tier)} size="sm" />
+                <span className="self-start">
+                  <TierBadge tier={getTier(car.tier)} size="sm" />
+                </span>
                 <CarArt car={car} paint={paint} className="w-full" />
                 <span className="text-sm leading-tight font-semibold">{car.name}</span>
                 <span className="text-xs text-muted">

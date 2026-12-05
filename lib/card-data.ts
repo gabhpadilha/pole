@@ -1,5 +1,6 @@
 import { MONTHLY_GOAL_CARS } from "./badges";
 import { getResults } from "./data";
+import { deliveredCount, evaluateGarage, toMonthFacts } from "./garage";
 import { CONSTANCY_MONTHS, type ScoreSettings, type SellerNumbers } from "./score";
 import { getStandings } from "./standings";
 import { closedMonths, getStoreRecords } from "./trophies";
@@ -77,4 +78,11 @@ export function getCardHistory(sellerId: string): CardMonth[] {
         before.hasHistory && (numbers.cars > before.cars || numbers.accessories > before.accessories),
     };
   });
+}
+
+/** Carros conquistados com as regras padrão: o contador da aba Garagem, no servidor. */
+export function getDeliveredCount(sellerId: string): number {
+  const settings = getDefaultSettings();
+  const facts = toMonthFacts(getCardHistory(sellerId), settings);
+  return deliveredCount(evaluateGarage(facts, { cars: settings.volume.goal, accessories: settings.accessories.goal }));
 }

@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { CarFront, Target } from "lucide-react";
+import type { ReactNode } from "react";
 import { MiniCard } from "@/components/mini-card";
 import { TierBadge } from "@/components/tier-badge";
 import { useScoreSettings } from "@/hooks/use-score-settings";
@@ -11,8 +10,10 @@ import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from 
 
 type SummaryStat = { label: string; value: string; detail: string };
 
-type MyCardSummaryProps = {
+type CardSummaryProps = {
   seller: Seller;
+  /** "Minha carta" na Início; "Carta" no perfil de outro vendedor. */
+  kicker: string;
   /** Números do GP da carta (o último encerrado). */
   numbers: SellerNumbers;
   defaults: ScoreSettings;
@@ -24,13 +25,15 @@ type MyCardSummaryProps = {
   cardGpName: string;
   /** Os três blocos de baixo: posição, carros e acessórios do GP atual. */
   stats: SummaryStat[];
+  /** Botões no pé, como Garagem e Objetivos. */
+  actions?: ReactNode;
 };
 
 /**
- * Minha carta na Início, no molde do Cancha Club: carta e nota lado a lado,
- * três blocos de números e dois botões (Garagem e Objetivos).
+ * Resumo da carta, no molde do Cancha Club: carta e nota lado a lado, três
+ * blocos de números e, se vierem, botões no pé. Usado na Início e no perfil.
  */
-export function MyCardSummary({ seller, numbers, defaults, cardLabel, cardPosition, cardGpName, stats }: MyCardSummaryProps) {
+export function CardSummary({ seller, kicker, numbers, defaults, cardLabel, cardPosition, cardGpName, stats, actions }: CardSummaryProps) {
   const { settings } = useScoreSettings(defaults);
   const score = displayScore(cardScore(numbers, settings).overall);
   const tier = tierForScore(score);
@@ -49,7 +52,7 @@ export function MyCardSummary({ seller, numbers, defaults, cardLabel, cardPositi
 
         <div className="flex min-w-0 flex-col items-center gap-3 text-center">
           <div className="min-w-0">
-            <p className="text-xs font-semibold tracking-wider text-muted uppercase">Minha carta</p>
+            <p className="text-xs font-semibold tracking-wider text-muted uppercase">{kicker}</p>
             <h2 id="my-card-title" className="race truncate text-3xl leading-tight">
               {seller.name.split(" ")[0]}
             </h2>
@@ -78,22 +81,7 @@ export function MyCardSummary({ seller, numbers, defaults, cardLabel, cardPositi
         ))}
       </dl>
 
-      <div className="grid grid-cols-2 gap-2">
-        <Link
-          href="/eu#garagem"
-          className="chamfer-sm flex h-11 items-center justify-center gap-2 bg-surface-2 text-sm font-semibold"
-        >
-          <CarFront className="size-4" strokeWidth={1.5} aria-hidden />
-          Garagem
-        </Link>
-        <Link
-          href={`/objetivos?vendedor=${seller.id}`}
-          className="chamfer-sm flex h-11 items-center justify-center gap-2 bg-surface-2 text-sm font-semibold"
-        >
-          <Target className="size-4" strokeWidth={1.5} aria-hidden />
-          Objetivos
-        </Link>
-      </div>
+      {actions}
     </section>
   );
 }

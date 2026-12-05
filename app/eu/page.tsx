@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
-import { SellerProfile } from "@/components/profile/seller-profile";
 import { getSeller, sellers } from "@/lib/data";
 import { ME_COOKIE } from "@/lib/me";
-import { DriverPicker, SwitchDriver } from "./_components/driver-picker";
+import { DriverPicker } from "./_components/driver-picker";
+import { MyProfile } from "./_components/my-profile";
 
 export const metadata = { title: "Eu · Pole" };
 
@@ -19,5 +19,5 @@ async function MyDriver() {
   const store = await cookies();
   const seller = getSeller(store.get(ME_COOKIE)?.value ?? "");
   if (!seller) return <DriverPicker sellers={sellers} />;
-  return <SellerProfile seller={seller} footer={<SwitchDriver />} />;
+  return <MyProfile seller={seller} />;
 }

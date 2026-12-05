@@ -1,8 +1,8 @@
 "use client";
 
 import type { CardMonth } from "@/lib/card-data";
-import { type MonthFacts, STARTER_CAR, evaluateGarage, getCarById, ownedCars } from "@/lib/garage";
-import { type ScoreSettings, cardScore, displayScore } from "@/lib/score";
+import { STARTER_CAR, evaluateGarage, getCarById, ownedCars, toMonthFacts } from "@/lib/garage";
+import type { ScoreSettings } from "@/lib/score";
 import { carKey } from "@/lib/storage-keys";
 import { useLocalValue } from "./use-local-value";
 import { useScoreSettings } from "./use-score-settings";
@@ -12,15 +12,7 @@ export function useGarage(sellerId: string, history: CardMonth[], defaults: Scor
   const { settings } = useScoreSettings(defaults);
   const saved = useLocalValue(carKey(sellerId));
 
-  const facts: MonthFacts[] = history.map(({ month, position, numbers, isStoreRecord }) => ({
-    month,
-    position,
-    isStoreRecord,
-    cars: numbers.cars,
-    accessories: numbers.accessories,
-    penetration: numbers.cars ? (numbers.carsWithAccessories / numbers.cars) * 100 : 0,
-    score: displayScore(cardScore(numbers, settings).overall),
-  }));
+  const facts = toMonthFacts(history, settings);
   const statuses = evaluateGarage(facts, {
     cars: settings.volume.goal,
     accessories: settings.accessories.goal,
