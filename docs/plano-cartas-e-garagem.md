@@ -38,6 +38,22 @@ Decidido em 2026-12-05: **objetivos, sem moeda**, como os objetivos do Cancha Cl
 | Elite | 2 | nota 80 em 3 GPs |
 | Elite | 3 | quebrar um recorde da loja |
 
+## Regras da garagem (decididas em 2026-12-05)
+
+- **Cada vendedor tem a própria garagem.** O que ele conquista é dele para sempre: se a nota cair e ele descer de tier, os carros continuam com ele e ele pode correr com qualquer um.
+- **A carta mostra o mês:** se a nota cair de Elite para Pista, a carta desce naquele GP. É o "puxão de orelha", sem tirar nada.
+- **Entrega automática:** no GP em que o vendedor tem o tier do carro e já cumpriu o objetivo, o carro cai na garagem sozinho. Ninguém precisa comprar nem confirmar.
+- **Objetivo cumprido antes do tier não se perde:** o carro fica esperando e chega no primeiro GP em que ele tiver o tier.
+- **Parabéns:** quando o vendedor abre o app e tem carro novo, aparece a tela "Parabéns, você conquistou o carro X, tier Y".
+- **Aba Objetivos** no lugar de loja: mostra o lançamento atual, os carros por tier, o objetivo e o progresso de cada um.
+
+## Manter vivo: lançamentos
+
+- Carros novos entram em **lançamentos**, no ritmo que a loja quiser: mensal, trimestral, semestral ou de evento (feirão, Black Friday, aniversário da loja).
+- Cada lançamento traz carros por tier com objetivos novos; os carros antigos continuam valendo como coleção.
+- Carro de evento só sai naquele período e não volta: vira raridade.
+- Pinturas novas para carros que já existem são o jeito mais barato de ter novidade (no Gemini, é só editar a cor).
+
 ## Plano de contingência
 
 - **Se o Gemini não acertar a consistência** (cada carro num estilo, perspectiva diferente): usar um prompt-base fixo com o mesmo ângulo, luz e fundo para todos, e trocar só o modelo e a cor; se ainda assim não ficar bom, os carros ficam no desenho em código (o que está no app hoje) e só as cartas vêm do Gemini.

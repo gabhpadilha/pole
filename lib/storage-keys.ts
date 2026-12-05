@@ -8,3 +8,8 @@ export function photoKey(sellerId: string) {
 export function carKey(sellerId: string) {
   return `pole:carro:${sellerId}`;
 }
+
+/** Carros conquistados que o vendedor já viu no "Parabéns". */
+export function seenCarsKey(sellerId: string) {
+  return `pole:vistos:${sellerId}`;
+}

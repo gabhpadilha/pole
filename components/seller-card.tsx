@@ -6,8 +6,8 @@ import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
 import { STATS, type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
-import { carForScore } from "@/lib/garage";
-import { ClassBadge } from "./class-badge";
+import { tierForScore } from "@/lib/garage";
+import { TierBadge } from "./tier-badge";
 import { liveryFill } from "./livery";
 
 type SellerCardProps = {
@@ -74,7 +74,7 @@ export function SellerCard({ seller, position, gpLabel, numbers, defaults }: Sel
         <span className="race block text-[26cqw] leading-[0.85] font-black tabular-nums">{score}</span>
         <span className="mt-1 flex items-center justify-end gap-2">
           <span className="text-xs font-bold tracking-[0.14em] uppercase">nota</span>
-          <ClassBadge car={carForScore(score)} size="sm" />
+          <TierBadge tier={tierForScore(score)} size="sm" />
         </span>
       </div>
 

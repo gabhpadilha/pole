@@ -46,13 +46,35 @@ export type CardMonth = {
   month: string;
   position: number;
   numbers: SellerNumbers;
+  /** Quebrou um recorde da loja (carros ou acessórios) neste GP. */
+  isStoreRecord: boolean;
 };
+
+/** O maior mês da loja antes de cada GP: é o que precisa ser batido para quebrar o recorde. */
+function recordsBefore(month: string) {
+  const earlier = closedMonths.filter((closed) => closed < month);
+  let cars = 0;
+  let accessories = 0;
+  for (const closed of earlier) {
+    for (const result of getResults(closed).values()) {
+      cars = Math.max(cars, result.cars);
+      accessories = Math.max(accessories, result.accessories);
+    }
+  }
+  return { hasHistory: earlier.length > 0, cars, accessories };
+}
 
 /** Uma carta por GP encerrado, do mais novo ao mais antigo: a galeria do vendedor. */
 export function getCardHistory(sellerId: string): CardMonth[] {
-  return closedMonths.map((month) => ({
-    month,
-    position: getCardPosition(sellerId, month),
-    numbers: getSellerNumbers(sellerId, month),
-  }));
+  return closedMonths.map((month) => {
+    const numbers = getSellerNumbers(sellerId, month);
+    const before = recordsBefore(month);
+    return {
+      month,
+      position: getCardPosition(sellerId, month),
+      numbers,
+      isStoreRecord:
+        before.hasHistory && (numbers.cars > before.cars || numbers.accessories > before.accessories),
+    };
+  });
 }

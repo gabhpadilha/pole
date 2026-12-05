@@ -12,6 +12,7 @@ import { CARD_MONTH, getCardHistory, getCardPosition, getDefaultSettings, getSel
 import { CURRENT_MONTH, getSeller } from "@/lib/data";
 import { formatMoney, formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
 import { getCareer, getSellerIds } from "@/lib/trophies";
+import { ConquestModal } from "./_components/conquest-modal";
 import { Garage } from "./_components/garage";
 import { PhotoPicker } from "./_components/photo-picker";
 
@@ -95,6 +96,8 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
           </a>
         ))}
       </nav>
+
+      <ConquestModal seller={seller} history={history} defaults={defaults} />
 
       <section id="garagem" className="flex scroll-mt-4 flex-col gap-3">
         <h2 className="race text-xl">Garagem</h2>

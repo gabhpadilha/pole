@@ -2,12 +2,12 @@
 
 import type { CSSProperties } from "react";
 import { CarArt } from "@/components/car-art";
-import { ClassBadge } from "@/components/class-badge";
+import { TierBadge } from "@/components/tier-badge";
 import { liveryFill } from "@/components/livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import { type Seller, DEALERSHIP_NAME } from "@/lib/data";
-import { carForScore, getCar } from "@/lib/garage";
+import { STARTER_CAR, getCarById, tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
 import { carKey, photoKey } from "@/lib/storage-keys";
 
@@ -26,9 +26,9 @@ type PodiumPosterProps = {
 export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circuitViewBox, result }: PodiumPosterProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
-  const savedCar = getCar(useLocalValue(carKey(seller.id)));
+  const savedCar = getCarById(useLocalValue(carKey(seller.id)));
   const score = displayScore(cardScore(numbers, settings).overall);
-  const car = savedCar ?? carForScore(score);
+  const car = savedCar ?? STARTER_CAR;
   const paint = liveryFill(seller.livery);
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.join(" ") || firstName;
@@ -86,7 +86,7 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
       <div className="absolute inset-x-[5%] bottom-[3%] z-20 flex items-end justify-between gap-2 text-white">
         <span className="flex items-center gap-2">
           <span className="race text-base not-italic">No. {seller.raceNumber}</span>
-          <ClassBadge car={car} score={score} size="sm" />
+          <TierBadge tier={tierForScore(score)} score={score} size="sm" />
         </span>
         <span className="text-right text-xs font-bold tracking-wide uppercase">
           {result}

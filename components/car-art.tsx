@@ -1,7 +1,7 @@
-import type { GarageCar } from "@/lib/garage";
+import { type OwnedCar, getTier } from "@/lib/garage";
 
 type CarArtProps = {
-  car: GarageCar;
+  car: OwnedCar;
   /** Cor do vendedor; a arte final de cada carro vem do Gemini. */
   paint: string;
   locked?: boolean;
@@ -10,8 +10,8 @@ type CarArtProps = {
 
 /** Carro de lado, provisório: só a silhueta, na cor do vendedor. */
 export function CarArt({ car, paint, locked = false, className = "" }: CarArtProps) {
-  // Classes mais altas ficam mais baixas e compridas.
-  const level = "DCBASX".indexOf(car.carClass);
+  // Tiers mais altos deixam o carro mais baixo e agressivo; o número do carro varia o desenho.
+  const level = getTier(car.tier).level * 2 + (Number(car.id.at(-1)) || 0) % 2;
   const roof = 20 + (5 - level) * 2;
   return (
     <svg viewBox="0 0 200 70" className={className} role="img" aria-label={locked ? `${car.name}, bloqueado` : car.name}>

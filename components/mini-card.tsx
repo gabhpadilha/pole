@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
-import { carForScore } from "@/lib/garage";
+import { tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
-import { ClassBadge } from "./class-badge";
+import { TierBadge } from "./tier-badge";
 import { liveryFill } from "./livery";
 
 type MiniCardProps = {
@@ -47,7 +47,7 @@ export function MiniCard({ seller, numbers, defaults, label, sublabel, href }: M
         {score}
       </span>
       <span className="absolute top-[30%] right-[7%] z-30">
-        <ClassBadge car={carForScore(score)} size="sm" />
+        <TierBadge tier={tierForScore(score)} size="sm" />
       </span>
       <div className="absolute inset-x-[10%] bottom-[14%] z-10 h-[58%]">
         {photo ? (
