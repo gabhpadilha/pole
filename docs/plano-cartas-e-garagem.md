@@ -10,18 +10,32 @@ Combinado com o dono do projeto em 2026-12-05. Ainda é plano: nada daqui foi co
 
 ## Tiers (níveis)
 
-- O tier é a classe que sai da nota da carta: **D, C, B, A, S, X** (como no Forza).
+Decidido em 2026-12-05: **3 tiers para começar** (6 era demais); dá para abrir mais depois.
+
+| Tier | Abre com | Ideia |
+|---|---|---|
+| **Rua** | todo mundo começa aqui | o primeiro carro é dado, para todo mundo ter com o que correr |
+| **Pista** | nota 70 num GP (bateu a meta) | casa com a regra da escola: passou de ano, subiu de tier |
+| **Elite** | nota 90 num GP | só para quem foi muito além da meta |
+
 - Chegou num tier num GP, ele fica liberado para sempre e abre a **garagem daquele tier**.
-- Cada tier tem alguns carros (a decidir: 3 por tier?).
+- **3 carros por tier** (9 no total, mais o carro inicial dentro dos 3 da Rua).
 
-## Conquistar os carros (não é dado)
+## Conquistar os carros: objetivos
 
-O tier só abre a garagem. Cada carro precisa ser conquistado. Duas formas em estudo; o dono quer algo simples:
+Decidido em 2026-12-05: **objetivos, sem moeda**, como os objetivos do Cancha Club. O tier só abre a garagem; cada carro tem um objetivo ligado à venda de verdade. Primeira proposta, para o gerente ajustar:
 
-1. **Desafios (sem moeda):** cada carro tem um desafio ligado à venda de verdade. Ex.: "bata a meta de acessórios", "fique no pódio duas vezes", "venda 5 carros com acessório na mesma semana". Cumpriu, o carro é dele.
-2. **Moedas:** vendas rendem moedas (ex.: 1 por carro, 1 por R$ 1.000 em acessório) e o carro é comprado na loja do tier. Exige cuidar de preço e saldo.
-
-Recomendação do Claude: desafios. Não precisa de economia para equilibrar e premia exatamente o que o gerente quer ver.
+| Tier | Carro | Objetivo |
+|---|---|---|
+| Rua | 1 | dado ao entrar |
+| Rua | 2 | vender 10 carros num mês |
+| Rua | 3 | bater a meta de acessórios uma vez |
+| Pista | 1 | bater a meta de carros em 2 GPs seguidos |
+| Pista | 2 | terminar um GP no pódio |
+| Pista | 3 | 70% dos carros com acessório num mês |
+| Elite | 1 | vencer um GP |
+| Elite | 2 | nota 90 em 3 GPs |
+| Elite | 3 | quebrar um recorde da loja |
 
 ## Plano de contingência
 
