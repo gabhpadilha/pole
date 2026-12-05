@@ -22,11 +22,13 @@ Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4 e Lucide. O visual 
 
 ## Telas do esqueleto
 
-- **GP do mês** (`/`): a corrida do mês no tabuleiro e a classificação.
-- **Pilotos** (`/pilotos`): as cartas da equipe, da maior nota para a menor.
-- **Perfil** (`/vendedores/[id]`): carta com foto, garagem, galeria de cartas (uma por GP), sala de troféus e carreira.
-- **Histórico** (`/historico`): recordes e GPs encerrados; cada GP tem o pôster do pódio (`/historico/[mês]`).
-- **Gestão** (`/gestao`): importar vendas, regras da nota (meta vale 70, recorde vale 100) e equipe.
+Barra de baixo: **Início · GP · Objetivos · Eu · Gestão**.
 
-Nota da carta: carros × 70% + acessórios × 30%. A classe do carro (D, C, B, A, S, X) segue a nota; cada classe alcançada num GP destrava um carro na garagem.
+- **Início** (`/`): novidades (lançamentos, pódio, recordes), o top 3 do GP e a sua carta.
+- **GP** (`/gp`): abas internas **Corrida** (tabuleiro e classificação), **Pilotos** (`/pilotos`, as cartas da equipe) e **Histórico** (`/historico`, com o pôster do pódio de cada GP).
+- **Objetivos** (`/objetivos`): os carros do lançamento por tier, com objetivo e progresso.
+- **Eu** (`/eu`): o seu piloto (carta, foto, garagem, galeria, troféus). Sem login no protótipo: pergunta "quem é você?" uma vez.
+- **Gestão** (`/gestao`): importar vendas, regras da nota e equipe. No app de verdade, só o gerente vê.
+
+Nota da carta: carros × 70% + acessórios × 30%. O tier (Rua, Pista 70+, Elite 80+) segue a nota; cada carro sai de um objetivo e cai na garagem sozinho no GP em que o vendedor tem o tier. Detalhes em `docs/plano-cartas-e-garagem.md`.
 No protótipo, foto, carro escolhido e regras ficam salvos só no aparelho. As artes de carta, carros e troféus vêm do Gemini depois.

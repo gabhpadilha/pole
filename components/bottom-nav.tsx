@@ -2,23 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flag, History, Settings2, Target, Users, type LucideIcon } from "lucide-react";
+import { Flag, House, Settings2, Target, UserRound, type LucideIcon } from "lucide-react";
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
 const items: NavItem[] = [
-  { href: "/", label: "GP do mês", icon: Flag },
-  { href: "/pilotos", label: "Pilotos", icon: Users },
+  { href: "/", label: "Início", icon: House },
+  { href: "/gp", label: "GP", icon: Flag },
   { href: "/objetivos", label: "Objetivos", icon: Target },
-  { href: "/historico", label: "Histórico", icon: History },
+  { href: "/eu", label: "Eu", icon: UserRound },
   { href: "/gestao", label: "Gestão", icon: Settings2 },
-];
+]
 
 function isActive(pathname: string, href: string) {
+  const startsWith = (paths: string[]) => paths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   if (href === "/") return pathname === "/";
-  if (href === "/pilotos") return pathname.startsWith("/pilotos") || pathname.startsWith("/vendedores");
-  if (href === "/gestao") return ["/gestao", "/importar", "/regras", "/equipe"].some((path) => pathname.startsWith(path));
-  return pathname.startsWith(href);
+  if (href === "/gp") return startsWith(["/gp", "/pilotos", "/historico", "/vendedores"]);
+  if (href === "/gestao") return startsWith(["/gestao", "/importar", "/regras", "/equipe"]);
+  return startsWith([href]);
 }
 
 export function BottomNav() {

@@ -1,3 +1,4 @@
+import { GpTabs } from "@/components/gp-tabs";
 import Link from "next/link";
 import { Crown } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
@@ -42,6 +43,7 @@ export default function HistoryPage() {
 
   return (
     <div className="flex flex-col gap-6 pt-2">
+      <GpTabs />
       <section className="flex flex-col gap-1 px-1">
         <h1 className="race text-4xl leading-tight">Histórico</h1>
         <p className="text-base text-muted">Todos os GPs encerrados, com o pódio de cada corrida.</p>
