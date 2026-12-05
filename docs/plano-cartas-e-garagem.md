@@ -41,5 +41,5 @@ Decidido em 2026-12-05: **objetivos, sem moeda**, como os objetivos do Cancha Cl
 
 - **Se o Gemini não acertar a consistência** (cada carro num estilo, perspectiva diferente): usar um prompt-base fixo com o mesmo ângulo, luz e fundo para todos, e trocar só o modelo e a cor; se ainda assim não ficar bom, os carros ficam no desenho em código (o que está no app hoje) e só as cartas vêm do Gemini.
 - **Se o recorte do fundo falhar:** pedir ao Gemini o carro já em fundo liso (verde ou branco) para recortar fácil, ou usar o recorte grátis do Cancha Club.
-- **Se faltar tempo para todos os tiers:** lançar com D, C e B prontos; A, S e X aparecem com cadeado e silhueta até a arte chegar.
+- **Se faltar tempo para todos os tiers:** lançar com Rua e Pista prontos; Elite aparece com cadeado e silhueta até a arte chegar.
 - **Se a garagem ficar complicada para os vendedores:** voltar à regra simples de hoje (bateu o tier, ganhou o carro do tier) sem perder nada do que foi feito.
