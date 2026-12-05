@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Tokens do design system do Pole (tema Corrida noturna, o padrão do app). */
+@theme {
+  --color-night: #0b1630;
+  --color-surface-1: #122044;
+  --color-surface-2: #1a2b57;
+  --color-line: #2c4074;
+  --color-ink: #f2f4f8;
+  --color-muted: #93a0ba;
+  --color-kerb-red: #e1252f;
+  --color-kerb-white: #f2f4f8;
+  --color-on-red: #ffffff;
+  --color-on-bright: #0b1630;
+  --color-gold: #f5c542;
+  --color-silver: #c5cedb;
+  --color-bronze: #d08c4e;
+  --color-gain: #3dd68c;
+  --color-danger: #ff8a80;
+  --color-livery-1: #e1252f;
+  --color-livery-2: #ff7a1a;
+  --color-livery-3: #ffc93c;
+  --color-livery-4: #9be34a;
+  --color-livery-5: #2ec4e6;
+  --color-livery-6: #e85dba;
+
+  --radius-sm: 3px;
+  --radius-lg: 14px;
+
+  --shadow-panel:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(3, 8, 22, 0.55);
+  --shadow-live: 0 0 0 2px #e1252f, 0 0 28px rgba(225, 37, 47, 0.45);
+
+  --ease-race: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-race: var(--font-anybody), "Arial Black", system-ui, sans-serif;
+}
+
+/* O número de corrida: Anybody itálica, larga e pesada. */
+@utility race {
+  font-family: var(--font-race);
+  font-style: italic;
+  font-stretch: 130%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* A zebra da curva: o motivo do Pole. Só no líder, no modo TV e no recorde. */
+@utility zebra {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-kerb-red) 0 16px,
+    var(--color-kerb-white) 16px 32px
+  );
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-kerb-red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

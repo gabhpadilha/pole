@@ -1,0 +1,44 @@
+import type { Metadata, Viewport } from "next";
+import { Anybody, Barlow } from "next/font/google";
+import { AppHeader } from "@/components/app-header";
+import { BottomNav } from "@/components/bottom-nav";
+import "./globals.css";
+
+const anybody = Anybody({
+  variable: "--font-anybody",
+  subsets: ["latin"],
+  style: ["italic"],
+  axes: ["wdth"],
+});
+
+const barlow = Barlow({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "Pole",
+  description: "As vendas da equipe viram uma corrida.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b1630",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${anybody.variable} ${barlow.variable} antialiased`}
+    >
+      <body className="min-h-dvh bg-night text-ink">
+        <div className="mx-auto flex min-h-dvh max-w-md flex-col">
+          <AppHeader />
+          <main className="flex-1 px-4 pb-28">{children}</main>
+          <BottomNav />
+        </div>
+      </body>
+    </html>
+  );
+}

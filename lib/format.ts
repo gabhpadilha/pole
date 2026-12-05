@@ -1,0 +1,49 @@
+const MONTH_NAMES = [
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
+];
+
+/** "2026-11" → "Novembro". */
+export function monthName(month: string): string {
+  const index = Number(month.slice(5, 7)) - 1;
+  return MONTH_NAMES[index] ?? month;
+}
+
+/** "2026-11" → "GP de Novembro". */
+export function gpName(month: string): string {
+  return `GP de ${monthName(month)}`;
+}
+
+const currency = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});
+
+/** 11800 → "R$ 11.800". */
+export function formatMoney(value: number): string {
+  return currency.format(value);
+}
+
+/** 11800 → "R$ 11,8 mil", para caber na torre. */
+export function formatMoneyShort(value: number): string {
+  if (Math.abs(value) < 1000) return currency.format(value);
+  const thousands = (value / 1000).toLocaleString("pt-BR", {
+    maximumFractionDigits: 1,
+  });
+  return `R$ ${thousands} mil`;
+}
+
+export function pluralize(count: number, singular: string, plural: string) {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
