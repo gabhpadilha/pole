@@ -4,16 +4,22 @@ import { formatMoney, formatMoneyShort, monthName, pluralize } from "@/lib/forma
 import type { Race } from "@/lib/standings";
 import type { Career } from "@/lib/trophies";
 
-type SalesPanelProps = { career: Career; history: CardMonth[] };
+type SalesPanelProps = {
+  career: Career;
+  history: CardMonth[];
+  /** Retorno do banco nos financiamentos, somado nos GPs encerrados. */
+  financeReturn: number;
+};
 
 const RACE_NAMES: Record<Race, string> = { cars: "Carros", accessories: "Acessórios" };
 
 /** Vendas: totais da carreira, médias por GP, as duas corridas e os melhores meses. */
-export function SalesPanel({ career, history }: SalesPanelProps) {
+export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) {
   const closed = history.map((card) => card.numbers);
   const cars = closed.reduce((sum, item) => sum + item.cars, 0);
   const accessories = closed.reduce((sum, item) => sum + item.accessories, 0);
   const withAccessories = closed.reduce((sum, item) => sum + item.carsWithAccessories, 0);
+  const financedCars = closed.reduce((sum, item) => sum + item.carsFinanced, 0);
   const races = closed.length || 1;
 
   const raceLines = (["cars", "accessories"] as const).map((race) => {
@@ -40,6 +46,8 @@ export function SalesPanel({ career, history }: SalesPanelProps) {
           <Stat label="Carros por GP" value={(cars / races).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} hint="média dos encerrados" />
           <Stat label="Acessório por carro" value={formatMoney(cars ? accessories / cars : 0)} hint="ticket médio" />
           <Stat label="Saem com acessório" value={`${Math.round(cars ? (withAccessories / cars) * 100 : 0)}%`} hint="dos carros vendidos" />
+          <Stat label="Financiados (F&I)" value={`${Math.round(cars ? (financedCars / cars) * 100 : 0)}%`} hint="dos carros vendidos" />
+          <Stat label="Retorno de F&I" value={formatMoneyShort(financeReturn)} hint="nos GPs encerrados" />
           <Stat
             label="Recordes da loja"
             value={String(career.trophies.filter((trophy) => trophy.kind === "store-record").length)}

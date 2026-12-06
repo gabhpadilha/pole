@@ -11,11 +11,11 @@ export const RECORD_SCORE = 100;
 
 export type ScoreRule = { goal: number; record: number };
 
-export type StatKey = "volume" | "accessories" | "penetration" | "ticket" | "constancy";
+export type StatKey = "volume" | "accessories" | "finance" | "penetration" | "ticket" | "constancy";
 
 export type ScoreSettings = Record<StatKey, ScoreRule> & {
-  /** Peso dos carros na nota da carta, de 0 a 100. Acessórios ficam com o resto. */
-  carsWeight: number;
+  /** Peso de cada estatística na nota da carta, em %. Somam 100; peso 0 = só estatística. */
+  weights: Record<StatKey, number>;
 };
 
 /** Quantos GPs encerrados entram na constância. */
@@ -24,6 +24,7 @@ export const CONSTANCY_MONTHS = 6;
 export const STATS: { key: StatKey; short: string; name: string; unit: "cars" | "money" | "percent" | "months" }[] = [
   { key: "volume", short: "VOL", name: "Carros vendidos no mês", unit: "cars" },
   { key: "accessories", short: "ACE", name: "R$ em acessórios no mês", unit: "money" },
+  { key: "finance", short: "FIN", name: "% dos carros vendidos com financiamento (F&I)", unit: "percent" },
   { key: "penetration", short: "PEN", name: "% dos carros que saíram com acessório", unit: "percent" },
   { key: "ticket", short: "TKT", name: "R$ de acessório por carro", unit: "money" },
   { key: "constancy", short: "CON", name: `Meses com a meta de carros batida, dos últimos ${CONSTANCY_MONTHS}`, unit: "months" },
@@ -42,6 +43,8 @@ export type SellerNumbers = {
   cars: number;
   accessories: number;
   carsWithAccessories: number;
+  /** Quantos desses carros saíram financiados pela loja (F&I). */
+  carsFinanced: number;
   /** Carros dos últimos GPs encerrados, para a constância. */
   recentCars: number[];
 };
@@ -49,10 +52,11 @@ export type SellerNumbers = {
 export type StatValues = Record<StatKey, number>;
 
 export function statValues(numbers: SellerNumbers, settings: ScoreSettings): StatValues {
-  const { cars, accessories, carsWithAccessories, recentCars } = numbers;
+  const { cars, accessories, carsWithAccessories, carsFinanced, recentCars } = numbers;
   return {
     volume: cars,
     accessories,
+    finance: cars ? (carsFinanced / cars) * 100 : 0,
     penetration: cars ? (carsWithAccessories / cars) * 100 : 0,
     ticket: cars ? accessories / cars : 0,
     constancy: recentCars.filter((value) => value >= settings.volume.goal).length,
@@ -61,14 +65,21 @@ export function statValues(numbers: SellerNumbers, settings: ScoreSettings): Sta
 
 export type CardScore = { overall: number; stats: StatValues };
 
-/** Nota da carta = carros × peso + acessórios × (100 − peso). As outras são estatísticas. */
+/** Soma dos pesos (o formulário exige 100; a conta divide pela soma para não quebrar). */
+export function totalWeight(weights: Record<StatKey, number>): number {
+  return STATS.reduce((sum, { key }) => sum + Math.max(0, weights[key] || 0), 0);
+}
+
+/** Nota da carta = média das estatísticas, cada uma com o seu peso. Peso 0 fica só como estatística. */
 export function cardScore(numbers: SellerNumbers, settings: ScoreSettings): CardScore {
   const values = statValues(numbers, settings);
   const stats = Object.fromEntries(
     STATS.map(({ key }) => [key, ruleScore(values[key], settings[key])]),
   ) as StatValues;
-  const weight = Math.min(100, Math.max(0, settings.carsWeight)) / 100;
-  const overall = stats.volume * weight + stats.accessories * (1 - weight);
+  const total = totalWeight(settings.weights);
+  const overall = total
+    ? STATS.reduce((sum, { key }) => sum + stats[key] * Math.max(0, settings.weights[key] || 0), 0) / total
+    : 0;
   return { overall, stats };
 }
 
@@ -95,7 +106,16 @@ export function parseSettings(raw: string | null, defaults: ScoreSettings): Scor
       const rule = record[key];
       if (isRule(rule) && rule.goal > 0 && rule.record > rule.goal) merged[key] = rule;
     }
-    if (typeof record.carsWeight === "number") merged.carsWeight = record.carsWeight;
+    const weights = record.weights;
+    if (typeof weights === "object" && weights !== null) {
+      const saved = weights as Record<string, unknown>;
+      const next = { ...defaults.weights };
+      for (const { key } of STATS) {
+        const value = saved[key];
+        if (typeof value === "number" && value >= 0) next[key] = value;
+      }
+      if (totalWeight(next) > 0) merged.weights = next;
+    }
     return merged;
   } catch {
     return defaults;

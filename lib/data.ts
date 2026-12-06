@@ -19,6 +19,10 @@ export type MonthResult = {
   accessories: number;
   /** Quantos desses carros saíram com pelo menos um acessório. */
   carsWithAccessories: number;
+  /** Quantos carros saíram financiados pela loja (F&I). */
+  carsFinanced: number;
+  /** Retorno do banco nos financiamentos, em reais. */
+  financeReturn: number;
 };
 
 export const DEALERSHIP_NAME = "Concessionária Exemplo";
@@ -79,8 +83,17 @@ const accessoriesByMonth: Record<string, number[]> = {
 /** Parte dos carros de cada vendedor que sai com acessório, na ordem de `sellers`. */
 const accessoryAttachRate = [0.55, 0.8, 0.45, 0.7, 0.5, 0.6, 0.4, 0.65];
 
+/** Parte dos carros de cada vendedor que sai financiada pela loja, na ordem de `sellers`. */
+const financeRate = [0.64, 0.58, 0.72, 0.45, 0.4, 0.55, 0.35, 0.5];
+/** Retorno médio do banco por contrato financiado, em reais. */
+const RETURN_PER_CONTRACT = 1150;
+
 function withAttach(index: number, cars: number) {
   return Math.round(cars * (accessoryAttachRate[index] ?? 0.5));
+}
+
+function financed(index: number, cars: number) {
+  return Math.round(cars * (financeRate[index] ?? 0.5));
 }
 
 /** Como estava o GP atual ontem: é daqui que sai a seta de quem ganhou posição. */
@@ -98,6 +111,8 @@ export function getResults(month: string): Map<string, MonthResult> {
         cars: cars[index] ?? 0,
         accessories: accessories[index] ?? 0,
         carsWithAccessories: withAttach(index, cars[index] ?? 0),
+        carsFinanced: financed(index, cars[index] ?? 0),
+        financeReturn: financed(index, cars[index] ?? 0) * RETURN_PER_CONTRACT,
       },
     ]),
   );
@@ -112,6 +127,8 @@ export function getYesterdayResults(): Map<string, MonthResult> {
         cars: yesterdayCars[index] ?? 0,
         accessories: yesterdayAccessories[index] ?? 0,
         carsWithAccessories: withAttach(index, yesterdayCars[index] ?? 0),
+        carsFinanced: financed(index, yesterdayCars[index] ?? 0),
+        financeReturn: financed(index, yesterdayCars[index] ?? 0) * RETURN_PER_CONTRACT,
       },
     ]),
   );

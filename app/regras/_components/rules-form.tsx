@@ -4,13 +4,14 @@ import { useState } from "react";
 import { writeLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import { formatMoney } from "@/lib/format";
-import { GOAL_SCORE, RECORD_SCORE, STATS, type ScoreSettings, type StatKey } from "@/lib/score";
+import { GOAL_SCORE, RECORD_SCORE, STATS, type ScoreSettings, type StatKey, totalWeight } from "@/lib/score";
 import { SETTINGS_KEY } from "@/lib/storage-keys";
 
 /** Como cada estatística é medida, para explicar quanto vale cada pedaço. */
 const UNITS: Record<StatKey, { step: number; each: string; show: (value: number) => string }> = {
   volume: { step: 1, each: "carro", show: (value) => `${value} carros` },
   accessories: { step: 1000, each: "R$ 1.000", show: formatMoney },
+  finance: { step: 1, each: "ponto de %", show: (value) => `${value}%` },
   penetration: { step: 1, each: "ponto de %", show: (value) => `${value}%` },
   ticket: { step: 100, each: "R$ 100", show: formatMoney },
   constancy: { step: 1, each: "mês", show: (value) => `${value} meses` },
@@ -44,8 +45,16 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
   const [draft, setDraft] = useState(initial);
 
   const invalid = STATS.filter(({ key }) => !(draft[key].goal > 0) || !(draft[key].record > draft[key].goal));
-  const weightInvalid = !(draft.carsWeight >= 0 && draft.carsWeight <= 100);
+  const weightSum = totalWeight(draft.weights);
+  const weightInvalid = weightSum !== 100 || STATS.some(({ key }) => !(draft.weights[key] >= 0));
   const canSave = invalid.length === 0 && !weightInvalid;
+  const inScore = STATS.filter(({ key }) => draft.weights[key] > 0);
+  const outOfScore = STATS.filter(({ key }) => !(draft.weights[key] > 0));
+
+  function handleWeight(key: StatKey, value: string) {
+    setIsSaved(false);
+    setDraft((current) => ({ ...current, weights: { ...current.weights, [key]: Number(value) } }));
+  }
 
   function handleRule(key: StatKey, field: "goal" | "record", value: string) {
     setIsSaved(false);
@@ -99,6 +108,18 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
                 />
               </label>
             </div>
+            <label className="flex items-center justify-between gap-3 text-sm font-semibold">
+              Peso na nota da carta (%)
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                max={100}
+                value={Number.isFinite(draft.weights[key]) ? draft.weights[key] : ""}
+                onChange={(event) => handleWeight(key, event.target.value)}
+                className="h-11 w-24 rounded-sm border border-line bg-surface-2 px-3 text-base tabular-nums"
+              />
+            </label>
             {isValid ? (
               <p className="text-sm text-muted">
                 Até {unit.show(rule.goal)}, cada {unit.each} vale <b className="text-ink">{points(below)}</b> pontos.
@@ -114,38 +135,18 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
         );
       })}
 
-      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
-        <legend className="sr-only">Pesos da nota da carta</legend>
-        <span className="race text-xl">Nota da carta</span>
-        <div className="grid grid-cols-2 gap-2">
-          <label className="flex flex-col gap-1 text-sm font-semibold">
-            Peso dos carros (%)
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={100}
-              value={Number.isFinite(draft.carsWeight) ? draft.carsWeight : ""}
-              onChange={(event) => {
-                setIsSaved(false);
-                setDraft((current) => ({ ...current, carsWeight: Number(event.target.value) }));
-              }}
-              className="h-11 rounded-sm border border-line bg-surface-2 px-3 text-base tabular-nums"
-            />
-          </label>
-          <div className="flex flex-col gap-1 text-sm font-semibold">
-            Peso dos acessórios
-            <span className="flex h-11 items-center px-3 text-base text-muted tabular-nums">
-              {weightInvalid ? "–" : `${100 - draft.carsWeight}%`}
-            </span>
-          </div>
-        </div>
-        <p className="text-sm text-muted">
-          {weightInvalid
-            ? "O peso dos carros vai de 0 a 100."
-            : `Nota da carta = VOL × ${draft.carsWeight}% + ACE × ${100 - draft.carsWeight}%. PEN, TKT e CON não entram na conta.`}
+      <section aria-labelledby="weights-title" className="chamfer flex flex-col gap-2 bg-surface-1 p-4">
+        <h2 id="weights-title" className="race text-xl">
+          Nota da carta
+        </h2>
+        <p className={`text-sm font-semibold tabular-nums ${weightSum === 100 ? "text-gain" : "text-danger"}`}>
+          Pesos somam {Number.isFinite(weightSum) ? weightSum : "–"}% {weightSum === 100 ? "" : "(precisam somar 100%)"}
         </p>
-      </fieldset>
+        <p className="text-sm text-muted">
+          Nota = {inScore.map(({ key, short }) => `${short} × ${draft.weights[key]}%`).join(" + ") || "–"}.
+          {outOfScore.length > 0 && ` ${outOfScore.map(({ short }) => short).join(", ")} aparecem na carta, mas não entram na conta.`}
+        </p>
+      </section>
 
       <div className="sticky bottom-20 bg-night/90 py-2 backdrop-blur">
         <button
