@@ -80,7 +80,7 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
             <div>
               <p className="text-xs font-bold tracking-wider text-muted uppercase">Demonstrativo</p>
               <h2 id="statement-title" className="race text-2xl leading-tight">
-                Nota geral {general} de {firstName}
+                Como sai a nota de {firstName}
               </h2>
             </div>
             <button
@@ -93,37 +93,34 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
             </button>
           </div>
 
-          <section aria-label="Nota geral" className="flex flex-col gap-3 rounded-lg bg-night/60 p-3">
-            <p className="text-sm">
-              <span className="font-semibold">Nota geral</span> é a da carta: a média das notas do mês de todos os GPs. Não zera
+          <section aria-label="Nota geral" className="flex items-center gap-4 rounded-lg bg-night/60 p-4">
+            <span className="race text-6xl leading-none tabular-nums">{general}</span>
+            <p className="text-sm text-muted">
+              <span className="font-semibold text-ink">Nota geral</span>, a da carta: a média das notas de todos os meses. Não zera
               quando o mês vira.
             </p>
-            <ul className="grid grid-cols-3 gap-2">
+          </section>
+
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-bold tracking-wider text-muted uppercase">Ver a nota de um mês</p>
+            <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
               {monthScores.map((item) => (
-                <li key={item.month}>
+                <li key={item.month} className="shrink-0">
                   <button
                     type="button"
                     onClick={() => setSelected(item.month)}
                     aria-pressed={item.month === current?.month}
-                    className={`chamfer-sm flex h-14 w-full flex-col items-center justify-center ${
-                      item.month === current?.month ? "bg-kerb-red text-on-red" : "bg-surface-2"
+                    className={`flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${
+                      item.month === current?.month ? "bg-kerb-red text-on-red" : "bg-surface-2 text-muted"
                     }`}
                   >
-                    <span className="text-xs uppercase">{item.label.slice(0, 3)}</span>
-                    <span className="race text-xl leading-none tabular-nums">{item.score}</span>
+                    {item.label.slice(0, 3)}
+                    <span className="tabular-nums">{item.score}</span>
                   </button>
                 </li>
               ))}
             </ul>
-            <p className="text-sm tabular-nums">
-              ({monthScores.map((item) => item.score).join(" + ")}) ÷ {monthScores.length} ={" "}
-              <span className="race text-lg">{general}</span>
-            </p>
-            <p className="text-xs text-muted">
-              A nota do mês em andamento decide a corrida do GP e entra na geral quando o GP fechar. Toque num mês para ver a conta
-              dele.
-            </p>
-          </section>
+          </div>
 
           {current && <MonthDetail month={current} settings={settings} />}
 
