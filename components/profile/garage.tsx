@@ -23,19 +23,6 @@ export function Garage({ seller, history, defaults }: GarageProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="chamfer relative flex flex-col gap-2 overflow-hidden bg-surface-1 p-4">
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/80 to-transparent" />
-        <div className="relative flex items-center justify-between gap-2">
-          <span className="flex flex-col">
-            <span className="text-xs font-semibold text-muted">Correndo com</span>
-            <span className="race text-xl leading-tight">{selected.name}</span>
-          </span>
-          <TierBadge tier={getTier(selected.tier)} />
-        </div>
-        <CarArt car={selected} paint={paint} className="relative w-full" />
-        <p className="relative text-xs text-muted">Arte provisória: os carros finais chegam na próxima versão.</p>
-      </div>
-
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-sm text-muted tabular-nums">
           {owned.length - 1} de {CARS.length} carros conquistados
@@ -72,6 +59,7 @@ export function Garage({ seller, history, defaults }: GarageProps) {
           );
         })}
       </ul>
+      <p className="text-xs text-muted">Toque num carro para correr com ele. Arte provisória: os carros finais chegam na próxima versão.</p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { Stat } from "@/components/stat";
 import type { CardMonth } from "@/lib/card-data";
-import { formatMoney, formatMoneyShort, monthName, pluralize } from "@/lib/format";
+import { formatMoney, formatMoneyShort } from "@/lib/format";
 import type { Race } from "@/lib/standings";
 import type { Career } from "@/lib/trophies";
 
@@ -13,7 +13,7 @@ type SalesPanelProps = {
 
 const RACE_NAMES: Record<Race, string> = { score: "Nota do mês", cars: "Carros", accessories: "Acessórios" };
 
-/** Vendas: totais da carreira, médias por GP, as posições (vitória e pódio só na nota do mês) e os melhores meses. */
+/** Vendas: totais da carreira, médias por GP e a melhor e a média das posições em cada corrida. */
 export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) {
   const closed = history.map((card) => card.numbers);
   const cars = closed.reduce((sum, item) => sum + item.cars, 0);
@@ -25,11 +25,8 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
 
   const raceLines = (["score", "cars", "accessories"] as const).map((race) => {
     const positions = career.months.filter((line) => !line.isCurrent).map((line) => line.positions[race]);
-    const trophies = career.trophies.filter((trophy) => trophy.race === race && trophy.kind !== "store-record");
     return {
       race,
-      wins: trophies.filter((trophy) => trophy.kind === "win").length,
-      podiums: trophies.length,
       best: positions.length ? Math.min(...positions) : 0,
       average: positions.length ? positions.reduce((sum, value) => sum + value, 0) / positions.length : 0,
     };
@@ -66,8 +63,6 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
           <thead className="text-xs text-muted">
             <tr className="border-b border-line">
               <th className="py-2 font-medium">Corrida</th>
-              <th className="py-2 text-right font-medium">Vitórias</th>
-              <th className="py-2 text-right font-medium">Pódios</th>
               <th className="py-2 text-right font-medium">Melhor</th>
               <th className="py-2 text-right font-medium">Média</th>
             </tr>
@@ -76,8 +71,6 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
             {raceLines.map((line) => (
               <tr key={line.race} className="border-b border-line">
                 <td className="py-2.5 font-medium">{RACE_NAMES[line.race]}</td>
-                <td className="py-2.5 text-right">{line.race === "score" ? line.wins : "–"}</td>
-                <td className="py-2.5 text-right">{line.race === "score" ? line.podiums : "–"}</td>
                 <td className="py-2.5 text-right">{line.best ? `P${line.best}` : "–"}</td>
                 <td className="py-2.5 text-right">
                   {line.average ? `P${line.average.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}` : "–"}
@@ -88,31 +81,6 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
         </table>
       </section>
 
-      {(career.bestCars || career.bestAccessories) && (
-        <section aria-labelledby="best-title" className="flex flex-col gap-3">
-          <h3 id="best-title" className="race text-lg uppercase">
-            Volta mais rápida
-          </h3>
-          <ul className="flex flex-col gap-2">
-            {career.bestCars && (
-              <li className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
-                <span className="text-muted">Melhor mês em carros</span>
-                <span className="text-right font-semibold tabular-nums">
-                  {pluralize(career.bestCars.value, "carro", "carros")} em {monthName(career.bestCars.month).toLowerCase()}
-                </span>
-              </li>
-            )}
-            {career.bestAccessories && (
-              <li className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
-                <span className="text-muted">Melhor mês em acessórios</span>
-                <span className="text-right font-semibold tabular-nums">
-                  {formatMoney(career.bestAccessories.value)} em {monthName(career.bestAccessories.month).toLowerCase()}
-                </span>
-              </li>
-            )}
-          </ul>
-        </section>
-      )}
     </>
   );
 }

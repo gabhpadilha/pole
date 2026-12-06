@@ -2,13 +2,11 @@
 
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { CardMonth } from "@/lib/card-data";
-import { gpName, monthName } from "@/lib/format";
+import { gpName } from "@/lib/format";
 import { TIERS, tierForScore } from "@/lib/garage";
 import { STATS, type SellerNumbers, type StatKey, type ScoreSettings, cardScore, displayScore } from "@/lib/score";
-import { ScoreRadar } from "./score-radar";
 
 type StatsSummaryProps = {
-  name: string;
   /** Uma carta por GP encerrado, do mais novo ao mais antigo. */
   history: CardMonth[];
   /** Números de todos os vendedores no GP da carta: a média da loja. */
@@ -20,8 +18,8 @@ function average(values: number[]) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
 }
 
-/** Resumo das estatísticas: próximo tier, 4 destaques e as 5 estatísticas da carta contra a média da loja. */
-export function StatsSummary({ name, history, storeNumbers, defaults }: StatsSummaryProps) {
+/** Resumo das estatísticas: próximo tier e as estatísticas do último GP contra a média da loja. */
+export function StatsSummary({ history, storeNumbers, defaults }: StatsSummaryProps) {
   const { settings } = useScoreSettings(defaults);
   const latest = history[0];
   if (!latest) return <p className="text-sm text-muted">A carta ganha números quando fechar o primeiro GP.</p>;
@@ -36,19 +34,8 @@ export function StatsSummary({ name, history, storeNumbers, defaults }: StatsSum
     STATS.map(({ key }) => [key, average(storeStats.map((item) => item[key]))]),
   ) as Record<StatKey, number>;
 
-  const scored = history.map((card) => ({ month: card.month, score: displayScore(cardScore(card.numbers, settings).overall) }));
-  const best = scored.reduce((top, item) => (item.score > top.score ? item : top), scored[0]);
-  const ranked = [...STATS].sort((a, b) => stats[b.key] - stats[a.key]);
-  const strong = ranked[0];
-  const weak = ranked.at(-1) ?? ranked[0];
-  const goalsHit = history.filter((card) => card.numbers.cars >= settings.volume.goal).length;
-
-  const highlights = [
-    { label: "Melhor GP", value: String(best.score), detail: `nota em ${monthName(best.month).toLowerCase()}` },
-    { label: "Ponto forte", value: strong.short, detail: `${Math.round(stats[strong.key])} de nota` },
-    { label: "A melhorar", value: weak.short, detail: `${Math.round(stats[weak.key])} de nota` },
-    { label: "Metas batidas", value: `${goalsHit}/${history.length}`, detail: "GPs com a meta de carros" },
-  ];
+  // A constância não entra mais na nota: só aparecem as estatísticas que pesam.
+  const shown = STATS.filter(({ key }) => (settings.weights[key] || 0) > 0);
 
   return (
     <>
@@ -75,38 +62,15 @@ export function StatsSummary({ name, history, storeNumbers, defaults }: StatsSum
         </p>
       </section>
 
-      <dl className="grid grid-cols-2 gap-2">
-        {highlights.map((item) => (
-          <div key={item.label} className="chamfer-sm flex min-w-0 flex-col gap-0.5 bg-surface-1 p-3">
-            <dt className="text-xs text-muted">{item.label}</dt>
-            <dd className="flex min-w-0 flex-col">
-              <span className="race text-2xl leading-tight tabular-nums">{item.value}</span>
-              <span className="text-xs text-muted">{item.detail}</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-
       <section aria-labelledby="card-stats-title" className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
           <h3 id="card-stats-title" className="race text-lg uppercase">
-            Estatísticas da carta
+            No mês
           </h3>
           <span className="text-xs text-muted">{gpName(latest.month)}</span>
         </div>
-        <ScoreRadar stats={stats} storeAverages={storeAverages} name={name} />
-        <p className="flex items-center justify-center gap-4 text-xs text-muted">
-          <span className="flex items-center gap-1.5">
-            <span aria-hidden className="h-2.5 w-4 rounded-sm bg-kerb-red/60" />
-            {name.split(" ")[0]}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span aria-hidden className="w-4 border-t-2 border-dashed border-ink/70" />
-            média da loja
-          </span>
-        </p>
         <ul className="flex flex-col gap-3">
-          {STATS.map(({ key, short, name: statName }) => {
+          {shown.map(({ key, short, name: statName }) => {
             const value = Math.round(stats[key]);
             const diff = value - Math.round(storeAverages[key]);
             return (

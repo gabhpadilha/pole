@@ -139,24 +139,25 @@ function myStats(me: Seller, scoreRace: Race, carsRace: Race) {
   const score = scoreRace.find((row) => row.seller.id === me.id);
   const cars = carsRace.find((row) => row.seller.id === me.id);
   return [
-    { label: "No GP", value: score ? `P${score.position}` : "–", detail: `de ${scoreRace.length}` },
+    { label: "No GP", value: score ? `P${score.position}` : "–", detail: gapText(score, scoreRace) },
     { label: "Nota do mês", value: String(score?.value ?? 0), detail: "até hoje" },
     { label: "Carros", value: String(cars?.value ?? 0), detail: "neste GP" },
   ];
 }
 
+/** Distância para o P2 (de quem lidera) ou para o líder. */
+function gapText(row: Race[number] | undefined, race: Race) {
+  if (!row) return "";
+  if (row.position === 1) return `${(row.value - (race[1]?.value ?? 0))} na frente`;
+  return `a ${row.gapToLeader} do líder`;
+}
+
 /** "Agora": o que está acontecendo e pede atenção, antes das novidades (como no Cancha). */
 function NowSection({ me }: { me: Seller | undefined }) {
-  const race = getStandings(CURRENT_MONTH, "score");
-  const mine = me ? race.find((row) => row.seller.id === me.id) : undefined;
+  // Quem tem carta vê a posição e a nota do mês ao lado dela; aqui fica só para quem ainda não escolheu o nome.
+  const leader = me ? undefined : getStandings(CURRENT_MONTH, "score")[0];
   const winner = getStandings(CARD_MONTH, "score")[0];
   const days = daysLeft(DEMO_TODAY);
-
-  const raceText = mine
-    ? mine.position === 1
-      ? `Você lidera com nota ${mine.value}, ${mine.value - (race[1]?.value ?? 0)} na frente do P2.`
-      : `Você está em P${mine.position} com nota ${mine.value}, a ${mine.gapToLeader} do líder.`
-    : `${race[0]?.seller.name ?? "Ninguém"} lidera com nota ${race[0]?.value ?? 0}.`;
 
   return (
     <section aria-labelledby="now-title" className="flex flex-col gap-3">
@@ -167,7 +168,7 @@ function NowSection({ me }: { me: Seller | undefined }) {
         href="/gp"
         icon={<Flag className="size-5 text-[#2ec4e6]" strokeWidth={1.5} aria-hidden />}
         title={`${gpName(CURRENT_MONTH)} fecha em ${pluralize(days, "dia", "dias")}`}
-        text={raceText}
+        text={leader ? `${leader.seller.name} lidera com nota ${leader.value}.` : undefined}
       />
       {winner && (
         <NowCard
@@ -181,13 +182,13 @@ function NowSection({ me }: { me: Seller | undefined }) {
   );
 }
 
-function NowCard({ href, icon, title, text }: { href: string; icon: ReactNode; title: string; text: string }) {
+function NowCard({ href, icon, title, text }: { href: string; icon: ReactNode; title: string; text?: string }) {
   return (
     <Link href={href} className="chamfer-sm flex items-center gap-3 bg-surface-1 p-3">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-night">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-semibold">{title}</span>
-        <span className="text-sm text-muted">{text}</span>
+        {text && <span className="text-sm text-muted">{text}</span>}
       </span>
       <ChevronRight className="size-5 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
     </Link>

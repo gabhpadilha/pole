@@ -6,7 +6,6 @@ import { closedMonths, getCareer, getSellerIds } from "@/lib/trophies";
 import { HistoryTable } from "./_components/history-table";
 import { ProfileHeader } from "./_components/profile-header";
 import { SalesPanel } from "./_components/sales-panel";
-import { ScoreChart } from "./_components/score-chart";
 import { SectionSwitch } from "./_components/section-switch";
 import { StatsSummary } from "./_components/stats-summary";
 
@@ -42,7 +41,6 @@ async function SellerStats({ params }: { params: Promise<{ id: string }> }) {
             label: "Resumo",
             content: (
               <StatsSummary
-                name={seller.name}
                 history={history}
                 storeNumbers={sellers.map((item) => getSellerNumbers(item.id, CARD_MONTH))}
                 defaults={defaults}
@@ -53,12 +51,7 @@ async function SellerStats({ params }: { params: Promise<{ id: string }> }) {
           {
             key: "history",
             label: "Histórico",
-            content: (
-              <>
-                <ScoreChart history={history} defaults={defaults} />
-                <HistoryTable career={career} />
-              </>
-            ),
+            content: <HistoryTable career={career} />,
           },
         ]}
       />

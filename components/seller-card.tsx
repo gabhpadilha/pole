@@ -69,7 +69,6 @@ export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
       <div className="absolute top-[2.5%] right-[6%] z-40 text-right text-white [text-shadow:0_4px_20px_rgb(0_0_0/0.35)]">
         <span className="race block text-[26cqw] leading-[0.85] font-black tabular-nums">{score}</span>
         <span className="mt-1 flex items-center justify-end gap-2">
-          <span className="text-xs font-bold tracking-[0.14em] uppercase">nota geral</span>
           <TierBadge tier={tierForScore(score)} size="sm" />
         </span>
       </div>

@@ -25,18 +25,18 @@ export type BadgeDefinition = {
 export const MONTHLY_GOAL_CARS = 12;
 
 export const BADGES: BadgeDefinition[] = [
-  { id: "cars-10", name: "10 carros", description: "10 carros vendidos num mês", tier: "bronze", icon: "car", scope: "month", target: 10, unit: "cars" },
-  { id: "cars-15", name: "15 carros", description: "15 carros vendidos num mês", tier: "silver", icon: "car", scope: "month", target: 15, unit: "cars" },
+  { id: "cars-10", name: "10 carros", description: "vendidos num mês", tier: "bronze", icon: "car", scope: "month", target: 10, unit: "cars" },
+  { id: "cars-15", name: "15 carros", description: "vendidos num mês", tier: "silver", icon: "car", scope: "month", target: 15, unit: "cars" },
   { id: "cars-20", name: "Bandeirada", description: "20 carros num mês: a volta completa", tier: "gold", icon: "car", scope: "month", target: 20, unit: "cars" },
-  { id: "acc-10", name: "R$ 10 mil", description: "R$ 10 mil em acessórios num mês", tier: "bronze", icon: "gear", scope: "month", target: 10000, unit: "money" },
-  { id: "acc-15", name: "R$ 15 mil", description: "R$ 15 mil em acessórios num mês", tier: "silver", icon: "gear", scope: "month", target: 15000, unit: "money" },
-  { id: "acc-20", name: "R$ 20 mil", description: "R$ 20 mil em acessórios num mês", tier: "gold", icon: "gear", scope: "month", target: 20000, unit: "money" },
+  { id: "acc-10", name: "R$ 10 mil", description: "em acessórios num mês", tier: "bronze", icon: "gear", scope: "month", target: 10000, unit: "money" },
+  { id: "acc-15", name: "R$ 15 mil", description: "em acessórios num mês", tier: "silver", icon: "gear", scope: "month", target: 15000, unit: "money" },
+  { id: "acc-20", name: "R$ 20 mil", description: "em acessórios num mês", tier: "gold", icon: "gear", scope: "month", target: 20000, unit: "money" },
   { id: "goal", name: "Meta batida", description: `${MONTHLY_GOAL_CARS} carros no mês, a meta da loja`, tier: "silver", icon: "target", scope: "month", target: MONTHLY_GOAL_CARS, unit: "cars" },
-  { id: "win", name: "Vitória", description: "P1 em uma das corridas do GP", tier: "gold", icon: "trophy", scope: "month", target: 1, unit: "count" },
-  { id: "podium", name: "Pódio", description: "Top 3 em uma das corridas do GP", tier: "bronze", icon: "podium", scope: "month", target: 1, unit: "count" },
+  { id: "win", name: "Vitória", description: "P1 na nota do mês", tier: "gold", icon: "trophy", scope: "month", target: 1, unit: "count" },
+  { id: "podium", name: "Pódio", description: "Top 3 na nota do mês", tier: "bronze", icon: "podium", scope: "month", target: 1, unit: "count" },
   { id: "streak-3", name: "Sequência", description: "Pódio em 3 GPs seguidos", tier: "silver", icon: "flame", scope: "career", target: 3, unit: "count" },
-  { id: "career-50", name: "50 na carreira", description: "50 carros vendidos desde o 1º GP", tier: "bronze", icon: "crown", scope: "career", target: 50, unit: "cars" },
-  { id: "career-100", name: "100 na carreira", description: "100 carros vendidos desde o 1º GP", tier: "gold", icon: "crown", scope: "career", target: 100, unit: "cars" },
+  { id: "career-50", name: "50 na carreira", description: "carros vendidos desde o 1º GP", tier: "bronze", icon: "crown", scope: "career", target: 50, unit: "cars" },
+  { id: "career-100", name: "100 na carreira", description: "carros vendidos desde o 1º GP", tier: "gold", icon: "crown", scope: "career", target: 100, unit: "cars" },
 ];
 
 export type BadgeStatus = {

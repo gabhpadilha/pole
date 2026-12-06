@@ -16,7 +16,7 @@ export function MyProfile({ seller }: { seller: Seller }) {
   const defaults = getDefaultSettings();
   const history = getCardHistory(seller.id);
   const shortcuts = [
-    { href: `/vendedores/${seller.id}`, label: "Minhas estatísticas", icon: ChartColumn },
+    { href: `/vendedores/${seller.id}`, label: "Minhas estatísticas e a conta da nota", icon: ChartColumn },
     { href: `/vendedores/${seller.id}/garagem`, label: "Minhas conquistas", icon: CarFront },
   ];
 
@@ -24,19 +24,7 @@ export function MyProfile({ seller }: { seller: Seller }) {
     <div className="flex flex-col gap-6">
       <ConquestModal seller={seller} history={history} defaults={defaults} />
 
-      <section className="flex flex-col gap-3">
-        <SellerCard
-          seller={seller}
-          numbers={getAllMonthsNumbers(seller.id)}
-          defaults={defaults}
-        />
-        <Link
-          href={`/vendedores/${seller.id}`}
-          className="flex h-11 items-center justify-center text-sm font-semibold text-muted underline underline-offset-4"
-        >
-          Como sai a minha nota
-        </Link>
-      </section>
+      <SellerCard seller={seller} numbers={getAllMonthsNumbers(seller.id)} defaults={defaults} />
 
       <ul className="flex flex-col gap-2">
         {shortcuts.map(({ href, label, icon: Icon }) => (

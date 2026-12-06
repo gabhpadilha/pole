@@ -36,7 +36,7 @@ async function SellerGarage({ params }: { params: Promise<{ id: string }> }) {
     <div className="flex flex-col gap-6">
       <ProfileHeader seller={seller} active="garage" carCount={getDeliveredCount(seller.id)} />
 
-      <Conquests seller={seller} history={history} defaults={defaults} badgeCount={earned} />
+      <Conquests seller={seller} history={history} defaults={defaults} />
 
       <section aria-labelledby="trophies-title" className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between">
