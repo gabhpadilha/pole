@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Calculator, X } from "lucide-react";
+import { useRef } from "react";
+import { Calculator, ChevronDown, X } from "lucide-react";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import { formatMoneyShort } from "@/lib/format";
 import {
@@ -53,10 +53,8 @@ function ScoreBar({ score }: { score: number }) {
 export function ScoreStatement({ firstName, months, defaults }: ScoreStatementProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { settings } = useScoreSettings(defaults);
-  const [selected, setSelected] = useState(months[0]?.month ?? "");
   const general = displayScore(averageScore(months.map((item) => item.numbers), settings).overall);
   const monthScores = months.map((item) => ({ ...item, score: displayScore(cardScore(item.numbers, settings).overall) }));
-  const current = months.find((item) => item.month === selected) ?? months[0];
 
   return (
     <>
@@ -101,28 +99,36 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
             </p>
           </section>
 
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-bold tracking-wider text-muted uppercase">Ver a nota de um mês</p>
-            <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
-              {monthScores.map((item) => (
-                <li key={item.month} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(item.month)}
-                    aria-pressed={item.month === current?.month}
-                    className={`flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ${
-                      item.month === current?.month ? "bg-kerb-red text-on-red" : "bg-surface-2 text-muted"
-                    }`}
-                  >
-                    {item.label.slice(0, 3)}
-                    <span className="tabular-nums">{item.score}</span>
-                  </button>
+          <Scale />
+
+          <section aria-labelledby="months-title" className="flex flex-col gap-2">
+            <h3 id="months-title" className="race text-lg uppercase">
+              Nota de cada GP
+            </h3>
+            <p className="-mt-1 text-xs text-muted">Toque num GP para ver como saiu a nota dele.</p>
+            <ul className="flex flex-col gap-2">
+              {monthScores.map((item, index) => (
+                <li key={item.month}>
+                  <details open={index === 0} className="group chamfer-sm bg-surface-2">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-3 py-2 [&::-webkit-details-marker]:hidden">
+                      <span className="flex-1 font-semibold">{item.label}</span>
+                      <span className="race text-2xl leading-none tabular-nums" aria-label={`nota ${item.score}`}>
+                        {item.score}
+                      </span>
+                      <ChevronDown
+                        className="size-5 text-muted transition-transform group-open:rotate-180"
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
+                    </summary>
+                    <div className="flex flex-col gap-3 px-3 pb-3">
+                      <MonthDetail month={item} settings={settings} />
+                    </div>
+                  </details>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {current && <MonthDetail month={current} settings={settings} />}
+          </section>
 
           <button
             type="button"
@@ -137,7 +143,30 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
   );
 }
 
-/** A conta de uma nota do mês: régua, pilares com cada estatística e a conta final. */
+/** A régua da escola, uma vez só no topo da lista. */
+function Scale() {
+  return (
+    <section className="flex flex-col gap-2 rounded-lg bg-night/60 p-3 text-sm">
+      <p className="font-semibold">Cada número do mês vira nota de escola:</p>
+      <div className="grid grid-cols-3 text-center">
+        <span>
+          <span className="race block text-lg">0</span>
+          <span className="text-xs text-muted">nada vendido</span>
+        </span>
+        <span>
+          <span className="race block text-lg text-gold">70</span>
+          <span className="text-xs text-muted">bateu a meta</span>
+        </span>
+        <span>
+          <span className="race block text-lg">100</span>
+          <span className="text-xs text-muted">recorde da loja</span>
+        </span>
+      </div>
+    </section>
+  );
+}
+
+/** A composição de uma nota do mês: pilares com cada estatística e a conta final. */
 function MonthDetail({ month, settings }: { month: StatementMonth; settings: ScoreSettings }) {
   const { numbers } = month;
   const values = statValues(numbers, settings);
@@ -148,37 +177,12 @@ function MonthDetail({ month, settings }: { month: StatementMonth; settings: Sco
 
   return (
     <>
-      <div>
-        <p className="text-xs font-bold tracking-wider text-muted uppercase">Nota do mês</p>
-        <h3 className="race text-xl leading-tight">
-          {month.label}: {score}
-        </h3>
-      </div>
-
-      <section className="flex flex-col gap-2 rounded-lg bg-night/60 p-3 text-sm">
-        <p className="font-semibold">Cada número vira nota de escola:</p>
-        <div className="grid grid-cols-3 text-center">
-          <span>
-            <span className="race block text-lg">0</span>
-            <span className="text-xs text-muted">nada vendido</span>
-          </span>
-          <span>
-            <span className="race block text-lg text-gold">70</span>
-            <span className="text-xs text-muted">bateu a meta</span>
-          </span>
-          <span>
-            <span className="race block text-lg">100</span>
-            <span className="text-xs text-muted">recorde da loja</span>
-          </span>
-        </div>
-      </section>
-
       {PILLARS.map((pillar) => {
         const result = pillars.find((item) => item.key === pillar.key);
         if (!result) return null;
         const share = Math.round((result.weight / total) * 100);
         return (
-          <section key={pillar.key} aria-label={pillar.name} className="flex flex-col gap-3 rounded-lg bg-surface-2 p-3">
+          <section key={pillar.key} aria-label={pillar.name} className="flex flex-col gap-3 rounded-lg bg-night/60 p-3">
             <header className="flex items-end justify-between gap-2">
               <span>
                 <span className="race block text-lg leading-tight uppercase">{pillar.name}</span>
@@ -232,7 +236,7 @@ function MonthDetail({ month, settings }: { month: StatementMonth; settings: Sco
           ))}
         </ul>
         <p className="flex items-baseline justify-between border-t border-line pt-2">
-          <span className="font-semibold">Nota de {month.label.toLowerCase()}</span>
+          <span className="font-semibold">Nota do mês</span>
           <span className="race text-3xl leading-none">{score}</span>
         </p>
         <p className="text-xs text-muted">

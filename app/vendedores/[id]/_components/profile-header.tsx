@@ -3,7 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { CardSummary } from "@/components/card-summary";
 import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
 import type { Seller } from "@/lib/data";
-import { monthName } from "@/lib/format";
+import { gpName } from "@/lib/format";
 import { closedMonths, getCareer } from "@/lib/trophies";
 import { ProfileTabs } from "./profile-tabs";
 import { ScoreStatement } from "./score-statement";
@@ -41,7 +41,7 @@ export function ProfileHeader({ seller, active, carCount }: ProfileHeaderProps) 
         actions={
           <ScoreStatement
             firstName={seller.name.split(" ")[0]}
-            months={closedMonths.map((month, index) => ({ month, label: monthName(month), numbers: numbers[index] }))}
+            months={closedMonths.map((month, index) => ({ month, label: `${gpName(month)} de ${month.slice(0, 4)}`, numbers: numbers[index] }))}
             defaults={defaults}
           />
         }
