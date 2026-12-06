@@ -19,7 +19,7 @@ function isActive(pathname: string, href: string) {
   const startsWith = (paths: string[]) => paths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   if (href === "/") return pathname === "/";
   if (href === "/gp") return startsWith(["/gp", "/pilotos", "/historico"]);
-  if (href === "/gestao") return startsWith(["/gestao", "/importar", "/regras", "/equipe"]);
+  if (href === "/gestao") return startsWith(["/gestao", "/nova-venda", "/importar", "/regras", "/equipe"]);
   if (href === "/carreira") return startsWith(["/carreira", "/vendedores"]);
   return startsWith([href]);
 }

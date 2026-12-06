@@ -35,3 +35,12 @@ A planilha precisa de: vendedor, data, valor da avaliação, valor pago.
 ## Carros por marca
 
 Para demonstração interna, os carros podem usar nomes de modelos reais, numa escada por versão e modelo (Hyundai: HB20 Sense → Comfort → Limited → Platinum → Ultimate → Creta → Santa Fe → Palisade; Peugeot: 208 Active → Allure → Griffe → 2008 → 3008). Num produto vendido, a lista fica configurável por loja, e as imagens vêm da marca ou da loja.
+
+## Cadastro manual da venda (decidido em 2026-12-06)
+
+O gerente lança cada venda em Gestão → Nova venda, em vez de só importar a planilha do sistema. Motivos: é mais seguro (ninguém edita a planilha sem querer antes de importar) e dá para registrar o que o sistema da loja não exporta. A importação de planilha fica como opção.
+
+Campos: vendedor, data, carro (modelo e versão), 0km ou seminovo, data de entrada no estoque, acessórios (R$), financiado pela loja (F&I) e retorno do banco, troca (usado, avaliação do gerente, valor pago).
+
+- **Carro encalhado:** mais de 90 dias em estoque. Vender um encalhado vale ponto extra (a definir: estatística com meta e recorde, ou bônus fixo na nota).
+- **Cuidado:** numa loja com 50 vendas no mês são 50 lançamentos. O formulário precisa ser rápido no celular, e o retorno do F&I pode ser completado depois.

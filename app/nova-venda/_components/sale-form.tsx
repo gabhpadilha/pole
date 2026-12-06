@@ -1,0 +1,309 @@
+"use client";
+
+import { type ReactNode, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { formatMoney } from "@/lib/format";
+
+type SellerOption = { id: string; name: string };
+
+/** Carro parado no estoque há mais que isso conta como encalhado (o gerente ajusta nas regras, no app de verdade). */
+const STALE_DAYS = 90;
+const TODAY = "2026-12-18";
+
+type Draft = {
+  sellerId: string;
+  date: string;
+  model: string;
+  kind: "0km" | "seminovo";
+  stockSince: string;
+  accessories: string;
+  isFinanced: boolean;
+  financeReturn: string;
+  hasTradeIn: boolean;
+  tradeModel: string;
+  appraisal: string;
+  paid: string;
+};
+
+const EMPTY: Draft = {
+  sellerId: "",
+  date: TODAY,
+  model: "",
+  kind: "0km",
+  stockSince: "",
+  accessories: "",
+  isFinanced: false,
+  financeReturn: "",
+  hasTradeIn: false,
+  tradeModel: "",
+  appraisal: "",
+  paid: "",
+};
+
+function daysBetween(from: string, to: string) {
+  const start = Date.parse(from);
+  const end = Date.parse(to);
+  if (Number.isNaN(start) || Number.isNaN(end)) return null;
+  return Math.max(0, Math.round((end - start) / 86_400_000));
+}
+
+/** Nota da troca (proposta): pagou a avaliação = 70; 10% abaixo = 100; 20% acima = 0. */
+function tradeScore(appraisal: number, paid: number) {
+  if (!(appraisal > 0) || !(paid > 0)) return null;
+  const diff = (paid - appraisal) / appraisal;
+  if (diff <= -0.1) return 100;
+  if (diff <= 0) return Math.round(70 + (-diff / 0.1) * 30);
+  if (diff >= 0.2) return 0;
+  return Math.round(70 - (diff / 0.2) * 70);
+}
+
+const INPUT = "h-11 w-full rounded-sm border border-line bg-surface-2 px-3 text-base";
+
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1 text-sm font-semibold">
+        {label}
+        {children}
+      </label>
+      {hint && <span className="text-xs text-muted">{hint}</span>}
+    </div>
+  );
+}
+
+function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (value: boolean) => void }) {
+  return (
+    <div role="group" aria-label={label} className="flex items-center justify-between gap-3">
+      <span className="text-sm font-semibold">{label}</span>
+      <div className="flex gap-0.5 rounded-full bg-night p-1">
+        {[
+          { key: true, text: "Sim" },
+          { key: false, text: "Não" },
+        ].map((option) => (
+          <button
+            key={option.text}
+            type="button"
+            aria-pressed={value === option.key}
+            onClick={() => onChange(option.key)}
+            className={`h-11 min-w-16 rounded-full px-3 text-sm font-semibold ${
+              value === option.key ? "bg-kerb-red text-on-red" : "text-muted"
+            }`}
+          >
+            {option.text}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Formulário da venda, em 4 blocos: quem e o quê, estoque, acessórios e F&I, troca. */
+export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
+  const [draft, setDraft] = useState<Draft>(EMPTY);
+  const [isSent, setIsSent] = useState(false);
+  const [hasTriedSend, setHasTriedSend] = useState(false);
+
+  function set<K extends keyof Draft>(key: K, value: Draft[K]) {
+    setIsSent(false);
+    setDraft((current) => ({ ...current, [key]: value }));
+  }
+
+  const days = draft.stockSince ? daysBetween(draft.stockSince, draft.date) : null;
+  const isStale = days !== null && days > STALE_DAYS;
+  const accessories = Number(draft.accessories) || 0;
+  const score = draft.hasTradeIn ? tradeScore(Number(draft.appraisal), Number(draft.paid)) : null;
+  const seller = sellers.find((item) => item.id === draft.sellerId);
+
+  const missing = [
+    !draft.sellerId && "o vendedor",
+    !draft.model.trim() && "o carro",
+    !draft.date && "a data",
+    draft.hasTradeIn && score === null && "a avaliação e o valor pago da troca",
+  ].filter((item): item is string => Boolean(item));
+
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    setHasTriedSend(true);
+    if (missing.length === 0) setIsSent(true);
+  }
+
+  const summary = [
+    { label: "Carro vendido", value: `+1 ${draft.kind === "0km" ? "0km" : "seminovo"}` },
+    { label: "Acessórios", value: accessories ? `+${formatMoney(accessories)}` : "nenhum" },
+    { label: "F&I", value: draft.isFinanced ? `financiado${Number(draft.financeReturn) ? `, retorno de ${formatMoney(Number(draft.financeReturn))}` : ""}` : "não financiado" },
+    { label: "Estoque", value: days === null ? "sem a data de entrada" : `${days} dias${isStale ? ": encalhado vendido!" : ""}` },
+    { label: "Troca", value: !draft.hasTradeIn ? "sem troca" : score === null ? "–" : `nota ${score}` },
+  ];
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+        <legend className="race float-left mb-1 text-lg uppercase">A venda</legend>
+        <Field label="Vendedor">
+          <select value={draft.sellerId} onChange={(event) => set("sellerId", event.target.value)} className={INPUT}>
+            <option value="">Escolha</option>
+            {sellers.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <div className="grid grid-cols-2 gap-2">
+          <Field label="Data da venda">
+            <input type="date" value={draft.date} onChange={(event) => set("date", event.target.value)} className={INPUT} />
+          </Field>
+          <Field label="Tipo">
+            <select
+              value={draft.kind}
+              onChange={(event) => set("kind", event.target.value === "seminovo" ? "seminovo" : "0km")}
+              className={INPUT}
+            >
+              <option value="0km">0km</option>
+              <option value="seminovo">Seminovo</option>
+            </select>
+          </Field>
+        </div>
+        <Field label="Carro" hint="Modelo e versão, como no estoque.">
+          <input
+            value={draft.model}
+            onChange={(event) => set("model", event.target.value)}
+            placeholder="Ex.: HB20 Comfort 1.0"
+            className={INPUT}
+          />
+        </Field>
+      </fieldset>
+
+      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+        <legend className="race float-left mb-1 text-lg uppercase">Estoque</legend>
+        <Field label="Entrou no estoque em" hint={`Mais de ${STALE_DAYS} dias parado conta como carro encalhado.`}>
+          <input
+            type="date"
+            value={draft.stockSince}
+            onChange={(event) => set("stockSince", event.target.value)}
+            className={INPUT}
+          />
+        </Field>
+        {days !== null && (
+          <p className={`text-sm font-semibold ${isStale ? "text-gold" : "text-muted"}`}>
+            {days} dias em estoque{isStale ? ": carro encalhado. Vale ponto extra." : "."}
+          </p>
+        )}
+      </fieldset>
+
+      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+        <legend className="race float-left mb-1 text-lg uppercase">Acessórios e F&I</legend>
+        <Field label="Acessórios vendidos (R$)">
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            value={draft.accessories}
+            onChange={(event) => set("accessories", event.target.value)}
+            placeholder="0"
+            className={`${INPUT} tabular-nums`}
+          />
+        </Field>
+        <Toggle label="Financiado pela loja (F&I)?" value={draft.isFinanced} onChange={(value) => set("isFinanced", value)} />
+        {draft.isFinanced && (
+          <Field label="Retorno do banco (R$)" hint="Se ainda não sabe, deixe em branco e complete depois.">
+            <input
+              type="number"
+              inputMode="decimal"
+              min={0}
+              value={draft.financeReturn}
+              onChange={(event) => set("financeReturn", event.target.value)}
+              className={`${INPUT} tabular-nums`}
+            />
+          </Field>
+        )}
+      </fieldset>
+
+      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+        <legend className="race float-left mb-1 text-lg uppercase">Troca</legend>
+        <Toggle label="Entrou usado na troca?" value={draft.hasTradeIn} onChange={(value) => set("hasTradeIn", value)} />
+        {draft.hasTradeIn && (
+          <>
+            <Field label="Usado">
+              <input
+                value={draft.tradeModel}
+                onChange={(event) => set("tradeModel", event.target.value)}
+                placeholder="Ex.: Celta 2012"
+                className={INPUT}
+              />
+            </Field>
+            <div className="grid grid-cols-2 gap-2">
+              <Field label="Avaliação do gerente (R$)">
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  value={draft.appraisal}
+                  onChange={(event) => set("appraisal", event.target.value)}
+                  className={`${INPUT} tabular-nums`}
+                />
+              </Field>
+              <Field label="Valor pago (R$)">
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  value={draft.paid}
+                  onChange={(event) => set("paid", event.target.value)}
+                  className={`${INPUT} tabular-nums`}
+                />
+              </Field>
+            </div>
+            {score !== null && (
+              <p className="text-sm text-muted">
+                Nota da troca: <b className="race text-base text-ink not-italic">{score}</b>. Pagar a avaliação vale 70;
+                10% abaixo vale 100; 20% acima vale 0.
+              </p>
+            )}
+          </>
+        )}
+      </fieldset>
+
+      {hasTriedSend && missing.length > 0 && (
+        <p role="alert" className="text-sm font-semibold text-danger">
+          Falta preencher {missing.join(", ")}.
+        </p>
+      )}
+
+      {isSent && seller ? (
+        <section aria-live="polite" className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+          <p className="flex items-center gap-2 font-semibold">
+            <CheckCircle2 className="size-5 text-gain" strokeWidth={1.5} aria-hidden />
+            Venda conferida: {draft.model} para {seller.name}
+          </p>
+          <dl className="flex flex-col gap-1.5 text-sm">
+            {summary.map((item) => (
+              <div key={item.label} className="flex justify-between gap-3 border-b border-line pb-1.5">
+                <dt className="text-muted">{item.label}</dt>
+                <dd className="text-right font-semibold">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs text-muted">No protótipo a venda não é salva. No app de verdade, ela já entra no GP.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setDraft({ ...EMPTY, date: draft.date });
+              setIsSent(false);
+              setHasTriedSend(false);
+            }}
+            className="h-11 text-sm font-semibold underline underline-offset-4"
+          >
+            Lançar outra venda
+          </button>
+        </section>
+      ) : (
+        <div className="sticky bottom-20 bg-night/90 py-2 backdrop-blur">
+          <button type="submit" className="h-11 w-full -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red">
+            <span className="inline-block skew-x-10">Lançar venda</span>
+          </button>
+        </div>
+      )}
+    </form>
+  );
+}
