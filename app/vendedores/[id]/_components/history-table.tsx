@@ -13,6 +13,7 @@ export function HistoryTable({ career }: { career: Career }) {
         <thead className="text-xs text-muted">
           <tr className="border-b border-line">
             <th className="py-2 font-medium">GP</th>
+            <th className="py-2 text-right font-medium">Nota</th>
             <th className="py-2 text-right font-medium">Carros</th>
             <th className="py-2 text-right font-medium">Acessórios</th>
           </tr>
@@ -23,6 +24,9 @@ export function HistoryTable({ career }: { career: Career }) {
               <td className="py-2.5 font-medium">
                 {monthName(line.month)}
                 {line.month === CURRENT_MONTH && <span className="text-muted"> (em andamento)</span>}
+              </td>
+              <td className="py-2.5 text-right">
+                <span className="font-semibold">{line.score}</span> <span className="text-muted">P{line.positions.score}</span>
               </td>
               <td className="py-2.5 text-right">
                 {line.cars} <span className="text-muted">P{line.positions.cars}</span>

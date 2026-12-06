@@ -6,17 +6,18 @@ import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
 import { tierForScore } from "@/lib/garage";
-import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
+import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
 import { TierBadge } from "./tier-badge";
 import { liveryFill } from "./livery";
 
 type MiniCardProps = {
   seller: Seller;
-  numbers: SellerNumbers;
+  /** Um GP (carta do mês) ou todos os GPs fechados (nota geral, a média). */
+  numbers: SellerNumbers[];
   defaults: ScoreSettings;
-  /** Rótulo curto do canto: "#1" ou "Nov". */
-  label: string;
+  /** Rótulo curto do canto, como "#1" ou "Nov". Sem rótulo, o canto fica livre. */
+  label?: string;
   /** Linha de baixo do rótulo, como "P2". */
   sublabel?: string;
   href?: string;
@@ -26,23 +27,25 @@ type MiniCardProps = {
 export function MiniCard({ seller, numbers, defaults, label, sublabel, href }: MiniCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
-  const score = displayScore(cardScore(numbers, settings).overall);
+  const score = displayScore(averageScore(numbers, settings).overall);
   const surname = seller.name.split(" ").at(-1) ?? seller.name;
   const style = { "--livery": liveryFill(seller.livery), "--len": Math.max(4, surname.length) } as CSSProperties;
 
   const face = (
     <article
       style={style}
-      aria-label={`${seller.name}, ${label}${sublabel ? ` ${sublabel}` : ""}: nota ${score}`}
+      aria-label={`${seller.name}${label ? `, ${label}` : ""}${sublabel ? ` ${sublabel}` : ""}: nota ${score}`}
       className="@container card-face relative isolate aspect-[5/7] w-full overflow-hidden rounded-2xl"
     >
       <span aria-hidden className="race card-ghost absolute top-[18%] -right-[8%] -z-10 text-[80cqw] leading-[0.8]">
         {seller.raceNumber}
       </span>
-      <span className="absolute top-[6%] left-[8%] z-30 flex flex-col text-white uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
-        <span className="race text-base leading-none not-italic">{label}</span>
-        {sublabel && <span className="text-xs font-bold">{sublabel}</span>}
-      </span>
+      {label && (
+        <span className="absolute top-[6%] left-[8%] z-30 flex flex-col text-white uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
+          <span className="race text-base leading-none not-italic">{label}</span>
+          {sublabel && <span className="text-xs font-bold">{sublabel}</span>}
+        </span>
+      )}
       <span className="race absolute top-[3%] right-[7%] z-30 text-[27cqw] leading-none font-black text-white not-italic tabular-nums [text-shadow:0_3px_14px_rgb(0_0_0/0.35)]">
         {score}
       </span>

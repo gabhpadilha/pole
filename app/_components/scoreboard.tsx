@@ -4,53 +4,47 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
-import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
-import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
 
-type ScoreboardView = "cars" | "accessories" | "score";
+type ScoreboardView = "score" | "cars" | "accessories";
 
 export type ScoreboardRow = { seller: Seller; position: number; value: string };
 
 type ScoreboardProps = {
+  /** A corrida do GP: nota do mês, até hoje. */
+  score: ScoreboardRow[];
   cars: ScoreboardRow[];
   accessories: ScoreboardRow[];
-  /** Números da carta de cada vendedor: a nota sai das regras salvas, no aparelho. */
-  cards: { seller: Seller; numbers: SellerNumbers }[];
-  defaults: ScoreSettings;
   /** Ex.: "GP de Dezembro". */
   currentGpName: string;
-  /** Ex.: "GP de Novembro". */
-  cardGpName: string;
   meId?: string;
 };
 
 const VIEWS: { key: ScoreboardView; label: string }[] = [
+  { key: "score", label: "Nota" },
   { key: "cars", label: "Carros" },
   { key: "accessories", label: "Acessórios" },
-  { key: "score", label: "Nota" },
 ];
+
+const CAPTIONS: Record<ScoreboardView, string> = {
+  score: "nota do mês, que decide o",
+  cars: "carros vendidos no",
+  accessories: "acessórios vendidos no",
+};
 
 /** Quantas linhas aparecem antes do "Ver todos". */
 const PREVIEW_ROWS = 5;
 
 /**
  * Placar da Início, como o do Cancha Club: um cartão só com a troca
- * Carros | Acessórios | Nota no topo.
+ * Nota | Carros | Acessórios no topo. Tudo do GP em andamento.
  */
-export function Scoreboard({ cars, accessories, cards, defaults, currentGpName, cardGpName, meId }: ScoreboardProps) {
-  const [view, setView] = useState<ScoreboardView>("cars");
+export function Scoreboard({ score, cars, accessories, currentGpName, meId }: ScoreboardProps) {
+  const [view, setView] = useState<ScoreboardView>("score");
   const [isExpanded, setIsExpanded] = useState(false);
-  const { settings } = useScoreSettings(defaults);
 
-  const scoreRows: ScoreboardRow[] = cards
-    .map(({ seller, numbers }) => ({ seller, score: displayScore(cardScore(numbers, settings).overall) }))
-    .sort((a, b) => b.score - a.score)
-    .map(({ seller, score }, index) => ({ seller, position: index + 1, value: `nota ${score}` }));
-
-  const rows = view === "cars" ? cars : view === "accessories" ? accessories : scoreRows;
-  const caption =
-    view === "score" ? `nota da carta no ${cardGpName}` : `corrida de ${view === "cars" ? "carros" : "acessórios"}, ${currentGpName}`;
+  const rows = view === "score" ? score : view === "cars" ? cars : accessories;
+  const caption = `${CAPTIONS[view]} ${currentGpName}`;
   const visible = isExpanded ? rows : rows.slice(0, PREVIEW_ROWS);
 
   return (
@@ -111,8 +105,8 @@ export function Scoreboard({ cars, accessories, cards, defaults, currentGpName, 
         ) : (
           <span />
         )}
-        <Link href={view === "score" ? "/pilotos" : "/gp"} className="flex h-11 items-center gap-0.5 text-sm font-semibold">
-          {view === "score" ? "Pilotos" : "Corrida"}
+        <Link href="/gp" className="flex h-11 items-center gap-0.5 text-sm font-semibold">
+          Corrida
           <ChevronRight className="size-4" strokeWidth={1.5} aria-hidden />
         </Link>
       </div>

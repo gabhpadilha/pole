@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
-import { STATS, type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
+import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
 import { tierForScore } from "@/lib/garage";
 import { TierBadge } from "./tier-badge";
@@ -12,11 +12,8 @@ import { liveryFill } from "./livery";
 
 type SellerCardProps = {
   seller: Seller;
-  /** Posição na corrida de carros do GP da carta. */
-  position: number;
-  /** Ex.: "GP de Novembro". */
-  gpLabel: string;
-  numbers: SellerNumbers;
+  /** Números de todos os GPs fechados: a carta mostra a nota geral (média das notas do mês). */
+  numbers: SellerNumbers[];
   defaults: ScoreSettings;
 };
 
@@ -35,11 +32,12 @@ function Silhouette() {
 }
 
 /** A carta do vendedor: nota, posição, estatísticas, foto e nome. */
-export function SellerCard({ seller, position, gpLabel, numbers, defaults }: SellerCardProps) {
+export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
-  const { overall, stats } = cardScore(numbers, settings);
+  const { overall, stats } = averageScore(numbers, settings);
   const score = displayScore(overall);
+  const pillars = pillarScores(stats, settings.weights);
 
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;
@@ -51,7 +49,7 @@ export function SellerCard({ seller, position, gpLabel, numbers, defaults }: Sel
   return (
     <article
       style={style}
-      aria-label={`Carta de ${seller.name}: nota ${score}`}
+      aria-label={`Carta de ${seller.name}: nota geral ${score}`}
       className="@container card-face relative isolate aspect-[5/8.3] w-full overflow-hidden rounded-[26px]"
     >
       <div aria-hidden className="card-panel absolute top-[11%] right-[6%] bottom-[18%] left-[12%] -z-20 rounded-2xl opacity-85" />
@@ -60,30 +58,28 @@ export function SellerCard({ seller, position, gpLabel, numbers, defaults }: Sel
       </span>
 
       <div className="absolute top-[5.5%] left-[7%] z-40 flex flex-col items-start gap-1">
-        {position > 0 && (
-          <span className="race -skew-x-10 rounded-sm bg-white px-2.5 py-1 text-[22px] leading-none text-night shadow-lg">
-            P{position}
-          </span>
-        )}
+        <span className="race -skew-x-10 rounded-sm bg-white px-2.5 py-1 text-[22px] leading-none text-night shadow-lg">
+          Geral
+        </span>
         <span className="text-xs font-bold tracking-wider text-white uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
-          {gpLabel}
+          Média de {numbers.length} GPs
         </span>
       </div>
 
       <div className="absolute top-[2.5%] right-[6%] z-40 text-right text-white [text-shadow:0_4px_20px_rgb(0_0_0/0.35)]">
         <span className="race block text-[26cqw] leading-[0.85] font-black tabular-nums">{score}</span>
         <span className="mt-1 flex items-center justify-end gap-2">
-          <span className="text-xs font-bold tracking-[0.14em] uppercase">nota</span>
+          <span className="text-xs font-bold tracking-[0.14em] uppercase">nota geral</span>
           <TierBadge tier={tierForScore(score)} size="sm" />
         </span>
       </div>
 
       <dl className="card-rail absolute top-[27%] right-[4.5%] z-40 w-[13.5cqw] rounded-t-lg border-2 border-b-0 border-white/90 pt-1.5 pb-6 backdrop-blur-sm">
-        {STATS.map(({ key, short, name }) => (
-          <div key={key} title={name} className="flex flex-col items-center border-b border-white/35 py-1 last:border-b-0">
+        {pillars.map(({ key, short, name, score: pillarScore }) => (
+          <div key={key} title={name} className="flex flex-col items-center border-b border-white/35 py-2 last:border-b-0">
             <dt className="text-xs leading-none font-bold tracking-wide text-white/85">{short}</dt>
-            <dd className="race text-xl leading-tight font-black text-white not-italic tabular-nums">
-              {displayScore(stats[key])}
+            <dd className="race text-2xl leading-tight font-black text-white not-italic tabular-nums">
+              {displayScore(pillarScore)}
             </dd>
           </div>
         ))}

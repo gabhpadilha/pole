@@ -1,5 +1,5 @@
 import { CURRENT_MONTH, type Seller, getResults, months, sellers } from "./data";
-import { type Race, type StandingRow, getStandings } from "./standings";
+import { type Race, type StandingRow, getStandings, monthScore } from "./standings";
 
 export type TrophyKind = "win" | "podium" | "store-record";
 
@@ -23,6 +23,7 @@ export function getGpHistory(): GpSummary[] {
   return closedMonths.map((month) => ({
     month,
     podium: {
+      score: getStandings(month, "score").slice(0, 3),
       cars: getStandings(month, "cars").slice(0, 3),
       accessories: getStandings(month, "accessories").slice(0, 3),
     },
@@ -31,9 +32,11 @@ export function getGpHistory(): GpSummary[] {
 
 export type StoreRecord = { seller: Seller; month: string; value: number };
 
-/** O maior mês da loja em cada corrida (só GPs encerrados). */
-export function getStoreRecords(): Record<Race, StoreRecord | undefined> {
-  const best: Record<Race, StoreRecord | undefined> = { cars: undefined, accessories: undefined };
+type VolumeRace = Exclude<Race, "score">;
+
+/** O maior mês da loja em carros e em acessórios (só GPs encerrados). */
+export function getStoreRecords(): Record<VolumeRace, StoreRecord | undefined> {
+  const best: Record<VolumeRace, StoreRecord | undefined> = { cars: undefined, accessories: undefined };
   for (const month of closedMonths) {
     for (const race of ["cars", "accessories"] as const) {
       const leader = getStandings(month, race)[0];
@@ -49,6 +52,8 @@ export function getStoreRecords(): Record<Race, StoreRecord | undefined> {
 
 export type MonthLine = {
   month: string;
+  /** Nota do mês (regras padrão). */
+  score: number;
   cars: number;
   accessories: number;
   positions: Record<Race, number>;
@@ -79,19 +84,20 @@ export function getCareer(sellerId: string): Career {
     const result = getResults(month).get(sellerId);
     if (!result) continue;
     const isCurrent = month === CURRENT_MONTH;
-    const positions = { cars: 0, accessories: 0 };
+    const positions = { score: 0, cars: 0, accessories: 0 };
 
-    for (const race of ["cars", "accessories"] as const) {
+    for (const race of ["score", "cars", "accessories"] as const) {
       const row = getStandings(month, race).find((item) => item.seller.id === sellerId);
       if (!row) continue;
       positions[race] = row.position;
       if (isCurrent) continue;
 
-      const record = records[race];
+      const record = race === "score" ? undefined : records[race];
       if (record && record.seller.id === sellerId && record.month === month) {
         trophies.push({ kind: "store-record", race, month, position: 1, value: row.value });
       }
-      if (row.position <= 3) {
+      // Vitória e pódio só valem na corrida principal, a da nota do mês.
+      if (race === "score" && row.position <= 3) {
         trophies.push({
           kind: row.position === 1 ? "win" : "podium",
           race,
@@ -110,7 +116,7 @@ export function getCareer(sellerId: string): Career {
         bestAccessories = { month, value: result.accessories };
       }
     }
-    lines.push({ month, cars: result.cars, accessories: result.accessories, positions, isCurrent });
+    lines.push({ month, score: monthScore(result), cars: result.cars, accessories: result.accessories, positions, isCurrent });
   }
 
   // Recordes da loja primeiro; depois o resto, do GP mais novo ao mais antigo.

@@ -4,9 +4,8 @@ import { ConquestModal } from "@/components/profile/conquest-modal";
 import { Garage } from "@/components/profile/garage";
 import { PhotoPicker } from "@/components/profile/photo-picker";
 import { SellerCard } from "@/components/seller-card";
-import { CARD_MONTH, getCardHistory, getCardPosition, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
+import { getAllMonthsNumbers, getCardHistory, getDefaultSettings } from "@/lib/card-data";
 import type { Seller } from "@/lib/data";
-import { gpName } from "@/lib/format";
 import { SwitchDriver } from "./driver-picker";
 
 /**
@@ -28,16 +27,14 @@ export function MyProfile({ seller }: { seller: Seller }) {
       <section className="flex flex-col gap-3">
         <SellerCard
           seller={seller}
-          position={getCardPosition(seller.id)}
-          gpLabel={gpName(CARD_MONTH)}
-          numbers={getSellerNumbers(seller.id)}
+          numbers={getAllMonthsNumbers(seller.id)}
           defaults={defaults}
         />
         <Link
-          href="/regras"
+          href={`/vendedores/${seller.id}`}
           className="flex h-11 items-center justify-center text-sm font-semibold text-muted underline underline-offset-4"
         >
-          Como sai a nota
+          Como sai a nota (demonstrativo)
         </Link>
       </section>
 

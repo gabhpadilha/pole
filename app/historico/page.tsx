@@ -91,7 +91,10 @@ export default function HistoryPage() {
                 <span className="skew-x-10">Ver pódio</span>
               </Link>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-4">
+            <div className="mt-3">
+              <Podium title="Nota do mês" rows={gp.podium.score} format={(value) => `nota ${value}`} />
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-4">
               <Podium
                 title="Carros"
                 rows={gp.podium.cars}

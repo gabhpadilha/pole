@@ -7,7 +7,11 @@ import {
   sellers,
 } from "./data";
 
-export type Race = "cars" | "accessories";
+import { getDefaultSettings } from "./default-settings";
+import { cardScore, displayScore } from "./score";
+
+/** "score" é a corrida principal (nota do mês); carros e acessórios ficam como classificações à parte. */
+export type Race = "score" | "cars" | "accessories";
 
 export type StandingRow = {
   seller: Seller;
@@ -21,12 +25,19 @@ export type StandingRow = {
   squares: number;
 };
 
+/** Nota do mês com as regras padrão (no servidor não dá para ler as regras salvas no aparelho). */
+export function monthScore(result: MonthResult): number {
+  const numbers = { ...result, recentCars: [] };
+  return displayScore(cardScore(numbers, getDefaultSettings()).overall);
+}
+
 function valueOf(result: MonthResult | undefined, race: Race): number {
   if (!result) return 0;
+  if (race === "score") return monthScore(result);
   return race === "cars" ? result.cars : result.accessories;
 }
 
-/** Desempate: na corrida de carros, quem vendeu mais acessórios; na de acessórios, mais carros. */
+/** Desempate: na nota e na de acessórios, quem vendeu mais carros; na de carros, mais acessórios. */
 function rank(results: Map<string, MonthResult>, race: Race): Seller[] {
   const other: Race = race === "cars" ? "accessories" : "cars";
   return [...sellers].sort((a, b) => {
@@ -37,7 +48,11 @@ function rank(results: Map<string, MonthResult>, race: Race): Seller[] {
   });
 }
 
+/** Nota 100 = volta completa (20 casas): cada casa vale 5 de nota. */
+export const SCORE_PER_SQUARE = 5;
+
 export function squaresFor(value: number, race: Race): number {
+  if (race === "score") return Math.floor(value / SCORE_PER_SQUARE);
   return race === "cars" ? value : Math.floor(value / ACCESSORIES_PER_SQUARE);
 }
 

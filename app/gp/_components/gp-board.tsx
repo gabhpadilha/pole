@@ -11,6 +11,7 @@ type GpBoardProps = {
 };
 
 const RACES: { id: Race; label: string; hint: string }[] = [
+  { id: "score", label: "Nota do mês", hint: "1 casa = 5 de nota" },
   { id: "cars", label: "Carros", hint: "1 casa = 1 carro" },
   { id: "accessories", label: "Acessórios", hint: "1 casa = R$ 1 mil" },
 ];
@@ -23,6 +24,15 @@ const RACE_COPY: Record<
     milestones: { square: number; tier: "bronze" | "silver" | "gold"; label: string }[];
   }
 > = {
+  score: {
+    value: (value) => `nota ${value}`,
+    gap: (gap) => `${gap} de nota atrás`,
+    milestones: [
+      { square: 14, tier: "bronze", label: "70" },
+      { square: 16, tier: "silver", label: "80" },
+      { square: 20, tier: "gold", label: "100" },
+    ],
+  },
   cars: {
     value: (value) => String(value),
     gap: (gap) => `${pluralize(gap, "carro", "carros")} atrás`,
@@ -45,7 +55,7 @@ const RACE_COPY: Record<
 
 /** As duas corridas do GP: o tabuleiro em cima, a classificação embaixo. */
 export function GpBoard({ standings }: GpBoardProps) {
-  const [race, setRace] = useState<Race>("cars");
+  const [race, setRace] = useState<Race>("score");
   const rows = standings[race];
   const copy = RACE_COPY[race];
   const leader = rows[0];
@@ -53,7 +63,7 @@ export function GpBoard({ standings }: GpBoardProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label="Corrida" className="grid grid-cols-2 gap-2">
+      <div role="tablist" aria-label="Corrida" className="grid grid-cols-3 gap-2">
         {RACES.map((item) => {
           const selected = item.id === race;
           return (
@@ -67,13 +77,15 @@ export function GpBoard({ standings }: GpBoardProps) {
                 selected ? "bg-kerb-red text-on-red" : "bg-surface-1 text-muted"
               }`}
             >
-              <span className="race text-base leading-none">{item.label}</span>
+              <span className="race text-sm leading-none">{item.label}</span>
             </button>
           );
         })}
       </div>
       <p className="text-center text-xs font-medium text-muted">
-        {current?.hint}. Passou pelo hexágono, ganhou a insígnia.
+        {race === "score"
+          ? "A nota do mês decide o GP: pódio e vitória saem daqui. 1 casa = 5 de nota."
+          : `${current?.hint}. Passou pelo hexágono, ganhou a insígnia.`}
       </p>
 
       <RaceBoard
@@ -81,7 +93,9 @@ export function GpBoard({ standings }: GpBoardProps) {
         milestones={copy.milestones}
         caption={
           leader
-            ? `${leader.seller.name} lidera a corrida de ${race === "cars" ? "carros" : "acessórios"} com ${copy.value(leader.value)}.`
+            ? race === "score"
+              ? `${leader.seller.name} lidera o GP com ${copy.value(leader.value)}.`
+              : `${leader.seller.name} lidera em ${race === "cars" ? "carros" : "acessórios"} com ${copy.value(leader.value)}.`
             : "Tabuleiro do GP"
         }
       />

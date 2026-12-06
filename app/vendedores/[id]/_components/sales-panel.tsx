@@ -11,9 +11,9 @@ type SalesPanelProps = {
   financeReturn: number;
 };
 
-const RACE_NAMES: Record<Race, string> = { cars: "Carros", accessories: "Acessórios" };
+const RACE_NAMES: Record<Race, string> = { score: "Nota do mês", cars: "Carros", accessories: "Acessórios" };
 
-/** Vendas: totais da carreira, médias por GP, as duas corridas e os melhores meses. */
+/** Vendas: totais da carreira, médias por GP, as posições (vitória e pódio só na nota do mês) e os melhores meses. */
 export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) {
   const closed = history.map((card) => card.numbers);
   const cars = closed.reduce((sum, item) => sum + item.cars, 0);
@@ -23,7 +23,7 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
   const carsRevenue = closed.reduce((sum, item) => sum + item.carsRevenue, 0);
   const races = closed.length || 1;
 
-  const raceLines = (["cars", "accessories"] as const).map((race) => {
+  const raceLines = (["score", "cars", "accessories"] as const).map((race) => {
     const positions = career.months.filter((line) => !line.isCurrent).map((line) => line.positions[race]);
     const trophies = career.trophies.filter((trophy) => trophy.race === race && trophy.kind !== "store-record");
     return {
@@ -60,7 +60,7 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
 
       <section aria-labelledby="races-title" className="flex flex-col gap-3">
         <h3 id="races-title" className="race text-lg uppercase">
-          As duas corridas
+          Posições no GP
         </h3>
         <table className="w-full text-left text-sm tabular-nums">
           <thead className="text-xs text-muted">
@@ -76,8 +76,8 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
             {raceLines.map((line) => (
               <tr key={line.race} className="border-b border-line">
                 <td className="py-2.5 font-medium">{RACE_NAMES[line.race]}</td>
-                <td className="py-2.5 text-right">{line.wins}</td>
-                <td className="py-2.5 text-right">{line.podiums}</td>
+                <td className="py-2.5 text-right">{line.race === "score" ? line.wins : "–"}</td>
+                <td className="py-2.5 text-right">{line.race === "score" ? line.podiums : "–"}</td>
                 <td className="py-2.5 text-right">{line.best ? `P${line.best}` : "–"}</td>
                 <td className="py-2.5 text-right">
                   {line.average ? `P${line.average.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}` : "–"}

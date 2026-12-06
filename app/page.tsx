@@ -4,14 +4,8 @@ import Link from "next/link";
 import { ChartColumn, ChevronRight, Flag, Target, Trophy, UserRound } from "lucide-react";
 import { CardSummary } from "@/components/card-summary";
 import { ConquestModal } from "@/components/profile/conquest-modal";
-import {
-  CARD_MONTH,
-  getCardHistory,
-  getCardPosition,
-  getDefaultSettings,
-  getSellerNumbers,
-} from "@/lib/card-data";
-import { CURRENT_MONTH, DEALERSHIP_NAME, DEMO_TODAY, type Seller, getSeller, sellers } from "@/lib/data";
+import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings } from "@/lib/card-data";
+import { CURRENT_MONTH, DEALERSHIP_NAME, DEMO_TODAY, type Seller, getSeller } from "@/lib/data";
 import { formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
 import { CARS, LAUNCHES } from "@/lib/garage";
 import { ME_COOKIE } from "@/lib/me";
@@ -28,7 +22,7 @@ function daysLeft(today: Date) {
 }
 
 function getNews(): NewsItem[] {
-  const leader = getStandings(CURRENT_MONTH, "cars")[0];
+  const leader = getStandings(CURRENT_MONTH, "score")[0];
   const record = getStoreRecords().cars;
   const launch = LAUNCHES[0];
   const items: NewsItem[] = [];
@@ -47,7 +41,7 @@ function getNews(): NewsItem[] {
       href: "/gp",
       kicker: gpName(CURRENT_MONTH),
       title: `${leader.seller.name.split(" ")[0]} na frente`,
-      text: `Lidera com ${pluralize(leader.value, "carro", "carros")}. Ainda dá tempo de passar.`,
+      text: `Lidera com nota ${leader.value} no mês. Ainda dá tempo de passar.`,
       icon: "flag",
       accent: "#2ec4e6",
     });
@@ -83,6 +77,7 @@ export default function HomePage() {
 async function HomeContent() {
   const me = await getMe();
   const defaults = getDefaultSettings();
+  const scoreRace = getStandings(CURRENT_MONTH, "score");
   const carsRace = getStandings(CURRENT_MONTH, "cars");
   const accessoriesRace = getStandings(CURRENT_MONTH, "accessories");
 
@@ -101,12 +96,9 @@ async function HomeContent() {
         <CardSummary
           seller={me}
           kicker="Minha carta"
-          numbers={getSellerNumbers(me.id)}
+          numbers={getAllMonthsNumbers(me.id)}
           defaults={defaults}
-          cardLabel={monthName(CARD_MONTH).slice(0, 3)}
-          cardPosition={getCardPosition(me.id)}
-          cardGpName={gpName(CARD_MONTH)}
-          stats={myStats(me, carsRace, accessoriesRace)}
+          stats={myStats(me, scoreRace, carsRace)}
           actions={
             <div className="grid grid-cols-2 gap-2">
               <Link href={`/vendedores/${me.id}`} className={ACTION}>
@@ -134,6 +126,7 @@ async function HomeContent() {
       <NewsSlider items={getNews()} />
 
       <Scoreboard
+        score={scoreRace.map((row) => ({ seller: row.seller, position: row.position, value: `nota ${row.value}` }))}
         cars={carsRace.map((row) => ({
           seller: row.seller,
           position: row.position,
@@ -144,10 +137,7 @@ async function HomeContent() {
           position: row.position,
           value: formatMoneyShort(row.value),
         }))}
-        cards={sellers.map((seller) => ({ seller, numbers: getSellerNumbers(seller.id) }))}
-        defaults={defaults}
         currentGpName={gpName(CURRENT_MONTH)}
-        cardGpName={gpName(CARD_MONTH)}
         meId={me?.id}
       />
     </div>
@@ -156,33 +146,29 @@ async function HomeContent() {
 
 type Race = ReturnType<typeof getStandings>;
 
-/** Os três blocos da carta: posição, carros e acessórios no GP em andamento. */
-function myStats(me: Seller, carsRace: Race, accessoriesRace: Race) {
+/** Os três blocos ao lado da carta: o GP em andamento (posição, nota do mês e carros). */
+function myStats(me: Seller, scoreRace: Race, carsRace: Race) {
+  const score = scoreRace.find((row) => row.seller.id === me.id);
   const cars = carsRace.find((row) => row.seller.id === me.id);
-  const accessories = accessoriesRace.find((row) => row.seller.id === me.id);
   return [
-    { label: "No GP", value: cars ? `P${cars.position}` : "–", detail: `de ${carsRace.length}` },
+    { label: "No GP", value: score ? `P${score.position}` : "–", detail: `de ${scoreRace.length}` },
+    { label: "Nota do mês", value: String(score?.value ?? 0), detail: "até hoje" },
     { label: "Carros", value: String(cars?.value ?? 0), detail: "neste GP" },
-    {
-      label: "Acessórios",
-      value: ((accessories?.value ?? 0) / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }),
-      detail: "mil reais",
-    },
   ];
 }
 
 /** "Agora": o que está acontecendo e pede atenção, antes das novidades (como no Cancha). */
 function NowSection({ me }: { me: Seller | undefined }) {
-  const carsRace = getStandings(CURRENT_MONTH, "cars");
-  const mine = me ? carsRace.find((row) => row.seller.id === me.id) : undefined;
-  const winner = getStandings(CARD_MONTH, "cars")[0];
+  const race = getStandings(CURRENT_MONTH, "score");
+  const mine = me ? race.find((row) => row.seller.id === me.id) : undefined;
+  const winner = getStandings(CARD_MONTH, "score")[0];
   const days = daysLeft(DEMO_TODAY);
 
   const raceText = mine
     ? mine.position === 1
-      ? `Você lidera, ${pluralize(mine.value - (carsRace[1]?.value ?? 0), "carro", "carros")} na frente do P2.`
-      : `Você está em P${mine.position}, a ${pluralize(mine.gapToLeader, "carro", "carros")} do líder.`
-    : `${carsRace[0]?.seller.name ?? "Ninguém"} lidera a corrida de carros.`;
+      ? `Você lidera com nota ${mine.value}, ${mine.value - (race[1]?.value ?? 0)} na frente do P2.`
+      : `Você está em P${mine.position} com nota ${mine.value}, a ${mine.gapToLeader} do líder.`
+    : `${race[0]?.seller.name ?? "Ninguém"} lidera com nota ${race[0]?.value ?? 0}.`;
 
   return (
     <section aria-labelledby="now-title" className="flex flex-col gap-3">
@@ -200,7 +186,7 @@ function NowSection({ me }: { me: Seller | undefined }) {
           href={`/historico/${CARD_MONTH}`}
           icon={<Trophy className="size-5 text-gold" strokeWidth={1.5} aria-hidden />}
           title={`Saiu o pódio do ${gpName(CARD_MONTH)}`}
-          text={`${winner.seller.name} venceu com ${pluralize(winner.value, "carro", "carros")}. Veja o pôster.`}
+          text={`${winner.seller.name} venceu com nota ${winner.value}. Veja o pôster.`}
         />
       )}
     </section>

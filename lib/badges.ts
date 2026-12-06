@@ -56,12 +56,7 @@ function monthlyValue(badge: BadgeDefinition, cars: number, accessories: number)
 export function getBadges(sellerId: string): BadgeStatus[] {
   const closed = months.filter((month) => month !== CURRENT_MONTH);
   const results = months.map((month) => ({ month, result: getResults(month).get(sellerId) }));
-  const best = (month: string) =>
-    Math.min(
-      ...(["cars", "accessories"] as const).map(
-        (race) => getStandings(month, race).find((row) => row.seller.id === sellerId)?.position ?? 99,
-      ),
-    );
+  const best = (month: string) => getStandings(month, "score").find((row) => row.seller.id === sellerId)?.position ?? 99;
 
   let totalCars = 0;
   for (const { result } of results) totalCars += result?.cars ?? 0;

@@ -62,7 +62,7 @@ async function SellerGarage({ params }: { params: Promise<{ id: string }> }) {
             <li key={card.month}>
               <MiniCard
                 seller={seller}
-                numbers={card.numbers}
+                numbers={[card.numbers]}
                 defaults={defaults}
                 label={monthName(card.month).slice(0, 3)}
                 sublabel={`P${card.position}`}

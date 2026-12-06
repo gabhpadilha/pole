@@ -144,8 +144,9 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
           Pesos somam {Number.isFinite(weightSum) ? weightSum : "–"}% {weightSum === 100 ? "" : "(precisam somar 100%)"}
         </p>
         <p className="text-sm text-muted">
-          Nota = {inScore.map(({ key, short }) => `${short} × ${draft.weights[key]}%`).join(" + ") || "–"}.
-          {outOfScore.length > 0 && ` ${outOfScore.map(({ short }) => short).join(", ")} aparecem na carta, mas não entram na conta.`}
+          Nota do mês = {inScore.map(({ key, short }) => `${short} × ${draft.weights[key]}%`).join(" + ") || "–"}.
+          {outOfScore.length > 0 && ` ${outOfScore.map(({ short }) => short).join(", ")} ficam só nas estatísticas, sem entrar na conta.`}
+          {" "}A nota do mês decide o GP; a nota geral, a da carta, é a média das notas do mês de todos os GPs.
         </p>
       </section>
 

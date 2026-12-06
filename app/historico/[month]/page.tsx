@@ -24,6 +24,7 @@ export default function GpPage({ params }: PageProps<"/historico/[month]">) {
 }
 
 const RACES: { race: Race; title: string; format: (value: number) => string }[] = [
+  { race: "score", title: "Nota do mês", format: (value) => `nota ${value}` },
   { race: "cars", title: "Carros", format: (value) => pluralize(value, "carro", "carros") },
   { race: "accessories", title: "Acessórios", format: formatMoney },
 ];
@@ -33,7 +34,7 @@ async function GpResult({ params }: { params: Promise<{ month: string }> }) {
   if (!closedMonths.some((closed) => closed === month)) notFound();
 
   const label = gpName(month);
-  const winner = getStandings(month, "cars")[0];
+  const winner = getStandings(month, "score")[0];
   if (!winner) notFound();
 
   return (
@@ -52,7 +53,7 @@ async function GpResult({ params }: { params: Promise<{ month: string }> }) {
           gpLabel={label}
           circuit={trackPath()}
           circuitViewBox={`0 0 ${TRACK.width} ${TRACK.height}`}
-          result={pluralize(winner.value, "carro", "carros")}
+          result={`nota ${winner.value}`}
         />
         <ShareButton title={`${winner.seller.name} é P1 no ${label}`} />
       </section>

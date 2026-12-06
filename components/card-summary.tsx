@@ -6,7 +6,7 @@ import { TierBadge } from "@/components/tier-badge";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
 import { tierForScore } from "@/lib/garage";
-import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
+import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
 
 type SummaryStat = { label: string; value: string; detail: string };
 
@@ -14,16 +14,10 @@ type CardSummaryProps = {
   seller: Seller;
   /** "Minha carta" na Início; "Carta" no perfil de outro vendedor. */
   kicker: string;
-  /** Números do GP da carta (o último encerrado). */
-  numbers: SellerNumbers;
+  /** Números de todos os GPs fechados: a nota geral é a média das notas do mês. */
+  numbers: SellerNumbers[];
   defaults: ScoreSettings;
-  /** "Nov": o GP da carta, no canto dela. */
-  cardLabel: string;
-  /** Posição no GP da carta ("P2"). */
-  cardPosition: number;
-  /** Ex.: "GP de Novembro". */
-  cardGpName: string;
-  /** Os três blocos de baixo: posição, carros e acessórios do GP atual. */
+  /** Os três blocos de baixo. */
   stats: SummaryStat[];
   /** Botões no pé, como Garagem e Objetivos. */
   actions?: ReactNode;
@@ -33,9 +27,9 @@ type CardSummaryProps = {
  * Resumo da carta, no molde do Cancha Club: carta e nota lado a lado, três
  * blocos de números e, se vierem, botões no pé. Usado na Início e no perfil.
  */
-export function CardSummary({ seller, kicker, numbers, defaults, cardLabel, cardPosition, cardGpName, stats, actions }: CardSummaryProps) {
+export function CardSummary({ seller, kicker, numbers, defaults, stats, actions }: CardSummaryProps) {
   const { settings } = useScoreSettings(defaults);
-  const score = displayScore(cardScore(numbers, settings).overall);
+  const score = displayScore(averageScore(numbers, settings).overall);
   const tier = tierForScore(score);
 
   return (
@@ -45,8 +39,6 @@ export function CardSummary({ seller, kicker, numbers, defaults, cardLabel, card
           seller={seller}
           numbers={numbers}
           defaults={defaults}
-          label={cardLabel}
-          sublabel={cardPosition > 0 ? `P${cardPosition}` : undefined}
           href="/eu"
         />
 
@@ -60,10 +52,10 @@ export function CardSummary({ seller, kicker, numbers, defaults, cardLabel, card
           </div>
 
           <div className="flex flex-col items-center gap-1.5">
-            <p className="text-xs font-semibold tracking-wider text-muted uppercase">Nota</p>
+            <p className="text-xs font-semibold tracking-wider text-muted uppercase">Nota geral</p>
             <p className="race text-6xl leading-none tabular-nums">{score}</p>
             <TierBadge tier={tier} size="sm" />
-            <p className="text-xs text-muted">{cardGpName}</p>
+            <p className="text-xs text-muted">média de {numbers.length} GPs</p>
           </div>
         </div>
       </div>

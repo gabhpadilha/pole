@@ -3,15 +3,15 @@
 import { MiniCard } from "@/components/mini-card";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
-import { type ScoreSettings, type SellerNumbers, cardScore } from "@/lib/score";
+import { type ScoreSettings, type SellerNumbers, averageScore } from "@/lib/score";
 
-type Driver = { seller: Seller; position: number; numbers: SellerNumbers };
+type Driver = { seller: Seller; numbers: SellerNumbers[] };
 
-/** As cartas de todos, ordenadas pela nota com as regras que o gerente salvou. */
+/** As cartas de todos, ordenadas pela nota geral, com as regras que o gerente salvou. */
 export function DriverGrid({ drivers, defaults }: { drivers: Driver[]; defaults: ScoreSettings }) {
   const { settings } = useScoreSettings(defaults);
   const sorted = drivers
-    .map((driver) => ({ ...driver, score: cardScore(driver.numbers, settings).overall }))
+    .map((driver) => ({ ...driver, score: averageScore(driver.numbers, settings).overall }))
     .sort((a, b) => b.score - a.score);
 
   return (
@@ -23,7 +23,6 @@ export function DriverGrid({ drivers, defaults }: { drivers: Driver[]; defaults:
             numbers={driver.numbers}
             defaults={defaults}
             label={`#${index + 1}`}
-            sublabel={`P${driver.position} no GP`}
             href={`/vendedores/${driver.seller.id}`}
           />
           <span className="truncate px-1 text-sm font-semibold">{driver.seller.name}</span>

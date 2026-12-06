@@ -1,31 +1,14 @@
-import { MONTHLY_GOAL_CARS } from "./badges";
 import { getResults } from "./data";
 import { deliveredCount, evaluateGarage, toMonthFacts } from "./garage";
-import { CONSTANCY_MONTHS, type ScoreSettings, type SellerNumbers } from "./score";
+import { CONSTANCY_MONTHS, type SellerNumbers } from "./score";
+import { getDefaultSettings } from "./default-settings";
 import { getStandings } from "./standings";
-import { closedMonths, getStoreRecords } from "./trophies";
+import { closedMonths } from "./trophies";
 
 /** A carta mostra o último GP encerrado: o do mês em andamento ainda está pela metade. */
 export const CARD_MONTH = closedMonths[0];
 
-/**
- * Regras padrão, até o gerente mudar: as metas da loja e os recordes da
- * história. No app de verdade, o recorde novo só passa a valer na virada do ano.
- */
-export function getDefaultSettings(): ScoreSettings {
-  const records = getStoreRecords();
-  return {
-    volume: { goal: MONTHLY_GOAL_CARS, record: records.cars?.value ?? MONTHLY_GOAL_CARS * 2 },
-    carTicket: { goal: 110000, record: 150000 },
-    accessories: { goal: 10000, record: records.accessories?.value ?? 20000 },
-    finance: { goal: 50, record: 80 },
-    penetration: { goal: 50, record: 90 },
-    ticket: { goal: 800, record: 1500 },
-    constancy: { goal: 4, record: CONSTANCY_MONTHS },
-    // Carros (quantidade e ticket) pesam mais; F&I entra com peso menor. PEN, TKT e CON ficam só como estatística.
-    weights: { volume: 50, carTicket: 15, accessories: 20, finance: 15, penetration: 0, ticket: 0, constancy: 0 },
-  };
-}
+export { getDefaultSettings } from "./default-settings";
 
 export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): SellerNumbers {
   const result = getResults(month).get(sellerId);
@@ -43,9 +26,14 @@ export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): 
   };
 }
 
-/** Posição na corrida de carros do GP da carta. */
+/** Os números de todos os GPs fechados, do mais novo ao mais antigo: a nota geral sai da média deles. */
+export function getAllMonthsNumbers(sellerId: string): SellerNumbers[] {
+  return closedMonths.map((month) => getSellerNumbers(sellerId, month));
+}
+
+/** Posição na corrida (nota do mês) de um GP. */
 export function getCardPosition(sellerId: string, month: string = CARD_MONTH): number {
-  return getStandings(month, "cars").find((row) => row.seller.id === sellerId)?.position ?? 0;
+  return getStandings(month, "score").find((row) => row.seller.id === sellerId)?.position ?? 0;
 }
 
 export type CardMonth = {

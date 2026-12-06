@@ -31,6 +31,32 @@ export const STATS: { key: StatKey; short: string; name: string; unit: "cars" | 
   { key: "constancy", short: "CON", name: `Meses com a meta de carros batida, dos últimos ${CONSTANCY_MONTHS}`, unit: "months" },
 ];
 
+export type PillarKey = "cars" | "extras" | "finance";
+
+/**
+ * A carta mostra 3 pilares; cada um junta estatísticas parecidas. A conta
+ * continua com todas: o pilar é a média das suas estatísticas, cada uma com
+ * o seu peso, e vale na nota a soma dos pesos delas.
+ */
+export const PILLARS: { key: PillarKey; short: string; name: string; stats: StatKey[] }[] = [
+  { key: "cars", short: "CAR", name: "Carros", stats: ["volume", "carTicket"] },
+  { key: "extras", short: "ACE", name: "Acessórios", stats: ["accessories", "penetration", "ticket"] },
+  { key: "finance", short: "F&I", name: "F&I", stats: ["finance"] },
+];
+
+export type PillarScore = { key: PillarKey; short: string; name: string; score: number; weight: number };
+
+/** Nota e peso de cada pilar. Pilar sem peso nenhum fica com a média simples, só para mostrar. */
+export function pillarScores(stats: StatValues, weights: Record<StatKey, number>): PillarScore[] {
+  return PILLARS.map(({ key, short, name, stats: keys }) => {
+    const weight = keys.reduce((sum, stat) => sum + Math.max(0, weights[stat] || 0), 0);
+    const score = weight
+      ? keys.reduce((sum, stat) => sum + stats[stat] * Math.max(0, weights[stat] || 0), 0) / weight
+      : keys.reduce((sum, stat) => sum + stats[stat], 0) / keys.length;
+    return { key, short, name, score, weight };
+  });
+}
+
 /** A regra da escola: 0 → meta vale de 0 a 70; meta → recorde, de 70 a 100; passou do recorde, 100. */
 export function ruleScore(value: number, { goal, record }: ScoreRule): number {
   if (!(goal > 0) || !(record > goal)) return 0;
@@ -85,6 +111,19 @@ export function cardScore(numbers: SellerNumbers, settings: ScoreSettings): Card
     ? STATS.reduce((sum, { key }) => sum + stats[key] * Math.max(0, settings.weights[key] || 0), 0) / total
     : 0;
   return { overall, stats };
+}
+
+/**
+ * Nota geral = média das notas do mês (uma por GP fechado). As estatísticas
+ * também saem pela média, então os pilares da carta batem com a nota geral.
+ */
+export function averageScore(months: SellerNumbers[], settings: ScoreSettings): CardScore {
+  const scores = months.map((numbers) => cardScore(numbers, settings));
+  const count = scores.length || 1;
+  const stats = Object.fromEntries(
+    STATS.map(({ key }) => [key, scores.reduce((sum, score) => sum + score.stats[key], 0) / count]),
+  ) as StatValues;
+  return { overall: scores.reduce((sum, score) => sum + score.overall, 0) / count, stats };
 }
 
 /** A carta mostra números inteiros; 99,6 não vira 100, só o recorde tira 100. */

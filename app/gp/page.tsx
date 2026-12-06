@@ -30,11 +30,12 @@ function getRadio(leaderName: string, secondName: string, leaderGained: boolean)
 export default function GpPage() {
   const { day, lastDay, left } = daysLeft(DEMO_TODAY);
   const standings = {
+    score: getStandings(CURRENT_MONTH, "score", { withGains: true }),
     cars: getStandings(CURRENT_MONTH, "cars", { withGains: true }),
     accessories: getStandings(CURRENT_MONTH, "accessories", { withGains: true }),
   };
-  const leader = standings.cars[0];
-  const second = standings.cars[1];
+  const leader = standings.score[0];
+  const second = standings.score[1];
   const radio =
     leader && second ? getRadio(leader.seller.name, second.seller.name, leader.gained > 0) : [];
 

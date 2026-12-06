@@ -16,7 +16,8 @@ export default function RulesPage() {
         <h1 className="race text-2xl">Regras da nota</h1>
         <p className="text-base text-muted">
           É igual nota de escola: bateu a meta, tirou <b className="text-ink">70</b>. Chegou no recorde da loja, tirou{" "}
-          <b className="text-ink">100</b>. A nota da carta é a média das estatísticas, cada uma com o seu peso; as de peso 0 aparecem só na coluna da carta.
+          <b className="text-ink">100</b>. A <b className="text-ink">nota do mês</b> é a média das estatísticas, cada uma com o seu peso, e decide a corrida do GP. A{" "}
+          <b className="text-ink">nota geral</b>, a da carta, é a média das notas do mês de todos os GPs.
         </p>
       </header>
       <RulesForm defaults={getDefaultSettings()} />
