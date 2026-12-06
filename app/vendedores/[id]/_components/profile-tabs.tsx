@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CarFront, ChartColumn } from "lucide-react";
+import { ChartColumn, Trophy } from "lucide-react";
 
 type ProfileTabsProps = {
   sellerId: string;
@@ -8,11 +8,11 @@ type ProfileTabsProps = {
   active: "stats" | "garage";
 };
 
-/** Alterna entre Estatísticas e Garagem (as conquistas) do vendedor. */
+/** Alterna entre Estatísticas e Conquistas (carros, troféus e cartas) do vendedor. */
 export function ProfileTabs({ sellerId, carCount, active }: ProfileTabsProps) {
   const tabs = [
     { key: "stats", href: `/vendedores/${sellerId}`, label: "Estatísticas", icon: ChartColumn, count: null },
-    { key: "garage", href: `/vendedores/${sellerId}/garagem`, label: "Garagem", icon: CarFront, count: carCount },
+    { key: "garage", href: `/vendedores/${sellerId}/garagem`, label: "Conquistas", icon: Trophy, count: carCount },
   ] as const;
 
   return (

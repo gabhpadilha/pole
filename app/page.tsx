@@ -1,7 +1,8 @@
 import { type ReactNode, Suspense } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { ChartColumn, ChevronRight, Flag, Target, Trophy, UserRound } from "lucide-react";
+import { ChevronRight, Flag, Trophy, UserRound } from "lucide-react";
+import { CardLinks } from "@/components/card-links";
 import { CardSummary } from "@/components/card-summary";
 import { ConquestModal } from "@/components/profile/conquest-modal";
 import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings } from "@/lib/card-data";
@@ -14,7 +15,6 @@ import { getStoreRecords } from "@/lib/trophies";
 import { type NewsItem, NewsSlider } from "./_components/news-slider";
 import { Scoreboard } from "./_components/scoreboard";
 
-const ACTION = "chamfer-sm flex h-11 items-center justify-center gap-2 bg-surface-2 text-sm font-semibold";
 
 function daysLeft(today: Date) {
   const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
@@ -87,18 +87,7 @@ async function HomeContent() {
           numbers={getAllMonthsNumbers(me.id)}
           defaults={defaults}
           stats={myStats(me, scoreRace, carsRace)}
-          actions={
-            <div className="grid grid-cols-2 gap-2">
-              <Link href={`/vendedores/${me.id}`} className={ACTION}>
-                <ChartColumn className="size-4" strokeWidth={1.5} aria-hidden />
-                Carreira
-              </Link>
-              <Link href={`/objetivos?vendedor=${me.id}`} className={ACTION}>
-                <Target className="size-4" strokeWidth={1.5} aria-hidden />
-                Objetivos
-              </Link>
-            </div>
-          }
+          actions={<CardLinks sellerId={me.id} />}
         />
       ) : (
         <Link href="/eu" className="chamfer flex items-center gap-3 bg-surface-1 p-4">
