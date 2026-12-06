@@ -47,3 +47,8 @@ export function formatMoneyShort(value: number): string {
 export function pluralize(count: number, singular: string, plural: string) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+/** Nota do mês nas classificações, com uma casa decimal: "79,4". Desempata à vista. */
+export function formatScore(value: number): string {
+  return value.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}

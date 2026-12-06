@@ -8,7 +8,7 @@ import {
 } from "./data";
 
 import { getDefaultSettings } from "./default-settings";
-import { cardScore, displayScore } from "./score";
+import { RECORD_SCORE, cardScore, displayScore } from "./score";
 
 /** "score" é a corrida principal (nota do mês); carros e acessórios ficam como classificações à parte. */
 export type Race = "score" | "cars" | "accessories";
@@ -31,13 +31,23 @@ export function monthScore(result: MonthResult): number {
   return displayScore(cardScore(numbers, getDefaultSettings()).overall);
 }
 
+/**
+ * Nota do mês da classificação, com uma casa decimal: é ela que ordena o GP,
+ * então 79,4 fica na frente de 79,1. Só o recorde em tudo dá 100.
+ */
+export function exactMonthScore(result: MonthResult): number {
+  const overall = cardScore({ ...result, recentCars: [] }, getDefaultSettings()).overall;
+  if (overall >= RECORD_SCORE) return RECORD_SCORE;
+  return Math.min(99.9, Math.round(overall * 10) / 10);
+}
+
 function valueOf(result: MonthResult | undefined, race: Race): number {
   if (!result) return 0;
-  if (race === "score") return monthScore(result);
+  if (race === "score") return exactMonthScore(result);
   return race === "cars" ? result.cars : result.accessories;
 }
 
-/** Desempate: na nota e na de acessórios, quem vendeu mais carros; na de carros, mais acessórios. */
+/** Desempate (nota igual até a casa decimal): na nota e na de acessórios, quem vendeu mais carros; na de carros, mais acessórios. */
 function rank(results: Map<string, MonthResult>, race: Race): Seller[] {
   const other: Race = race === "cars" ? "accessories" : "cars";
   return [...sellers].sort((a, b) => {
@@ -80,7 +90,7 @@ export function getStandings(
       seller,
       position,
       value,
-      gapToLeader: leaderValue - value,
+      gapToLeader: Math.round((leaderValue - value) * 10) / 10,
       gained: Math.max(0, previous - position),
       squares: squaresFor(value, race),
     };

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Tower } from "@/components/tower";
-import { formatMoneyShort, pluralize } from "@/lib/format";
+import { formatMoneyShort, formatScore, pluralize } from "@/lib/format";
 import type { Race, StandingRow } from "@/lib/standings";
 import { RaceBoard } from "./race-board";
 
@@ -25,8 +25,8 @@ const RACE_COPY: Record<
   }
 > = {
   score: {
-    value: (value) => `nota ${value}`,
-    gap: (gap) => `${gap} de nota atrás`,
+    value: (value) => formatScore(value),
+    gap: (gap) => `${formatScore(gap)} de nota atrás`,
     milestones: [
       { square: 14, tier: "bronze", label: "70" },
       { square: 16, tier: "silver", label: "80" },
@@ -94,7 +94,7 @@ export function GpBoard({ standings }: GpBoardProps) {
         caption={
           leader
             ? race === "score"
-              ? `${leader.seller.name} lidera o GP com ${copy.value(leader.value)}.`
+              ? `${leader.seller.name} lidera o GP com nota ${copy.value(leader.value)}.`
               : `${leader.seller.name} lidera em ${race === "cars" ? "carros" : "acessórios"} com ${copy.value(leader.value)}.`
             : "Tabuleiro do GP"
         }

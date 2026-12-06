@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
 import { getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
-import { formatMoney, gpName, pluralize } from "@/lib/format";
+import { formatMoney, formatScore, gpName, pluralize } from "@/lib/format";
 import { type Race, getStandings } from "@/lib/standings";
 import { TRACK, trackPath } from "@/lib/track";
 import { closedMonths } from "@/lib/trophies";
@@ -24,7 +24,7 @@ export default function GpPage({ params }: PageProps<"/historico/[month]">) {
 }
 
 const RACES: { race: Race; title: string; format: (value: number) => string }[] = [
-  { race: "score", title: "Nota do mês", format: (value) => `nota ${value}` },
+  { race: "score", title: "Nota do mês", format: (value) => `nota ${formatScore(value)}` },
   { race: "cars", title: "Carros", format: (value) => pluralize(value, "carro", "carros") },
   { race: "accessories", title: "Acessórios", format: formatMoney },
 ];

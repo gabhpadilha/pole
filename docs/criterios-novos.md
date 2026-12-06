@@ -55,3 +55,9 @@ Campos: vendedor, data, carro (modelo e versão), 0km ou seminovo, data de entra
 - Depois que o mês vira, o GP que passou espera o gerente. Até ele encerrar, venda lançada com data desse mês ainda entra nele (para carro faturado no fim do mês e lançado depois).
 - O gerente encerra em Gestão → Encerrar o GP. Daí nenhuma venda com data desse mês entra mais, e a revelação mostra o pódio do P3 ao vencedor, um toque por vez, para mostrar na reunião.
 - No protótipo, o encerramento fica salvo só no aparelho.
+
+## Ordem do GP com casa decimal (decidido em 2026-12-06)
+
+- A nota do mês que ordena o GP tem uma casa decimal: 79,2 fica na frente de 79,1. Classificação, Placar, pódio e revelação mostram assim.
+- Só se der igual até a casa decimal desempata quem vendeu mais carros.
+- A carta continua com a nota inteira, como um overall.

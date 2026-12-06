@@ -5,7 +5,7 @@ import { CheckCircle2, Flag, X } from "lucide-react";
 import { MiniCard } from "@/components/mini-card";
 import { useLocalValue, writeLocalValue } from "@/hooks/use-local-value";
 import type { Seller } from "@/lib/data";
-import { gpName, monthName, pluralize } from "@/lib/format";
+import { formatScore, gpName, monthName, pluralize } from "@/lib/format";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
 import { closedGpKey } from "@/lib/storage-keys";
 
@@ -228,7 +228,7 @@ function Reveal({ gp, ranking, defaults, step, onNext, onClose }: RevealProps) {
               <p className="race text-3xl leading-tight">
                 {winner.seller.name}
               </p>
-              <p className="text-sm text-muted">Nota do mês {winner.score}</p>
+              <p className="text-sm text-muted">Nota do mês {formatScore(winner.score)}</p>
             </section>
           )}
 
@@ -253,7 +253,7 @@ function Reveal({ gp, ranking, defaults, step, onNext, onClose }: RevealProps) {
                     {row.seller.name}
                   </span>
                   <span className="race text-2xl tabular-nums">
-                    {row.score}
+                    {formatScore(row.score)}
                   </span>
                 </li>
               ))}

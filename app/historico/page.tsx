@@ -2,7 +2,7 @@ import { GpTabs } from "@/components/gp-tabs";
 import Link from "next/link";
 import { Crown } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
-import { gpName, monthName } from "@/lib/format";
+import { formatScore, gpName, monthName } from "@/lib/format";
 import type { StandingRow } from "@/lib/standings";
 import { getGpHistory, getStoreRecords } from "@/lib/trophies";
 
@@ -93,7 +93,7 @@ export default function HistoryPage() {
               </Link>
             </div>
             <div className="mt-3">
-              <Podium title="Nota do mês" rows={gp.podium.score} format={(value) => `nota ${value}`} />
+              <Podium title="Nota do mês" rows={gp.podium.score} format={(value) => `nota ${formatScore(value)}`} />
             </div>
           </li>
         ))}

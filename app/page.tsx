@@ -7,7 +7,7 @@ import { CardSummary } from "@/components/card-summary";
 import { ConquestModal } from "@/components/profile/conquest-modal";
 import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings } from "@/lib/card-data";
 import { CURRENT_MONTH, DEMO_TODAY, type Seller, getSeller } from "@/lib/data";
-import { formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
+import { formatMoneyShort, formatScore, gpName, monthName, pluralize } from "@/lib/format";
 import { CARS, LAUNCHES } from "@/lib/garage";
 import { ME_COOKIE } from "@/lib/me";
 import { getStandings } from "@/lib/standings";
@@ -103,7 +103,7 @@ async function HomeContent() {
       <NewsSlider items={getNews()} />
 
       <Scoreboard
-        score={scoreRace.map((row) => ({ seller: row.seller, position: row.position, value: `nota ${row.value}` }))}
+        score={scoreRace.map((row) => ({ seller: row.seller, position: row.position, value: `nota ${formatScore(row.value)}` }))}
         cars={carsRace.map((row) => ({
           seller: row.seller,
           position: row.position,
@@ -129,7 +129,7 @@ function myStats(me: Seller, scoreRace: Race, carsRace: Race) {
   const cars = carsRace.find((row) => row.seller.id === me.id);
   return [
     { label: "No GP", value: score ? `P${score.position}` : "–", detail: gapText(score, scoreRace) },
-    { label: "Nota do mês", value: String(score?.value ?? 0), detail: "até hoje" },
+    { label: "Nota do mês", value: formatScore(score?.value ?? 0), detail: "até hoje" },
     { label: "Carros", value: String(cars?.value ?? 0), detail: "neste GP" },
   ];
 }
@@ -137,8 +137,8 @@ function myStats(me: Seller, scoreRace: Race, carsRace: Race) {
 /** Distância para o P2 (de quem lidera) ou para o líder. */
 function gapText(row: Race[number] | undefined, race: Race) {
   if (!row) return "";
-  if (row.position === 1) return `${(row.value - (race[1]?.value ?? 0))} na frente`;
-  return `a ${row.gapToLeader} do líder`;
+  if (row.position === 1) return `${formatScore(row.value - (race[1]?.value ?? 0))} na frente`;
+  return `a ${formatScore(row.gapToLeader)} do líder`;
 }
 
 /** "Agora": o que está acontecendo e pede atenção, antes das novidades (como no Cancha). */
@@ -157,14 +157,14 @@ function NowSection({ me }: { me: Seller | undefined }) {
         href="/gp"
         icon={<Flag className="size-5 text-[#2ec4e6]" strokeWidth={1.5} aria-hidden />}
         title={`${gpName(CURRENT_MONTH)} fecha em ${pluralize(days, "dia", "dias")}`}
-        text={leader ? `${leader.seller.name} lidera com nota ${leader.value}.` : undefined}
+        text={leader ? `${leader.seller.name} lidera com nota ${formatScore(leader.value)}.` : undefined}
       />
       {winner && (
         <NowCard
           href={`/historico/${CARD_MONTH}`}
           icon={<Trophy className="size-5 text-gold" strokeWidth={1.5} aria-hidden />}
           title={`Saiu o pódio do ${gpName(CARD_MONTH)}`}
-          text={`${winner.seller.name} venceu com nota ${winner.value}. Veja o pôster.`}
+          text={`${winner.seller.name} venceu com nota ${formatScore(winner.value)}. Veja o pôster.`}
         />
       )}
     </section>
