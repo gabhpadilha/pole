@@ -32,7 +32,7 @@ export const LAP_SQUARES = 20;
 export const ACCESSORIES_PER_SQUARE = 1000;
 
 export const sellers: Seller[] = [
-  { id: "marcos", name: "Marcos Silva", raceNumber: 7, livery: 1 },
+  { id: "marcos", name: "Marcos Ramos", raceNumber: 7, livery: 1 },
   { id: "ana", name: "Ana Paula", raceNumber: 11, livery: 2 },
   { id: "rafael", name: "Rafael Costa", raceNumber: 23, livery: 3 },
   { id: "juliana", name: "Juliana Rocha", raceNumber: 5, livery: 4 },
@@ -63,7 +63,7 @@ const carsByMonth: Record<string, number[]> = {
   "2026-09": [11, 15, 12, 13, 9, 10, 9, 8],
   "2026-10": [20, 13, 11, 12, 10, 9, 8, 10],
   "2026-11": [14, 16, 13, 11, 12, 10, 9, 8],
-  "2026-12": [9, 10, 8, 7, 8, 6, 5, 4],
+  "2026-12": [11, 10, 8, 7, 8, 6, 5, 4],
 };
 
 const accessoriesByMonth: Record<string, number[]> = {
@@ -73,7 +73,7 @@ const accessoriesByMonth: Record<string, number[]> = {
   "2026-09": [8700, 16900, 9300, 13200, 6900, 9400, 7200, 7800],
   "2026-10": [15600, 14400, 8100, 12700, 8800, 8300, 6500, 9900],
   "2026-11": [11200, 18400, 10200, 12100, 9700, 9100, 7400, 8600],
-  "2026-12": [7400, 11800, 5600, 8300, 6100, 4900, 3800, 4200],
+  "2026-12": [12300, 11800, 5600, 8300, 6100, 4900, 3800, 4200],
 };
 
 /** Parte dos carros de cada vendedor que sai com acessório, na ordem de `sellers`. */
@@ -84,8 +84,8 @@ function withAttach(index: number, cars: number) {
 }
 
 /** Como estava o GP atual ontem: é daqui que sai a seta de quem ganhou posição. */
-const yesterdayCars = [9, 8, 8, 7, 7, 6, 5, 4];
-const yesterdayAccessories = [7400, 10600, 5600, 8300, 6100, 4900, 3800, 4200];
+const yesterdayCars = [10, 8, 8, 7, 7, 6, 5, 4];
+const yesterdayAccessories = [11500, 10600, 5600, 8300, 6100, 4900, 3800, 4200];
 
 export function getResults(month: string): Map<string, MonthResult> {
   const cars = carsByMonth[month] ?? [];
