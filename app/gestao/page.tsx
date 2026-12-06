@@ -6,7 +6,7 @@ export const metadata = { title: "Gestão · Pole" };
 const ITEMS: { href: string; title: string; text: string; icon: LucideIcon }[] = [
   { href: "/nova-venda", title: "Nova venda", text: "Lance cada venda: carro, estoque, acessórios, F&I e troca.", icon: CirclePlus },
   { href: "/importar", title: "Importar planilha", text: "Para quem preferir: suba a planilha do sistema da loja.", icon: Upload },
-  { href: "/regras", title: "Regras da nota", text: "Metas, recordes e pesos de cada estatística da carta.", icon: SlidersHorizontal },
+  { href: "/regras", title: "Regras da nota", text: "Metas, recordes e pesos de cada estatística da nota.", icon: SlidersHorizontal },
   { href: "/equipe", title: "Equipe", text: "Vendedores, números de corrida e cores dos carros.", icon: Users },
 ];
 

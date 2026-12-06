@@ -11,7 +11,7 @@ type GpBoardProps = {
 };
 
 const RACES: { id: Race; label: string; hint: string }[] = [
-  { id: "score", label: "Nota do mês", hint: "1 casa = 5 de nota" },
+  { id: "score", label: "Nota", hint: "1 casa = 5 de nota" },
   { id: "cars", label: "Carros", hint: "1 casa = 1 carro" },
   { id: "accessories", label: "Acessórios", hint: "1 casa = R$ 1 mil" },
 ];
@@ -77,14 +77,14 @@ export function GpBoard({ standings }: GpBoardProps) {
                 selected ? "bg-kerb-red text-on-red" : "bg-surface-1 text-muted"
               }`}
             >
-              <span className="race text-sm leading-none">{item.label}</span>
+              <span className="race text-base leading-none">{item.label}</span>
             </button>
           );
         })}
       </div>
       <p className="text-center text-xs font-medium text-muted">
         {race === "score"
-          ? "A nota do mês decide o GP: pódio e vitória saem daqui. 1 casa = 5 de nota."
+          ? "Pódio e vitória saem da nota do mês. 1 casa = 5 de nota."
           : `${current?.hint}. Passou pelo hexágono, ganhou a insígnia.`}
       </p>
 

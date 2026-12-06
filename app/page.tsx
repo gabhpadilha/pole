@@ -5,7 +5,7 @@ import { ChartColumn, ChevronRight, Flag, Target, Trophy, UserRound } from "luci
 import { CardSummary } from "@/components/card-summary";
 import { ConquestModal } from "@/components/profile/conquest-modal";
 import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings } from "@/lib/card-data";
-import { CURRENT_MONTH, DEALERSHIP_NAME, DEMO_TODAY, type Seller, getSeller } from "@/lib/data";
+import { CURRENT_MONTH, DEMO_TODAY, type Seller, getSeller } from "@/lib/data";
 import { formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
 import { CARS, LAUNCHES } from "@/lib/garage";
 import { ME_COOKIE } from "@/lib/me";
@@ -22,7 +22,6 @@ function daysLeft(today: Date) {
 }
 
 function getNews(): NewsItem[] {
-  const leader = getStandings(CURRENT_MONTH, "score")[0];
   const record = getStoreRecords().cars;
   const launch = LAUNCHES[0];
   const items: NewsItem[] = [];
@@ -31,19 +30,9 @@ function getNews(): NewsItem[] {
       href: "/objetivos",
       kicker: "Lançamento",
       title: `${launch.name} no ar`,
-      text: `${CARS.length} carros para conquistar nos objetivos, 3 por tier.`,
+      text: `${CARS.length} carros para conquistar, 3 em cada tier.`,
       icon: "car",
       accent: "#e1252f",
-    });
-  }
-  if (leader) {
-    items.push({
-      href: "/gp",
-      kicker: gpName(CURRENT_MONTH),
-      title: `${leader.seller.name.split(" ")[0]} na frente`,
-      text: `Lidera com nota ${leader.value} no mês. Ainda dá tempo de passar.`,
-      icon: "flag",
-      accent: "#2ec4e6",
     });
   }
   if (record) {
@@ -51,7 +40,7 @@ function getNews(): NewsItem[] {
       href: "/historico",
       kicker: "Recorde da loja",
       title: `${pluralize(record.value, "carro", "carros")} num mês`,
-      text: `${record.seller.name}, em ${monthName(record.month).toLowerCase()}. Quem bate?`,
+      text: `${record.seller.name} fez em ${monthName(record.month).toLowerCase()}. Quem passa?`,
       icon: "crown",
       accent: "#9be34a",
     });
@@ -84,7 +73,6 @@ async function HomeContent() {
   return (
     <div className="flex flex-col gap-6 pt-1">
       <div>
-        <p className="text-sm text-muted">{DEALERSHIP_NAME}</p>
         <h1 className="race text-xl">{me ? `Fala, ${me.name.split(" ")[0]}` : "Bem-vindo ao Pole"}</h1>
       </div>
 

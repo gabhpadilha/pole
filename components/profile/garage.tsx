@@ -33,7 +33,7 @@ export function Garage({ seller, history, defaults }: GarageProps) {
           <TierBadge tier={getTier(selected.tier)} />
         </div>
         <CarArt car={selected} paint={paint} className="relative w-full" />
-        <p className="relative text-xs text-muted">Arte provisória: os carros de verdade vêm do Gemini.</p>
+        <p className="relative text-xs text-muted">Arte provisória: os carros finais chegam na próxima versão.</p>
       </div>
 
       <div className="flex items-baseline justify-between gap-2">

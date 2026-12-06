@@ -19,11 +19,10 @@ type PodiumPosterProps = {
   /** Desenho do circuito (caminho SVG da pista do Pole). */
   circuit: string;
   circuitViewBox: string;
-  result: string;
 };
 
 /** O pôster do vencedor, para postar no story ou mandar no grupo. */
-export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circuitViewBox, result }: PodiumPosterProps) {
+export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circuitViewBox }: PodiumPosterProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
   const savedCar = getCarById(useLocalValue(carKey(seller.id)));
@@ -89,8 +88,6 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
           <TierBadge tier={tierForScore(score)} score={score} size="sm" />
         </span>
         <span className="text-right text-xs font-bold tracking-wide uppercase">
-          {result}
-          <br />
           {DEALERSHIP_NAME}
         </span>
       </div>

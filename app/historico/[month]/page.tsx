@@ -53,7 +53,6 @@ async function GpResult({ params }: { params: Promise<{ month: string }> }) {
           gpLabel={label}
           circuit={trackPath()}
           circuitViewBox={`0 0 ${TRACK.width} ${TRACK.height}`}
-          result={`nota ${winner.value}`}
         />
         <ShareButton title={`${winner.seller.name} é P1 no ${label}`} />
       </section>

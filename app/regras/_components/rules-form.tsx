@@ -110,7 +110,7 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
               </label>
             </div>
             <label className="flex items-center justify-between gap-3 text-sm font-semibold">
-              Peso na nota da carta (%)
+              Peso na nota do mês (%)
               <input
                 type="number"
                 inputMode="numeric"
@@ -138,15 +138,16 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
 
       <section aria-labelledby="weights-title" className="chamfer flex flex-col gap-2 bg-surface-1 p-4">
         <h2 id="weights-title" className="race text-xl">
-          Nota da carta
+          Como fica a nota
         </h2>
         <p className={`text-sm font-semibold tabular-nums ${weightSum === 100 ? "text-gain" : "text-danger"}`}>
           Pesos somam {Number.isFinite(weightSum) ? weightSum : "–"}% {weightSum === 100 ? "" : "(precisam somar 100%)"}
         </p>
         <p className="text-sm text-muted">
           Nota do mês = {inScore.map(({ key, short }) => `${short} × ${draft.weights[key]}%`).join(" + ") || "–"}.
-          {outOfScore.length > 0 && ` ${outOfScore.map(({ short }) => short).join(", ")} ficam só nas estatísticas, sem entrar na conta.`}
-          {" "}A nota do mês decide o GP; a nota geral, a da carta, é a média das notas do mês de todos os GPs.
+          {outOfScore.length > 0 &&
+            ` ${outOfScore.map(({ short }) => short).join(", ")} ${outOfScore.length === 1 ? "aparece" : "aparecem"} nas estatísticas, mas não ${outOfScore.length === 1 ? "entra" : "entram"} na conta.`}
+          {" "}A nota do mês decide o GP. A nota geral, a da carta, é a média das notas do mês de todos os GPs.
         </p>
       </section>
 

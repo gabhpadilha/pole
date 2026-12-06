@@ -34,7 +34,7 @@ export function MyProfile({ seller }: { seller: Seller }) {
           href={`/vendedores/${seller.id}`}
           className="flex h-11 items-center justify-center text-sm font-semibold text-muted underline underline-offset-4"
         >
-          Como sai a nota (demonstrativo)
+          Como sai a minha nota
         </Link>
       </section>
 

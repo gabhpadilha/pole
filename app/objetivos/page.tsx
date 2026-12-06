@@ -12,8 +12,8 @@ export default function ObjectivesPage() {
       <header className="flex flex-col gap-1">
         <h1 className="race text-3xl leading-tight">Objetivos</h1>
         <p className="text-base text-muted">
-          Cada carro sai de um objetivo. No GP em que você tem o tier do carro e já cumpriu o objetivo, ele cai na sua
-          garagem sozinho.
+          Cada carro tem um objetivo. Cumpra num GP em que você esteja no tier do carro e ele vai direto para a sua
+          garagem.
         </p>
       </header>
       <Suspense fallback={<div className="chamfer h-96 animate-pulse bg-surface-1" />}>

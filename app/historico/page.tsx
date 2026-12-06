@@ -2,7 +2,7 @@ import { GpTabs } from "@/components/gp-tabs";
 import Link from "next/link";
 import { Crown } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
-import { formatMoney, formatMoneyShort, gpName, monthName, pluralize } from "@/lib/format";
+import { gpName, monthName } from "@/lib/format";
 import type { StandingRow } from "@/lib/standings";
 import { getGpHistory, getStoreRecords } from "@/lib/trophies";
 
@@ -46,7 +46,7 @@ export default function HistoryPage() {
       <GpTabs />
       <section className="flex flex-col gap-1 px-1">
         <h1 className="race text-4xl leading-tight">Histórico</h1>
-        <p className="text-base text-muted">Todos os GPs encerrados, com o pódio de cada corrida.</p>
+        <p className="text-base text-muted">Todos os GPs encerrados e quem subiu ao pódio. Carros e acessórios ficam no pódio de cada GP.</p>
       </section>
 
       <section className="relative overflow-hidden rounded-lg bg-surface-1 p-4 pt-5 shadow-panel">
@@ -68,8 +68,9 @@ export default function HistoryPage() {
           {records.accessories && (
             <div className="flex flex-col gap-1">
               <dt className="text-xs text-muted">Acessórios em um mês</dt>
-              <dd className="race whitespace-nowrap text-2xl leading-none tabular-nums">
-                {formatMoneyShort(records.accessories.value)}
+              <dd className="race text-2xl leading-none tabular-nums">
+                {(records.accessories.value / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}
+                <span className="ml-1 font-sans text-sm font-semibold not-italic">mil reais</span>
               </dd>
               <dd className="text-sm">
                 {records.accessories.seller.name}, {monthName(records.accessories.month).toLowerCase()}
@@ -86,21 +87,13 @@ export default function HistoryPage() {
               <h2 className="race text-xl">{gpName(gp.month)}</h2>
               <Link
                 href={`/historico/${gp.month}`}
-                className="flex h-11 -skew-x-10 items-center rounded-sm bg-kerb-red px-3 text-sm font-semibold text-on-red"
+                className="flex h-11 shrink-0 -skew-x-10 items-center rounded-sm bg-kerb-red px-3 text-sm font-semibold whitespace-nowrap text-on-red"
               >
                 <span className="skew-x-10">Ver pódio</span>
               </Link>
             </div>
             <div className="mt-3">
               <Podium title="Nota do mês" rows={gp.podium.score} format={(value) => `nota ${value}`} />
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-4">
-              <Podium
-                title="Carros"
-                rows={gp.podium.cars}
-                format={(value) => pluralize(value, "carro", "carros")}
-              />
-              <Podium title="Acessórios" rows={gp.podium.accessories} format={formatMoney} />
             </div>
           </li>
         ))}

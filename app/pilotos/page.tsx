@@ -16,7 +16,7 @@ export default function DriversPage() {
       <GpTabs />
       <header className="flex flex-col gap-1">
         <h1 className="race text-3xl leading-tight">Pilotos</h1>
-        <p className="text-base text-muted">As cartas da equipe, da maior nota geral para a menor. A nota geral é a média das notas de todos os GPs.</p>
+        <p className="text-base text-muted">As cartas da equipe, da maior nota geral para a menor.</p>
       </header>
       <DriverGrid drivers={drivers} defaults={getDefaultSettings()} />
     </div>

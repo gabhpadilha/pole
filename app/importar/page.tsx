@@ -14,7 +14,7 @@ export default function ImportPage() {
         Voltar à gestão
       </Link>
       <section className="flex flex-col gap-1 px-1">
-        <p className="text-sm font-medium text-muted">Só para o gestor</p>
+        <p className="text-sm font-medium text-muted">Só para o gerente</p>
         <h1 className="race text-4xl leading-tight">Importar vendas</h1>
         <p className="text-base text-muted">As vendas entram no {gpLabel}.</p>
       </section>

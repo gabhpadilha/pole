@@ -26,10 +26,10 @@ const VIEWS: { key: ScoreboardView; label: string }[] = [
   { key: "accessories", label: "Acessórios" },
 ];
 
-const CAPTIONS: Record<ScoreboardView, string> = {
-  score: "nota do mês, que decide o",
-  cars: "carros vendidos no",
-  accessories: "acessórios vendidos no",
+const CAPTIONS: Record<ScoreboardView, (gp: string) => string> = {
+  score: (gp) => `Nota do mês no ${gp}. É ela que vale o pódio.`,
+  cars: (gp) => `Carros vendidos no ${gp}.`,
+  accessories: (gp) => `Acessórios vendidos no ${gp}.`,
 };
 
 /** Quantas linhas aparecem antes do "Ver todos". */
@@ -44,7 +44,7 @@ export function Scoreboard({ score, cars, accessories, currentGpName, meId }: Sc
   const [isExpanded, setIsExpanded] = useState(false);
 
   const rows = view === "score" ? score : view === "cars" ? cars : accessories;
-  const caption = `${CAPTIONS[view]} ${currentGpName}`;
+  const caption = CAPTIONS[view](currentGpName);
   const visible = isExpanded ? rows : rows.slice(0, PREVIEW_ROWS);
 
   return (
