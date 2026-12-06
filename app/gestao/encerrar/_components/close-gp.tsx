@@ -22,18 +22,21 @@ type CloseGpProps = {
   /** O GP que já está correndo. */
   nextMonth: string;
   carsSold: number;
-  podium: PodiumRow[];
+  /** A classificação inteira do GP, do P1 ao último. */
+  ranking: PodiumRow[];
   defaults: ScoreSettings;
 };
 
 /** Revelação do P3 ao P1, um toque por vez: o gerente pode mostrar na reunião. */
 const STEPS = ["P3", "P2", "o vencedor"] as const;
+/** Depois do vencedor, um toque mostra o resto da classificação. */
+const FULL_STEP = STEPS.length;
 
 export function CloseGp({
   month,
   nextMonth,
   carsSold,
-  podium,
+  ranking,
   defaults,
 }: CloseGpProps) {
   const isClosed = useLocalValue(closedGpKey(month)) !== null;
@@ -148,7 +151,7 @@ export function CloseGp({
       {step !== null && (
         <Reveal
           gp={gp}
-          podium={podium}
+          ranking={ranking}
           defaults={defaults}
           step={step}
           onNext={() => setStep(step + 1)}
@@ -161,7 +164,7 @@ export function CloseGp({
 
 type RevealProps = {
   gp: string;
-  podium: PodiumRow[];
+  ranking: PodiumRow[];
   defaults: ScoreSettings;
   step: number;
   onNext: () => void;
@@ -169,13 +172,16 @@ type RevealProps = {
 };
 
 /** Tela cheia: do P3 ao P1, um toque para cada. O vencedor entra por último e maior. */
-function Reveal({ gp, podium, defaults, step, onNext, onClose }: RevealProps) {
-  // Ordem da revelação: P3, P2, P1.
-  const order = [...podium].sort((a, b) => b.position - a.position);
-  const shown = order.slice(0, step + 1);
-  const isDone = step >= order.length - 1;
-  const winner = isDone ? order.at(-1) : undefined;
-  const nextLabel = STEPS[Math.min(step + 1, STEPS.length - 1)];
+function Reveal({ gp, ranking, defaults, step, onNext, onClose }: RevealProps) {
+  // Ordem da revelação: P3, P2, P1 e, por fim, o resto da classificação.
+  const order = ranking.slice(0, 3).sort((a, b) => b.position - a.position);
+  const isFull = step >= FULL_STEP;
+  const shown = isFull ? ranking : order.slice(0, step + 1);
+  const winner = step >= order.length - 1 ? order.at(-1) : undefined;
+  const nextLabel =
+    step + 1 < STEPS.length
+      ? `Revelar ${STEPS[step + 1]}`
+      : "Ver a classificação completa";
 
   return (
     <div
@@ -189,7 +195,7 @@ function Reveal({ gp, podium, defaults, step, onNext, onClose }: RevealProps) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold tracking-wider text-muted uppercase">
-              Pódio
+              {isFull ? "Classificação" : "Pódio"}
             </p>
             <h2 className="race text-3xl leading-tight">{gp}</h2>
           </div>
@@ -234,6 +240,13 @@ function Reveal({ gp, podium, defaults, step, onNext, onClose }: RevealProps) {
                 <li
                   key={row.seller.id}
                   className="reveal-in chamfer-sm flex items-center gap-3 bg-surface-1 p-3"
+                  // Quem ficou fora do pódio entra em cascata, do P4 para baixo.
+                  style={{
+                    animationDelay:
+                      row.position > 3
+                        ? `${(row.position - 4) * 60}ms`
+                        : undefined,
+                  }}
                 >
                   <span className="race w-10 text-2xl">P{row.position}</span>
                   <span className="flex-1 font-semibold">
@@ -248,7 +261,7 @@ function Reveal({ gp, podium, defaults, step, onNext, onClose }: RevealProps) {
         </div>
 
         <div>
-          {isDone ? (
+          {isFull ? (
             <button
               type="button"
               onClick={onClose}
@@ -262,7 +275,7 @@ function Reveal({ gp, podium, defaults, step, onNext, onClose }: RevealProps) {
               onClick={onNext}
               className="chamfer-sm h-12 w-full bg-kerb-red font-semibold text-on-red"
             >
-              Revelar {nextLabel}
+              {nextLabel}
             </button>
           )}
         </div>

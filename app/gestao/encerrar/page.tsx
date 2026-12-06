@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { CARD_MONTH, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
+import {
+  CARD_MONTH,
+  getDefaultSettings,
+  getSellerNumbers,
+} from "@/lib/card-data";
 import { CURRENT_MONTH } from "@/lib/data";
 import { getStandings } from "@/lib/standings";
 import { CloseGp } from "./_components/close-gp";
@@ -11,8 +15,11 @@ export const metadata = { title: "Encerrar o GP · Pole" };
 export default function CloseGpPage() {
   const month = CARD_MONTH;
   const race = getStandings(month, "score");
-  const cars = getStandings(month, "cars").reduce((sum, row) => sum + row.value, 0);
-  const podium = race.slice(0, 3).map((row) => ({
+  const cars = getStandings(month, "cars").reduce(
+    (sum, row) => sum + row.value,
+    0,
+  );
+  const ranking = race.map((row) => ({
     position: row.position,
     seller: row.seller,
     score: row.value,
@@ -21,7 +28,10 @@ export default function CloseGpPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/gestao" className="-mb-2 -ml-1 flex h-11 w-fit items-center gap-1 text-sm font-medium text-muted">
+      <Link
+        href="/gestao"
+        className="-mb-2 -ml-1 flex h-11 w-fit items-center gap-1 text-sm font-medium text-muted"
+      >
         <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
         Gestão
       </Link>
@@ -29,7 +39,7 @@ export default function CloseGpPage() {
         month={month}
         nextMonth={CURRENT_MONTH}
         carsSold={cars}
-        podium={podium}
+        ranking={ranking}
         defaults={getDefaultSettings()}
       />
     </div>

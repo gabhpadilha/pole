@@ -203,5 +203,5 @@ dialog[open]::backdrop {
 }
 
 /* Revelação do pódio: cada posição entra com um leve crescimento. */
-.reveal-in { animation: reveal-in 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+.reveal-in { animation: reveal-in 320ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
 @keyframes reveal-in { from { opacity: 0; scale: 0.94; translate: 0 8px; } }
