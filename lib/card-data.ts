@@ -16,13 +16,14 @@ export function getDefaultSettings(): ScoreSettings {
   const records = getStoreRecords();
   return {
     volume: { goal: MONTHLY_GOAL_CARS, record: records.cars?.value ?? MONTHLY_GOAL_CARS * 2 },
+    carTicket: { goal: 110000, record: 150000 },
     accessories: { goal: 10000, record: records.accessories?.value ?? 20000 },
     finance: { goal: 50, record: 80 },
     penetration: { goal: 50, record: 90 },
     ticket: { goal: 800, record: 1500 },
     constancy: { goal: 4, record: CONSTANCY_MONTHS },
-    // Carros pesam mais; F&I entra com peso menor. PEN, TKT e CON ficam só como estatística.
-    weights: { volume: 60, accessories: 25, finance: 15, penetration: 0, ticket: 0, constancy: 0 },
+    // Carros (quantidade e ticket) pesam mais; F&I entra com peso menor. PEN, TKT e CON ficam só como estatística.
+    weights: { volume: 50, carTicket: 15, accessories: 20, finance: 15, penetration: 0, ticket: 0, constancy: 0 },
   };
 }
 
@@ -37,6 +38,7 @@ export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): 
     accessories: result?.accessories ?? 0,
     carsWithAccessories: result?.carsWithAccessories ?? 0,
     carsFinanced: result?.carsFinanced ?? 0,
+    carsRevenue: result?.carsRevenue ?? 0,
     recentCars,
   };
 }

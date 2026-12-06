@@ -20,6 +20,7 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
   const accessories = closed.reduce((sum, item) => sum + item.accessories, 0);
   const withAccessories = closed.reduce((sum, item) => sum + item.carsWithAccessories, 0);
   const financedCars = closed.reduce((sum, item) => sum + item.carsFinanced, 0);
+  const carsRevenue = closed.reduce((sum, item) => sum + item.carsRevenue, 0);
   const races = closed.length || 1;
 
   const raceLines = (["cars", "accessories"] as const).map((race) => {
@@ -44,6 +45,7 @@ export function SalesPanel({ career, history, financeReturn }: SalesPanelProps) 
           <Stat label="Carros vendidos" value={String(career.totalCars)} hint="com o GP em andamento" />
           <Stat label="Em acessórios" value={formatMoneyShort(career.totalAccessories)} hint="com o GP em andamento" />
           <Stat label="Carros por GP" value={(cars / races).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} hint="média dos encerrados" />
+          <Stat label="Ticket médio do carro" value={formatMoneyShort(cars ? carsRevenue / cars : 0)} hint="valor médio vendido" />
           <Stat label="Acessório por carro" value={formatMoney(cars ? accessories / cars : 0)} hint="ticket médio" />
           <Stat label="Saem com acessório" value={`${Math.round(cars ? (withAccessories / cars) * 100 : 0)}%`} hint="dos carros vendidos" />
           <Stat label="Financiados (F&I)" value={`${Math.round(cars ? (financedCars / cars) * 100 : 0)}%`} hint="dos carros vendidos" />

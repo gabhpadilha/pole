@@ -11,7 +11,7 @@ export const RECORD_SCORE = 100;
 
 export type ScoreRule = { goal: number; record: number };
 
-export type StatKey = "volume" | "accessories" | "finance" | "penetration" | "ticket" | "constancy";
+export type StatKey = "volume" | "carTicket" | "accessories" | "finance" | "penetration" | "ticket" | "constancy";
 
 export type ScoreSettings = Record<StatKey, ScoreRule> & {
   /** Peso de cada estatística na nota da carta, em %. Somam 100; peso 0 = só estatística. */
@@ -23,10 +23,11 @@ export const CONSTANCY_MONTHS = 6;
 
 export const STATS: { key: StatKey; short: string; name: string; unit: "cars" | "money" | "percent" | "months" }[] = [
   { key: "volume", short: "VOL", name: "Carros vendidos no mês", unit: "cars" },
+  { key: "carTicket", short: "TKT", name: "Ticket médio: valor médio dos carros vendidos", unit: "money" },
   { key: "accessories", short: "ACE", name: "R$ em acessórios no mês", unit: "money" },
   { key: "finance", short: "FIN", name: "% dos carros vendidos com financiamento (F&I)", unit: "percent" },
   { key: "penetration", short: "PEN", name: "% dos carros que saíram com acessório", unit: "percent" },
-  { key: "ticket", short: "TKT", name: "R$ de acessório por carro", unit: "money" },
+  { key: "ticket", short: "APC", name: "R$ de acessório por carro", unit: "money" },
   { key: "constancy", short: "CON", name: `Meses com a meta de carros batida, dos últimos ${CONSTANCY_MONTHS}`, unit: "months" },
 ];
 
@@ -45,6 +46,8 @@ export type SellerNumbers = {
   carsWithAccessories: number;
   /** Quantos desses carros saíram financiados pela loja (F&I). */
   carsFinanced: number;
+  /** Soma do valor dos carros vendidos, em reais. */
+  carsRevenue: number;
   /** Carros dos últimos GPs encerrados, para a constância. */
   recentCars: number[];
 };
@@ -52,9 +55,10 @@ export type SellerNumbers = {
 export type StatValues = Record<StatKey, number>;
 
 export function statValues(numbers: SellerNumbers, settings: ScoreSettings): StatValues {
-  const { cars, accessories, carsWithAccessories, carsFinanced, recentCars } = numbers;
+  const { cars, accessories, carsWithAccessories, carsFinanced, carsRevenue, recentCars } = numbers;
   return {
     volume: cars,
+    carTicket: cars ? carsRevenue / cars : 0,
     accessories,
     finance: cars ? (carsFinanced / cars) * 100 : 0,
     penetration: cars ? (carsWithAccessories / cars) * 100 : 0,

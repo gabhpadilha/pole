@@ -24,5 +24,5 @@ Barra de baixo: **Início · GP · Carreira · Objetivos · Eu · Gestão**. A d
 - **Eu** (`/eu`): a sua carta, atalhos para a Carreira, foto e carro em uso. Sem login no protótipo: pergunta "quem é você?" uma vez.
 - **Gestão** (`/gestao`): importar vendas, regras da nota e equipe. No app de verdade, só o gerente vê.
 
-Nota da carta: média com pesos das estatísticas, cada uma pela regra da escola (meta = 70, recorde = 100). Padrão: carros 60%, acessórios 25%, F&I (% dos carros financiados) 15%; PEN, TKT e CON só aparecem na carta. O gerente muda tudo em Regras. O tier (Rua, Pista 70+, Elite 80+) segue a nota; cada carro sai de um objetivo e cai na garagem sozinho no GP em que o vendedor tem o tier. Detalhes em `docs/plano-cartas-e-garagem.md`.
+Nota da carta: média com pesos das estatísticas, cada uma pela regra da escola (meta = 70, recorde = 100). Padrão: carros 50%, ticket médio do carro (TKT) 15%, acessórios 20%, F&I (% dos carros financiados) 15%; PEN, APC (acessório por carro) e CON só aparecem na carta. O gerente muda tudo em Regras. O tier (Rua, Pista 70+, Elite 80+) segue a nota; cada carro sai de um objetivo e cai na garagem sozinho no GP em que o vendedor tem o tier. Detalhes em `docs/plano-cartas-e-garagem.md`.
 No protótipo, foto, carro escolhido e regras ficam salvos só no aparelho. As artes de carta, carros e troféus vêm do Gemini depois.

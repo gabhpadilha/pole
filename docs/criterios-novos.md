@@ -5,7 +5,8 @@ Conversa de 2026-12-06 com o sócio (ex-vendedor e gerente de concessionária). 
 ## Feito no protótipo
 
 - **F&I (FIN):** % dos carros vendidos que saíram financiados pela loja. Meta 50% (70), recorde 80% (100). Peso 15%.
-- **Pesos por estatística:** carros 60%, acessórios 25%, F&I 15%; PEN, TKT e CON com peso 0 (só aparecem na carta). O gerente muda tudo em Regras; os pesos precisam somar 100%.
+- **Ticket médio do carro (TKT):** valor médio dos carros vendidos no mês, para quem vende 8 Creta não valer o mesmo que quem vende 8 HB20. Meta R$ 110 mil (70), recorde R$ 150 mil (100). Peso 15%. A nova venda pede o valor do carro. O antigo TKT (acessório por carro) virou APC.
+- **Pesos por estatística:** carros 50%, ticket médio 15%, acessórios 20%, F&I 15%; PEN, APC e CON com peso 0 (só aparecem na carta). O gerente muda tudo em Regras; os pesos precisam somar 100%.
 - **Retorno de F&I em R$:** aparece na aba Vendas da Carreira (ainda não entra na nota).
 
 ## Seminovo na troca (proposta, a decidir)
