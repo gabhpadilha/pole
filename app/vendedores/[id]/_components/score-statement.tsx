@@ -135,7 +135,7 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
             onClick={() => dialogRef.current?.close()}
             className="chamfer-sm h-12 bg-kerb-red font-semibold text-on-red"
           >
-            Entendi
+            Fechar
           </button>
         </div>
       </dialog>
