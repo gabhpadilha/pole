@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ChevronRight, CirclePlus, SlidersHorizontal, Upload, Users, type LucideIcon } from "lucide-react";
+import { ChevronRight, CirclePlus, Flag, SlidersHorizontal, Upload, Users, type LucideIcon } from "lucide-react";
 
 export const metadata = { title: "Gestão · Pole" };
 
 const ITEMS: { href: string; title: string; text: string; icon: LucideIcon }[] = [
+  { href: "/gestao/encerrar", title: "Encerrar o GP", text: "Feche o mês que passou e revele o pódio para a equipe.", icon: Flag },
   { href: "/nova-venda", title: "Nova venda", text: "Lance cada venda: carro, estoque, acessórios, F&I e troca.", icon: CirclePlus },
   { href: "/importar", title: "Importar planilha", text: "Para quem preferir: suba a planilha do sistema da loja.", icon: Upload },
   { href: "/regras", title: "Regras da nota", text: "Metas, recordes e pesos de cada estatística da nota.", icon: SlidersHorizontal },

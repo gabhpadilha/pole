@@ -48,3 +48,10 @@ Campos: vendedor, data, carro (modelo e versão), 0km ou seminovo, data de entra
 
 - **Carro encalhado:** mais de 90 dias em estoque. Vender um encalhado vale ponto extra (a definir: estatística com meta e recorde, ou bônus fixo na nota).
 - **Cuidado:** numa loja com 50 vendas no mês são 50 lançamentos. O formulário precisa ser rápido no celular, e o retorno do F&I pode ser completado depois.
+
+## Encerramento do GP (decidido em 2026-12-06)
+
+- O GP é o mês do calendário: começa sozinho no dia 1º e termina no último dia.
+- Depois que o mês vira, o GP que passou espera o gerente. Até ele encerrar, venda lançada com data desse mês ainda entra nele (para carro faturado no fim do mês e lançado depois).
+- O gerente encerra em Gestão → Encerrar o GP. Daí nenhuma venda com data desse mês entra mais, e a revelação mostra o pódio do P3 ao vencedor, um toque por vez, para mostrar na reunião.
+- No protótipo, o encerramento fica salvo só no aparelho.

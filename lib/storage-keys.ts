@@ -13,3 +13,8 @@ export function carKey(sellerId: string) {
 export function seenCarsKey(sellerId: string) {
   return `pole:vistos:${sellerId}`;
 }
+
+/** GP que o gerente já encerrou (protótipo: no aparelho). */
+export function closedGpKey(month: string) {
+  return `pole:gp-encerrado:${month}`;
+}

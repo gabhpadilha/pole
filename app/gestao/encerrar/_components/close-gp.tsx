@@ -1,0 +1,272 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { CheckCircle2, Flag, X } from "lucide-react";
+import { MiniCard } from "@/components/mini-card";
+import { useLocalValue, writeLocalValue } from "@/hooks/use-local-value";
+import type { Seller } from "@/lib/data";
+import { gpName, monthName, pluralize } from "@/lib/format";
+import type { ScoreSettings, SellerNumbers } from "@/lib/score";
+import { closedGpKey } from "@/lib/storage-keys";
+
+type PodiumRow = {
+  position: number;
+  seller: Seller;
+  score: number;
+  numbers: SellerNumbers;
+};
+
+type CloseGpProps = {
+  /** O GP que terminou e espera o gerente encerrar. */
+  month: string;
+  /** O GP que já está correndo. */
+  nextMonth: string;
+  carsSold: number;
+  podium: PodiumRow[];
+  defaults: ScoreSettings;
+};
+
+/** Revelação do P3 ao P1, um toque por vez: o gerente pode mostrar na reunião. */
+const STEPS = ["P3", "P2", "o vencedor"] as const;
+
+export function CloseGp({
+  month,
+  nextMonth,
+  carsSold,
+  podium,
+  defaults,
+}: CloseGpProps) {
+  const isClosed = useLocalValue(closedGpKey(month)) !== null;
+  const confirmRef = useRef<HTMLDialogElement>(null);
+  const [step, setStep] = useState<number | null>(null);
+  const gp = gpName(month);
+  const monthLower = monthName(month).toLowerCase();
+
+  function handleClose() {
+    writeLocalValue(closedGpKey(month), new Date().toISOString());
+    confirmRef.current?.close();
+    setStep(0);
+  }
+
+  return (
+    <>
+      <header className="flex flex-col gap-1">
+        <p className="text-sm font-medium text-muted">Só para o gerente</p>
+        <h1 className="race text-3xl leading-tight">Encerrar o GP</h1>
+      </header>
+
+      <section className="chamfer relative flex flex-col gap-3 overflow-hidden bg-surface-1 p-4">
+        <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="race text-2xl leading-tight">{gp}</h2>
+          <span
+            className={`text-sm font-semibold ${isClosed ? "text-gain" : "text-gold"}`}
+          >
+            {isClosed ? "Encerrado" : "Esperando você"}
+          </span>
+        </div>
+        {isClosed ? (
+          <p className="flex items-start gap-2 text-sm">
+            <CheckCircle2
+              className="mt-0.5 size-4 shrink-0 text-gain"
+              strokeWidth={1.5}
+              aria-hidden
+            />
+            Pódio revelado. Vendas com data de {monthLower} não entram mais.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-1.5 text-sm">
+            <li>
+              {pluralize(carsSold, "carro lançado", "carros lançados")} em{" "}
+              {monthLower}.
+            </li>
+            <li className="text-muted">
+              Faltou alguma venda? Lance em Nova venda com a data de{" "}
+              {monthLower}: ela ainda entra neste GP.
+            </li>
+            <li className="text-muted">
+              Ao encerrar, o pódio sai para a equipe e as vendas de {monthLower}{" "}
+              fecham.
+            </li>
+          </ul>
+        )}
+        {isClosed ? (
+          <button
+            type="button"
+            onClick={() => setStep(0)}
+            className="chamfer-sm h-12 bg-surface-2 font-semibold"
+          >
+            Ver a revelação de novo
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => confirmRef.current?.showModal()}
+            className="chamfer-sm flex h-12 items-center justify-center gap-2 bg-kerb-red font-semibold text-on-red"
+          >
+            <Flag className="size-5" strokeWidth={1.5} aria-hidden />
+            Encerrar o {gp}
+          </button>
+        )}
+      </section>
+
+      <p className="text-sm text-muted">
+        O {gpName(nextMonth)} já está correndo: começou sozinho no dia 1º e
+        termina no último dia do mês.
+      </p>
+
+      <dialog
+        ref={confirmRef}
+        aria-labelledby="confirm-title"
+        className="m-auto w-[min(94vw,24rem)] bg-transparent p-0 text-ink backdrop:bg-night/80 backdrop:backdrop-blur-sm"
+      >
+        <div className="chamfer flex flex-col gap-3 bg-surface-1 p-5">
+          <h2 id="confirm-title" className="race text-2xl leading-tight">
+            Encerrar o {gp}?
+          </h2>
+          <p className="text-sm text-muted">
+            Depois disso, nenhuma venda com data de {monthLower} entra mais, e o
+            pódio aparece para todo mundo.
+          </p>
+          <button
+            type="button"
+            onClick={handleClose}
+            className="chamfer-sm h-12 bg-kerb-red font-semibold text-on-red"
+          >
+            Encerrar e revelar o pódio
+          </button>
+          <button
+            type="button"
+            onClick={() => confirmRef.current?.close()}
+            className="h-11 text-sm font-semibold text-muted"
+          >
+            Ainda não
+          </button>
+        </div>
+      </dialog>
+
+      {step !== null && (
+        <Reveal
+          gp={gp}
+          podium={podium}
+          defaults={defaults}
+          step={step}
+          onNext={() => setStep(step + 1)}
+          onClose={() => setStep(null)}
+        />
+      )}
+    </>
+  );
+}
+
+type RevealProps = {
+  gp: string;
+  podium: PodiumRow[];
+  defaults: ScoreSettings;
+  step: number;
+  onNext: () => void;
+  onClose: () => void;
+};
+
+/** Tela cheia: do P3 ao P1, um toque para cada. O vencedor entra por último e maior. */
+function Reveal({ gp, podium, defaults, step, onNext, onClose }: RevealProps) {
+  // Ordem da revelação: P3, P2, P1.
+  const order = [...podium].sort((a, b) => b.position - a.position);
+  const shown = order.slice(0, step + 1);
+  const isDone = step >= order.length - 1;
+  const winner = isDone ? order.at(-1) : undefined;
+  const nextLabel = STEPS[Math.min(step + 1, STEPS.length - 1)];
+
+  return (
+    <div
+      role="dialog"
+      aria-modal
+      aria-label={`Pódio do ${gp}`}
+      className="fixed inset-0 z-50 flex flex-col bg-night"
+    >
+      <span aria-hidden className="zebra h-1.5 shrink-0" />
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 overflow-y-auto p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold tracking-wider text-muted uppercase">
+              Pódio
+            </p>
+            <h2 className="race text-3xl leading-tight">{gp}</h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar"
+            className="-mr-2 flex size-11 items-center justify-center text-muted"
+          >
+            <X className="size-5" strokeWidth={1.5} aria-hidden />
+          </button>
+        </div>
+
+        <div className="flex flex-1 flex-col justify-center gap-4">
+          {winner && (
+            <section
+              key="winner"
+              className="reveal-in flex flex-col items-center gap-3 text-center"
+            >
+              <p className="text-sm font-semibold tracking-[0.2em] text-gold uppercase">
+                Vencedor
+              </p>
+              <div className="w-1/2">
+                <MiniCard
+                  seller={winner.seller}
+                  numbers={[winner.numbers]}
+                  defaults={defaults}
+                />
+              </div>
+              <p className="race text-3xl leading-tight">
+                {winner.seller.name}
+              </p>
+              <p className="text-sm text-muted">Nota do mês {winner.score}</p>
+            </section>
+          )}
+
+          <ol className="flex flex-col gap-2">
+            {shown
+              .filter((row) => row !== winner)
+              .sort((a, b) => a.position - b.position)
+              .map((row) => (
+                <li
+                  key={row.seller.id}
+                  className="reveal-in chamfer-sm flex items-center gap-3 bg-surface-1 p-3"
+                >
+                  <span className="race w-10 text-2xl">P{row.position}</span>
+                  <span className="flex-1 font-semibold">
+                    {row.seller.name}
+                  </span>
+                  <span className="race text-2xl tabular-nums">
+                    {row.score}
+                  </span>
+                </li>
+              ))}
+          </ol>
+        </div>
+
+        <div>
+          {isDone ? (
+            <button
+              type="button"
+              onClick={onClose}
+              className="chamfer-sm h-12 w-full bg-surface-2 font-semibold"
+            >
+              Fechar
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={onNext}
+              className="chamfer-sm h-12 w-full bg-kerb-red font-semibold text-on-red"
+            >
+              Revelar {nextLabel}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

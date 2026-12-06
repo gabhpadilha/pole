@@ -2,13 +2,28 @@
 
 import { type ReactNode, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { formatMoney } from "@/lib/format";
+import { useLocalValue } from "@/hooks/use-local-value";
+import { formatMoney, gpName } from "@/lib/format";
+import { closedGpKey } from "@/lib/storage-keys";
 
 type SellerOption = { id: string; name: string };
 
 /** Carro parado no estoque há mais que isso conta como encalhado (o gerente ajusta nas regras, no app de verdade). */
 const STALE_DAYS = 90;
 const TODAY = "2026-12-18";
+const THIS_MONTH = TODAY.slice(0, 7);
+/** O mês que passou: até o gerente encerrar o GP, ainda aceita venda. */
+const LAST_MONTH = "2026-11";
+
+/** Em qual GP a venda entra, ou por que não entra. */
+function gpForDate(date: string, isLastClosed: boolean): { gp?: string; error?: string } {
+  if (!date) return {};
+  if (date > TODAY) return { error: "A data não pode ser depois de hoje." };
+  const month = date.slice(0, 7);
+  if (month === THIS_MONTH) return { gp: gpName(month) };
+  if (month === LAST_MONTH && !isLastClosed) return { gp: `${gpName(month)}, que o gerente ainda não encerrou` };
+  return { error: `O ${gpName(month)} já foi encerrado: venda com essa data não entra mais.` };
+}
 
 type Draft = {
   sellerId: string;
@@ -115,12 +130,15 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
   const accessories = Number(draft.accessories) || 0;
   const score = draft.hasTradeIn ? tradeScore(Number(draft.appraisal), Number(draft.paid)) : null;
   const seller = sellers.find((item) => item.id === draft.sellerId);
+  const isLastClosed = useLocalValue(closedGpKey(LAST_MONTH)) !== null;
+  const dateCheck = gpForDate(draft.date, isLastClosed);
 
   const missing = [
     !draft.sellerId && "o vendedor",
     !draft.model.trim() && "o carro",
     !(Number(draft.price) > 0) && "o valor do carro",
     !draft.date && "a data",
+    dateCheck.error && "uma data de GP aberto",
     draft.hasTradeIn && score === null && "a avaliação e o valor pago da troca",
   ].filter((item): item is string => Boolean(item));
 
@@ -168,6 +186,11 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
             </select>
           </Field>
         </div>
+        {dateCheck.error ? (
+          <p className="-mt-1 text-sm font-semibold text-danger">{dateCheck.error}</p>
+        ) : (
+          dateCheck.gp && <p className="-mt-1 text-sm text-muted">Entra no {dateCheck.gp}.</p>
+        )}
         <Field label="Carro" hint="Modelo e versão, como no estoque.">
           <input
             value={draft.model}
