@@ -49,28 +49,26 @@ export function Scoreboard({ score, cars, accessories, currentGpName, meId }: Sc
 
   return (
     <section aria-labelledby="scoreboard-title" className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
-      <div className="flex items-center justify-between gap-2">
-        <h2 id="scoreboard-title" className="race text-lg uppercase">
-          Placar
-        </h2>
-        <div role="tablist" aria-label="O que o placar mostra" className="flex gap-0.5 rounded-full bg-night p-1">
-          {VIEWS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              role="tab"
-              aria-selected={view === item.key}
-              onClick={() => setView(item.key)}
-              className={`h-11 rounded-full px-3 text-sm font-semibold transition-colors ${
-                view === item.key ? "bg-kerb-red text-on-red" : "text-muted"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+      <h2 id="scoreboard-title" className="race text-lg uppercase">
+        Placar
+      </h2>
+      <div role="tablist" aria-label="O que o placar mostra" className="grid grid-cols-3 gap-0.5 rounded-full bg-night p-1">
+        {VIEWS.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            role="tab"
+            aria-selected={view === item.key}
+            onClick={() => setView(item.key)}
+            className={`h-10 rounded-full px-2 text-sm font-semibold transition-colors ${
+              view === item.key ? "bg-kerb-red text-on-red" : "text-muted"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
-      <p className="-mt-1 text-xs text-muted">{caption}</p>
+      <p className="text-xs text-muted">{caption}</p>
 
       <ol role="tabpanel" className="flex flex-col gap-1.5">
         {visible.map((row) => {
@@ -79,14 +77,16 @@ export function Scoreboard({ score, cars, accessories, currentGpName, meId }: Sc
             <li key={row.seller.id}>
               <Link
                 href={`/vendedores/${row.seller.id}`}
-                className={`chamfer-sm flex h-12 items-center gap-3 px-3 ${isMe ? "bg-surface-2" : "bg-night/60"}`}
+                className={`chamfer-sm flex h-12 items-center gap-3 px-3 ${
+                  isMe ? "bg-surface-2 shadow-[inset_3px_0_0_var(--color-kerb-red)]" : "bg-night/60"
+                }`}
               >
                 <PositionChip position={row.position} />
                 <span className="min-w-0 flex-1 truncate font-semibold">
                   {row.seller.name}
                   {isMe && <span className="ml-1.5 text-xs font-bold text-gold uppercase">você</span>}
                 </span>
-                <span className="text-sm text-muted tabular-nums">{row.value}</span>
+                <span className="text-sm font-semibold text-ink tabular-nums">{row.value}</span>
               </Link>
             </li>
           );

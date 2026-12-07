@@ -73,11 +73,11 @@ export function GpBoard({ standings }: GpBoardProps) {
               type="button"
               aria-selected={selected}
               onClick={() => setRace(item.id)}
-              className={`chamfer-sm flex h-12 flex-col items-center justify-center transition-colors ${
+              className={`chamfer-sm flex h-12 items-center justify-center px-1 text-base font-semibold transition-colors ${
                 selected ? "bg-kerb-red text-on-red" : "bg-surface-1 text-muted"
               }`}
             >
-              <span className="race text-base leading-none">{item.label}</span>
+              {item.label}
             </button>
           );
         })}
