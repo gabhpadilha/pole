@@ -32,7 +32,7 @@ function getNews(): NewsItem[] {
       title: `${launch.name} no ar`,
       text: `${CARS.length} carros para conquistar, 3 em cada tier.`,
       icon: "car",
-      accent: "#e1252f",
+      accent: "#e8202a",
     });
   }
   if (record) {

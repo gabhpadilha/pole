@@ -128,7 +128,7 @@ export function Circuit({ rows, legend, caption }: CircuitProps) {
                   fill="none"
                   stroke="var(--color-kerb-red)"
                   strokeWidth={2}
-                  className="drop-shadow-[0_0_8px_rgba(225,37,47,0.6)]"
+                  className="drop-shadow-[0_0_8px_rgba(232,32,42,0.6)]"
                 />
               )}
               <rect

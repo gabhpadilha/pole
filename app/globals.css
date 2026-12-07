@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
-/* Tokens do design system do Pole (tema Corrida noturna, o padrão do app). */
+/* Tokens do design system do Pole (tema Asfalto: grafite + vermelho, aprovado em 2026-12-07). */
 @theme {
-  --color-night: #0b1630;
-  --color-surface-1: #122044;
-  --color-surface-2: #1a2b57;
-  --color-line: #2c4074;
-  --color-ink: #f2f4f8;
-  --color-muted: #93a0ba;
-  --color-kerb-red: #e1252f;
-  --color-kerb-white: #f2f4f8;
+  --color-night: #0c0d10;
+  --color-pit: #060708; /* o mais escuro: pneus, contorno da pista, sombras de desenho */
+  --color-surface-1: #17191e;
+  --color-surface-2: #23262d;
+  --color-line: #3a3e48;
+  --color-asphalt: #2a2d34; /* o piso da pista do GP */
+  --color-ink: #f5f6f8;
+  --color-muted: #a4a9b4;
+  --color-kerb-red: #e8202a;
+  --color-kerb-white: #f5f6f8;
   --color-on-red: #ffffff;
-  --color-on-bright: #0b1630;
+  --color-on-bright: #0c0d10;
   --color-gold: #f5c542;
   --color-silver: #c5cedb;
   --color-bronze: #d08c4e;
@@ -28,8 +30,8 @@
   --radius-lg: 14px;
 
   --shadow-panel:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(3, 8, 22, 0.55);
-  --shadow-live: 0 0 0 2px #e1252f, 0 0 28px rgba(225, 37, 47, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(0, 0, 0, 0.55);
+  --shadow-live: 0 0 0 2px #e8202a, 0 0 28px rgba(232, 32, 42, 0.45);
 
   --ease-race: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -83,11 +85,10 @@
   background: linear-gradient(135deg, #fff1b3, #f5c542 50%, #9a6b06);
 }
 
-/* Fundo: noite com a luz dos holofotes vindo de cima. */
+/* Fundo: asfalto à noite, com uma luz branca fraca vindo de cima. */
 @utility floodlight {
   background:
-    radial-gradient(120% 60% at 50% -10%, rgba(46, 196, 230, 0.16), transparent 60%),
-    radial-gradient(80% 40% at 100% 30%, rgba(225, 37, 47, 0.1), transparent 70%),
+    radial-gradient(120% 50% at 50% -10%, rgba(255, 255, 255, 0.05), transparent 60%),
     var(--color-night);
 }
 
@@ -97,7 +98,7 @@
     165deg,
     color-mix(in oklab, var(--livery) 45%, white) 0%,
     var(--livery) 42%,
-    color-mix(in oklab, var(--livery) 45%, #0b1630) 100%
+    color-mix(in oklab, var(--livery) 45%, var(--color-night)) 100%
   );
   box-shadow:
     inset 0 0 0 3px rgba(255, 255, 255, 0.9),
@@ -108,8 +109,8 @@
 @utility card-panel {
   background: linear-gradient(
     170deg,
-    color-mix(in oklab, var(--livery) 70%, #0b1630),
-    color-mix(in oklab, var(--livery) 40%, #0b1630)
+    color-mix(in oklab, var(--livery) 70%, var(--color-night)),
+    color-mix(in oklab, var(--livery) 40%, var(--color-night))
   );
 }
 
@@ -131,7 +132,7 @@
 }
 
 @utility card-fade {
-  background: linear-gradient(to top, color-mix(in oklab, var(--livery) 30%, #0b1630) 10%, transparent);
+  background: linear-gradient(to top, color-mix(in oklab, var(--livery) 30%, var(--color-night)) 10%, transparent);
 }
 
 @utility card-photo-mask {
@@ -141,6 +142,17 @@
 /* O sobrenome diminui sozinho quando é longo (--len = letras). */
 @utility card-surname {
   font-size: min(19cqw, calc(100cqw / var(--len) * 1.05));
+}
+
+/* Painéis com borda fina: separa o painel do fundo grafite (o contraste que faltava).
+   Em components, para que um shadow-* na própria peça ainda vença. */
+@layer components {
+  .bg-surface-1 {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-line) 35%, transparent);
+  }
+  .bg-surface-2 {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-line) 55%, transparent);
+  }
 }
 
 html {

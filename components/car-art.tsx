@@ -19,15 +19,15 @@ export function CarArt({ car, paint, locked = false, className = "" }: CarArtPro
       <g opacity={locked ? 0.35 : 1}>
         <path
           d={`M10 50 L18 ${38 - level} L60 ${34 - level} L84 ${roof} L126 ${roof - 2} L150 32 L188 ${36 + level} L194 48 L190 52 L10 52 Z`}
-          fill={locked ? "#2c4074" : paint}
-          stroke="#050a18"
+          fill={locked ? "var(--color-line)" : paint}
+          stroke="var(--color-pit)"
           strokeWidth={1.5}
         />
-        <path d={`M88 ${roof + 4} L124 ${roof + 2} L140 33 L86 34 Z`} fill="#0b1630" opacity={0.85} />
+        <path d={`M88 ${roof + 4} L124 ${roof + 2} L140 33 L86 34 Z`} fill="var(--color-night)" opacity={0.85} />
         {!locked && <path d="M20 44 L188 44" stroke="#ffffff" strokeWidth={3} opacity={0.6} />}
         {[50, 155].map((cx) => (
           <g key={cx}>
-            <circle cx={cx} cy={52} r={12} fill="#050a18" />
+            <circle cx={cx} cy={52} r={12} fill="var(--color-pit)" />
             <circle cx={cx} cy={52} r={5} fill="#93a0ba" />
           </g>
         ))}

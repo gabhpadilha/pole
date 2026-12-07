@@ -60,7 +60,7 @@ function Checkered({ t }: { t: number }) {
             y={-cell + row * cell}
             width={cell}
             height={cell}
-            fill={(column + row) % 2 === 0 ? "var(--color-ink)" : "#050a18"}
+            fill={(column + row) % 2 === 0 ? "var(--color-ink)" : "var(--color-pit)"}
           />
         );
       })}
@@ -163,9 +163,9 @@ export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
           </defs>
 
           {/* Acostamento, asfalto e textura */}
-          <path d={trackPath()} fill="none" stroke="#050a18" strokeWidth={TRACK.road + 14} strokeLinecap="round" />
-          <path d={trackPath()} fill="none" stroke="#1d2747" strokeWidth={TRACK.road} />
-          <path d={trackPath()} fill="none" stroke="#1d2747" strokeWidth={TRACK.road} filter="url(#grain)" />
+          <path d={trackPath()} fill="none" stroke="var(--color-pit)" strokeWidth={TRACK.road + 14} strokeLinecap="round" />
+          <path d={trackPath()} fill="none" stroke="var(--color-asphalt)" strokeWidth={TRACK.road} />
+          <path d={trackPath()} fill="none" stroke="var(--color-asphalt)" strokeWidth={TRACK.road} filter="url(#grain)" />
           <path d={trackPath(0, 1, -HALF_ROAD + 3)} fill="none" stroke="var(--color-ink)" strokeOpacity={0.55} strokeWidth={1.5} />
           <path d={trackPath(0, 1, HALF_ROAD - 3)} fill="none" stroke="var(--color-ink)" strokeOpacity={0.55} strokeWidth={1.5} />
 
@@ -232,7 +232,7 @@ export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
               return (
                 <g key={item.square} transform={`translate(${spot.x} ${spot.y})`}>
                   <polygon points={hexPoints(17)} fill={`url(#metal-${item.tier})`} />
-                  <polygon points={hexPoints(14)} fill="#0b1630" fillOpacity={0.35} />
+                  <polygon points={hexPoints(14)} fill="var(--color-night)" fillOpacity={0.35} />
                   <text y={5} textAnchor="middle" className="race" fontSize={13} fill="var(--color-ink)">
                     {item.label}
                   </text>
@@ -251,7 +251,7 @@ export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
               return (
                 <g key="finish" transform={`translate(${top.x} ${top.y})`}>
                   <polygon points={hexPoints(17)} fill={`url(#metal-${item.tier})`} />
-                  <polygon points={hexPoints(14)} fill="#0b1630" fillOpacity={0.35} />
+                  <polygon points={hexPoints(14)} fill="var(--color-night)" fillOpacity={0.35} />
                   <text y={5} textAnchor="middle" className="race" fontSize={13} fill="var(--color-ink)">
                     {item.label}
                   </text>
@@ -274,7 +274,7 @@ export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
                 <TopCar livery={row.seller.livery} />
               </g>
               <g transform="translate(0 -24)">
-                <rect x={-14} y={-9} width={28} height={16} rx={2} fill="#050a18" stroke={liveryFill(row.seller.livery)} strokeWidth={1.5} />
+                <rect x={-14} y={-9} width={28} height={16} rx={2} fill="var(--color-pit)" stroke={liveryFill(row.seller.livery)} strokeWidth={1.5} />
                 <text y={3.5} textAnchor="middle" className="race" fontSize={10} fill="var(--color-ink)">
                   {row.seller.raceNumber}
                 </text>

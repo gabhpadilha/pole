@@ -40,7 +40,7 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
     >
       {/* Diagonal na cor do vencedor, embaixo */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[42%] bg-[var(--livery)] [clip-path:polygon(0_0,50%_45%,100%_0,100%_100%,0_100%)]" />
-      <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(90%_60%_at_50%_10%,#1a2b57,transparent)]" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(90%_60%_at_50%_10%,var(--color-surface-2),transparent)]" />
 
       <div className="absolute top-[4%] right-[5%] left-[5%] flex items-center justify-between">
         <span className="race text-lg leading-none text-white">
@@ -71,7 +71,7 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
           <img src={photo} alt="" className="card-photo-mask size-full object-cover object-top opacity-95" />
         ) : (
           <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" className="size-full" aria-hidden>
-            <g fill="#050a18" opacity={0.9}>
+            <g fill="var(--color-pit)" opacity={0.9}>
               <ellipse cx={100} cy={78} rx={36} ry={44} />
               <rect x={86} y={112} width={28} height={24} />
               <path d="M14 240 C18 168 52 140 100 136 C148 140 182 168 186 240 Z" />
