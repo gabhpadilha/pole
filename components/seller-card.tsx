@@ -5,11 +5,12 @@ import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
+import { tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
-import { tierForScore } from "@/lib/garage";
-import { TierBadge } from "./tier-badge";
+import { CardBackdrop, CardOverlay, DriverSilhouette } from "./card-layers";
 import { liveryFill } from "./livery";
+import { TierBadge } from "./tier-badge";
 
 type SellerCardProps = {
   seller: Seller;
@@ -18,21 +19,7 @@ type SellerCardProps = {
   defaults: ScoreSettings;
 };
 
-/** Silhueta no lugar da foto, até o vendedor mandar a dele. */
-function Silhouette() {
-  return (
-    <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" className="size-full" aria-hidden>
-      <g fill="var(--color-night)" opacity={0.85}>
-        <ellipse cx={100} cy={78} rx={36} ry={44} />
-        <rect x={86} y={112} width={28} height={24} />
-        <path d="M14 240 C18 168 52 140 100 136 C148 140 182 168 186 240 Z" />
-      </g>
-      <path d="M64 146 L82 240 M136 146 L118 240" stroke="var(--livery)" strokeWidth={7} opacity={0.85} />
-    </svg>
-  );
-}
-
-/** A carta do vendedor: acabamento do tier com borda fina e detalhes na cor do piloto. */
+/** A carta do vendedor: composição fotorealista em camadas (fundo do tier, borda, flares) + dados. */
 export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
@@ -56,57 +43,65 @@ export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
       aria-label={`Carta de ${seller.name}: nota geral ${score}, tier ${tier.name}`}
       className="@container card-face relative isolate aspect-[5/8.3] w-full overflow-hidden rounded-[26px]"
     >
-      <div aria-hidden className="card-panel absolute top-[11%] right-[6%] bottom-[18%] left-[12%] -z-20 rounded-2xl opacity-85" />
-      <span aria-hidden className="race card-ghost absolute top-[16%] -right-[6%] -z-10 text-[82cqw] leading-[0.8] tracking-[-0.04em]">
+      <CardBackdrop tierId={tier.id} />
+
+      <span aria-hidden className="race card-ghost absolute top-[16%] -right-[6%] z-0 text-[82cqw] leading-[0.8] tracking-[-0.04em]">
         {seller.raceNumber}
       </span>
 
-      <div className="absolute top-[5.5%] left-[7%] z-40 flex flex-col items-start gap-1">
-        <span className="race -skew-x-10 rounded-sm bg-white px-2.5 py-1 text-[22px] leading-none text-night shadow-lg">
+      <div className="absolute top-[5.5%] left-[7%] z-40 flex flex-col items-start gap-1.5">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/55 px-3 py-1 text-xs font-extrabold tracking-widest text-white uppercase shadow-lg backdrop-blur-md">
+          <span className="size-1.5 rounded-full bg-[var(--livery)] shadow-[0_0_8px_var(--livery)]" aria-hidden />
           Geral
         </span>
-        <span className="text-xs font-bold tracking-wider text-white uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
+        <span className="text-[11px] font-bold tracking-wider text-white/90 uppercase [text-shadow:0_2px_8px_rgb(0_0_0/0.8)]">
           Média de {numbers.length} GPs
         </span>
       </div>
 
-      <div className="absolute top-[2.5%] right-[6%] z-40 text-right text-white [text-shadow:0_4px_20px_rgb(0_0_0/0.35)]">
-        <span className="race block text-[26cqw] leading-[0.85] font-black tabular-nums">{score}</span>
-        <span className="mt-1 flex items-center justify-end gap-2">
-          <TierBadge tier={tierForScore(score)} size="sm" />
+      <div className="absolute top-[3.5%] right-[6.5%] z-40 text-right">
+        <span className="race block bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-[25cqw] leading-[0.85] font-black text-transparent tabular-nums drop-shadow-[0_6px_18px_rgba(0,0,0,0.85)]">
+          {score}
+        </span>
+        <span className="mt-1.5 flex items-center justify-end gap-2">
+          <TierBadge tier={tier} size="sm" />
         </span>
       </div>
 
-      <dl className="card-rail absolute top-[27%] right-[4.5%] z-40 w-[13.5cqw] rounded-t-lg border-2 border-b-0 border-white/90 pt-1.5 pb-6 backdrop-blur-sm">
+      <dl className="absolute top-[27%] right-[4.5%] z-40 w-[14cqw] overflow-hidden rounded-xl border border-white/20 bg-black/60 pt-1 pb-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_28px_rgba(0,0,0,0.65)] backdrop-blur-md">
         {pillars.map(({ key, short, name, score: pillarScore }) => (
-          <div key={key} title={name} className="flex flex-col items-center border-b border-white/35 py-2 last:border-b-0">
-            <dt className="text-xs leading-none font-bold tracking-wide text-white/85">{short}</dt>
-            <dd className="race text-2xl leading-tight font-black text-white not-italic tabular-nums">
+          <div key={key} title={name} className="flex flex-col items-center border-b border-white/15 py-2 last:border-b-0">
+            <dt className="text-[11px] leading-none font-bold tracking-wider text-white/75">{short}</dt>
+            <dd className="race text-2xl leading-tight font-black text-white not-italic tabular-nums drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
               {displayScore(pillarScore)}
             </dd>
           </div>
         ))}
+        <span aria-hidden className="mx-auto mt-0.5 block h-0.5 w-3/5 rounded-full bg-[var(--livery)] opacity-90" />
       </dl>
 
       <div className="absolute right-[14%] bottom-[12%] left-[8%] z-10 h-[68%]">
         {photo ? (
           // A foto mora no aparelho (data URL): o otimizador de imagem do Next não se aplica.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" className="card-photo-mask size-full object-cover object-top" />
+          <img
+            src={photo}
+            alt=""
+            className="card-photo-mask size-full object-cover object-top drop-shadow-[0_12px_24px_rgba(0,0,0,0.8)]"
+          />
         ) : (
-          <Silhouette />
+          <DriverSilhouette />
         )}
       </div>
 
-      <div aria-hidden className="card-fade absolute inset-x-0 bottom-0 z-20 h-[34%]" />
-      <div aria-hidden className="card-streak absolute top-[20%] -left-[20%] z-30 h-0.5 w-[140%] -rotate-[34deg]" />
-      <div aria-hidden className="card-streak absolute top-[58%] -left-[20%] z-30 h-0.5 w-[140%] -rotate-[34deg] opacity-60" />
+      <div aria-hidden className="card-fade absolute inset-x-0 bottom-0 z-20 h-[38%]" />
+      <CardOverlay tierId={tier.id} />
 
-      <h2 className="absolute inset-x-0 bottom-[4%] z-40 text-center">
-        <span className="relative z-10 block translate-y-[22px] -rotate-8 font-script text-[14cqw] leading-none text-gold [text-shadow:0_2px_10px_rgb(0_0_0/0.35)]">
+      <h2 className="absolute inset-x-0 bottom-[4.5%] z-40 text-center">
+        <span className="relative z-10 block translate-y-[20px] -rotate-8 font-script text-[14cqw] leading-none text-gold drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
           {firstName}
         </span>
-        <span className="race card-surname block leading-[0.9] font-black tracking-[-0.02em] text-white uppercase not-italic [text-shadow:0_6px_24px_rgb(0_0_0/0.4)]">
+        <span className="race card-surname block bg-gradient-to-b from-white via-white to-white/80 bg-clip-text leading-[0.9] font-black tracking-[-0.02em] text-transparent uppercase not-italic drop-shadow-[0_6px_18px_rgba(0,0,0,0.9)]">
           {surname}
         </span>
       </h2>

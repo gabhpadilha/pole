@@ -9,8 +9,9 @@ import type { Seller } from "@/lib/data";
 import { tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
 import { photoKey } from "@/lib/storage-keys";
-import { TierBadge } from "./tier-badge";
+import { CardBackdrop, CardOverlay, DriverSilhouette } from "./card-layers";
 import { liveryFill } from "./livery";
+import { TierBadge } from "./tier-badge";
 
 type MiniCardProps = {
   seller: Seller;
@@ -24,7 +25,7 @@ type MiniCardProps = {
   href?: string;
 };
 
-/** A carta pequena: para o grid de pilotos e a galeria de cada vendedor. */
+/** A carta pequena em camadas fotorealistas: para o grid de pilotos e a galeria. */
 export function MiniCard({ seller, numbers, defaults, label, sublabel, href }: MiniCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
@@ -41,37 +42,44 @@ export function MiniCard({ seller, numbers, defaults, label, sublabel, href }: M
       aria-label={`${seller.name}${label ? `, ${label}` : ""}${sublabel ? ` ${sublabel}` : ""}: nota ${score}`}
       className="@container card-face relative isolate aspect-[5/7] w-full overflow-hidden rounded-2xl"
     >
-      <span aria-hidden className="race card-ghost absolute top-[18%] -right-[8%] -z-10 text-[80cqw] leading-[0.8]">
+      <CardBackdrop tierId={tier.id} />
+
+      <span aria-hidden className="race card-ghost absolute top-[18%] -right-[8%] z-0 text-[80cqw] leading-[0.8]">
         {seller.raceNumber}
       </span>
+
       {label && (
-        <span className="absolute top-[6%] left-[8%] z-30 flex flex-col text-white uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]">
-          <span className="race text-base leading-none not-italic">{label}</span>
-          {sublabel && <span className="text-xs font-bold">{sublabel}</span>}
+        <span className="absolute top-[7%] left-[8.5%] z-40 flex flex-col text-white uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          <span className="race text-[clamp(11px,10.5cqw,18px)] leading-none not-italic">{label}</span>
+          {sublabel && <span className="text-[clamp(9px,7.5cqw,12px)] font-bold text-white/90">{sublabel}</span>}
         </span>
       )}
-      <span className="race absolute top-[3%] right-[7%] z-30 text-[27cqw] leading-none font-black text-white not-italic tabular-nums [text-shadow:0_3px_14px_rgb(0_0_0/0.35)]">
+
+      <span className="race absolute top-[4%] right-[7.5%] z-40 bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-[25cqw] leading-none font-black text-transparent not-italic tabular-nums drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]">
         {score}
       </span>
-      <span className="absolute top-[30%] right-[7%] z-30">
-        <TierBadge tier={tierForScore(score)} size="sm" />
+
+      <span className="absolute top-[30%] right-[7.5%] z-40 origin-top-right scale-[0.82] @[140px]:scale-100">
+        <TierBadge tier={tier} size="sm" />
       </span>
+
       <div className="absolute inset-x-[10%] bottom-[14%] z-10 h-[58%]">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" className="card-photo-mask size-full object-cover object-top" />
+          <img
+            src={photo}
+            alt=""
+            className="card-photo-mask size-full object-cover object-top drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+          />
         ) : (
-          <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMax meet" className="size-full" aria-hidden>
-            <g fill="var(--color-night)" opacity={0.85}>
-              <ellipse cx={100} cy={78} rx={36} ry={44} />
-              <rect x={86} y={112} width={28} height={24} />
-              <path d="M14 240 C18 168 52 140 100 136 C148 140 182 168 186 240 Z" />
-            </g>
-          </svg>
+          <DriverSilhouette />
         )}
       </div>
-      <div aria-hidden className="card-fade absolute inset-x-0 bottom-0 z-20 h-[38%]" />
-      <span className="race card-surname absolute inset-x-0 bottom-[5%] z-30 block text-center leading-none font-black text-white uppercase not-italic">
+
+      <div aria-hidden className="card-fade absolute inset-x-0 bottom-0 z-20 h-[42%]" />
+      <CardOverlay tierId={tier.id} compact />
+
+      <span className="race card-surname absolute inset-x-0 bottom-[6%] z-40 block bg-gradient-to-b from-white via-white to-white/80 bg-clip-text text-center leading-none font-black text-transparent uppercase not-italic drop-shadow-[0_4px_14px_rgba(0,0,0,0.95)]">
         {surname}
       </span>
     </article>

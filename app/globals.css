@@ -94,71 +94,42 @@
   background-attachment: fixed;
 }
 
-/* Carta do vendedor: o acabamento do fundo segue o tier (Rua, Pista, Elite);
-   a borda fina, o brilho e os detalhes carregam a cor do piloto (--livery). */
+/* Carta do vendedor: fallback escuro enquanto a textura fotorealista carrega +
+   sombra externa na cor do piloto (--livery). Bordas e moldura vêm no <CardOverlay />. */
 @layer components {
   .card-face {
-    background:
-      radial-gradient(110% 55% at 50% 0%, color-mix(in oklab, var(--livery) 18%, transparent), transparent 65%),
-      linear-gradient(165deg, #242833 0%, #14171f 48%, #090b0f 100%);
+    background: #0c0e13;
     box-shadow:
-      inset 0 0 0 2px var(--livery),
-      inset 0 0 0 4.5px rgba(255, 255, 255, 0.08),
-      0 0 0 3px color-mix(in oklab, var(--livery) 18%, transparent),
-      0 20px 44px -12px color-mix(in oklab, var(--livery) 48%, transparent);
+      0 22px 48px -12px color-mix(in oklab, var(--livery) 55%, transparent),
+      0 10px 26px rgba(0, 0, 0, 0.75);
   }
 
   .card-face[data-tier="pista"] {
-    background:
-      radial-gradient(100% 55% at 50% 0%, color-mix(in oklab, var(--livery) 22%, transparent), transparent 65%),
-      linear-gradient(155deg, #4b5468 0%, #242936 44%, #10131a 100%);
     box-shadow:
-      inset 0 0 0 2px var(--livery),
-      inset 0 0 0 4.5px rgba(255, 255, 255, 0.2),
-      0 0 0 3px color-mix(in oklab, var(--livery) 25%, transparent),
-      0 22px 48px -12px color-mix(in oklab, var(--livery) 58%, transparent);
+      0 22px 48px -12px color-mix(in oklab, var(--livery) 60%, transparent),
+      0 10px 28px rgba(0, 0, 0, 0.8);
   }
 
   .card-face[data-tier="elite"] {
-    background:
-      radial-gradient(110% 55% at 50% 0%, color-mix(in oklab, var(--livery) 24%, transparent), transparent 62%),
-      linear-gradient(155deg, #d4a63a 0%, #6f5217 38%, #1e180c 78%, #0e0c08 100%);
     box-shadow:
-      inset 0 0 0 2px var(--livery),
-      inset 0 0 0 4.5px rgba(255, 232, 150, 0.45),
-      0 0 0 4px color-mix(in oklab, var(--livery) 32%, transparent),
-      0 24px 52px -10px color-mix(in oklab, var(--livery) 65%, transparent);
+      0 24px 54px -10px color-mix(in oklab, var(--livery) 68%, transparent),
+      0 12px 30px rgba(0, 0, 0, 0.85);
   }
 }
 
-@utility card-panel {
-  background: linear-gradient(
-    170deg,
-    color-mix(in oklab, var(--livery) 18%, rgba(10, 12, 16, 0.52)),
-    rgba(10, 12, 16, 0.72)
-  );
-  border: 1px solid color-mix(in oklab, var(--livery) 30%, rgba(255, 255, 255, 0.12));
-}
-
-/* O número de corrida em contorno, atrás da foto, na cor do piloto. */
+/* O número de corrida em contorno fino atrás da foto, na cor do piloto. */
 @utility card-ghost {
   color: transparent;
-  -webkit-text-stroke: 3px color-mix(in oklab, var(--livery) 45%, rgba(255, 255, 255, 0.25));
-}
-
-@utility card-streak {
-  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--livery) 55%, white), transparent);
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--livery) 70%, white));
-}
-
-/* Coluna de estatísticas com o bico embaixo. */
-@utility card-rail {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 50% 100%, 0 calc(100% - 20px));
-  background: color-mix(in oklab, var(--color-night) 55%, transparent);
+  -webkit-text-stroke: 2px color-mix(in oklab, var(--livery) 40%, rgba(255, 255, 255, 0.22));
 }
 
 @utility card-fade {
-  background: linear-gradient(to top, color-mix(in oklab, var(--livery) 14%, var(--color-night)) 18%, transparent);
+  background: linear-gradient(
+    to top,
+    rgba(7, 8, 11, 0.94) 12%,
+    rgba(7, 8, 11, 0.58) 55%,
+    transparent 100%
+  );
 }
 
 @utility card-photo-mask {
