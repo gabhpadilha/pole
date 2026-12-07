@@ -88,20 +88,26 @@ export function GpBoard({ standings }: GpBoardProps) {
           : `${current?.hint}. Passou pelo hexágono, ganhou a insígnia.`}
       </p>
 
-      <RaceBoard
-        rows={rows}
-        milestones={copy.milestones}
-        caption={
-          leader
-            ? race === "score"
-              ? `${leader.seller.name} lidera o GP com nota ${copy.value(leader.value)}.`
-              : `${leader.seller.name} lidera em ${race === "cars" ? "carros" : "acessórios"} com ${copy.value(leader.value)}.`
-            : "Tabuleiro do GP"
-        }
-      />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-6">
+        <div className="lg:col-span-7">
+          <RaceBoard
+            rows={rows}
+            milestones={copy.milestones}
+            caption={
+              leader
+                ? race === "score"
+                  ? `${leader.seller.name} lidera o GP com nota ${copy.value(leader.value)}.`
+                  : `${leader.seller.name} lidera em ${race === "cars" ? "carros" : "acessórios"} com ${copy.value(leader.value)}.`
+                : "Tabuleiro do GP"
+            }
+          />
+        </div>
 
-      <h2 className="race mt-2 text-xl">Classificação</h2>
-      <Tower rows={rows} formatValue={copy.value} formatGap={copy.gap} />
+        <div className="flex flex-col gap-3 lg:sticky lg:top-8 lg:col-span-5">
+          <h2 className="race mt-2 text-xl lg:mt-0">Classificação</h2>
+          <Tower rows={rows} formatValue={copy.value} formatGap={copy.gap} />
+        </div>
+      </div>
     </div>
   );
 }

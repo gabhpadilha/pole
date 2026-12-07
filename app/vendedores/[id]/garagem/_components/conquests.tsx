@@ -39,7 +39,7 @@ export function Conquests({ seller, history, defaults }: ConquestsProps) {
       </div>
 
       {delivered.length ? (
-        <ul className="grid grid-cols-3 gap-2">
+        <ul className="grid grid-cols-3 gap-2 lg:grid-cols-5 lg:gap-3">
           {delivered.map((status) => (
             <li key={status.car.id} className="chamfer-sm flex flex-col gap-1 bg-surface-1 p-2">
               <span className="self-start">

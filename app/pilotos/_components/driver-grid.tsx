@@ -15,7 +15,7 @@ export function DriverGrid({ drivers, defaults }: { drivers: Driver[]; defaults:
     .sort((a, b) => b.score - a.score);
 
   return (
-    <ol className="grid grid-cols-2 gap-3">
+    <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
       {sorted.map((driver, index) => (
         <li key={driver.seller.id} className="flex flex-col gap-1.5">
           <MiniCard

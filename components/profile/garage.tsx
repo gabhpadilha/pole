@@ -34,7 +34,7 @@ export function Garage({ seller, history, defaults }: GarageProps) {
         </Link>
       </div>
 
-      <ul className="grid grid-cols-2 gap-2">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {owned.map((car) => {
           const isSelected = selected.id === car.id;
           const month = deliveredIn.get(car.id);

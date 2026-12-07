@@ -41,12 +41,12 @@ export function NewsSlider({ items }: { items: NewsItem[] }) {
       <ul
         ref={listRef}
         onScroll={handleScroll}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0"
       >
         {items.map(({ href, kicker, title, text, icon, accent }) => {
           const Icon = ICONS[icon];
           return (
-            <li key={href + title} className="w-[82%] shrink-0 snap-start">
+            <li key={href + title} className="w-[82%] shrink-0 snap-start lg:w-auto">
               <Link href={href} className="chamfer relative flex h-full flex-col gap-1.5 overflow-hidden bg-surface-1 p-4 pt-5">
                 <span aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: accent }} />
                 <span className="flex items-center gap-2 text-xs font-bold tracking-wider text-muted uppercase">
@@ -61,7 +61,7 @@ export function NewsSlider({ items }: { items: NewsItem[] }) {
         })}
       </ul>
       {items.length > 1 && (
-        <div className="flex justify-center">
+        <div className="flex justify-center lg:hidden">
           {items.map((item, index) => (
             <button
               key={item.href + item.title}

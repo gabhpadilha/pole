@@ -19,7 +19,7 @@ export default function ManagementPage() {
         <p className="text-sm font-medium text-muted">Só para o gerente</p>
         <h1 className="race text-3xl leading-tight">Gestão</h1>
       </header>
-      <ul className="flex flex-col gap-2">
+      <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
         {ITEMS.map(({ href, title, text, icon: Icon }) => (
           <li key={href}>
             <Link href={href} className="chamfer flex items-center gap-3 bg-surface-1 p-4">

@@ -73,50 +73,56 @@ async function HomeContent() {
   return (
     <div className="flex flex-col gap-6 pt-1">
       <div>
-        <h1 className="race text-xl">{me ? `Fala, ${me.name.split(" ")[0]}` : "Bem-vindo ao Pole"}</h1>
+        <h1 className="race text-xl lg:text-3xl">{me ? `Fala, ${me.name.split(" ")[0]}` : "Bem-vindo ao Pole"}</h1>
       </div>
 
       {me && <ConquestModal seller={me} history={getCardHistory(me.id)} defaults={defaults} />}
 
-      <NowSection me={me} />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <NowSection me={me} />
 
-      {me ? (
-        <CardSummary
-          seller={me}
-          kicker="Minha carta"
-          numbers={getAllMonthsNumbers(me.id)}
-          defaults={defaults}
-          stats={myStats(me, scoreRace, carsRace)}
-          actions={<CardLinks sellerId={me.id} />}
-        />
-      ) : (
-        <Link href="/eu" className="chamfer flex items-center gap-3 bg-surface-1 p-4">
-          <UserRound className="size-6 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
-          <span className="flex flex-1 flex-col">
-            <span className="font-semibold">Ainda não sabemos quem é você</span>
-            <span className="text-sm text-muted">Escolha o seu nome no Eu para ver a sua carta e a sua garagem.</span>
-          </span>
-          <ChevronRight className="size-5 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
-        </Link>
-      )}
+          {me ? (
+            <CardSummary
+              seller={me}
+              kicker="Minha carta"
+              numbers={getAllMonthsNumbers(me.id)}
+              defaults={defaults}
+              stats={myStats(me, scoreRace, carsRace)}
+              actions={<CardLinks sellerId={me.id} />}
+            />
+          ) : (
+            <Link href="/eu" className="chamfer flex items-center gap-3 bg-surface-1 p-4">
+              <UserRound className="size-6 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
+              <span className="flex flex-1 flex-col">
+                <span className="font-semibold">Ainda não sabemos quem é você</span>
+                <span className="text-sm text-muted">Escolha o seu nome no Eu para ver a sua carta e a sua garagem.</span>
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
+            </Link>
+          )}
 
-      <NewsSlider items={getNews()} />
+          <NewsSlider items={getNews()} />
+        </div>
 
-      <Scoreboard
-        score={scoreRace.map((row) => ({ seller: row.seller, position: row.position, value: `nota ${formatScore(row.value)}` }))}
-        cars={carsRace.map((row) => ({
-          seller: row.seller,
-          position: row.position,
-          value: pluralize(row.value, "carro", "carros"),
-        }))}
-        accessories={accessoriesRace.map((row) => ({
-          seller: row.seller,
-          position: row.position,
-          value: formatMoneyShort(row.value),
-        }))}
-        currentGpName={gpName(CURRENT_MONTH)}
-        meId={me?.id}
-      />
+        <div className="lg:sticky lg:top-8 lg:col-span-5">
+          <Scoreboard
+            score={scoreRace.map((row) => ({ seller: row.seller, position: row.position, value: `nota ${formatScore(row.value)}` }))}
+            cars={carsRace.map((row) => ({
+              seller: row.seller,
+              position: row.position,
+              value: pluralize(row.value, "carro", "carros"),
+            }))}
+            accessories={accessoriesRace.map((row) => ({
+              seller: row.seller,
+              position: row.position,
+              value: formatMoneyShort(row.value),
+            }))}
+            currentGpName={gpName(CURRENT_MONTH)}
+            meId={me?.id}
+          />
+        </div>
+      </div>
     </div>
   );
 }

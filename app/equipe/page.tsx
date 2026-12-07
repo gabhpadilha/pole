@@ -9,7 +9,7 @@ export const metadata = { title: "Equipe · Pole" };
 /** Equipe: o gestor vê os vendedores no grid e atribui a cor de cada piloto. */
 export default function TeamPage() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:max-w-3xl">
       <Link href="/gestao" className="-ml-1 flex h-11 w-fit items-center gap-1 text-sm font-medium text-muted">
         <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
         Voltar à gestão

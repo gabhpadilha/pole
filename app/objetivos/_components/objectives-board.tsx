@@ -73,7 +73,7 @@ function SellerObjectives({ seller, history, defaults }: { seller: Seller; histo
                 <TierBadge tier={tier} />
                 <span className="text-sm text-muted">{tier.minScore > 0 ? `nota ${tier.minScore} num GP` : "todo mundo"}</span>
               </h3>
-              <ul className="flex flex-col gap-2">
+              <ul className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
                 {statuses
                   .filter((status) => status.car.launchId === launch.id && status.car.tier === tier.id)
                   .map((status) => (
