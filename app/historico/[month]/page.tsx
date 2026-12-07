@@ -41,7 +41,7 @@ async function GpResult({ params }: { params: Promise<{ month: string }> }) {
     <div className="flex flex-col gap-5">
       <Link href="/historico" className="-ml-1 flex h-11 w-fit items-center gap-1 text-sm font-medium text-muted">
         <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
-        Voltar ao histórico
+        GPs anteriores
       </Link>
 
       <section className="-mt-3 flex flex-col gap-3">

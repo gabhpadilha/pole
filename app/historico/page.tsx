@@ -1,6 +1,5 @@
-import { GpTabs } from "@/components/gp-tabs";
 import Link from "next/link";
-import { Crown } from "lucide-react";
+import { ChevronLeft, Crown } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
 import { formatScore, gpName, monthName } from "@/lib/format";
 import type { StandingRow } from "@/lib/standings";
@@ -42,12 +41,14 @@ export default function HistoryPage() {
   const records = getStoreRecords();
 
   return (
-    <div className="flex flex-col gap-6 pt-2">
-      <GpTabs />
-      <section className="flex flex-col gap-1 px-1">
-        <h1 className="race text-4xl leading-tight">Histórico</h1>
-        <p className="text-base text-muted">Todos os GPs encerrados e quem subiu ao pódio. Carros e acessórios ficam no pódio de cada GP.</p>
-      </section>
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <Link href="/gp" className="-ml-1 flex h-11 w-fit items-center gap-1 text-sm font-medium text-muted">
+          <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
+          Corrida
+        </Link>
+        <h1 className="race text-4xl leading-tight">GPs anteriores</h1>
+      </div>
 
       <section className="relative overflow-hidden rounded-lg bg-surface-1 p-4 pt-5 shadow-panel">
         <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
@@ -93,7 +94,7 @@ export default function HistoryPage() {
               </Link>
             </div>
             <div className="mt-3">
-              <Podium title="Nota do mês" rows={gp.podium.score} format={(value) => `nota ${formatScore(value)}`} />
+              <Podium title="Pódio" rows={gp.podium.score} format={(value) => `nota ${formatScore(value)}`} />
             </div>
           </li>
         ))}

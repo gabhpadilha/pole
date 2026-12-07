@@ -45,7 +45,7 @@ export function StatsSummary({ history, storeNumbers, defaults }: StatsSummaryPr
             {nextTier ? `Próximo tier: ${nextTier.name}` : "Tier máximo"}
           </h3>
           <span className="text-sm text-muted tabular-nums">
-            {nextTier ? `faltam ${nextTier.minScore - score} de nota` : `nota ${score}`}
+            {nextTier ? `faltam ${nextTier.minScore - score}` : `nota ${score}`}
           </span>
         </div>
         <div className="h-2.5 overflow-hidden rounded-full bg-night">
@@ -55,17 +55,12 @@ export function StatsSummary({ history, storeNumbers, defaults }: StatsSummaryPr
             style={{ width: `${nextTier ? Math.min(100, (score / nextTier.minScore) * 100) : 100}%`, background: tier.color }}
           />
         </div>
-        <p className="text-xs text-muted">
-          {nextTier
-            ? `Nota ${nextTier.minScore} num GP abre o tier ${nextTier.name} para sempre.`
-            : `Nota ${score} no ${gpName(latest.month)}: tier Elite.`}
-        </p>
       </section>
 
       <section aria-labelledby="card-stats-title" className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
           <h3 id="card-stats-title" className="race text-lg uppercase">
-            No mês
+            Último GP
           </h3>
           <span className="text-xs text-muted">{gpName(latest.month)}</span>
         </div>
@@ -99,7 +94,10 @@ export function StatsSummary({ history, storeNumbers, defaults }: StatsSummaryPr
             );
           })}
         </ul>
-        <p className="text-xs text-muted">O traço branco em cada barra é a média da loja. A meta vale 70; o recorde, 100.</p>
+        <p className="flex items-center gap-1.5 text-xs text-muted">
+          <span aria-hidden className="inline-block h-3 w-0.5 bg-ink" />
+          média da loja
+        </p>
       </section>
     </>
   );

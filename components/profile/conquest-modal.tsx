@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { CarArt } from "@/components/car-art";
 import { liveryFill } from "@/components/livery";
@@ -32,6 +33,7 @@ export function ConquestModal({ seller, history, defaults }: ConquestModalProps)
   const seen = parseSeen(useLocalValue(seenCarsKey(seller.id)));
   const fresh = statuses.filter((status) => status.deliveredMonth && !seen.includes(status.car.id));
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const router = useRouter();
   const firstName = seller.name.split(" ")[0];
   const livery = useDriverLivery(seller.id, seller.livery);
   const paint = liveryFill(livery);
@@ -78,7 +80,10 @@ export function ConquestModal({ seller, history, defaults }: ConquestModalProps)
         </ul>
         <button
           type="button"
-          onClick={handleClose}
+          onClick={() => {
+            handleClose();
+            router.push("/garagem");
+          }}
           autoFocus
           className="h-11 -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red"
         >

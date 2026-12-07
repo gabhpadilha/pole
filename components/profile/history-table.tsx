@@ -2,13 +2,13 @@ import { CURRENT_MONTH } from "@/lib/data";
 import { formatMoneyShort, monthName } from "@/lib/format";
 import type { Career } from "@/lib/trophies";
 
-/** GP a GP: carros e acessórios com a posição em cada corrida. */
+/** GP a GP: a nota do mês com a posição na corrida, e os carros e acessórios do mês. */
 export function HistoryTable({ career }: { career: Career }) {
   return (
     <section aria-labelledby="history-title" className="flex flex-col gap-3">
-      <h3 id="history-title" className="race text-lg uppercase">
+      <h2 id="history-title" className="race text-lg uppercase">
         GP a GP
-      </h3>
+      </h2>
       <table className="w-full text-left text-sm tabular-nums">
         <thead className="text-xs text-muted">
           <tr className="border-b border-line">
@@ -23,16 +23,16 @@ export function HistoryTable({ career }: { career: Career }) {
             <tr key={line.month} className="border-b border-line">
               <td className="py-2.5 font-medium">
                 {monthName(line.month)}
-                {line.month === CURRENT_MONTH && <span className="text-muted"> (em andamento)</span>}
+                {line.month === CURRENT_MONTH && <span className="text-muted"> (agora)</span>}
               </td>
               <td className="py-2.5 text-right">
                 <span className="font-semibold">{line.score}</span> <span className="text-muted">P{line.positions.score}</span>
               </td>
               <td className="py-2.5 text-right">
-                {line.cars} <span className="text-muted">P{line.positions.cars}</span>
+                {line.cars}
               </td>
               <td className="py-2.5 text-right">
-                {formatMoneyShort(line.accessories)} <span className="text-muted">P{line.positions.accessories}</span>
+                {formatMoneyShort(line.accessories)}
               </td>
             </tr>
           ))}

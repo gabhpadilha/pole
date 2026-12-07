@@ -10,7 +10,7 @@ Conversa de 2026-12-06 com o sócio (ex-vendedor e gerente de concessionária). 
 - **Nota do mês e nota geral (2026-12-06):** a nota do mês decide a corrida do GP (pódio e vitória saem dela; carros e acessórios viraram classificações à parte). A nota geral, a da carta, é a média das notas do mês de todos os GPs fechados. Corrida por pontos foi testada em prévia e descartada: pontos e nota juntos confundiam.
 - **Demonstrativo do cálculo da nota:** botão no perfil do vendedor; mostra a média dos meses e, mês a mês, cada estatística (o que fez, meta, recorde, nota e peso) e a conta final.
 - **Troca de seminovo (para quando entrar):** pagou acima da avaliação não conta; na avaliação ou abaixo conta a favor. O gerente muda tudo em Regras; os pesos precisam somar 100%.
-- **Retorno de F&I em R$:** aparece na aba Vendas da Carreira (ainda não entra na nota).
+- **Retorno de F&I em R$:** calculado nos dados, mas saiu do perfil na limpeza da navegação de 2026-12-07 (ainda não entra na nota).
 
 ## Seminovo na troca (proposta, a decidir)
 

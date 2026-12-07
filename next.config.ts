@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Telas que viraram parte de outras na limpeza da navegação (2026-12-07).
+  redirects() {
+    return [
+      { source: "/pilotos", destination: "/gp", permanent: false },
+      { source: "/objetivos", destination: "/garagem", permanent: false },
+      { source: "/vendedores/:id/garagem", destination: "/vendedores/:id", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

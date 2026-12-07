@@ -63,7 +63,7 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
         className="chamfer-sm flex h-12 w-full items-center justify-center gap-2 bg-surface-2 text-sm font-semibold"
       >
         <Calculator className="size-5 text-kerb-red" strokeWidth={1.5} aria-hidden />
-        Demonstrativo do cálculo da nota
+        Como sai a nota
       </button>
 
       <dialog

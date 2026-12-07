@@ -162,7 +162,7 @@ export function PhotoPicker({ sellerId }: { sellerId: string }) {
           className="size-4 accent-kerb-red"
         />
         <Sparkles className="size-4 shrink-0 text-kerb-red" strokeWidth={1.75} aria-hidden />
-        <span>Remover fundo automaticamente (remove.bg)</span>
+        <span>Tirar o fundo da foto</span>
       </label>
 
       <input ref={inputRef} type="file" accept="image/*" className="sr-only" onChange={handleChange} tabIndex={-1} />
@@ -172,9 +172,6 @@ export function PhotoPicker({ sellerId }: { sellerId: string }) {
           {notice.text}
         </p>
       )}
-      <p className="text-xs text-muted">
-        Fica melhor com uma foto do peito para cima, de frente. O recorte remove o fundo para o piloto flutuar na carta.
-      </p>
     </div>
   );
 }
