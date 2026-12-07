@@ -23,8 +23,6 @@ export type MonthResult = {
   carsFinanced: number;
   /** Retorno do banco nos financiamentos, em reais. */
   financeReturn: number;
-  /** Soma do valor dos carros vendidos, em reais. */
-  carsRevenue: number;
 };
 
 export const DEALERSHIP_NAME = "Concessionária Exemplo";
@@ -87,22 +85,6 @@ const accessoryAttachRate = [0.55, 0.8, 0.45, 0.7, 0.5, 0.6, 0.4, 0.65];
 
 /** Parte dos carros de cada vendedor que sai financiada pela loja, na ordem de `sellers`. */
 const financeRate = [0.64, 0.58, 0.72, 0.45, 0.4, 0.55, 0.35, 0.5];
-/** Valor médio dos carros de cada vendedor (quem vende mais SUV tem ticket maior), na ordem de `sellers`. */
-const averageCarPrice = [128000, 112000, 141000, 99000, 119000, 106000, 96000, 134000];
-/** Variação do ticket de um mês para o outro, para os meses não ficarem iguais. */
-const monthPriceSwing: Record<string, number> = {
-  "2026-06": 0.97,
-  "2026-07": 1.02,
-  "2026-08": 0.99,
-  "2026-09": 1.03,
-  "2026-10": 1.05,
-  "2026-11": 1.01,
-  "2026-12": 0.98,
-};
-
-function revenue(index: number, cars: number, month: string) {
-  return Math.round(cars * (averageCarPrice[index] ?? 110000) * (monthPriceSwing[month] ?? 1));
-}
 
 /** Retorno médio do banco por contrato financiado, em reais. */
 const RETURN_PER_CONTRACT = 1150;
@@ -132,7 +114,6 @@ export function getResults(month: string): Map<string, MonthResult> {
         carsWithAccessories: withAttach(index, cars[index] ?? 0),
         carsFinanced: financed(index, cars[index] ?? 0),
         financeReturn: financed(index, cars[index] ?? 0) * RETURN_PER_CONTRACT,
-        carsRevenue: revenue(index, cars[index] ?? 0, month),
       },
     ]),
   );
@@ -149,7 +130,6 @@ export function getYesterdayResults(): Map<string, MonthResult> {
         carsWithAccessories: withAttach(index, yesterdayCars[index] ?? 0),
         carsFinanced: financed(index, yesterdayCars[index] ?? 0),
         financeReturn: financed(index, yesterdayCars[index] ?? 0) * RETURN_PER_CONTRACT,
-        carsRevenue: revenue(index, yesterdayCars[index] ?? 0, CURRENT_MONTH),
       },
     ]),
   );

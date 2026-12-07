@@ -21,7 +21,6 @@ export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): 
     accessories: result?.accessories ?? 0,
     carsWithAccessories: result?.carsWithAccessories ?? 0,
     carsFinanced: result?.carsFinanced ?? 0,
-    carsRevenue: result?.carsRevenue ?? 0,
     recentCars,
   };
 }

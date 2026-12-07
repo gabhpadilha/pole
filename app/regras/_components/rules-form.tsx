@@ -10,7 +10,6 @@ import { SETTINGS_KEY } from "@/lib/storage-keys";
 /** Como cada estatística é medida, para explicar quanto vale cada pedaço. */
 const UNITS: Record<StatKey, { step: number; each: string; show: (value: number) => string }> = {
   volume: { step: 1, each: "carro", show: (value) => `${value} carros` },
-  carTicket: { step: 1000, each: "R$ 1.000", show: formatMoney },
   accessories: { step: 1000, each: "R$ 1.000", show: formatMoney },
   finance: { step: 1, each: "ponto de %", show: (value) => `${value}%` },
   penetration: { step: 1, each: "ponto de %", show: (value) => `${value}%` },

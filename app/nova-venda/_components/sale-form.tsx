@@ -29,7 +29,6 @@ type Draft = {
   sellerId: string;
   date: string;
   model: string;
-  price: string;
   kind: "0km" | "seminovo";
   stockSince: string;
   accessories: string;
@@ -45,7 +44,6 @@ const EMPTY: Draft = {
   sellerId: "",
   date: TODAY,
   model: "",
-  price: "",
   kind: "0km",
   stockSince: "",
   accessories: "",
@@ -136,7 +134,6 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
   const missing = [
     !draft.sellerId && "o vendedor",
     !draft.model.trim() && "o carro",
-    !(Number(draft.price) > 0) && "o valor do carro",
     !draft.date && "a data",
     dateCheck.error && "uma data de GP aberto",
     draft.hasTradeIn && score === null && "a avaliação e o valor pago da troca",
@@ -150,7 +147,6 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
 
   const summary = [
     { label: "Carro vendido", value: `+1 ${draft.kind === "0km" ? "0km" : "seminovo"}` },
-    { label: "Ticket do carro", value: Number(draft.price) > 0 ? formatMoney(Number(draft.price)) : "–" },
     { label: "Acessórios", value: accessories ? `+${formatMoney(accessories)}` : "nenhum" },
     { label: "F&I", value: draft.isFinanced ? `financiado${Number(draft.financeReturn) ? `, retorno de ${formatMoney(Number(draft.financeReturn))}` : ""}` : "não financiado" },
     { label: "Estoque", value: days === null ? "sem a data de entrada" : `${days} dias${isStale ? ": encalhado vendido!" : ""}` },
@@ -197,18 +193,6 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
             onChange={(event) => set("model", event.target.value)}
             placeholder="Ex.: HB20 Comfort 1.0"
             className={INPUT}
-          />
-        </Field>
-        <Field label="Valor do carro (R$)" hint="Preço de venda. Entra no ticket médio do vendedor.">
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            step={1000}
-            value={draft.price}
-            onChange={(event) => set("price", event.target.value)}
-            placeholder="Ex.: 98000"
-            className={`${INPUT} tabular-nums`}
           />
         </Field>
       </fieldset>

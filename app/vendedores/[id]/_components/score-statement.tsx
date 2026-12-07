@@ -30,7 +30,6 @@ type ScoreStatementProps = {
 /** Como cada estatística aparece no demonstrativo, em palavras de vendedor. */
 const LINES: Record<Exclude<StatKey, "constancy">, { label: string; show: (value: number) => string }> = {
   volume: { label: "Carros vendidos", show: (value) => `${Math.round(value)} ${Math.round(value) === 1 ? "carro" : "carros"}` },
-  carTicket: { label: "Ticket médio do carro", show: formatMoneyShort },
   accessories: { label: "Acessórios vendidos", show: formatMoneyShort },
   penetration: { label: "Carros que saíram com acessório", show: (value) => `${Math.round(value)}%` },
   ticket: { label: "Acessório por carro", show: formatMoneyShort },
