@@ -5,8 +5,8 @@ Conversa de 2026-12-06 com o sócio (ex-vendedor e gerente de concessionária). 
 ## Feito no protótipo
 
 - **F&I (FIN):** % dos carros vendidos que saíram financiados pela loja. Meta 50% (70), recorde 80% (100). Peso 15%.
-- **Ticket médio do carro (TKT):** valor médio dos carros vendidos no mês, para quem vende 8 Creta não valer o mesmo que quem vende 8 HB20. Meta R$ 110 mil (70), recorde R$ 150 mil (100). Peso 15%. A nova venda pede o valor do carro. O antigo TKT (acessório por carro) virou APC.
-- **3 pilares na carta (2026-12-06):** Carros 65% (quantidade 45 + ticket médio 20), Acessórios 20% (R$ 10 + % com acessório 5 + R$ por carro 5), F&I 15%. A constância (CON) saiu da conta. A conta continua com todas as estatísticas; a carta só agrupa.
+- **Ticket médio do carro (TKT) — retirado em 2026-12-07:** não muda nada para a concessionária; foi removido da nota, das regras, do perfil e do lançamento de venda. O antigo TKT (acessório por carro) continua como APC.
+- **3 pilares na carta:** Carros 65% (quantidade 65), Acessórios 20% (R$ 10 + % com acessório 5 + R$ por carro 5), F&I 15%. A constância (CON) saiu da conta. A conta continua com todas as estatísticas; a carta só agrupa.
 - **Nota do mês e nota geral (2026-12-06):** a nota do mês decide a corrida do GP (pódio e vitória saem dela; carros e acessórios viraram classificações à parte). A nota geral, a da carta, é a média das notas do mês de todos os GPs fechados. Corrida por pontos foi testada em prévia e descartada: pontos e nota juntos confundiam.
 - **Demonstrativo do cálculo da nota:** botão no perfil do vendedor; mostra a média dos meses e, mês a mês, cada estatística (o que fez, meta, recorde, nota e peso) e a conta final.
 - **Troca de seminovo (para quando entrar):** pagou acima da avaliação não conta; na avaliação ou abaixo conta a favor. O gerente muda tudo em Regras; os pesos precisam somar 100%.

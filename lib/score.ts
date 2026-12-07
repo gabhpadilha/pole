@@ -11,7 +11,7 @@ export const RECORD_SCORE = 100;
 
 export type ScoreRule = { goal: number; record: number };
 
-export type StatKey = "volume" | "carTicket" | "accessories" | "finance" | "penetration" | "ticket" | "constancy";
+export type StatKey = "volume" | "accessories" | "finance" | "penetration" | "ticket" | "constancy";
 
 export type ScoreSettings = Record<StatKey, ScoreRule> & {
   /** Peso de cada estatística na nota da carta, em %. Somam 100; peso 0 = só estatística. */
@@ -23,7 +23,6 @@ export const CONSTANCY_MONTHS = 6;
 
 export const STATS: { key: StatKey; short: string; name: string; unit: "cars" | "money" | "percent" | "months" }[] = [
   { key: "volume", short: "VOL", name: "Carros vendidos no mês", unit: "cars" },
-  { key: "carTicket", short: "TKT", name: "Ticket médio: valor médio dos carros vendidos", unit: "money" },
   { key: "accessories", short: "ACE", name: "R$ em acessórios no mês", unit: "money" },
   { key: "finance", short: "FIN", name: "% dos carros vendidos com financiamento (F&I)", unit: "percent" },
   { key: "penetration", short: "PEN", name: "% dos carros que saíram com acessório", unit: "percent" },
@@ -39,7 +38,7 @@ export type PillarKey = "cars" | "extras" | "finance";
  * o seu peso, e vale na nota a soma dos pesos delas.
  */
 export const PILLARS: { key: PillarKey; short: string; name: string; stats: StatKey[] }[] = [
-  { key: "cars", short: "CAR", name: "Carros", stats: ["volume", "carTicket"] },
+  { key: "cars", short: "CAR", name: "Carros", stats: ["volume"] },
   { key: "extras", short: "ACE", name: "Acessórios", stats: ["accessories", "penetration", "ticket"] },
   { key: "finance", short: "F&I", name: "F&I", stats: ["finance"] },
 ];
@@ -72,8 +71,6 @@ export type SellerNumbers = {
   carsWithAccessories: number;
   /** Quantos desses carros saíram financiados pela loja (F&I). */
   carsFinanced: number;
-  /** Soma do valor dos carros vendidos, em reais. */
-  carsRevenue: number;
   /** Carros dos últimos GPs encerrados, para a constância. */
   recentCars: number[];
 };
@@ -81,10 +78,9 @@ export type SellerNumbers = {
 export type StatValues = Record<StatKey, number>;
 
 export function statValues(numbers: SellerNumbers, settings: ScoreSettings): StatValues {
-  const { cars, accessories, carsWithAccessories, carsFinanced, carsRevenue, recentCars } = numbers;
+  const { cars, accessories, carsWithAccessories, carsFinanced, recentCars } = numbers;
   return {
     volume: cars,
-    carTicket: cars ? carsRevenue / cars : 0,
     accessories,
     finance: cars ? (carsFinanced / cars) * 100 : 0,
     penetration: cars ? (carsWithAccessories / cars) * 100 : 0,
@@ -157,7 +153,7 @@ export function parseSettings(raw: string | null, defaults: ScoreSettings): Scor
         const value = saved[key];
         if (typeof value === "number" && value >= 0) next[key] = value;
       }
-      if (totalWeight(next) > 0) merged.weights = next;
+      if (totalWeight(next) === 100) merged.weights = next;
     }
     return merged;
   } catch {
