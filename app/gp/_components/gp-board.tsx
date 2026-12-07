@@ -63,7 +63,11 @@ export function GpBoard({ standings }: GpBoardProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div role="tablist" aria-label="Corrida" className="grid grid-cols-3 gap-2">
+      <div
+        role="tablist"
+        aria-label="Corrida"
+        className="grid grid-cols-3 gap-1 rounded-full border border-white/10 bg-surface-1/85 p-1 backdrop-blur-md lg:max-w-md"
+      >
         {RACES.map((item) => {
           const selected = item.id === race;
           return (
@@ -73,8 +77,10 @@ export function GpBoard({ standings }: GpBoardProps) {
               type="button"
               aria-selected={selected}
               onClick={() => setRace(item.id)}
-              className={`chamfer-sm flex h-12 items-center justify-center px-1 text-base font-semibold transition-colors ${
-                selected ? "bg-kerb-red text-on-red" : "bg-surface-1 text-muted"
+              className={`flex h-10 items-center justify-center rounded-full px-2 text-sm font-semibold transition-all ${
+                selected
+                  ? "bg-kerb-red text-on-red shadow-[0_4px_16px_rgba(232,32,42,0.35)]"
+                  : "text-muted hover:text-ink"
               }`}
             >
               {item.label}

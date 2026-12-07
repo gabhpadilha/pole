@@ -52,7 +52,11 @@ export function Scoreboard({ score, cars, accessories, currentGpName, meId }: Sc
       <h2 id="scoreboard-title" className="race text-lg uppercase">
         Placar
       </h2>
-      <div role="tablist" aria-label="O que o placar mostra" className="grid grid-cols-3 gap-0.5 rounded-full bg-night p-1">
+      <div
+        role="tablist"
+        aria-label="O que o placar mostra"
+        className="grid grid-cols-3 gap-1 rounded-full border border-white/8 bg-night/80 p-1"
+      >
         {VIEWS.map((item) => (
           <button
             key={item.key}
@@ -60,8 +64,8 @@ export function Scoreboard({ score, cars, accessories, currentGpName, meId }: Sc
             role="tab"
             aria-selected={view === item.key}
             onClick={() => setView(item.key)}
-            className={`h-10 rounded-full px-2 text-sm font-semibold transition-colors ${
-              view === item.key ? "bg-kerb-red text-on-red" : "text-muted"
+            className={`h-9 rounded-full px-2 text-sm font-semibold transition-all ${
+              view === item.key ? "bg-ink text-night shadow-sm" : "text-muted hover:text-ink"
             }`}
           >
             {item.label}
@@ -77,16 +81,18 @@ export function Scoreboard({ score, cars, accessories, currentGpName, meId }: Sc
             <li key={row.seller.id}>
               <Link
                 href={`/vendedores/${row.seller.id}`}
-                className={`chamfer-sm flex h-12 items-center gap-3 px-3 ${
-                  isMe ? "bg-surface-2 shadow-[inset_3px_0_0_var(--color-kerb-red)]" : "bg-night/60"
+                className={`flex h-13 items-center gap-3 rounded-xl px-3 transition-colors hover:bg-surface-2 ${
+                  isMe
+                    ? "bg-surface-2 shadow-[inset_3px_0_0_var(--color-kerb-red),inset_0_0_0_1px_rgba(255,255,255,0.1)]"
+                    : "bg-night/55"
                 }`}
               >
                 <PositionChip position={row.position} />
-                <span className="min-w-0 flex-1 truncate font-semibold">
+                <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">
                   {row.seller.name}
-                  {isMe && <span className="ml-1.5 text-xs font-bold text-gold uppercase">você</span>}
+                  {isMe && <span className="ml-1.5 text-[11px] font-bold text-gold uppercase">você</span>}
                 </span>
-                <span className="text-sm font-semibold text-ink tabular-nums">{row.value}</span>
+                <span className="text-sm font-bold text-ink tabular-nums">{row.value}</span>
               </Link>
             </li>
           );

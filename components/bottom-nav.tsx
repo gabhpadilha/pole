@@ -36,30 +36,31 @@ function isExactSection(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Barra inferior: aparece só no celular e tablet estreito. */
+/** Dock flutuante em cápsula: aparece só no celular e tablet estreito. */
 export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-night/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+    <nav className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
+      <ul className="pointer-events-auto mx-auto flex max-w-sm items-center justify-between gap-1 rounded-full border border-white/12 bg-surface-1/88 p-1.5 shadow-[0_14px_38px_rgba(0,0,0,0.7)] backdrop-blur-xl">
         {items.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
-            <li key={href}>
+            <li key={href} className={active ? "flex-1" : ""}>
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${
-                  active ? "text-ink" : "text-muted"
+                className={`flex h-11 items-center justify-center gap-2 rounded-full px-3.5 text-xs font-semibold transition-all ${
+                  active
+                    ? "bg-white/12 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 <Icon
-                  className={`size-5 ${active ? "text-kerb-red" : ""}`}
-                  strokeWidth={1.5}
-                  strokeLinecap="square"
+                  className={`size-5 shrink-0 ${active ? "text-kerb-red" : ""}`}
+                  strokeWidth={1.75}
                 />
-                {label}
+                {active && <span>{label}</span>}
               </Link>
             </li>
           );
