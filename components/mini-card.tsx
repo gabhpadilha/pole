@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
@@ -27,13 +28,16 @@ type MiniCardProps = {
 export function MiniCard({ seller, numbers, defaults, label, sublabel, href }: MiniCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
+  const livery = useDriverLivery(seller.id, seller.livery);
   const score = displayScore(averageScore(numbers, settings).overall);
+  const tier = tierForScore(score);
   const surname = seller.name.split(" ").at(-1) ?? seller.name;
-  const style = { "--livery": liveryFill(seller.livery), "--len": Math.max(4, surname.length) } as CSSProperties;
+  const style = { "--livery": liveryFill(livery), "--len": Math.max(4, surname.length) } as CSSProperties;
 
   const face = (
     <article
       style={style}
+      data-tier={tier.id}
       aria-label={`${seller.name}${label ? `, ${label}` : ""}${sublabel ? ` ${sublabel}` : ""}: nota ${score}`}
       className="@container card-face relative isolate aspect-[5/7] w-full overflow-hidden rounded-2xl"
     >

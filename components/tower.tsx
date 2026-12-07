@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import type { StandingRow } from "@/lib/standings";
-import { liveryClass } from "./livery";
+import { liveryStyle } from "./livery";
 import { PositionChip } from "./position-chip";
 
 type TowerProps = {
@@ -24,7 +24,7 @@ export function Tower({ rows, formatValue, formatGap }: TowerProps) {
                 isLeader ? "bg-surface-2" : "bg-surface-1"
               }`}
             >
-              <span aria-hidden className={`h-14 w-1.5 shrink-0 ${liveryClass(row.seller.livery)}`} />
+              <span aria-hidden style={liveryStyle(row.seller.livery)} className="h-14 w-1.5 shrink-0" />
               <PositionChip position={row.position} />
               <span className="race w-8 shrink-0 text-center text-base leading-none">
                 {row.seller.raceNumber}

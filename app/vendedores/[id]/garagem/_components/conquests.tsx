@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CarArt } from "@/components/car-art";
 import { liveryFill } from "@/components/livery";
 import { TierBadge } from "@/components/tier-badge";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useGarage } from "@/hooks/use-garage";
 import type { CardMonth } from "@/lib/card-data";
 import type { Seller } from "@/lib/data";
@@ -19,7 +20,8 @@ type ConquestsProps = { seller: Seller; history: CardMonth[]; defaults: ScoreSet
  */
 export function Conquests({ seller, history, defaults }: ConquestsProps) {
   const { statuses } = useGarage(seller.id, history, defaults);
-  const paint = liveryFill(seller.livery);
+  const livery = useDriverLivery(seller.id, seller.livery);
+  const paint = liveryFill(livery);
   const delivered = statuses
     .filter((status) => status.deliveredMonth)
     .sort((a, b) => (b.deliveredMonth ?? "").localeCompare(a.deliveredMonth ?? ""));

@@ -5,6 +5,7 @@ import { Check, Clock, Lock } from "lucide-react";
 import { CarArt } from "@/components/car-art";
 import { liveryFill } from "@/components/livery";
 import { TierBadge } from "@/components/tier-badge";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useGarage } from "@/hooks/use-garage";
 import type { CardMonth } from "@/lib/card-data";
 import type { Seller } from "@/lib/data";
@@ -47,7 +48,8 @@ export function ObjectivesBoard({ sellers, histories, defaults }: ObjectivesBoar
 
 function SellerObjectives({ seller, history, defaults }: { seller: Seller; history: CardMonth[]; defaults: ScoreSettings }) {
   const { statuses, facts } = useGarage(seller.id, history, defaults);
-  const paint = liveryFill(seller.livery);
+  const livery = useDriverLivery(seller.id, seller.livery);
+  const paint = liveryFill(livery);
   const best = Math.max(0, ...facts.map((fact) => fact.score));
   const bestTier = tierForScore(best);
 

@@ -7,7 +7,7 @@ export type Seller = {
   id: string;
   name: string;
   raceNumber: number;
-  /** De 1 a 6: a cor do carro (`livery-N`), na ordem de cadastro. */
+  /** De 1 a 20: a cor do piloto, atribuída pelo gestor no cadastro. */
   livery: number;
 };
 
@@ -44,8 +44,8 @@ export const sellers: Seller[] = [
   { id: "juliana", name: "Juliana Rocha", raceNumber: 5, livery: 4 },
   { id: "diego", name: "Diego Martins", raceNumber: 44, livery: 5 },
   { id: "camila", name: "Camila Souza", raceNumber: 16, livery: 6 },
-  { id: "bruno", name: "Bruno Lima", raceNumber: 3, livery: 1 },
-  { id: "fernanda", name: "Fernanda Alves", raceNumber: 88, livery: 2 },
+  { id: "bruno", name: "Bruno Lima", raceNumber: 3, livery: 7 },
+  { id: "fernanda", name: "Fernanda Alves", raceNumber: 88, livery: 8 },
 ];
 
 /** Meses na ordem, do mais antigo ao atual. O último está em andamento. */

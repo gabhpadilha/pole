@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { liveryClass } from "@/components/livery";
+import { liveryStyle } from "@/components/livery";
 import type { Seller } from "@/lib/data";
 import { chooseDriver, forgetDriver } from "../_actions/choose-driver";
 
@@ -26,7 +26,7 @@ export function DriverPicker({ sellers }: { sellers: Seller[] }) {
               onClick={() => startTransition(async () => void (await chooseDriver(seller.id)))}
               className="chamfer-sm flex h-14 w-full items-center gap-3 bg-surface-1 px-3 text-left disabled:opacity-60"
             >
-              <span className={`race flex h-9 w-12 shrink-0 -skew-x-10 items-center justify-center rounded-sm ${liveryClass(seller.livery)}`}>
+              <span style={liveryStyle(seller.livery)} className="race flex h-9 w-12 shrink-0 -skew-x-10 items-center justify-center rounded-sm">
                 <span className="skew-x-10">{seller.raceNumber}</span>
               </span>
               <span className="min-w-0 flex-1 truncate font-semibold">{seller.name}</span>

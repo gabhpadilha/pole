@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { CircleAlert, FileSpreadsheet, Flag } from "lucide-react";
 import { type ImportSummary, parseSalesCsv } from "@/lib/csv";
 import { formatMoney, pluralize } from "@/lib/format";
-import { liveryClass } from "@/components/livery";
+import { liveryStyle } from "@/components/livery";
 
 type Status = "idle" | "preview" | "done";
 
@@ -129,9 +129,8 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
                 className="flex min-h-12 items-center gap-3 border-b border-line py-2 last:border-b-0"
               >
                 <span
-                  className={`race flex h-7 w-9 shrink-0 items-center justify-center rounded-full text-sm leading-none ${liveryClass(
-                    seller.livery,
-                  )}`}
+                  style={liveryStyle(seller.livery)}
+                  className="race flex h-7 w-9 shrink-0 items-center justify-center rounded-full text-sm leading-none"
                 >
                   {seller.raceNumber}
                 </span>

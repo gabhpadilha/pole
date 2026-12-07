@@ -5,6 +5,7 @@ import { Trophy } from "lucide-react";
 import { CarArt } from "@/components/car-art";
 import { liveryFill } from "@/components/livery";
 import { TierBadge } from "@/components/tier-badge";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useGarage } from "@/hooks/use-garage";
 import { useLocalValue, writeLocalValue } from "@/hooks/use-local-value";
 import type { CardMonth } from "@/lib/card-data";
@@ -32,7 +33,8 @@ export function ConquestModal({ seller, history, defaults }: ConquestModalProps)
   const fresh = statuses.filter((status) => status.deliveredMonth && !seen.includes(status.car.id));
   const dialogRef = useRef<HTMLDialogElement>(null);
   const firstName = seller.name.split(" ")[0];
-  const paint = liveryFill(seller.livery);
+  const livery = useDriverLivery(seller.id, seller.livery);
+  const paint = liveryFill(livery);
 
   useEffect(() => {
     const dialog = dialogRef.current;

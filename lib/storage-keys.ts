@@ -18,3 +18,8 @@ export function seenCarsKey(sellerId: string) {
 export function closedGpKey(month: string) {
   return `pole:gp-encerrado:${month}`;
 }
+
+/** Cor do piloto (1 a 20) atribuída pelo gestor em Equipe (protótipo: no aparelho). */
+export function liveryKey(sellerId: string) {
+  return `pole:cor:${sellerId}`;
+}

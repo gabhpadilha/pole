@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CarArt } from "@/components/car-art";
 import { liveryFill } from "@/components/livery";
 import { TierBadge } from "@/components/tier-badge";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useGarage } from "@/hooks/use-garage";
 import { writeLocalValue } from "@/hooks/use-local-value";
 import type { CardMonth } from "@/lib/card-data";
@@ -18,7 +19,8 @@ type GarageProps = { seller: Seller; history: CardMonth[]; defaults: ScoreSettin
 /** A garagem do vendedor: o carro de largada e os que ele conquistou nos objetivos. */
 export function Garage({ seller, history, defaults }: GarageProps) {
   const { statuses, owned, selected } = useGarage(seller.id, history, defaults);
-  const paint = liveryFill(seller.livery);
+  const livery = useDriverLivery(seller.id, seller.livery);
+  const paint = liveryFill(livery);
   const deliveredIn = new Map(statuses.map((status) => [status.car.id, status.deliveredMonth]));
 
   return (

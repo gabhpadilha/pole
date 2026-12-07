@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
@@ -26,30 +27,33 @@ function Silhouette() {
         <rect x={86} y={112} width={28} height={24} />
         <path d="M14 240 C18 168 52 140 100 136 C148 140 182 168 186 240 Z" />
       </g>
-      <path d="M64 146 L82 240 M136 146 L118 240" stroke="var(--livery)" strokeWidth={7} opacity={0.8} />
+      <path d="M64 146 L82 240 M136 146 L118 240" stroke="var(--livery)" strokeWidth={7} opacity={0.85} />
     </svg>
   );
 }
 
-/** A carta do vendedor: nota, posição, estatísticas, foto e nome. */
+/** A carta do vendedor: acabamento do tier com borda fina e detalhes na cor do piloto. */
 export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
+  const livery = useDriverLivery(seller.id, seller.livery);
   const { overall, stats } = averageScore(numbers, settings);
   const score = displayScore(overall);
+  const tier = tierForScore(score);
   const pillars = pillarScores(stats, settings.weights);
 
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;
   const style = {
-    "--livery": liveryFill(seller.livery),
+    "--livery": liveryFill(livery),
     "--len": Math.max(4, surname.length),
   } as CSSProperties;
 
   return (
     <article
       style={style}
-      aria-label={`Carta de ${seller.name}: nota geral ${score}`}
+      data-tier={tier.id}
+      aria-label={`Carta de ${seller.name}: nota geral ${score}, tier ${tier.name}`}
       className="@container card-face relative isolate aspect-[5/8.3] w-full overflow-hidden rounded-[26px]"
     >
       <div aria-hidden className="card-panel absolute top-[11%] right-[6%] bottom-[18%] left-[12%] -z-20 rounded-2xl opacity-85" />
