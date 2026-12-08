@@ -164,6 +164,15 @@ def smooth(frames: list[tuple[np.ndarray, np.ndarray]]) -> list[tuple[np.ndarray
     return out
 
 
+def stop_index(frames: list[tuple[np.ndarray, np.ndarray]]) -> int:
+    """Primeiro quadro em que o carro já está quase parado (e não volta a correr)."""
+    motion = [float(np.abs(frames[i + 1][1] - frames[i][1]).mean()) for i in range(len(frames) - 1)]
+    for i in range(len(motion)):
+        if max(motion[i:]) < 0.008:
+            return i
+    return len(frames) - 1
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("video")
@@ -223,6 +232,8 @@ def main() -> None:
         # O recorte de cada quadro sai um pouco diferente do vizinho e a borda "pisca".
         # Com o carro quase parado, faz a mediana de três quadros (com ele rápido, não:
         # borraria o movimento).
+        stop = stop_index(frames)
+        print(f"carro parado a partir do quadro {stop}", flush=True)
         frames = smooth(frames)
 
         # Recorte vertical: a faixa onde aparece carro ou sombra em algum quadro (a largura
@@ -246,9 +257,15 @@ def main() -> None:
         subprocess.run(
             [
                 "ffmpeg", "-v", "error", "-y", "-framerate", str(source_fps), "-i", str(seq / "%03d.png"),
-                # Quadros intermediários só agora, sobre o recorte pronto (cor e transparência
-                # juntas): assim eles não pulam em relação aos quadros reais.
-                "-vf", f"minterpolate=fps={args.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+                # Quadros intermediários só enquanto o carro corre, e sobre o recorte pronto.
+                # Parado, o quadro criado sai mais mole que o real e o carro "pisca" entre
+                # nítido e borrado: ali só repete os quadros reais.
+                "-filter_complex",
+                f"[0]split[r][s];"
+                f"[r]trim=end_frame={stop},minterpolate=fps={args.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1[a];"
+                f"[s]trim=start_frame={stop},setpts=PTS-STARTPTS,fps={args.fps}[b];"
+                f"[a][b]concat=n=2:v=1[v]",
+                "-map", "[v]",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "slow",
                 "-movflags", "+faststart", "-an", str(out / "chegada.mp4"),
             ],
