@@ -2,6 +2,10 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Carro e carta são uma skin só; plotagem no estilo das referências
+- **Decisão:** carro e carta se criam separados, mas no app são uma skin só ("no tratamento a gente trata como uma coisa só"). A plotagem segue as referências de turismo e GT dos anos 80 e 90 que o dono mandou, sem nenhuma marca real.
+- **Arquivos:** o kit do evento 1 (Temporada 90), com 12 carros e os prompts de cada um, está em `docs/eventos/temporada-90.md`. O prompt-base em `docs/prompts-carros.md` ganhou `[MODELO]` e `[PLOTAGEM]` e a vista de lado.
+
 ### 2026-12-08 · O carro é a estrela, evento mensal, garagem com modal e galeria de troféus
 - **Padrão base aprovado:** a carta "Largada" com o hatch ("gostei do padrão").
 - **O carro é o principal:** cada evento traz carros com uma plotagem nova e acabamento premium. A carta é bem acabada, mas nasce do carro e tem que combinar com ele.

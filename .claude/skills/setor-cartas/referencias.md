@@ -2,6 +2,21 @@
 
 Referências que o dono mandou ou aprovou, com o que aproveitar de cada uma. Imagens ficam fora daqui: só a descrição ou o caminho.
 
+### 2026-12-08 · Plotagens de turismo e GT dos anos 80 e 90 (3 pranchas de ilustração)
+- **O que é:** ilustrações de perfil de carros de corrida com plotagens clássicas de patrocinador:
+  - GTs de motor central, largos e rebitados;
+  - hatches de turismo;
+  - cupês e sedãs do Grupo A.
+- **O que aproveitar:**
+  - blocos de cor grandes com cortes diagonais e flechas;
+  - patrocinador principal na porta, com um cluster de adesivos menores;
+  - placa de número branca na porta;
+  - rebites, para-lamas alargados e pneus com letras coloridas;
+  - rodas de aro fundo;
+  - paletas de época: vermelho e branco; amarelo, azul-marinho e branco; preto e dourado; verde e azul.
+- **Cuidado:** todas as marcas e os carros são reais (cigarro, bebida, petróleo, montadoras). Valem só o estilo e as paletas. Nos nossos, os patrocinadores são inventados e sem letras legíveis, e o desenho dos carros é inventado. O estilo continua o de miniatura fotografada, não o de ilustração chapada.
+- **Onde virou prompt:** `docs/eventos/temporada-90.md`.
+
 ### 2026-12-08 · Print do Cancha Club: evento "Destino" (pacotes de dezembro)
 - **O que é:** cartas em leque, com a do meio maior. A moldura "Destino" é lendária: metal rebitado, runas, cristais e um capuz em cima. Ao lado, as épicas "Rajada" (raio), "Labareda" (fogo) e "Cartada" (cristal). Fundo quase preto, um acento verde-limão, um botão só ("Abrir pacotes"), luzinhas de Natal no cabeçalho e na barra de baixo, e o selo "Só até 31 de dez".
 - **O que aproveitar:**
