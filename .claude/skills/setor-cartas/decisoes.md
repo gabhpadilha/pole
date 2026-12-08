@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-08 · Cartas comuns e raras da Temporada 90 aprovadas
+A mais nova em cima. Formato: `### 2026-12-08 · Vidro do Cupê Grupo A sem o cinza do fundo
+- **Decisão:** o cinza do fundo do Gemini que ficou nos vidros do Cupê Grupo A (vista de lado, a do pacote) virou vidro fumê escuro. As vistas 3/4 e de cima ficaram como estavam.
+- **Motivo:** "o recorte nos vidros ficou estranho, ficou aquele cinza do fundo nos vidros".
+- **O que mudou:** `public/carros/cupe-grupo-a/lado.webp`. Na linha de montagem: depois do recorte, conferir os vidros num fundo escuro. O ajuste automático vaza para lataria branca, então é carro a carro.
+
+### 2026-12-08 · Cartas comuns e raras da Temporada 90 aprovadas
 - **Decisão:** a carta de código de cada carro comum e raro sai das cores dele: moldura na cor da carroceria, faixas diagonais do fundo nas cores da plotagem. A rara ganha um fio colorido por dentro da moldura.
 - **Motivo:** "ficaram ótimas, essa já pode colocar no app, aprovado!"
 - **O que mudou:** catálogo em `lib/event-cars.ts`, artes em `public/carros/<id>/` (34, lado, cima) e a prop `car` em `components/car-card.tsx`. A Cupê Grupo A ficou como está.
