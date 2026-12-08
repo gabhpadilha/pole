@@ -34,6 +34,12 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Skins, raridades e edições planejadas (`docs/plano-gamificacao.md`): skin = moldura da carta + pintura do carro; adesivo fica fora da v1. Raridades comum/rara/épica/lendária. Comuns feitas em código (moldura base, cor, padrão, número). Calendário de 12 edições, cada uma com 1 lendária e 1 épica (arte curada, sem texto, miolo vazio) e 2 raras montadas no código; 24 artes no total, dá para estrear com 3 meses. Ano seguinte: mesma edição com selo do ano e acabamento em código (holográfico, cromado, negativo). Kits de edição preparados em lote: data, nome/tema, artes, cores e padrão das raras.
 - Pintura nova de carro existente é a novidade mais barata (editar a cor no Gemini).
 
+## Carta retrô (prévia, ainda fora do app)
+- `components/retro-card.tsx` (`RetroCard`, mesmas props da `SellerCard` mais `previewScore`) e classes `retro-*` em `app/globals.css`. Vista em `/estudio`, fora da navegação.
+- O tier é o material: Rua vinil gasto na cor do piloto, Pista alumínio escovado rebitado com faixa xadrez, Elite cromo e ouro com fibra de carbono.
+- Cor do piloto nas três faixas da pintura (atrás da foto), no contorno do número de porta e na faixa de para-brisa com o sobrenome. Nota com borrão vermelho e ciano de fita; rodapé no texto do videocassete ("▶ Geral", "Média de N GPs"); linhas de varredura por cima.
+- Tudo em código, sem arte do Gemini. Esperando o ok do dono para trocar a `SellerCard`.
+
 ## Pendências
 - Nenhuma arte do Gemini existe ainda: carros são SVG em código e a carta é só CSS; não há pasta de imagens de carta/carro no repositório.
 - Carro não aparece na carta hoje (o plano diz que o carro escolhido muda a carta); falta definir as camadas.
