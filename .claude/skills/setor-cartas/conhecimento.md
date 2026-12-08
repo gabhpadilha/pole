@@ -52,8 +52,8 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Ainda não ligadas no app: a prévia trocou a garagem e a pista só para os prints, e voltou atrás.
 
 ## Carro chegando no pacote (2026-12-08)
-- Vista de lado de cada carro (`lado-<hex>.webp`) e os aros recortados (`lado-roda-0|1.webp`); as posições ficam em `lib/car-art.ts` (`CAR_ART`), medidas pelo `scripts/carros/pintar.py --rodas`.
-- `components/driving-car.tsx`: entra pela direita com borrão horizontal (filtro SVG) e linhas de vento. As rodas giram e desaceleram junto, o bico abaixa na freada, sai poeira atrás e o carro fica ligado, balançando de leve. Com movimento reduzido, o carro aparece já parado.
+- Vista de lado de cada carro (`lado-<hex>.webp`); as medidas ficam em `lib/car-art.ts` (`CAR_ART`).
+- `components/driving-car.tsx`: comum e rara surgem paradas num clarão, com a sombra no chão (sem andar); épica e lendária chegam em vídeo e ficam balançando de leve. Com movimento reduzido, o carro aparece já parado.
 - `components/pack-stage.tsx`: o carro da raridade da moldura chega na pintura original (vídeo de chegada na lendária e na épica) e para na frente da carta, enquanto ela sobe. O selo "Nova na coleção"/"Repetida" foi para baixo do nome.
 
 ## Pendências

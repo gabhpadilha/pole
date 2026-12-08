@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-08 · No pacote, comum e rara só surgem paradas; vídeo na épica e na lendária
+- **Decisão:** ao abrir o pacote, o carro comum ou raro não chega andando: a imagem parada de lado surge num clarão, com a sombra no chão. O carro chegando em vídeo fica só para a épica e a lendária.
+- **Motivo:** "pode ser a imagem parada do carro mesmo no pacotinho, pra ser uma animação mais simples… a gente já economiza também um pouco de trabalho".
+- **O que mudou:** `components/driving-car.tsx` (ramo sem vídeo vira o surgir, `car-appear` em `globals.css`); saíram os aros que giravam (`lado-roda-*.webp`, `wheels` e `wheelImage` em `lib/car-art.ts`) e as animações de andar. Comum e rara não precisam mais de `--rodas` nem de vídeo.
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-08 · Sem gasto nenhum: as artes continuam no app do Gemini, à mão
 - **Decisão:** a API do Gemini, que é paga por imagem, não entra. O dono gera no app do Gemini e manda as imagens, e a Direção recorta e monta.
