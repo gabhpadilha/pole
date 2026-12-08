@@ -22,14 +22,6 @@ export type CardArt = {
 };
 
 const CARD_ART: Record<string, CardArt> = {
-  "natal-epica": {
-    background: "/cartas/natal/epica-fundo.webp",
-    frame: "/cartas/natal/epica-moldura.webp",
-    aspect: 1146 / 1864,
-    frameBox: { left: -17.71, top: -19.31, width: 135.43, height: 138.2 },
-    hole: { top: 4.83, right: 7.85, bottom: 4.83, left: 7.85 },
-    radius: { x: 20, y: 12.3 },
-  },
 };
 
 export function cardArt(editionId: string | undefined, rarity: Rarity): CardArt | undefined {

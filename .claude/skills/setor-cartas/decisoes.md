@@ -2,6 +2,18 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Primeiro evento com tema Stock Car anos 90, e a disposição da carta
+- **Decisão:** o primeiro evento tem um tema, e todas as cartas dele seguem esse tema. O tema é o Stock Car anos 90 (nome provisório: Temporada 90). No Gemini, primeiro a carta inteira, para escolher o estilo; depois as camadas. A borda fica limpa, sem objetos presos.
+- **Disposição aprovada no caminho** (referência do dono: carta de piloto com a nota grande e a coluna de stats):
+  - nota geral grande no alto à direita, com "GERAL" embaixo;
+  - coluna de stats à direita (CAR, ACE e F&I);
+  - foto grande no centro, com o número enorme e apagado atrás;
+  - sobrenome enorme embaixo, com o primeiro nome em script dourado por cima;
+  - carro estacionado na frente da carta, saindo por baixo da moldura.
+- **O que saiu, a pedido do dono:** o número pequeno ("já tem o 7 como marca d'água") e o selo do tier ("fugiu da identidade da carta").
+- **Motivo:** "seria melhor fazer um tema para o primeiro evento e fazer as cartas na temática".
+- **Código:** `components/car-card.tsx`. A arte de Natal saiu de `public/` e de `lib/card-art.ts`; o script `scripts/cartas/montar-carta.py` continua. Prompts novos em `docs/prompts-cartas.md`.
+
 ### 2026-12-08 · Épicas e lendárias no Gemini, no padrão do Cancha
 - **Decisão:** o dono vai gerar a moldura e o fundo das épicas e lendárias no Gemini, "no padrão do Cancha Club de qualidade". É uma camada por mensagem, com o gabarito 5 : 8,3, sobre preto puro, sem texto, pessoa ou carro. A lendária ganha peças soltas por trás (anel girando, bandeirinhas, gotas). Primeira leva: Trenó Turbo (épica) e Bandeirada de Ouro (lendária), da edição de dezembro.
 - **Primeira arte (Trenó Turbo, épica):** a moldura e o fundo do dono vieram já na proporção da carta, 1552 × 2576. Os originais ficam em `docs/cartas/natal/`. O `scripts/cartas/montar-carta.py` faz duas coisas:
