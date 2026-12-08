@@ -40,6 +40,11 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Cor do piloto nas três faixas da pintura (atrás da foto), no contorno do número de porta e na faixa de para-brisa com o sobrenome. Nota com borrão vermelho e ciano de fita; rodapé no texto do videocassete ("▶ Geral", "Média de N GPs"); linhas de varredura por cima.
 - Tudo em código, sem arte do Gemini. Esperando o ok do dono para trocar a `SellerCard`.
 
+## Carrinhos no Blender (teste de 2026-12-08)
+- `scripts/blender/carrinhos.py`: um carrinho de brinquedo por raridade (comum hatch, rara hatch preparado, épica cupê com asa, lendária hot rod com motor cromado). A cor do piloto entra por `cor=`. Como rodar: `scripts/blender/README.md`.
+- Skills `blender-*` copiadas do Cancha para `.claude/skills/` (fonte `roble3/cc-blender-skill`).
+- Ainda não entram no app: falta o ok do dono, montar a carta com o carro e a revelação.
+
 ## Pendências
 - Nenhuma arte do Gemini existe ainda: carros são SVG em código e a carta é só CSS; não há pasta de imagens de carta/carro no repositório.
 - Carro não aparece na carta hoje (o plano diz que o carro escolhido muda a carta); falta definir as camadas.
