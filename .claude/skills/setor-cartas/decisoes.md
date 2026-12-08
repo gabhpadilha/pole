@@ -2,6 +2,10 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Épicas e lendárias no Gemini, no padrão do Cancha
+- **Decisão:** o dono vai gerar a moldura e o fundo das épicas e lendárias no Gemini, "no padrão do Cancha Club de qualidade". É uma camada por mensagem, com o gabarito 5 : 8,3, sobre preto puro, sem texto, pessoa ou carro. A lendária ganha peças soltas por trás (anel girando, bandeirinhas, gotas). Primeira leva: Trenó Turbo (épica) e Bandeirada de Ouro (lendária), da edição de dezembro.
+- **Arquivos:** prompts em `docs/prompts-cartas.md`, gabarito em `docs/cartas/gabarito-5x8.png`. A prévia da carta com o carro (`components/car-card.tsx`, em `/estudio`) é a base onde as artes vão entrar.
+
 ### 2026-12-08 · Cor do piloto sai do app inteiro
 - **Decisão:** não existe mais cor do piloto. Na carta (atual, mini e retrô) o acento `--livery` passa a ser a cor do tier (Rua, Pista, Elite); no pôster do vencedor, o dourado de P1. O carro de lado da garagem e das conquistas fica na cor do tier do carro.
 - **Por quê:** o dono: "as cores estão sendo algo a mais desnecessário… eliminar isso". Aprovou a troca ("Pode seguir tirando a cor do resto do app").
