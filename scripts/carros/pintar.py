@@ -8,7 +8,9 @@ e os reflexos da original; grafismos, rodas, vidros e cromados não mudam.
 Como rodar (Pillow e NumPy):
     python pintar.py entrada.png saida/ --nome lendaria --cores e1252f,2ec4e6,f5c542
     python pintar.py entrada.png saida/ --nome lendaria --todas   # as 20 cores de components/livery.ts
-Saída: <saida>/<nome>-<cor>.webp com fundo transparente (a sombra fica, meio transparente).
+Saída: <saida>/<nome>-<cor>.webp com fundo transparente, cortada rente ao carro.
+O recorte usa o rembg (modelo isnet-general-use, gratuito, roda na máquina: `pip install "rembg[cpu]"`);
+sem ele, cai no recorte pela cor do fundo, que só funciona com fundo liso.
 """
 
 import argparse
@@ -43,6 +45,16 @@ def cut_background(rgb: np.ndarray, soft: float = 0.10) -> np.ndarray:
     alpha = np.clip((dist - 0.03) / soft, 0, 1)
     # Sombra no chão: escura e sem cor, fica meio transparente em vez de cinza chapado.
     return np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), dtype=np.float32) / 255
+
+
+def cut_with_model(img: Image.Image) -> np.ndarray | None:
+    """Recorte por IA local (rembg). Devolve None se o rembg não estiver instalado."""
+    try:
+        from rembg import new_session, remove
+    except ImportError:
+        return None
+    cut = remove(img, session=new_session("isnet-general-use"))
+    return np.asarray(cut.getchannel("A"), dtype=np.float32) / 255
 
 
 def hsv(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -103,7 +115,15 @@ def main() -> None:
     if img.width > args.largura:
         img = img.resize((args.largura, round(img.height * args.largura / img.width)), Image.LANCZOS)
     rgb = np.asarray(img, dtype=np.float32) / 255
-    alpha = cut_background(rgb)
+    alpha = cut_with_model(img)
+    if alpha is None:
+        alpha = cut_background(rgb)
+    # Corta rente ao carro, com uma margem pequena.
+    ys, xs = np.nonzero(alpha > 0.05)
+    pad = 8
+    top, bottom = max(0, ys.min() - pad), min(rgb.shape[0], ys.max() + pad + 1)
+    left, right = max(0, xs.min() - pad), min(rgb.shape[1], xs.max() + pad + 1)
+    rgb, alpha = rgb[top:bottom, left:right], alpha[top:bottom, left:right]
 
     h, s, v = hsv(rgb)
     if args.tom is None:

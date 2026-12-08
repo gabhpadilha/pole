@@ -45,6 +45,11 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Skills `blender-*` copiadas do Cancha para `.claude/skills/` (fonte `roble3/cc-blender-skill`).
 - Ainda não entram no app: falta o ok do dono, montar a carta com o carro e a revelação.
 
+## Carros do Gemini (primeiro: a lendária, 2026-12-08)
+- Gerada pelo dono no Gemini com `docs/prompts-carros.md`: protótipo inventado, azul, motor cromado à mostra, rodas douradas, asa de carbono. Duas vistas: 3/4 de frente e de cima.
+- `scripts/carros/pintar.py`: recorte por IA local (rembg, modelo `isnet-general-use`, gratuito) e troca da pintura para as 20 cores. Saída em `public/carros/lendaria/{34,cima}-<hex>.webp` (40 imagens, cerca de 2,5 MB).
+- Ainda não ligadas no app: a prévia trocou a garagem e a pista só para os prints, e voltou atrás.
+
 ## Pendências
 - Nenhuma arte do Gemini existe ainda: carros são SVG em código e a carta é só CSS; não há pasta de imagens de carta/carro no repositório.
 - Carro não aparece na carta hoje (o plano diz que o carro escolhido muda a carta); falta definir as camadas.
