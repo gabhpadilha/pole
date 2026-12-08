@@ -32,7 +32,8 @@ export type FramePattern =
   | "pontilhado"
   | "vhs"
   | "cromo"
-  | "ouro";
+  | "ouro"
+  | "base";
 
 export type Frame = {
   id: string;
@@ -60,6 +61,18 @@ const COMMON_COLORS: { id: string; name: string; colors: [string, string] }[] = 
   { id: "amarela", name: "amarela", colors: ["#f5c518", "#1a1a1a"] },
   { id: "verde", name: "verde", colors: ["#1fa463", "#f4f1ea"] },
 ];
+
+/**
+ * O padrão que vem com a conta: carta base e o hatch comum. Fica fora da coleção
+ * (não sai em pacote) e é o que todo piloto usa até ganhar outro par.
+ */
+export const BASE_FRAME: Frame = {
+  id: "base",
+  name: "Largada",
+  rarity: "comum",
+  pattern: "base",
+  colors: ["#e0242c", "#c5cedb"],
+};
 
 export const COMMON_FRAMES: Frame[] = COMMON_PATTERNS.flatMap(({ pattern, name }) =>
   COMMON_COLORS.map((color) => ({

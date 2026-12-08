@@ -32,6 +32,8 @@ function ringStyle(frame: Frame): CSSProperties {
       };
     case "cromo":
       return { backgroundImage: "linear-gradient(135deg, #ffffff, #c5cedb 35%, #6c7891 60%, #e8edf5 85%, #9aa5bb)" };
+    case "base":
+      return { backgroundImage: "linear-gradient(160deg, #e8edf5, #8b95a8 30%, #3a414e 55%, #c5cedb 80%, #6c7891)" };
     case "ouro":
       return {
         backgroundImage: `linear-gradient(135deg, #fff1b3, #f0b429 35%, #9a6b06 60%, #ffe38a 85%, #c88a0a)`,

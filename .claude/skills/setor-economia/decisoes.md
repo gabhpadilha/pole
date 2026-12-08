@@ -2,6 +2,17 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Cada carro vem com a sua carta (coleção Temporada 90)
+- **Decisão:** a skin da carta fica atrelada a um carro, e o par sai junto no pacote.
+- **Padrão base:** fora da coleção, vem com a conta. É a carta "Largada" com o hatch comum.
+- **Coleção do primeiro evento:** 12 pares no tema Stock Car anos 90, 3 por raridade.
+  - Comuns e raras: carta em código (borda simples; a rara com um detalhe a mais) e carro simples do Gemini.
+  - Épicas e lendárias: carta e carro no Gemini.
+- **Carros atuais:** só o hatch fica, como carro padrão. Os outros 11 são novos.
+- **Garagem:** vira a coleção, e os carros por objetivo saem.
+- **Motivo:** "vamos nos planejar melhor"; "comuns e raras você faz o design no código, num padrão simples… épica e lendária fazemos no Gemini".
+- **Plano:** `docs/plano-colecao.md`. Prévia do padrão base em `/estudio` (`BASE_FRAME` em `lib/skins.ts`).
+
 ### 2026-12-08 · O carro sai no pacote, junto com a skin
 - **Decisão:** a skin do pacote passa a ser borda, fundo e carro, todos na raridade dela. Os objetivos do tier deixam de entregar carro e passam a dar pacotes.
 - **Motivo:** "Isso, o carro sai no pacote". O dono também quer o carro chegando andando na animação do pacote.
