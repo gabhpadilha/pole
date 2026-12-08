@@ -1,0 +1,131 @@
+"""
+Recorta o fundo de um carro gerado por IA e troca a pintura pelas cores dos pilotos.
+
+O carro chega com a pintura num tom só (azul, por padrão) sobre fundo cinza-claro liso
+(`docs/prompts-carros.md`). Para cada cor de piloto, a pintura troca de cor mantendo a luz
+e os reflexos da original; grafismos, rodas, vidros e cromados não mudam.
+
+Como rodar (Pillow e NumPy):
+    python pintar.py entrada.png saida/ --nome lendaria --cores e1252f,2ec4e6,f5c542
+    python pintar.py entrada.png saida/ --nome lendaria --todas   # as 20 cores de components/livery.ts
+Saída: <saida>/<nome>-<cor>.webp com fundo transparente (a sombra fica, meio transparente).
+"""
+
+import argparse
+import colorsys
+import re
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+LIVERY_FILE = Path(__file__).resolve().parents[2] / "components" / "livery.ts"
+
+
+def livery_colors() -> list[str]:
+    text = LIVERY_FILE.read_text(encoding="utf-8")
+    return re.findall(r'hex:\s*"#([0-9a-fA-F]{6})"', text)
+
+
+def hex_rgb(value: str) -> np.ndarray:
+    return np.array([int(value[i : i + 2], 16) for i in (0, 2, 4)], dtype=np.float32) / 255
+
+
+def cut_background(rgb: np.ndarray, soft: float = 0.10) -> np.ndarray:
+    """Alfa pela distância até a cor do fundo, tirada dos cantos."""
+    h, w, _ = rgb.shape
+    k = max(4, min(h, w) // 40)
+    corners = np.concatenate(
+        [rgb[:k, :k].reshape(-1, 3), rgb[:k, -k:].reshape(-1, 3), rgb[-k:, :k].reshape(-1, 3), rgb[-k:, -k:].reshape(-1, 3)]
+    )
+    bg = np.median(corners, axis=0)
+    dist = np.linalg.norm(rgb - bg, axis=2)
+    alpha = np.clip((dist - 0.03) / soft, 0, 1)
+    # Sombra no chão: escura e sem cor, fica meio transparente em vez de cinza chapado.
+    return np.asarray(Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)), dtype=np.float32) / 255
+
+
+def hsv(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    mx, mn = rgb.max(axis=2), rgb.min(axis=2)
+    v = mx
+    s = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    d = np.maximum(mx - mn, 1e-6)
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6
+    return h, s, v
+
+
+def paint_mask(rgb: np.ndarray, source_hue: float, hue_tol: float = 0.14, min_sat: float = 0.22) -> np.ndarray:
+    h, s, v = hsv(rgb)
+    dh = np.abs(((h - source_hue + 0.5) % 1) - 0.5)
+    hue_w = np.clip(1 - (dh - hue_tol * 0.6) / (hue_tol * 0.4), 0, 1)
+    sat_w = np.clip((s - min_sat) / 0.15, 0, 1)
+    dark_w = np.clip((v - 0.04) / 0.08, 0, 1)
+    mask = hue_w * sat_w * dark_w
+    img = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
+    return np.asarray(img, dtype=np.float32) / 255
+
+
+def recolor(rgb: np.ndarray, mask: np.ndarray, target_hex: str) -> np.ndarray:
+    """Troca a cor da pintura guardando a luz: a luminância relativa de cada pixel
+    multiplica a cor nova; os brilhos fortes viram branco como na original."""
+    _, s, v = hsv(rgb)
+    painted = mask > 0.5
+    ref_v = np.median(v[painted]) if painted.any() else 0.5
+    target = hex_rgb(target_hex)
+    th, ts, tv = colorsys.rgb_to_hsv(*target)
+    light = (v / max(ref_v, 1e-3))[..., None]
+    base = target[None, None, :] * light
+    # Brilho estourado: mistura com branco onde a original já estava clara e pouco saturada.
+    shine = np.clip((v - 0.85) / 0.15, 0, 1) * np.clip((0.5 - s) / 0.5, 0, 1)
+    base = base + (1 - base) * shine[..., None]
+    # Cores escuras (preto, grafite) e neutras (prata, branco) pedem menos contraste.
+    if ts < 0.25:
+        gray = (light * tv).clip(0, 1)
+        base = base * ts / 0.25 + np.repeat(gray, 3, axis=2) * (1 - ts / 0.25)
+    out = rgb * (1 - mask[..., None]) + np.clip(base, 0, 1) * mask[..., None]
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("entrada")
+    parser.add_argument("saida")
+    parser.add_argument("--nome", required=True)
+    parser.add_argument("--cores", default="")
+    parser.add_argument("--todas", action="store_true")
+    parser.add_argument("--tom", type=float, default=None, help="Matiz da pintura original (0 a 1). Padrão: o mais comum na imagem.")
+    parser.add_argument("--largura", type=int, default=900)
+    parser.add_argument("--mascara", action="store_true", help="Salva também a máscara da pintura, para conferir.")
+    args = parser.parse_args()
+
+    img = Image.open(args.entrada).convert("RGB")
+    if img.width > args.largura:
+        img = img.resize((args.largura, round(img.height * args.largura / img.width)), Image.LANCZOS)
+    rgb = np.asarray(img, dtype=np.float32) / 255
+    alpha = cut_background(rgb)
+
+    h, s, v = hsv(rgb)
+    if args.tom is None:
+        strong = (s > 0.45) & (v > 0.2) & (alpha > 0.9)
+        hist, edges = np.histogram(h[strong], bins=36, range=(0, 1))
+        source_hue = float((edges[hist.argmax()] + edges[hist.argmax() + 1]) / 2)
+    else:
+        source_hue = args.tom
+    mask = paint_mask(rgb, source_hue) * alpha
+
+    out_dir = Path(args.saida)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.mascara:
+        Image.fromarray((mask * 255).astype(np.uint8)).save(out_dir / f"{args.nome}-mascara.png")
+
+    colors = livery_colors() if args.todas else [c.strip().lstrip("#") for c in args.cores.split(",") if c.strip()]
+    for color in colors or ["original"]:
+        painted = rgb if color == "original" else recolor(rgb, mask, color)
+        rgba = np.dstack([painted, alpha])
+        Image.fromarray((rgba * 255).astype(np.uint8), "RGBA").save(out_dir / f"{args.nome}-{color.lower()}.webp", quality=88)
+    print(f"tom da pintura: {source_hue:.3f}; {len(colors) or 1} imagem(ns) em {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

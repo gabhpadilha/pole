@@ -33,3 +33,6 @@ Photorealistic, entire car in sharp focus, square 1:1.
 ```
 The exact same car as in the attached image, same design, paint, wheels and graphics, now seen from directly above: top-down orthographic view, nose pointing up, centered with empty margin. Plain seamless neutral light-gray backdrop, soft shadow. No text, no logos. Square 1:1.
 ```
+
+## Depois de gerar
+`scripts/carros/pintar.py` recorta o fundo e gera uma imagem por cor de piloto (`--todas` faz as 20). Testado em 2026-12-08 numa foto de referência: a pintura troca de cor e mantém os reflexos, e grafismos, rodas e vidros não mudam. Precisa de Pillow e NumPy.
