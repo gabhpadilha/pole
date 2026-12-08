@@ -1,6 +1,10 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-08 · O carro fica na cor original, sem a cor do piloto
+- **Decisão:** o carro não é mais repintado na cor do piloto: cada carro fica com a pintura da arte. A chegada no pacote usa um vídeo só por raridade (`chegada.mp4`). O recorte usa o fundo vazio do começo do vídeo: tira o halo cinza, escurece o vidro e mantém a sombra real no chão. Na pista, o piloto vai ser identificado de outro jeito (a definir com o dono).
+- **Por quê:** o dono achou que pintar nas 20 cores virou gargalo (20 arquivos por vista, recorte e pintura conferidos cor a cor) e não acrescenta. Também achou o recorte estranho: vidro mostrando o cinza do estúdio, pé do pneu cortado, carro sem sombra e vermelho chapado.
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-08 · Chegada do carro em vídeo do Gemini (Veo), não em imagem parada
 - **Decisão:** o carro chega no pacote num vídeo gerado pelo Gemini a partir da vista de lado (câmera parada, fundo cinza liso, pintura azul). `scripts/carros/video.py` recorta quadro a quadro, tira o cinza das bordas e pinta nas 20 cores; o MP4 leva a transparência na metade de baixo e o `components/arrival-video.tsx` junta as duas no navegador (toca em iPhone). Raridade sem vídeo ainda usa a imagem de lado.

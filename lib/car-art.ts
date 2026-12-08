@@ -24,7 +24,7 @@ type CarArt = {
   sideAspect: number;
   wheels: [Wheel, Wheel];
   /**
-   * Vídeo do carro chegando (`chegada-<hex>.mp4`, de `scripts/carros/video.py`): largura ÷
+   * Vídeo do carro chegando (`chegada.mp4`, de `scripts/carros/video.py`): largura ÷
    * altura de um quadro. Sem vídeo, a chegada usa a imagem de lado com os aros girando.
    */
   arrivalAspect?: number;
@@ -55,7 +55,7 @@ export const CAR_ART: Record<Rarity, CarArt> = {
   },
   lendaria: {
     sideAspect: 918 / 293,
-    arrivalAspect: 960 / 246,
+    arrivalAspect: 960 / 256,
     wheels: [
       { x: 22.82, y: 72.24, d: 11.91 },
       { x: 83.88, y: 71.58, d: 11.91 },
@@ -70,9 +70,9 @@ export function carImage(rarity: Rarity, view: CarView, hex: string): string {
   return `/carros/${rarity}/${view}-${hex.replace("#", "").toLowerCase()}.webp`;
 }
 
-/** Vídeo do carro chegando na cor do piloto, e o último quadro dele (`.webp`). */
-export function arrivalVideo(rarity: Rarity, hex: string): { src: string; poster: string } {
-  const base = `/carros/${rarity}/chegada-${hex.replace("#", "").toLowerCase()}`;
+/** Vídeo do carro chegando (na cor original do carro) e o último quadro dele (`.webp`). */
+export function arrivalVideo(rarity: Rarity): { src: string; poster: string } {
+  const base = `/carros/${rarity}/chegada`;
   return { src: `${base}.mp4`, poster: `${base}.webp` };
 }
 

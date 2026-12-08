@@ -32,11 +32,11 @@ export function DrivingCar({ rarity, paint, delay, reduced, className = "" }: Dr
   const anim = (value: string): string | undefined => (reduced ? undefined : value);
 
   if (art.arrivalAspect) {
-    // Vídeo do Gemini: o carro chega rolando de verdade; depois fica ligado, balançando.
-    const video = arrivalVideo(rarity, paint);
+    // Vídeo do Gemini, com a sombra real no chão: o carro chega rolando de verdade;
+    // depois fica ligado, balançando.
+    const video = arrivalVideo(rarity);
     return (
       <div className={`relative ${className}`}>
-        <div aria-hidden className="absolute inset-x-[8%] bottom-[2%] h-[12%] rounded-[50%] bg-black/60 blur-md" style={{ opacity: reduced ? 1 : 0, animation: anim(`car-sharp-in 1.4s linear both ${ms(delay + 600)}`) }} />
         <div className="origin-bottom" style={{ animation: anim(`car-idle 1.6s ease-in-out infinite ${ms(delay + ARRIVAL_MS)}`) }}>
           <ArrivalVideo src={video.src} poster={video.poster} aspect={art.arrivalAspect} delay={delay} reduced={reduced} />
         </div>

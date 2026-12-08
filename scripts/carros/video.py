@@ -1,14 +1,20 @@
-"""Transforma o vídeo do carro chegando (Gemini/Veo, fundo cinza liso, câmera parada) em
-vídeos com transparência, um por cor de piloto.
+"""Transforma o vídeo do carro chegando (Gemini/Veo, fundo cinza liso, câmera parada) num
+vídeo com transparência, na cor original do carro.
 
-Saída: `<saida>/chegada-<hex>.mp4`. O MP4 tem o dobro da altura: em cima a cor, embaixo a
-transparência em cinza ("stacked alpha"). O navegador junta as duas metades num canvas
-(`components/driving-car.tsx`). Funciona em todo celular, inclusive iPhone, que não toca
-WebM com transparência. Também grava `chegada-<hex>.webp`, o último quadro, para o
-movimento reduzido.
+O começo do vídeo, antes de o carro entrar, é o fundo vazio. Com ele o recorte:
+- tira a mistura com o fundo nas bordas, pixel a pixel (sem halo cinza);
+- escurece o vidro, por onde se via o cinza do estúdio;
+- guarda a sombra real do carro no chão, como sombra semitransparente.
+
+Saída em `<saida>/`:
+- `chegada.mp4`: o dobro da altura, com a cor em cima e a transparência (em cinza) embaixo
+  ("stacked alpha"). O navegador junta as metades num canvas (`components/arrival-video.tsx`).
+  Toca em qualquer celular, inclusive iPhone, que não toca WebM com transparência.
+- `chegada.webp`: o último quadro, para o movimento reduzido e o fim do vídeo.
 
 Uso:
-  python scripts/carros/video.py video.mp4 public/carros/lendaria --inicio 0.9 --duracao 3.6 --todas
+  python scripts/carros/video.py video.mp4 public/carros/lendaria --inicio 0.9 --duracao 3.6
+(`--inicio` é quando o carro começa a entrar; antes disso o vídeo precisa estar vazio.)
 """
 
 import argparse
@@ -17,109 +23,119 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
-from pintar import hsv, livery_colors, paint_mask, recolor
+LUMA = np.array([0.299, 0.587, 0.114], dtype=np.float32)
 
 
-def alpha_of(img: Image.Image, session) -> np.ndarray:
+def as_float(img: Image.Image) -> np.ndarray:
+    return np.asarray(img, dtype=np.float32) / 255
+
+
+def blur(x: np.ndarray, radius: float) -> np.ndarray:
+    return as_float(Image.fromarray((x * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius)))
+
+
+def cut(img: Image.Image, plate: np.ndarray, session) -> tuple[np.ndarray, np.ndarray]:
+    """Devolve a cor (pré-multiplicada) e a transparência de um quadro."""
     from rembg import remove
 
-    cut = remove(img, session=session)
-    return np.asarray(cut.getchannel("A"), dtype=np.float32) / 255
+    rgb = as_float(img)
+    # O fundo escurece um pouco ao longo do vídeo: acerta pela faixa de cima, sem carro.
+    gain = rgb[:60].mean(axis=(0, 1)) / plate[:60].mean(axis=(0, 1))
+    bg = np.clip(plate * gain, 1e-3, 1)
 
+    a = as_float(remove(img, session=session).getchannel("A"))
+    a = as_float(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3)))
+    a = np.clip((a - 0.1) / 0.8, 0, 1)
 
-def defringe(rgb: np.ndarray, alpha: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Tira o cinza do fundo das bordas: a cor da borda é a mistura do carro com o fundo
-    (C = a·F + (1-a)·B); resolve para F. Encolhe de leve a transparência."""
-    bg = np.median(rgb[alpha < 0.02], axis=0) if (alpha < 0.02).any() else np.array([0.85, 0.85, 0.85])
-    a = np.clip((alpha - 0.08) / 0.92, 0, 1)
-    safe = np.maximum(a, 0.15)[..., None]
-    fg = np.clip((rgb - (1 - safe) * bg) / safe, 0, 1)
-    return np.where(a[..., None] > 0.98, rgb, fg), a
+    # Borda: a cor é a mistura do carro com o fundo (C = a·F + (1-a)·B); resolve para F.
+    safe = np.maximum(a, 0.2)[..., None]
+    fg = np.where(a[..., None] > 0.97, rgb, np.clip((rgb - (1 - safe) * bg) / safe, 0, 1))
+
+    rows = np.where(a.max(axis=1) > 0.5)[0]
+    ys = np.arange(rgb.shape[0])[:, None]
+    car_top, car_bottom = (rows[0], rows[-1]) if len(rows) else (rgb.shape[0], rgb.shape[0])
+
+    # Vidro: na parte de cima do carro, pixel quase igual ao fundo é o estúdio visto pelo vidro.
+    diff = np.abs(rgb - bg).max(axis=2)
+    upper = ys < car_top + (car_bottom - car_top) * 0.42
+    see = blur(np.clip(1 - (diff - 0.05) / 0.10, 0, 1) * upper * (a > 0.5), 1.5)
+    glass = fg * 0.28 + np.array([0.02, 0.03, 0.05], dtype=np.float32)
+    fg = fg * (1 - see[..., None]) + glass * see[..., None]
+
+    # Sombra: fora do carro e abaixo do meio dele, onde ficou mais escuro que o fundo.
+    shade = np.clip((1 - (rgb @ LUMA) / (bg @ LUMA) - 0.03) / 0.5, 0, 1) * (1 - a)
+    shade = blur(shade * (ys > (car_top + car_bottom) / 2), 2)
+    alpha = a + np.clip(shade * 1.4, 0, 0.9) * (1 - a)
+    return fg * a[..., None], alpha
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("video")
     p.add_argument("saida")
-    p.add_argument("--inicio", type=float, default=0.0)
-    p.add_argument("--duracao", type=float, default=4.0)
+    p.add_argument("--inicio", type=float, required=True, help="quando o carro começa a entrar (s)")
+    p.add_argument("--duracao", type=float, default=3.6)
     p.add_argument("--largura", type=int, default=960)
     p.add_argument("--fps", type=int, default=60, help="cria quadros intermediários (o Veo grava a 24)")
-    p.add_argument("--tom", type=float, default=None, help="tom da pintura (0-1); sem ele, mede no último quadro")
-    g = p.add_mutually_exclusive_group(required=True)
-    g.add_argument("--cores", nargs="+")
-    g.add_argument("--todas", action="store_true")
     args = p.parse_args()
 
     from rembg import new_session
 
     out = Path(args.saida)
     out.mkdir(parents=True, exist_ok=True)
-    colors = livery_colors() if args.todas else args.cores
 
     with tempfile.TemporaryDirectory() as tmp:
         tmpd = Path(tmp)
+        (tmpd / "fundo").mkdir()
+        (tmpd / "quadros").mkdir()
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-t", str(max(args.inicio - 0.1, 0.2)), "-i", args.video, str(tmpd / "fundo" / "%03d.png")],
+            check=True,
+        )
+        plate = np.median([as_float(Image.open(f).convert("RGB")) for f in sorted((tmpd / "fundo").glob("*.png"))], axis=0)
         subprocess.run(
             [
                 "ffmpeg", "-v", "error", "-y", "-ss", str(args.inicio), "-t", str(args.duracao), "-i", args.video,
                 "-vf", f"minterpolate=fps={args.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
-                str(tmpd / "%03d.png"),
+                str(tmpd / "quadros" / "%03d.png"),
             ],
             check=True,
         )
-        paths = sorted(tmpd.glob("*.png"))
+
         session = new_session("isnet-general-use")
         frames = []
-        for path in paths:
-            img = Image.open(path).convert("RGB")
-            rgb = np.asarray(img, dtype=np.float32) / 255
-            fg, a = defringe(rgb, alpha_of(img, session))
-            frames.append((fg, a))
+        for path in sorted((tmpd / "quadros").glob("*.png")):
+            frames.append(cut(Image.open(path).convert("RGB"), plate, session))
             print(f"recorte {path.name}", flush=True)
 
-        # Recorte vertical: a faixa onde o carro aparece em algum quadro (a largura toda,
-        # porque ele entra pela borda direita).
-        rows = np.where(np.max([a.max(axis=1) for _, a in frames], axis=0) > 0.1)[0]
+        # Recorte vertical: a faixa onde aparece carro ou sombra em algum quadro (a largura
+        # toda, porque ele entra pela borda direita).
+        rows = np.where(np.max([a.max(axis=1) for _, a in frames], axis=0) > 0.05)[0]
         top, bottom = max(rows[0] - 6, 0), min(rows[-1] + 7, frames[0][1].shape[0])
-        h0, w0 = bottom - top, frames[0][1].shape[1]
         width = args.largura
-        height = round(h0 * width / w0 / 2) * 2
+        height = round((bottom - top) * width / frames[0][1].shape[1] / 2) * 2
+        print(f"quadro {width}x{height}", flush=True)
 
-        last_rgb = frames[-1][0]
-        if args.tom is None:
-            h, s, v = hsv(last_rgb)
-            body = (frames[-1][1] > 0.9) & (s > 0.35) & (v > 0.15)
-            tone = float(np.median(h[body]))
-        else:
-            tone = args.tom
-        print(f"tom da pintura {tone:.3f}", flush=True)
-
-        for hex_ in colors:
-            name = hex_.replace("#", "").lower()
-            seq = tmpd / name
-            seq.mkdir()
-            for i, (fg, a) in enumerate(frames):
-                fg, a = fg[top:bottom], a[top:bottom]
-                mask = paint_mask(fg, tone) * (a > 0.5)
-                col = recolor(fg, mask, name) * a[..., None]
-                stacked = np.concatenate([col, np.repeat(a[..., None], 3, axis=2)], axis=0)
-                im = Image.fromarray((stacked * 255).round().astype(np.uint8)).resize((width, height * 2), Image.LANCZOS)
-                im.save(seq / f"{i:03d}.png")
-                if i == len(frames) - 1:
-                    rgba = np.concatenate([np.clip(col / np.maximum(a[..., None], 1e-3), 0, 1), a[..., None]], axis=2)
-                    poster = Image.fromarray((rgba * 255).round().astype(np.uint8), "RGBA").resize((width, height), Image.LANCZOS)
-                    poster.save(out / f"chegada-{name}.webp", quality=88, method=6)
-            subprocess.run(
-                [
-                    "ffmpeg", "-v", "error", "-y", "-framerate", str(args.fps), "-i", str(seq / "%03d.png"),
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow",
-                    "-movflags", "+faststart", "-an", str(out / f"chegada-{name}.mp4"),
-                ],
-                check=True,
-            )
-            print(f"cor {name}", flush=True)
+        seq = tmpd / "saida"
+        seq.mkdir()
+        for i, (col, a) in enumerate(frames):
+            col, a = col[top:bottom], a[top:bottom]
+            stacked = np.concatenate([col, np.repeat(a[..., None], 3, axis=2)], axis=0)
+            Image.fromarray((stacked * 255).round().astype(np.uint8)).resize((width, height * 2), Image.LANCZOS).save(seq / f"{i:03d}.png")
+            if i == len(frames) - 1:
+                rgba = np.concatenate([np.clip(col / np.maximum(a[..., None], 1e-3), 0, 1), a[..., None]], axis=2)
+                poster = Image.fromarray((rgba * 255).round().astype(np.uint8), "RGBA").resize((width, height), Image.LANCZOS)
+                poster.save(out / "chegada.webp", quality=88, method=6)
+        subprocess.run(
+            [
+                "ffmpeg", "-v", "error", "-y", "-framerate", str(args.fps), "-i", str(seq / "%03d.png"),
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "slow",
+                "-movflags", "+faststart", "-an", str(out / "chegada.mp4"),
+            ],
+            check=True,
+        )
 
 
 if __name__ == "__main__":

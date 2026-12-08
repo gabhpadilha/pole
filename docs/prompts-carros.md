@@ -39,7 +39,7 @@ The exact same car as in the attached image, same design, paint, wheels and grap
 
 ## Vídeo da chegada (Gemini/Veo)
 
-Anexar a vista de lado do carro (pintura azul). Depois: `python scripts/carros/video.py <video.mp4> public/carros/<raridade> --inicio <s> --duracao 3.6 --todas` (o início é quando o carro entra pela direita) e pôr `arrivalAspect` em `lib/car-art.ts`.
+Anexar a vista de lado do carro (pintura azul). Depois: `python scripts/carros/video.py <video.mp4> public/carros/<raridade> --inicio <s> --duracao 3.6` (o início é quando o carro entra pela direita) e pôr `arrivalAspect` em `lib/car-art.ts`.
 
 ```
 Animate the attached car exactly as it is: same design, same blue paint, same wheels and graphics, no changes to the car. Static locked-off camera at wheel height, pure side view, no camera movement, no zoom. The car drives in fast from the right edge of the frame, the wheels visibly rolling, brakes hard in the center of the frame with the nose dipping and the suspension compressing, then settles and sits idling with a subtle engine vibration. Plain seamless neutral light-gray studio backdrop and floor, soft shadow under the car, no other objects, no text, no logos. 16:9.
