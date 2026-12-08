@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Gemini aprovado para os carros
+- **Decisão:** o dono aprovou a lendária gerada no Gemini, vista na garagem e na pista nas cores dos pilotos ("pode seguir"). Os carros saem do Gemini com `docs/prompts-carros.md`; a comparação pela Vercel ficou de fora, porque o AI Gateway recusou o acesso.
+- **Fluxo:** o dono gera a vista 3/4 e a de cima. A Direção passa as duas pelo `scripts/carros/pintar.py` e liga no app.
+- **Próximos:** comum, rara e épica.
+
 ### 2026-12-08 · Carros no nível de miniatura de colecionador, com arte do Gemini
 - **Nível de detalhe:** o das 3 fotos de miniaturas premium que o dono mandou (`referencias.md`).
 - **Arte do Gemini:** "se quiser poderíamos fazer a arte pelo Gemini". Os carros montados por script no Blender foram recusados (`recusados.md`).
