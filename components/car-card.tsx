@@ -129,21 +129,39 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
 
   const content = (
     <>
-      {/* Nota geral e tier */}
-      <div className="absolute top-[3%] left-[5%] z-30 flex flex-col items-start">
-        <span className="race text-[25cqw] leading-[0.85] text-white tabular-nums [text-shadow:0_4px_18px_rgb(0_0_0/0.55)]">
-          {score}
-        </span>
-        <span className="mt-0.5 text-[3.6cqw] font-bold tracking-[0.18em] text-white/85 uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.7)]">
-          Geral
-        </span>
-        <span className="mt-1">
-          <TierBadge tier={tier} size="sm" />
+      {/* Número grande atrás do piloto, bem apagado */}
+      <span aria-hidden className="race absolute top-[14%] -left-[6%] -z-10 text-[78cqw] leading-[0.8] text-white/[0.08]">
+        {seller.raceNumber}
+      </span>
+
+      {/* Tier e número no alto à esquerda */}
+      <div className="absolute top-[4%] left-[6%] z-30 flex flex-col items-start gap-[1.5cqw]">
+        <TierBadge tier={tier} size="sm" />
+        <span className="race flex h-[8cqw] min-w-[10cqw] -skew-x-10 items-center justify-center rounded-[1.2cqw] bg-white px-[1.5cqw] text-[6cqw] leading-none text-night tabular-nums shadow-[0_4px_10px_rgb(0_0_0/0.4)]">
+          <span className="skew-x-10">{seller.raceNumber}</span>
         </span>
       </div>
 
-      {/* Piloto */}
-      <div className="absolute inset-x-[8%] top-[6%] bottom-[44%] z-10">
+      {/* Nota geral grande no alto à direita */}
+      <div className="absolute top-[2%] right-[5%] z-30 flex flex-col items-end text-white">
+        <span className="race text-[27cqw] leading-[0.85] tabular-nums [text-shadow:0_4px_20px_rgb(0_0_0/0.5)]">{score}</span>
+        <span className="text-[3.4cqw] font-bold tracking-[0.2em] text-white/85 uppercase [text-shadow:0_1px_6px_rgb(0_0_0/0.7)]">
+          Geral
+        </span>
+      </div>
+
+      {/* Stats na coluna da direita */}
+      <dl className="absolute top-[27%] right-[4%] z-30 flex w-[14cqw] flex-col rounded-t-[1.5cqw] border-2 border-b-0 border-white/85 bg-black/25 pt-[1cqw] pb-[5cqw]">
+        {pillars.map(({ key, short, name, score: pillarScore }) => (
+          <div key={key} title={name} className="flex flex-col items-center border-b border-white/35 py-[1.8cqw] last:border-b-0">
+            <dt className="text-[3.4cqw] leading-none font-bold tracking-wide text-white/85">{short}</dt>
+            <dd className="race mt-[0.6cqw] text-[6.5cqw] leading-none text-white tabular-nums">{displayScore(pillarScore)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* Piloto grande no centro */}
+      <div className="absolute top-[13%] right-[12%] bottom-[12%] left-[4%] z-10">
         {photo ? (
           // A foto mora no aparelho (data URL): o otimizador do Next não se aplica.
           // eslint-disable-next-line @next/next/no-img-element
@@ -152,42 +170,26 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
           <Silhouette />
         )}
       </div>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-[34%] bg-gradient-to-t from-black/80 to-transparent" />
 
-      {/* Nome, com o número pequeno ao lado */}
-      <div className="absolute inset-x-0 top-[50%] z-20 flex flex-col items-center">
-        <span className="relative z-10 -mb-[2.5cqw] -rotate-6 font-script text-[9cqw] leading-none text-gold [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+      {/* Nome grande embaixo, com o primeiro nome em script por cima */}
+      <h2 className="absolute inset-x-0 bottom-[9%] z-20 text-center">
+        <span className="relative z-10 block translate-y-[4.5cqw] -rotate-8 font-script text-[13cqw] leading-none text-gold [text-shadow:0_2px_10px_rgb(0_0_0/0.45)]">
           {firstName}
         </span>
-        <span className="flex w-full items-center justify-center gap-[2.5cqw] bg-black/75 py-[1.6cqw]">
-          <span className="race flex h-[7.5cqw] min-w-[9cqw] -skew-x-10 items-center justify-center rounded-[1.2cqw] bg-white px-[1.2cqw] text-[5.5cqw] leading-none text-night tabular-nums">
-            <span className="skew-x-10">{seller.raceNumber}</span>
-          </span>
-          <span className="race text-[11cqw] leading-none text-white uppercase">{surname}</span>
+        <span
+          className="race block leading-[0.9] text-white uppercase [text-shadow:0_6px_24px_rgb(0_0_0/0.45)]"
+          style={{ fontSize: `${Math.min(22, 96 / Math.max(4, surname.length))}cqw` }}
+        >
+          {surname}
         </span>
-      </div>
-
-      {/* Stats */}
-      <dl className="absolute inset-x-[6%] top-[65%] z-20 grid grid-cols-3 overflow-hidden rounded-[2cqw] border border-white/15 bg-black/80">
-        {pillars.map(({ key, short, name, score: pillarScore }) => (
-          <div key={key} title={name} className="flex flex-col items-center border-r border-white/15 py-[1.6cqw] last:border-r-0">
-            <dt className="text-[3.4cqw] leading-none font-bold tracking-wider text-white/70">{short}</dt>
-            <dd className="race mt-[0.8cqw] text-[7.5cqw] leading-none text-white tabular-nums">{displayScore(pillarScore)}</dd>
-          </div>
-        ))}
-      </dl>
-
-      {/* Brilho no chão, onde o carro estaciona */}
-      <div
-        aria-hidden
-        className="absolute inset-x-[8%] bottom-[3%] z-10 h-[6%] rounded-[50%] blur-md"
-        style={{ background: `color-mix(in oklab, ${rarity.text} 45%, transparent)` }}
-      />
+      </h2>
     </>
   );
 
   if (art) {
     return (
-      <div className="relative isolate pb-[14%]" style={style}>
+      <div className="relative isolate pb-[30%]" style={style}>
         <RarityPieces frame={frame} art />
         <div className="relative w-full" style={{ aspectRatio: art.aspect }}>
           {/* Fundo do Gemini, cortado no canto de fora da moldura */}
@@ -203,7 +205,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
           {/* O conteúdo fica no miolo, livre da moldura */}
           <article
             aria-label={`Carta de ${seller.name} com o carro ${carName} (${RARITIES[frame.rarity].label}): nota geral ${score}`}
-            className="@container absolute isolate"
+            className="@container absolute isolate overflow-hidden"
             style={{ top: `${art.hole.top}%`, right: `${art.hole.right}%`, bottom: `${art.hole.bottom}%`, left: `${art.hole.left}%` }}
           >
             {content}
@@ -219,7 +221,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
           />
         </div>
         {/* O carro sai da carta: fica por cima da moldura e passa da borda de baixo */}
-        <div className="carcard-car pointer-events-none absolute right-[4%] bottom-0 left-[4%] z-20">
+        <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={carImage(frame.rarity, "34")}
@@ -233,7 +235,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
   }
 
   return (
-    <div className="relative isolate pb-[14%]" style={style}>
+    <div className="relative isolate pb-[30%]" style={style}>
       <RarityPieces frame={frame} />
       <CardFrame frame={frame}>
         <article
@@ -256,7 +258,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
       </CardFrame>
 
       {/* O carro sai da carta: fica por cima da moldura e passa da borda de baixo */}
-      <div className="carcard-car pointer-events-none absolute right-[4%] bottom-0 left-[4%] z-20">
+      <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={carImage(frame.rarity, "34")}
