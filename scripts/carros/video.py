@@ -14,7 +14,9 @@ Saída em `<saida>/`:
 
 Uso:
   python scripts/carros/video.py video.mp4 public/carros/lendaria --inicio 0.9 --duracao 3.6
-(`--inicio` é quando o carro começa a entrar; antes disso o vídeo precisa estar vazio.)
+  python scripts/carros/video.py video.mp4 public/carros/epica --inicio 1.125 --croma
+(`--inicio` é quando o carro começa a entrar. No fundo cinza, antes disso o vídeo precisa
+estar vazio; no croma, não.)
 """
 
 import argparse
@@ -71,6 +73,81 @@ def cut(img: Image.Image, plate: np.ndarray, session) -> tuple[np.ndarray, np.nd
     return fg * a[..., None], alpha
 
 
+def green_key(rgb: np.ndarray, lo: float = 0.12, hi: float = 0.22) -> np.ndarray:
+    """1 onde não é o verde do croma: quanto o verde passa do maior entre vermelho e azul,
+    em proporção ao próprio verde (a sombra no verde continua verde)."""
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    k = (g - np.maximum(r, b)) / np.maximum(g, 0.08)
+    return np.clip(1 - (k - lo) / (hi - lo), 0, 1)
+
+
+def chroma_plate(raw: list[np.ndarray]) -> np.ndarray:
+    """Fundo limpo do vídeo em croma, montado dos próprios quadros: os primeiros (o carro
+    só na borda direita) e, onde o carro estava neles, os últimos (ele já passou). O que
+    nunca aparece livre é completado pela linha."""
+
+    def occupied(frames: list[np.ndarray]) -> np.ndarray:
+        k = np.max([green_key(x) for x in frames], axis=0) > 0.05
+        # Folga larga: a sombra do carro vai além dele.
+        return as_float(Image.fromarray((k * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(41))) > 0.5
+
+    early, late = raw[:3], raw[-10:]
+    plate = np.median(early, axis=0)
+    occ, late_occ = occupied(early), occupied(late)
+    plate = np.where((occ & ~late_occ)[..., None], np.median(late, axis=0), plate)
+    holes = occ & late_occ
+    for y in np.where(holes.any(axis=1))[0]:
+        good = np.where(~holes[y])[0]
+        if len(good):
+            for c in range(3):
+                plate[y, :, c] = np.interp(np.arange(plate.shape[1]), good, plate[y, good, c])
+    return plate
+
+
+def cut_chroma(rgb: np.ndarray, plate: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Recorte pelo fundo limpo: o pixel é fundo (com sombra) se for o fundo escurecido,
+    C ≈ s·P; se tiver outra cor, é carro. Não usa o verde direto: o carro brilhante
+    reflete o verde e as partes escuras sumiriam junto."""
+    P = np.maximum(plate, 1e-3)
+    sc = np.clip((rgb * P).sum(axis=2) / (P * P).sum(axis=2), 0, 1.3)
+    resid = np.abs(rgb - sc[..., None] * P).max(axis=2)
+    a = np.clip((resid - 0.035) / 0.06, 0, 1)
+    a = np.maximum(a, (sc < 0.3).astype(np.float32))  # escuro demais para ser sombra
+    a = as_float(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)))
+
+    # Cromado, prata e vidro refletem o verde e "furam" a máscara. Tudo o que fica fechado
+    # pelo contorno do carro é carro: preenche. Na parte de cima (vidro), o furo vira vidro
+    # escuro; embaixo (faixas, rodas), fica a cor original sem o verde.
+    from scipy.ndimage import binary_fill_holes, label
+
+    # Sujeira solta no chão vira pontinho: fica só o que tem tamanho de carro.
+    parts, count = label(a > 0.5)
+    if count:
+        sizes = np.bincount(parts.ravel())[1:]
+        keep = np.isin(parts, np.where(sizes > sizes.max() * 0.02)[0] + 1)
+        a = a * as_float(Image.fromarray((keep * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)))
+    solid = binary_fill_holes(a > 0.5)
+    hole = solid & (a < 0.98)
+    rows = np.where(solid.any(axis=1))[0]
+    ys = np.arange(rgb.shape[0])[:, None]
+    top, bottom = (rows[0], rows[-1]) if len(rows) else (rgb.shape[0], rgb.shape[0])
+    glass = blur(hole * (ys < top + (bottom - top) * 0.45) * (1 - a), 1.2)
+    a = np.where(solid, 1.0, a)
+
+    bg = P * np.minimum(sc, 1)[..., None]
+    safe = np.maximum(a, 0.15)[..., None]
+    fg = np.where(a[..., None] > 0.98, rgb, np.clip((rgb - (1 - safe) * bg) / safe, 0, 1))
+    # Tira o reflexo verde: o verde não passa do maior entre vermelho e azul.
+    fg[..., 1] = np.minimum(fg[..., 1], np.maximum(fg[..., 0], fg[..., 2]) * 1.02)
+    dark = fg * 0.28 + np.array([0.02, 0.03, 0.05], dtype=np.float32)
+    fg = fg * (1 - glass[..., None]) + dark * glass[..., None]
+
+    mid = (top + bottom) / 2
+    shade = blur(np.clip((1 - sc - 0.05) / 0.5, 0, 1) * (1 - a) * (ys > mid), 2)
+    alpha = a + np.clip(shade * 1.3, 0, 0.85) * (1 - a)
+    return fg * a[..., None], alpha
+
+
 def smooth(frames: list[tuple[np.ndarray, np.ndarray]]) -> list[tuple[np.ndarray, np.ndarray]]:
     out = list(frames)
     for i in range(1, len(frames) - 1):
@@ -95,6 +172,7 @@ def main() -> None:
     p.add_argument("--duracao", type=float, default=3.6)
     p.add_argument("--largura", type=int, default=960)
     p.add_argument("--fps", type=int, default=60, help="cria quadros intermediários (o Veo grava a 24)")
+    p.add_argument("--croma", action="store_true", help="fundo verde de croma (o vídeo não precisa começar vazio)")
     args = p.parse_args()
 
     from rembg import new_session
@@ -106,11 +184,12 @@ def main() -> None:
         tmpd = Path(tmp)
         (tmpd / "fundo").mkdir()
         (tmpd / "quadros").mkdir()
-        subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-t", str(max(args.inicio - 0.1, 0.2)), "-i", args.video, str(tmpd / "fundo" / "%03d.png")],
-            check=True,
-        )
-        plate = np.median([as_float(Image.open(f).convert("RGB")) for f in sorted((tmpd / "fundo").glob("*.png"))], axis=0)
+        if not args.croma:
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-t", str(max(args.inicio - 0.1, 0.2)), "-i", args.video, str(tmpd / "fundo" / "%03d.png")],
+                check=True,
+            )
+            plate = np.median([as_float(Image.open(f).convert("RGB")) for f in sorted((tmpd / "fundo").glob("*.png"))], axis=0)
         subprocess.run(
             [
                 "ffmpeg", "-v", "error", "-y", "-ss", str(args.inicio), "-t", str(args.duracao), "-i", args.video,
@@ -126,11 +205,20 @@ def main() -> None:
         num, _, den = rate.partition("/")
         source_fps = round(int(num) / int(den or 1))
 
-        session = new_session("isnet-general-use")
+        paths = sorted((tmpd / "quadros").glob("*.png"))
         frames = []
-        for path in sorted((tmpd / "quadros").glob("*.png")):
-            frames.append(cut(Image.open(path).convert("RGB"), plate, session))
-            print(f"recorte {path.name}", flush=True)
+        if args.croma:
+            raw = [as_float(Image.open(path).convert("RGB")) for path in paths]
+            plate = chroma_plate(raw)
+            for path, rgb in zip(paths, raw):
+                frames.append(cut_chroma(rgb, plate))
+                print(f"recorte {path.name}", flush=True)
+            del raw
+        else:
+            session = new_session("isnet-general-use")
+            for path in paths:
+                frames.append(cut(Image.open(path).convert("RGB"), plate, session))
+                print(f"recorte {path.name}", flush=True)
 
         # O recorte de cada quadro sai um pouco diferente do vizinho e a borda "pisca".
         # Com o carro quase parado, faz a mediana de três quadros (com ele rápido, não:

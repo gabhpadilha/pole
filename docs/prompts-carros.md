@@ -39,8 +39,10 @@ The exact same car as in the attached image, same design, paint, wheels and grap
 
 ## Vídeo da chegada (Gemini/Veo)
 
+**Use o fundo cinza claro, não o verde de croma** (testado em 2026-12-08): o carro de miniatura é brilhante e reflete o verde; prata, cromado, vidro e asa de carbono ficam parecidos com o fundo e somem no recorte. O cinza reflete como estúdio de verdade. O vídeo precisa **começar vazio** (1 s só de fundo, antes de o carro entrar), sem corte de cena: o script usa esse fundo vazio para recortar.
+
 Anexar a vista de lado do carro (pintura azul). Depois: `python scripts/carros/video.py <video.mp4> public/carros/<raridade> --inicio <s> --duracao 3.6` (o início é quando o carro entra pela direita) e pôr `arrivalAspect` em `lib/car-art.ts`.
 
 ```
-Animate the attached car exactly as it is: same design, same blue paint, same wheels and graphics, no changes to the car. Static locked-off camera at wheel height, pure side view, no camera movement, no zoom. The car drives in fast from the right edge of the frame, the wheels visibly rolling, brakes hard in the center of the frame with the nose dipping and the suspension compressing, then settles and sits idling with a subtle engine vibration. Plain seamless neutral light-gray studio backdrop and floor, soft shadow under the car, no other objects, no text, no logos. 16:9.
+Animate the attached car exactly as it is: same design, same blue paint, same wheels and graphics, no changes to the car. Static locked-off camera at wheel height, pure side view, no camera movement, no zoom. The car drives in fast from the right edge of the frame, the wheels visibly rolling, brakes hard in the center of the frame with the nose dipping and the suspension compressing, then settles and sits idling with a subtle engine vibration. The shot starts on the empty backdrop for one full second before the car appears; one continuous shot, no cuts. Plain seamless neutral light-gray matte studio backdrop and floor, soft diffuse lighting, soft shadow under the car, no other objects, no text, no logos. 16:9.
 ```
