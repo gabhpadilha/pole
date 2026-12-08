@@ -35,6 +35,7 @@ Nome do evento, tema, paleta, ideia da plotagem e a lista de pares com nome e ra
 - Três vistas a partir da 3/4 aprovada: de cima (pista), de lado virado para a esquerda (chegada no pacote) e, na épica e na lendária, o vídeo da chegada (Veo, prompt no mesmo arquivo).
 - Recorte: `scripts/carros/pintar.py` (fundo, aros com `--rodas`) e `scripts/carros/video.py` (vídeo). Saída em `public/carros/<id-do-carro>/`.
 - Prévia do carro na garagem e na pista antes de seguir.
+- **Roteiros para o dono colar** em `docs/eventos/roteiros/`. Comum e rara: o roteiro tem **só o carro** (3 mensagens, uma conversa do Gemini por carro), porque a carta sai do código. Épica e lendária: carro e carta no mesmo roteiro e na mesma conversa.
 
 ### 3. Carta do par (na mesma hora, com o carro anexado)
 - **Comum e rara (código):** moldura em `components/card-frame.tsx` e catálogo em `lib/skins.ts`, com a paleta e um grafismo do carro. Rara = a mesma base com um detalhe a mais (fio duplo, faixa, rebite, textura).
