@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, Radio } from "lucide-react";
 import { CURRENT_MONTH, DEMO_TODAY, getResults, getYesterdayResults, sellers } from "@/lib/data";
 import { formatMoneyShort, gpName, pluralize } from "@/lib/format";
-import { getStandings } from "@/lib/standings";
+import { getMe } from "@/lib/current-seller";
+import { getStandings, type StandingRow } from "@/lib/standings";
 import { GpBoard } from "./_components/gp-board";
 
 export const metadata = { title: "Corrida · Pole" };
@@ -13,6 +15,12 @@ function daysLeft(today: Date) {
 }
 
 const CAR_MARKS = [10, 15, 20];
+
+/** A pista sabe quem é você (cookie): o seu balão ganha destaque. */
+async function GpBoardForMe({ rows }: { rows: StandingRow[] }) {
+  const me = await getMe();
+  return <GpBoard rows={rows} meId={me?.id} />;
+}
 
 /** O "rádio da corrida": o que aconteceu desde ontem, em frases de narrador. */
 function getRadio(leaderName: string, secondName: string, leaderGained: boolean): string[] {
@@ -74,7 +82,9 @@ export default function GpPage() {
         </section>
       )}
 
-      <GpBoard rows={rows} />
+      <Suspense fallback={<GpBoard rows={rows} />}>
+        <GpBoardForMe rows={rows} />
+      </Suspense>
 
       {(mostCars || mostAccessories) && (
         <section aria-labelledby="highlights-title" className="flex flex-col gap-2">

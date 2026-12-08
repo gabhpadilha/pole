@@ -11,7 +11,7 @@ const MILESTONES = [
 ];
 
 /** A corrida do GP, pela nota do mês: o tabuleiro em cima, a classificação embaixo. */
-export function GpBoard({ rows }: { rows: StandingRow[] }) {
+export function GpBoard({ rows, meId }: { rows: StandingRow[]; meId?: string }) {
   const leader = rows[0];
 
   return (
@@ -20,6 +20,7 @@ export function GpBoard({ rows }: { rows: StandingRow[] }) {
         <RaceBoard
           rows={rows}
           milestones={MILESTONES}
+          meId={meId}
           caption={leader ? `${leader.seller.name} lidera o GP com nota ${formatScore(leader.value)}.` : "Tabuleiro do GP"}
         />
       </div>

@@ -11,15 +11,98 @@ import {
   trackPath,
   trackPoint,
 } from "@/lib/track";
-import { liveryFill } from "@/components/livery";
-import { TopCar } from "@/components/top-car";
+import { useLocalValue } from "@/hooks/use-local-value";
+import { carImage } from "@/lib/car-art";
+import type { Rarity } from "@/lib/skins";
+import { photoKey } from "@/lib/storage-keys";
 
 type RaceBoardProps = {
   rows: StandingRow[];
   /** Casas que dão insígnia, com o metal de cada uma. */
   milestones: { square: number; tier: "bronze" | "silver" | "gold"; label: string }[];
   caption: string;
+  /** Quem está usando o aparelho: o balão dele ganha a zebra e o "VOCÊ". */
+  meId?: string;
 };
+
+/**
+ * Carro de cada piloto na pista (provisório, até o carro sair do pacote e ir para a
+ * garagem de cada um): o líder de lendária, o pódio de épica, até o 7º de rara.
+ */
+function trackCar(position: number): Rarity {
+  if (position === 1) return "lendaria";
+  if (position <= 3) return "epica";
+  if (position <= 7) return "rara";
+  return "comum";
+}
+
+/** Pintura original das artes (o azul em que o Gemini gerou). */
+const ORIGINAL_PAINT = "#3b82f6";
+
+/** O carro na pista (as artes de cima têm cerca de 1 de largura para 1,9 de altura). */
+const CAR_W = 18;
+const CAR_H = 34;
+/** Balão com a foto acima do carro. */
+const BALLOON_R = 12;
+const BALLOON_UP = 34;
+
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  const first = parts[0]?.[0] ?? "";
+  const last = parts.length > 1 ? (parts.at(-1)?.[0] ?? "") : "";
+  return (first + last).toUpperCase();
+}
+
+type BalloonProps = {
+  row: StandingRow;
+  x: number;
+  y: number;
+  isMe: boolean;
+  isLeader: boolean;
+  photo: string | null;
+};
+
+/** Foto (ou iniciais) num balão acima do carro, com o número embaixo. */
+function Balloon({ row, x, y, isMe, isLeader, photo }: BalloonProps) {
+  const clip = `balloon-${row.seller.id}`;
+  const ring = isMe ? "var(--color-kerb-red)" : isLeader ? "url(#metal-gold)" : "var(--color-muted)";
+  return (
+    <g transform={`translate(${x.toFixed(1)} ${(y - BALLOON_UP).toFixed(1)})`}>
+      {/* Haste até o carro */}
+      <line x1={0} y1={BALLOON_R + 7} x2={0} y2={BALLOON_UP - CAR_H / 2 + 6} stroke={ring} strokeWidth={1.5} />
+      <clipPath id={clip}>
+        <circle r={BALLOON_R - 1.5} />
+      </clipPath>
+      <circle r={BALLOON_R + 1} fill="var(--color-pit)" />
+      {photo ? (
+        <image href={photo} x={-BALLOON_R} y={-BALLOON_R} width={BALLOON_R * 2} height={BALLOON_R * 2} preserveAspectRatio="xMidYMin slice" clipPath={`url(#${clip})`} />
+      ) : (
+        <>
+          <circle r={BALLOON_R - 1.5} fill="var(--color-surface-2)" />
+          <text y={3.5} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="var(--color-ink)">
+            {initials(row.seller.name)}
+          </text>
+        </>
+      )}
+      <circle r={BALLOON_R - 0.5} fill="none" stroke={ring} strokeWidth={isMe || isLeader ? 2.5 : 1.5} />
+      {isMe && (
+        <circle r={BALLOON_R - 0.5} fill="none" stroke="var(--color-kerb-white)" strokeWidth={2.5} strokeDasharray="3.5 3.5" />
+      )}
+      {/* Número de corrida */}
+      <g transform={`translate(0 ${BALLOON_R + 2})`}>
+        <rect x={-10} y={-1} width={20} height={11} rx={2} fill={isMe ? "var(--color-kerb-red)" : "var(--color-pit)"} stroke={ring} strokeWidth={1} />
+        <text y={7.5} textAnchor="middle" className="race tabular-nums" fontSize={8.5} fill="var(--color-ink)">
+          {row.seller.raceNumber}
+        </text>
+      </g>
+      {isMe && (
+        <text y={-BALLOON_R - 5} textAnchor="middle" className="race" fontSize={9} letterSpacing={1} fill="var(--color-kerb-red)" stroke="var(--color-night)" strokeWidth={3} paintOrder="stroke">
+          VOCÊ
+        </text>
+      )}
+    </g>
+  );
+}
 
 const HALF_ROAD = TRACK.road / 2;
 const DURATION = 1500;
@@ -84,7 +167,8 @@ function CheckeredLabel({ t, label }: { t: number; label: string }) {
   );
 }
 
-export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
+export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
+  const myPhoto = useLocalValue(photoKey(meId ?? ""));
   // Começa com todo mundo na largada; o efeito leva cada carro até a casa dele.
   const [progress, setProgress] = useState(0);
 
@@ -152,8 +236,8 @@ export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
               <stop offset="0.5" stopColor="#f5c542" />
               <stop offset="1" stopColor="#9a6b06" />
             </linearGradient>
-            <filter id="underglow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="6" />
+            <filter id="car-shadow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2.5" />
             </filter>
             <filter id="grain">
               <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
@@ -259,28 +343,35 @@ export function RaceBoard({ rows, milestones, caption }: RaceBoardProps) {
               );
             })}
 
-          {/* Carros: luz neon embaixo, o carro e a placa com o número */}
+          {/* Carros: a arte de cima de cada um, com sombra no asfalto */}
           {cars.map(({ row, point, heading }) => (
-            <g key={row.seller.id} transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)})`}>
-              <ellipse
-                rx={10}
-                ry={15}
-                transform={`rotate(${heading.toFixed(1)})`}
-                fill={liveryFill(row.seller.livery)}
-                opacity={row.seller.id === leaderId ? 0.9 : 0.55}
-                filter="url(#underglow)"
+            <g key={row.seller.id} transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)}) rotate(${heading.toFixed(1)})`}>
+              <ellipse rx={CAR_W / 2 + 2} ry={CAR_H / 2 + 1} fill="var(--color-pit)" opacity={0.7} filter="url(#car-shadow)" />
+              <image
+                href={carImage(trackCar(row.position), "cima", ORIGINAL_PAINT)}
+                x={-CAR_W / 2}
+                y={-CAR_H / 2}
+                width={CAR_W}
+                height={CAR_H}
+                preserveAspectRatio="xMidYMid meet"
               />
-              <g transform={`rotate(${heading.toFixed(1)}) scale(0.82)`}>
-                <TopCar livery={row.seller.livery} />
-              </g>
-              <g transform="translate(0 -24)">
-                <rect x={-14} y={-9} width={28} height={16} rx={2} fill="var(--color-pit)" stroke={liveryFill(row.seller.livery)} strokeWidth={1.5} />
-                <text y={3.5} textAnchor="middle" className="race" fontSize={10} fill="var(--color-ink)">
-                  {row.seller.raceNumber}
-                </text>
-              </g>
             </g>
           ))}
+
+          {/* Balões por cima de todos os carros; o seu por último, para ficar na frente */}
+          {[...cars]
+            .sort((a, b) => Number(a.row.seller.id === meId) - Number(b.row.seller.id === meId))
+            .map(({ row, point }) => (
+              <Balloon
+                key={row.seller.id}
+                row={row}
+                x={point.x}
+                y={point.y}
+                isMe={row.seller.id === meId}
+                isLeader={row.seller.id === leaderId}
+                photo={row.seller.id === meId ? myPhoto : null}
+              />
+            ))}
         </svg>
       </div>
       <figcaption className="sr-only">{caption}</figcaption>
