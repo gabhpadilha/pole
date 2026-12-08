@@ -27,6 +27,8 @@ type PackOpenerProps = {
   remaining: number;
   /** O próximo da fila é o Pacote Lendário do Vácuo. */
   nextIsSlipstream: boolean;
+  /** Cor do piloto em hex, para o carro que sai no pacote. */
+  paint: string;
   onNext: () => void;
   onClose: () => void;
 };
@@ -86,7 +88,7 @@ export function PackOpener(props: PackOpenerProps) {
   );
 }
 
-function Scene({ pack, reveal, slipstream, remaining, nextIsSlipstream, onNext, onClose }: PackOpenerProps) {
+function Scene({ pack, reveal, slipstream, remaining, nextIsSlipstream, paint, onNext, onClose }: PackOpenerProps) {
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
     () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
@@ -117,7 +119,7 @@ function Scene({ pack, reveal, slipstream, remaining, nextIsSlipstream, onNext, 
 
   return (
     <>
-      <PackStage pack={pack} item={rarest} reduced={reduced} onReady={handleReady} />
+      <PackStage pack={pack} item={rarest} paint={paint} reduced={reduced} onReady={handleReady} />
       {ready && (
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-2 bg-gradient-to-t from-night/90 to-transparent px-4 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] motion-safe:animate-pop">
           {slipstream && <SlipstreamGainLine slipstream={slipstream} />}

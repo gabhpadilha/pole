@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · O carro chega andando na abertura do pacote
+- **Pedido:** "queria que ele chegasse andando na animação do pacote", e mais sensação de movimento na pista.
+- **Como ficou:** sem 3D. Com a vista de lado do Gemini, os aros recortados giram e a chegada é feita em código (`components/driving-car.tsx`). Converter imagem em 3D ficou de fora por agora: o resultado costuma sair com detalhe derretido e rodas grudadas, e não há placa de vídeo aqui.
+- **Próximo:** movimento na pista do GP, com a vista de cima.
+
 ### 2026-12-08 · Gemini aprovado para os carros
 - **Decisão:** o dono aprovou a lendária gerada no Gemini, vista na garagem e na pista nas cores dos pilotos ("pode seguir"). Os carros saem do Gemini com `docs/prompts-carros.md`; a comparação pela Vercel ficou de fora, porque o AI Gateway recusou o acesso.
 - **Fluxo:** o dono gera a vista 3/4 e a de cima. A Direção passa as duas pelo `scripts/carros/pintar.py` e liga no app.

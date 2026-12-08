@@ -54,6 +54,11 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - `scripts/carros/pintar.py`: recorte por IA local (rembg, modelo `isnet-general-use`, gratuito) e troca da pintura para as 20 cores. Saída em `public/carros/<raridade>/{34,cima}-<hex>.webp` (160 imagens).
 - Ainda não ligadas no app: a prévia trocou a garagem e a pista só para os prints, e voltou atrás.
 
+## Carro chegando no pacote (2026-12-08)
+- Vista de lado de cada carro (`lado-<hex>.webp`) e os aros recortados (`lado-roda-0|1.webp`); as posições ficam em `lib/car-art.ts` (`CAR_ART`), medidas pelo `scripts/carros/pintar.py --rodas`.
+- `components/driving-car.tsx`: entra pela direita com borrão horizontal (filtro SVG) e linhas de vento. As rodas giram e desaceleram junto, o bico abaixa na freada, sai poeira atrás e o carro fica ligado, balançando de leve. Com movimento reduzido, o carro aparece já parado.
+- `components/pack-stage.tsx`: o carro da raridade da moldura chega na cor do piloto (`paint`, vindo do Box) e para na frente da carta, enquanto ela sobe. O selo "Nova na coleção"/"Repetida" foi para baixo do nome.
+
 ## Pendências
 - Nenhuma arte do Gemini existe ainda: carros são SVG em código e a carta é só CSS; não há pasta de imagens de carta/carro no repositório.
 - Carro não aparece na carta hoje (o plano diz que o carro escolhido muda a carta); falta definir as camadas.

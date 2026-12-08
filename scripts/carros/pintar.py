@@ -14,6 +14,7 @@ sem ele, cai no recorte pela cor do fundo, que só funciona com fundo liso.
 """
 
 import argparse
+import json
 import colorsys
 import re
 from pathlib import Path
@@ -99,6 +100,25 @@ def recolor(rgb: np.ndarray, mask: np.ndarray, target_hex: str) -> np.ndarray:
     return out
 
 
+def save_wheels(rgb: np.ndarray, spec: str, factor: float, left: int, top: int, out_dir: Path, name: str) -> None:
+    """Recorta cada aro como um disco (não muda de cor) e grava onde ele fica, em % da imagem final,
+    para o app girar o disco por cima da roda parada."""
+    h, w, _ = rgb.shape
+    wheels = []
+    for i, item in enumerate(s for s in spec.split(";") if s.strip()):
+        x, y, r = (float(v) * factor for v in item.split(","))
+        x, y = x - left, y - top
+        size = int(round(r * 2))
+        box = (int(round(x - r)), int(round(y - r)))
+        disc = rgb[max(0, box[1]) : box[1] + size, max(0, box[0]) : box[0] + size]
+        yy, xx = np.mgrid[0 : disc.shape[0], 0 : disc.shape[1]]
+        dist = np.hypot(xx + 0.5 - r, yy + 0.5 - r)
+        alpha = np.clip(r - dist, 0, 1)
+        Image.fromarray((np.dstack([disc, alpha]) * 255).astype(np.uint8), "RGBA").save(out_dir / f"{name}-roda-{i}.webp", quality=90)
+        wheels.append({"x": round(x / w * 100, 2), "y": round(y / h * 100, 2), "d": round(2 * r / w * 100, 2)})
+    (out_dir / f"{name}-rodas.json").write_text(json.dumps({"largura": w, "altura": h, "rodas": wheels}, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("entrada")
@@ -109,11 +129,18 @@ def main() -> None:
     parser.add_argument("--tom", type=float, default=None, help="Matiz da pintura original (0 a 1). Padrão: o mais comum na imagem.")
     parser.add_argument("--largura", type=int, default=900)
     parser.add_argument("--mascara", action="store_true", help="Salva também a máscara da pintura, para conferir.")
+    parser.add_argument(
+        "--rodas",
+        default="",
+        help='Vista de lado: aros que giram, "x,y,r;x,y,r" em pixels da imagem original (centro e raio do aro).',
+    )
     args = parser.parse_args()
 
     img = Image.open(args.entrada).convert("RGB")
+    factor = 1.0
     if img.width > args.largura:
-        img = img.resize((args.largura, round(img.height * args.largura / img.width)), Image.LANCZOS)
+        factor = args.largura / img.width
+        img = img.resize((args.largura, round(img.height * factor)), Image.LANCZOS)
     rgb = np.asarray(img, dtype=np.float32) / 255
     alpha = cut_with_model(img)
     if alpha is None:
@@ -144,6 +171,8 @@ def main() -> None:
         painted = rgb if color == "original" else recolor(rgb, mask, color)
         rgba = np.dstack([painted, alpha])
         Image.fromarray((rgba * 255).astype(np.uint8), "RGBA").save(out_dir / f"{args.nome}-{color.lower()}.webp", quality=88)
+    if args.rodas:
+        save_wheels(rgb, args.rodas, factor, left, top, out_dir, args.nome)
     print(f"tom da pintura: {source_hue:.3f}; {len(colors) or 1} imagem(ns) em {out_dir}")
 
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { CardBack } from "@/components/card-back";
+import { DrivingCar } from "@/components/driving-car";
 import { FrameSwatch } from "@/components/card-frame";
 import { PackCover } from "@/components/pack-cover";
 import { RARITY_STYLE } from "@/components/rarity-tag";
@@ -32,6 +33,8 @@ type PackStageProps = {
   pack: Pack;
   /** A moldura mais rara do pacote: é a que gira. */
   item: RevealItem;
+  /** Cor do piloto em hex: o carro da raridade chega pintado nela. */
+  paint: string;
   /** Movimento reduzido: o resultado direto, sem animação. */
   reduced: boolean;
   /** Chamado quando a moldura e os textos já estão na tela (o pai mostra os botões). */
@@ -41,9 +44,9 @@ type PackStageProps = {
 /**
  * A abertura do pacote (ideia do `pack-stage.tsx` do Cancha Club, que usa vídeo; aqui é tudo em código): o pacote balança,
  * a tampa rasga e voa, a luz da raridade estoura, a carta sobe de costas (o verso já mostra a cor da raridade) e gira
- * mostrando a moldura. Só `transform` e `opacity`.
+ * mostrando a moldura. O carro da raridade chega andando e para na frente da carta. Só `transform` e `opacity`.
  */
-export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
+export function PackStage({ pack, item, paint, reduced, onReady }: PackStageProps) {
   const { frame, duplicate, refund } = item;
   const rarity = frame.rarity;
   const rgb = RARITY_RGB[rarity];
@@ -160,6 +163,11 @@ export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
         </div>
       </div>
 
+      {/* O carro da raridade chega andando e para na frente da carta, que surge atrás dele. */}
+      <div className="absolute inset-x-0 top-[calc(50%+96px)] flex justify-center">
+        <DrivingCar rarity={rarity} paint={paint} delay={TEAR_AT + 150} reduced={reduced} className="w-[94%] max-w-[400px]" />
+      </div>
+
       {/* Raridade e nome, acima da carta. */}
       <div className="absolute inset-x-0 top-[max(7%,calc(env(safe-area-inset-top)+12px))] flex flex-col items-center gap-2 px-6 text-center">
         <div className="flex items-center gap-3" style={{ opacity: reduced ? 1 : 0, animation: anim(`pk-up .6s ease-out both ${ms(textAt)}`) }}>
@@ -180,21 +188,21 @@ export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
             {frame.stamp}
           </div>
         )}
+        {/* Nova ou repetida, embaixo do nome (embaixo da carta fica o carro). */}
+        <div className="flex justify-center pt-1" style={{ opacity: reduced ? 1 : 0, animation: anim(`pk-up .6s ease-out both ${ms(textAt + 600)}`) }}>
+          <span
+            className="rounded-full border px-3 py-1 text-sm font-semibold"
+            style={
+              duplicate
+                ? { borderColor: `rgba(${rgb},.45)`, background: `rgba(${rgb},.12)`, color }
+                : { borderColor: "rgba(61,214,140,.5)", background: "rgba(61,214,140,.12)", color: "#3dd68c" }
+            }
+          >
+            {duplicate ? `Repetida · vira +${refund} fichas` : "Nova na coleção!"}
+          </span>
+        </div>
       </div>
 
-      {/* Nova ou repetida, abaixo da carta. */}
-      <div className="absolute inset-x-0 bottom-[26%] flex justify-center px-6" style={{ opacity: reduced ? 1 : 0, animation: anim(`pk-up .6s ease-out both ${ms(textAt + 600)}`) }}>
-        <span
-          className="rounded-full border px-3 py-1 text-sm font-semibold"
-          style={
-            duplicate
-              ? { borderColor: `rgba(${rgb},.45)`, background: `rgba(${rgb},.12)`, color }
-              : { borderColor: "rgba(61,214,140,.5)", background: "rgba(61,214,140,.12)", color: "#3dd68c" }
-          }
-        >
-          {duplicate ? `Repetida · vira +${refund} fichas` : "Nova na coleção!"}
-        </span>
-      </div>
     </div>
   );
 }

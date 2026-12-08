@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { liveryFill } from "@/components/livery";
+import { useDriverLivery } from "@/hooks/use-driver-livery";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { FichasPill } from "@/components/fichas-pill";
@@ -26,6 +28,8 @@ import { ShopEdition } from "./shop-edition";
 
 type BoxViewProps = {
   sellerId: string;
+  /** Cor do piloto no cadastro (1 a 20); a salva no aparelho vence. */
+  livery: number;
   salesFichas: number;
   missions: Mission[];
   giftPacks: SealedPack[];
@@ -35,8 +39,9 @@ type BoxViewProps = {
 /** Pacotes da fila de abertura e o que saiu do pacote da vez. */
 type Session = { queue: Pack[]; index: number; reveal: RevealItem[]; slipstream: SlipstreamGain | null };
 
-export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }: BoxViewProps) {
+export function BoxView({ sellerId, livery, salesFichas, missions, giftPacks, edition }: BoxViewProps) {
   const { state, save } = useEconomy(sellerId);
+  const paint = liveryFill(useDriverLivery(sellerId, livery));
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState(false);
 
@@ -118,6 +123,7 @@ export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }:
           slipstream={session.slipstream}
           remaining={session.queue.length - session.index - 1}
           nextIsSlipstream={nextPack !== undefined && isSlipstreamPack(nextPack)}
+          paint={paint}
           onNext={() => openAt(session.queue, session.index + 1)}
           onClose={() => setSession(null)}
         />
