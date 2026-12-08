@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Sem gasto nenhum: as artes continuam no app do Gemini, à mão
+- **Decisão:** a API do Gemini, que é paga por imagem, não entra. O dono gera no app do Gemini e manda as imagens, e a Direção recorta e monta.
+- **Motivo:** "eu não quero gastar nada com esse projeto".
+- **Como aplicar:** não propor serviço pago (API de imagem ou vídeo, plano, crédito) sem o dono pedir. Para aliviar o trabalho dele, cada par sai como um roteiro de mensagens pronto para colar.
+
 ### 2026-12-08 · Carro e carta feitos juntos, par a par
 - **Decisão:** cada par é feito inteiro antes do próximo. Na mesma conversa do Gemini, primeiro a 3/4 do carro e logo depois a carta, com o carro anexado. Não se fazem os 12 carros primeiro e as cartas depois.
 - **Motivo:** "a gente tem que criar o carro e a carta junto, sabe? Pra ficar padrão".
