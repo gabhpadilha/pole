@@ -3,13 +3,13 @@ name: linha-de-montagem
 description: Linha de montagem de um evento do Pole: criar os carros (com a plotagem do evento), a carta de cada carro, o troféu do mês e ligar tudo no app, na ordem e no padrão de qualidade combinados. Use quando o dono pedir carros novos, cartas novas, o kit de um evento ou um troféu, ou mandar artes do Gemini de carro, carta ou troféu.
 ---
 
-# Linha de montagem: carro → carta → troféu
+# Linha de montagem: par a par (carro + carta), depois o troféu
 
 O Pole tem **um evento por mês**, como o Cancha, mas com menos skins. Cada evento traz carros com uma **plotagem** nova, cada carro vem com a **sua carta**, e o mês tem **um troféu**. O carro é a estrela; a carta é bem acabada, mas nasce do carro. Antes de começar, carregue `setor-cartas` (e `setor-economia` se mexer em pacote ou garagem) e leia `docs/plano-colecao.md`.
 
 ## Regras que não mudam
 
-- **O carro vem primeiro.** A carta só começa com o carro aprovado: as cores, os grafismos e o material da carta saem dele.
+- **Par a par, carro e carta juntos.** Cada par é feito inteiro antes do próximo, na mesma conversa do Gemini: primeiro a 3/4 do carro e, logo em seguida, a carta com essa imagem anexada, para a carta sair das mesmas cores, grafismos e material. Nunca todos os carros primeiro e as cartas depois (decisão do dono em 2026-12-08: "criar o carro e a carta junto, pra ficar padrão").
 - **Plotagem é o que diferencia o evento.** Pintura e grafismo (faixas, formas, patrocínios inventados sem letras, painel de número vazio) com acabamento premium de miniatura de colecionador: verniz, metálico, perolado, cromo. Não há mais cor do piloto: cada carro tem uma plotagem só.
 - **Carro e carta combinam.** Mesma paleta (2 cores + 1 acento), mesmo grafismo e mesmo material. Confira lado a lado antes de mostrar ao dono.
 - **Quem faz o quê:**
@@ -30,13 +30,13 @@ O Pole tem **um evento por mês**, como o Cancha, mas com menos skins. Cada even
 ### 1. Kit do evento (Direção propõe, dono aprova)
 Nome do evento, tema, paleta, ideia da plotagem e a lista de pares com nome e raridade. Grave em `docs/eventos/<aaaa-mm>-<evento>.md`. Quantidade de pares por mês: a combinada com o dono (veja `decisoes.md` do setor de cartas).
 
-### 2. Carros (dono gera no Gemini, Direção recorta)
+### 2. Carro do par (dono gera no Gemini, Direção recorta)
 - Prompt-base em `docs/prompts-carros.md`: miniatura 1:64, mesma pose 3/4 de frente, mesma luz, **fundo cinza-claro liso**. Troque o trecho da pintura pela plotagem do evento.
 - Três vistas a partir da 3/4 aprovada: de cima (pista), de lado virado para a esquerda (chegada no pacote) e, na épica e na lendária, o vídeo da chegada (Veo, prompt no mesmo arquivo).
 - Recorte: `scripts/carros/pintar.py` (fundo, aros com `--rodas`) e `scripts/carros/video.py` (vídeo). Saída em `public/carros/<id-do-carro>/`.
 - Prévia do carro na garagem e na pista antes de seguir.
 
-### 3. Carta do carro
+### 3. Carta do par (na mesma hora, com o carro anexado)
 - **Comum e rara (código):** moldura em `components/card-frame.tsx` e catálogo em `lib/skins.ts`, com a paleta e um grafismo do carro. Rara = a mesma base com um detalhe a mais (fio duplo, faixa, rebite, textura).
 - **Épica e lendária (Gemini):** `docs/prompts-cartas.md`. Anexe a imagem do carro aprovado como referência de cor e material. Primeiro a carta inteira para escolher; depois moldura → fundo → peças soltas. Monte com `scripts/cartas/montar-carta.py` e registre em `lib/card-art.ts`.
 - Disposição do miolo fixa (`components/car-card.tsx`): nota geral grande no alto à direita, coluna de stats, foto grande com o número apagado atrás, sobrenome grande embaixo, carro estacionado na frente da carta.

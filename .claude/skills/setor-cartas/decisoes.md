@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Carro e carta feitos juntos, par a par
+- **Decisão:** cada par é feito inteiro antes do próximo. Na mesma conversa do Gemini, primeiro a 3/4 do carro e logo depois a carta, com o carro anexado. Não se fazem os 12 carros primeiro e as cartas depois.
+- **Motivo:** "a gente tem que criar o carro e a carta junto, sabe? Pra ficar padrão".
+- **O que mudou:** a skill `linha-de-montagem`.
+
 ### 2026-12-08 · Carro e carta são uma skin só; plotagem no estilo das referências
 - **Decisão:** carro e carta se criam separados, mas no app são uma skin só ("no tratamento a gente trata como uma coisa só"). A plotagem segue as referências de turismo e GT dos anos 80 e 90 que o dono mandou, sem nenhuma marca real.
 - **Arquivos:** o kit do evento 1 (Temporada 90), com 12 carros e os prompts de cada um, está em `docs/eventos/temporada-90.md`. O prompt-base em `docs/prompts-carros.md` ganhou `[MODELO]` e `[PLOTAGEM]` e a vista de lado.
