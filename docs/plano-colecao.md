@@ -20,11 +20,19 @@ Os outros carros do Gemini que já temos (cupê rara, carro de corrida épico, p
 
 ## Ordem
 
-1. **Padrão base** (carta e carro que vêm com a conta). Prévia em `/estudio`, esperando o ok.
+1. **Padrão base** (carta e carro que vêm com a conta): aprovado em 2026-12-08.
 2. **Os 12 carros:** a Direção propõe os nomes e o desenho de cada um no tema; o dono gera no Gemini (`docs/prompts-carros.md`, com o carro do tema na mesma pose e luz de sempre); a Direção recorta.
 3. **Cartas comuns e raras** em código, uma por carro, nas cores e grafismos do carro dela.
 4. **Cartas épicas e lendárias** no Gemini (`docs/prompts-cartas.md`): primeiro a carta inteira para escolher o estilo, depois as camadas.
 5. **Ligar no app:** pacotes do Box sorteiam pares, garagem vira a coleção, a carta do perfil usa o par escolhido, a pista e a chegada do pacote usam o carro do par.
+
+## Garagem, galeria e eventos (2026-12-08)
+
+- **O carro é a estrela.** Cada evento traz carros com uma plotagem nova, de acabamento premium; a carta nasce do carro e combina com ele.
+- **Garagem:** os carros que o piloto ganhou nos pacotes. Tocar no carro abre um modal com a carta e o carro. Ativar o carro troca a carta junto.
+- **Galeria:** só os troféus. Um troféu por evento, feito no Gemini.
+- **Eventos mensais**, como no Cancha, com menos skins.
+- Passo a passo de cada evento: skill `linha-de-montagem`.
 
 ## O que segue valendo
 

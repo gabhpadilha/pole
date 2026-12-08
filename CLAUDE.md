@@ -76,6 +76,7 @@ A organização foi copiada da do Cancha Club, outro app do dono, e enxugada par
   - `passagem`: handoff ao trocar de sessão, em `docs/agentes/passagens/`.
   - `limpeza-setores`: faxina semanal da memória do projeto, só com o ok do dono.
   - `revisao-do-dia`: propõe melhorias nos setores a partir das conversas, sem aplicar.
+  - `linha-de-montagem`: o passo a passo de um evento: carros com a plotagem do mês, a carta de cada carro, o troféu e a ligação no app.
 - **Skills externas:** as regras do setor sempre vencem a skill externa. Cada setor lista as suas no próprio `SKILL.md`.
 
 ## 🛠️ Tech stack

@@ -1,0 +1,59 @@
+---
+name: linha-de-montagem
+description: Linha de montagem de um evento do Pole: criar os carros (com a plotagem do evento), a carta de cada carro, o troféu do mês e ligar tudo no app, na ordem e no padrão de qualidade combinados. Use quando o dono pedir carros novos, cartas novas, o kit de um evento ou um troféu, ou mandar artes do Gemini de carro, carta ou troféu.
+---
+
+# Linha de montagem: carro → carta → troféu
+
+O Pole tem **um evento por mês**, como o Cancha, mas com menos skins. Cada evento traz carros com uma **plotagem** nova, cada carro vem com a **sua carta**, e o mês tem **um troféu**. O carro é a estrela; a carta é bem acabada, mas nasce do carro. Antes de começar, carregue `setor-cartas` (e `setor-economia` se mexer em pacote ou garagem) e leia `docs/plano-colecao.md`.
+
+## Regras que não mudam
+
+- **O carro vem primeiro.** A carta só começa com o carro aprovado: as cores, os grafismos e o material da carta saem dele.
+- **Plotagem é o que diferencia o evento.** Pintura e grafismo (faixas, formas, patrocínios inventados sem letras, painel de número vazio) com acabamento premium de miniatura de colecionador: verniz, metálico, perolado, cromo. Não há mais cor do piloto: cada carro tem uma plotagem só.
+- **Carro e carta combinam.** Mesma paleta (2 cores + 1 acento), mesmo grafismo e mesmo material. Confira lado a lado antes de mostrar ao dono.
+- **Quem faz o quê:**
+
+| Raridade | Carro | Carta |
+|---|---|---|
+| Comum | Gemini, modelo simples, plotagem simples | código, borda simples |
+| Rara | Gemini, um pouco mais preparado | código, borda simples com um detalhe a mais |
+| Épica | Gemini, carro de corrida | Gemini (moldura + fundo) |
+| Lendária | Gemini, o mais sofisticado | Gemini (moldura + fundo + peças soltas atrás) |
+
+- **Padrão de qualidade do Cancha** (`gabhpadilha/peladApp`, `.claude/skills/setor-cartas/receitas.md`, só leitura): a IA gera só a arte, sem texto; uma camada por mensagem; fundo preto puro nas camadas de carta; borda limpa, sem objetos presos nas laterais.
+- **Nada real:** sem marca, logo, montadora, equipe, piloto ou formato reconhecível de carro real.
+- **O padrão base** (carta "Largada" + hatch comum, `BASE_FRAME`) vem com a conta e fica fora dos eventos.
+
+## As estações
+
+### 1. Kit do evento (Direção propõe, dono aprova)
+Nome do evento, tema, paleta, ideia da plotagem e a lista de pares com nome e raridade. Grave em `docs/eventos/<aaaa-mm>-<evento>.md`. Quantidade de pares por mês: a combinada com o dono (veja `decisoes.md` do setor de cartas).
+
+### 2. Carros (dono gera no Gemini, Direção recorta)
+- Prompt-base em `docs/prompts-carros.md`: miniatura 1:64, mesma pose 3/4 de frente, mesma luz, **fundo cinza-claro liso**. Troque o trecho da pintura pela plotagem do evento.
+- Três vistas a partir da 3/4 aprovada: de cima (pista), de lado virado para a esquerda (chegada no pacote) e, na épica e na lendária, o vídeo da chegada (Veo, prompt no mesmo arquivo).
+- Recorte: `scripts/carros/pintar.py` (fundo, aros com `--rodas`) e `scripts/carros/video.py` (vídeo). Saída em `public/carros/<id-do-carro>/`.
+- Prévia do carro na garagem e na pista antes de seguir.
+
+### 3. Carta do carro
+- **Comum e rara (código):** moldura em `components/card-frame.tsx` e catálogo em `lib/skins.ts`, com a paleta e um grafismo do carro. Rara = a mesma base com um detalhe a mais (fio duplo, faixa, rebite, textura).
+- **Épica e lendária (Gemini):** `docs/prompts-cartas.md`. Anexe a imagem do carro aprovado como referência de cor e material. Primeiro a carta inteira para escolher; depois moldura → fundo → peças soltas. Monte com `scripts/cartas/montar-carta.py` e registre em `lib/card-art.ts`.
+- Disposição do miolo fixa (`components/car-card.tsx`): nota geral grande no alto à direita, coluna de stats, foto grande com o número apagado atrás, sobrenome grande embaixo, carro estacionado na frente da carta.
+
+### 4. Troféu do mês (Gemini)
+Um troféu por evento, objeto 3D sobre preto puro, no tema e na paleta do evento, sem texto. Vai para a galeria (que é só de troféus).
+
+### 5. Ligar no app
+Par no catálogo (carro + moldura com o mesmo id), entra nos pacotes do evento, aparece na garagem quando sai no pacote. Na garagem, tocar no carro abre o modal com a carta e o carro; **ativar o carro troca a carta junto**.
+
+### 6. Conferir e registrar
+- Prévia no celular (390 × 844) de cada par, carro e carta lado a lado, e do modal da garagem. Espere o ok do dono.
+- type-check, lint e build.
+- `decisoes.md` do setor de cartas (e `recusados.md` se ele recusar algo), commit e push na branch de trabalho.
+
+## Armadilhas já vistas
+- Enfeite preso na borda da carta (turbo, grade, farol) ficou ruim: recusado.
+- Carro com cara de carro real (a primeira épica lembrava um BMW): refazer.
+- Recorte em fundo verde falha em carro brilhante (o verde reflete): fundo cinza liso.
+- Vídeo da chegada pisca se cada quadro for recortado diferente: `video.py` congela quando o carro para.

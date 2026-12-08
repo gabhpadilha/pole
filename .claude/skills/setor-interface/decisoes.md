@@ -2,6 +2,18 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · O carro é a estrela, evento mensal, garagem com modal e galeria de troféus
+- **Padrão base aprovado:** a carta "Largada" com o hatch ("gostei do padrão").
+- **O carro é o principal:** cada evento traz carros com uma plotagem nova e acabamento premium. A carta é bem acabada, mas nasce do carro e tem que combinar com ele.
+- **Eventos mensais**, como no Cancha, com menos skins.
+- **Garagem:**
+  - mostra os carros que o piloto ganhou nos pacotes;
+  - tocar no carro abre um modal com a carta e o carro (a `CarCard`);
+  - ativar o carro troca a carta junto.
+- **Galeria:** passa a ser só dos troféus. Cada evento tem um troféu, feito no Gemini.
+- **Processo escrito como skill:** `.claude/skills/linha-de-montagem/SKILL.md`.
+- **Motivo, nas palavras do dono:** "vou querer dar ênfase mais no carro do que na carta"; "fica uma coisa atrelada à outra"; "acaba sendo mais organizado fazer mensalmente mesmo os eventos".
+
 ### 2026-12-08 · O piloto é reconhecido por foto, número e nome (sem cor)
 - **O que mudou:** a cor do piloto saiu de todas as telas. As placas de número (torre, importar, escolher piloto, Equipe, circuito) são brancas com número preto. A Equipe virou só a lista de pilotos (sem trocar cor). A carta usa a cor do tier.
 - **Motivo:** o dono achou as cores "algo a mais desnecessário" e um gargalo para as artes dos carros.
