@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { FichasPill } from "@/components/fichas-pill";
 import { type SlipstreamGain, PackOpener } from "@/components/pack-opener";
+import type { CardOwner } from "@/components/pack-stage";
 import { useEconomy } from "@/hooks/use-economy";
 import {
   FICHAS,
@@ -26,6 +27,8 @@ import { ShopEdition } from "./shop-edition";
 
 type BoxViewProps = {
   sellerId: string;
+  /** Para a carta aparecer inteira na abertura do pacote. */
+  owner: CardOwner;
   /** Cor do piloto no cadastro (1 a 20); a salva no aparelho vence. */
   salesFichas: number;
   missions: Mission[];
@@ -36,7 +39,7 @@ type BoxViewProps = {
 /** Pacotes da fila de abertura e o que saiu do pacote da vez. */
 type Session = { queue: Pack[]; index: number; reveal: RevealItem[]; slipstream: SlipstreamGain | null };
 
-export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }: BoxViewProps) {
+export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks, edition }: BoxViewProps) {
   const { state, save } = useEconomy(sellerId);
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState(false);
@@ -116,6 +119,7 @@ export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }:
         <PackOpener
           pack={session.queue[session.index]}
           reveal={session.reveal}
+          owner={owner}
           slipstream={session.slipstream}
           remaining={session.queue.length - session.index - 1}
           nextIsSlipstream={nextPack !== undefined && isSlipstreamPack(nextPack)}

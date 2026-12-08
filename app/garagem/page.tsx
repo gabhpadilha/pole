@@ -3,10 +3,7 @@ import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
 import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
-import { CURRENT_MONTH } from "@/lib/data";
-import { editionFor, editionFrames } from "@/lib/skins";
 import { CarCollection } from "./_components/car-collection";
-import { FrameCollection } from "./_components/frame-collection";
 
 export const metadata = { title: "Garagem · Pole" };
 
@@ -35,13 +32,5 @@ async function MyGarage() {
       </div>
     );
   }
-  const { edition, year } = editionFor(CURRENT_MONTH);
-  // Épicas e lendárias ainda são molduras avulsas da edição, até os pares delas chegarem.
-  const rareEdition = editionFrames(edition, year).filter((frame) => frame.rarity === "epica" || frame.rarity === "lendaria");
-  return (
-    <div className="flex flex-col gap-8">
-      <CarCollection seller={me} numbers={getAllMonthsNumbers(me.id)} defaults={getDefaultSettings()} />
-      <FrameCollection sellerId={me.id} currentEdition={rareEdition} />
-    </div>
-  );
+  return <CarCollection seller={me} numbers={getAllMonthsNumbers(me.id)} defaults={getDefaultSettings()} />;
 }

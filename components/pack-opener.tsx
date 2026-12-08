@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Wind } from "lucide-react";
 import { PackContents, sortByRarity } from "@/components/pack-contents";
-import { PackStage } from "@/components/pack-stage";
+import { type CardOwner, PackStage } from "@/components/pack-stage";
 import { type Pack, type RevealItem, SLIPSTREAM_GOAL, isSlipstreamPack } from "@/lib/economy";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -22,6 +22,7 @@ type PackOpenerProps = {
   /** O pacote da vez, já aberto (sorteado e salvo). */
   pack: Pack;
   reveal: RevealItem[];
+  owner: CardOwner;
   slipstream: SlipstreamGain | null;
   /** Quantos pacotes ainda faltam abrir na fila. */
   remaining: number;
@@ -86,7 +87,7 @@ export function PackOpener(props: PackOpenerProps) {
   );
 }
 
-function Scene({ pack, reveal, slipstream, remaining, nextIsSlipstream, onNext, onClose }: PackOpenerProps) {
+function Scene({ pack, reveal, owner, slipstream, remaining, nextIsSlipstream, onNext, onClose }: PackOpenerProps) {
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
     () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
@@ -105,6 +106,7 @@ function Scene({ pack, reveal, slipstream, remaining, nextIsSlipstream, onNext, 
       <div className="absolute inset-0 overflow-y-auto">
         <PackContents
           items={reveal}
+          owner={owner}
           subtitle={contentsSubtitle(pack)}
           continueLabel={continueLabel}
           onContinue={handleContinue}
@@ -117,7 +119,7 @@ function Scene({ pack, reveal, slipstream, remaining, nextIsSlipstream, onNext, 
 
   return (
     <>
-      <PackStage pack={pack} item={rarest} reduced={reduced} onReady={handleReady} />
+      <PackStage pack={pack} item={rarest} owner={owner} reduced={reduced} onReady={handleReady} />
       {ready && (
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-2 bg-gradient-to-t from-night/90 to-transparent px-4 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] motion-safe:animate-pop">
           {slipstream && <SlipstreamGainLine slipstream={slipstream} />}

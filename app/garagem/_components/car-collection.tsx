@@ -2,32 +2,22 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Lock } from "lucide-react";
+import { Check } from "lucide-react";
 import { CarCard } from "@/components/car-card";
 import { RarityTag } from "@/components/rarity-tag";
 import { useEconomy } from "@/hooks/use-economy";
 import { carImage } from "@/lib/car-art";
 import type { Seller } from "@/lib/data";
-import { EVENT_CARS, type EventCar, SEASON_CARS, eventCarForFrame, eventCarFrame, eventCarImage } from "@/lib/event-cars";
+import { EVENT_CARS, type EventCar, eventCarForFrame, eventCarFrame, eventCarImage } from "@/lib/event-cars";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
 import { BASE_FRAME, type Rarity } from "@/lib/skins";
 
 type Props = { seller: Seller; numbers: SellerNumbers[]; defaults: ScoreSettings };
 
-/** Épicas e lendárias do evento: entram quando as artes do Gemini chegarem. */
-const COMING_SOON: { name: string; rarity: Rarity }[] = [
-  { name: "Stock 90", rarity: "epica" },
-  { name: "Turismo Verde", rarity: "epica" },
-  { name: "Preto e Ouro", rarity: "epica" },
-  { name: "GT Flecha", rarity: "lendaria" },
-  { name: "GT Sol", rarity: "lendaria" },
-  { name: "GT Marinho", rarity: "lendaria" },
-];
-
 const BASE_NAME = "Hatch de largada";
 
 /**
- * A garagem é a coleção: os pares carro + carta. Tocar num carro abre a carta dele;
+ * A garagem é a coleção: só os pares carro + carta que o piloto tirou nos pacotes. Tocar num carro abre a carta dele;
  * ativar o carro troca a carta junto. O par padrão vem com a conta.
  */
 export function CarCollection({ seller, numbers, defaults }: Props) {
@@ -63,7 +53,7 @@ export function CarCollection({ seller, numbers, defaults }: Props) {
       <header className="flex items-baseline justify-between gap-3">
         <h1 className="race text-3xl leading-tight">Garagem</h1>
         <span className="text-sm text-muted tabular-nums">
-          {ownedCount} de {SEASON_CARS} carros
+          {ownedCount + 1} {ownedCount === 0 ? "carro" : "carros"}
         </span>
       </header>
 
@@ -89,7 +79,7 @@ export function CarCollection({ seller, numbers, defaults }: Props) {
 
       <section aria-labelledby="season-title" className="flex flex-col gap-3">
         <h2 id="season-title" className="race text-2xl leading-tight">
-          Temporada 90
+          Meus carros
         </h2>
         {ownedCount === 0 && (
           <Link href="/box" className="chamfer flex flex-col gap-1 bg-surface-1 p-4">
@@ -105,26 +95,15 @@ export function CarCollection({ seller, numbers, defaults }: Props) {
             active={!active}
             onOpen={() => show("base")}
           />
-          {EVENT_CARS.map((car) =>
-            owns(car) ? (
-              <Tile
-                key={car.id}
-                name={car.name}
-                src={eventCarImage(car, "34")}
-                rarity={car.rarity}
-                active={active?.id === car.id}
-                onOpen={() => show(car)}
-              />
-            ) : (
-              <Locked key={car.id} name={car.name} src={eventCarImage(car, "34")} />
-            ),
-          )}
-          {COMING_SOON.map((item) => (
-            <li key={item.name} className="chamfer-sm flex min-h-32 flex-col items-center justify-center gap-1.5 bg-surface-1/60 p-3 text-center">
-              <span className="text-sm font-semibold text-muted">{item.name}</span>
-              <RarityTag rarity={item.rarity} />
-              <span className="text-xs text-muted">Em breve</span>
-            </li>
+          {EVENT_CARS.filter(owns).map((car) => (
+            <Tile
+              key={car.id}
+              name={car.name}
+              src={eventCarImage(car, "34")}
+              rarity={car.rarity}
+              active={active?.id === car.id}
+              onOpen={() => show(car)}
+            />
           ))}
         </ul>
       </section>
@@ -202,21 +181,6 @@ function Tile({ name, src, rarity, label, active, onOpen }: TileProps) {
           <span className="text-xs text-muted">{label}</span>
         )}
       </button>
-    </li>
-  );
-}
-
-function Locked({ name, src }: { name: string; src: string }) {
-  return (
-    <li className="chamfer-sm flex flex-col items-center gap-1.5 bg-surface-1/60 p-3 text-center">
-      {/* A silhueta do carro, sem a pintura: só aparece quando sair no pacote. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" className="w-full opacity-25 brightness-0 invert" />
-      <span className="text-sm leading-tight font-semibold text-muted">{name}</span>
-      <span className="flex items-center gap-1 text-xs text-muted">
-        <Lock className="size-3.5" strokeWidth={2} aria-hidden />
-        Sai no Box
-      </span>
     </li>
   );
 }

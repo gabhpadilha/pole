@@ -1,6 +1,12 @@
 # Decisões · Economia do jogo
 
-A mais nova em cima. Formato: `### 2026-12-08 · Os 6 pares comuns e raros entram no app; a garagem vira a coleção
+A mais nova em cima. Formato: `### 2026-12-08 · Garagem mostra só o que saiu no pacote; pacote mostra a carta inteira
+- **Decisão:** a Garagem lista só os carros que o piloto tirou (mais o Hatch de largada): sem silhueta dos que faltam, sem "Em breve" e sem molduras avulsas. Tocar no carro abre a carta com o carro, e dali se ativa. Na abertura do pacote e no "O que veio no pacote", a carta aparece inteira (fundo, faixas e números), não só a borda.
+- **Motivo:** "só o que o cara tirou ali no pacote… num fluxo mais simples"; "tem que ter o design completo ali na demonstração, mesmo que seja uma carta comum ou rara".
+- **O que mudou:** `car-collection.tsx` sem bloqueados; saiu `frame-collection.tsx`; `CarCard` ganhou `hideCar`; `PackStage` e `PackContents` recebem o dono da carta (`CardOwner`) a partir do Box.
+- **Pendente:** as épicas e lendárias provisórias que ainda saem no pacote não têm onde ser usadas até os pares delas chegarem.
+
+### 2026-12-08 · Os 6 pares comuns e raros entram no app; a garagem vira a coleção
 - **Decisão:** o dono aprovou as cartas de código dos 6 carros comuns e raros da Temporada 90 e mandou colocar no app.
 - **Motivo:** "ficaram ótimas, essa já pode colocar no app, aprovado!"
 - **O que mudou:**

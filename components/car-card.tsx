@@ -23,6 +23,8 @@ type CarCardProps = {
   carName: string;
   /** Carro de evento: a carta sai nas cores da pintura dele e mostra a arte dele. */
   car?: EventCar;
+  /** Só a carta, sem o carro estacionado na frente (a abertura do pacote traz o carro à parte). */
+  hideCar?: boolean;
 };
 
 /** As artes de 3/4 saem viradas para a esquerda, menos a rara: espelha para todas olharem igual. */
@@ -114,7 +116,7 @@ function RarityPieces({ frame, art = false }: { frame: Frame; art?: boolean }) {
  * o carro estaciona embaixo e sai pela borda da carta; a raridade ganha peças por fora.
  * Prévia do Estúdio: as molduras ainda são de código, até chegarem as artes.
  */
-export function CarCard({ seller, numbers, defaults, frame, carName, car }: CarCardProps) {
+export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCar = false }: CarCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
   const { overall, stats } = averageScore(numbers, settings);
@@ -185,7 +187,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car }: CarC
 
   if (art) {
     return (
-      <div className="relative isolate pb-[30%]" style={style}>
+      <div className={`relative isolate ${hideCar ? "" : "pb-[30%]"}`} style={style}>
         <RarityPieces frame={frame} art />
         <div className="relative w-full" style={{ aspectRatio: art.aspect }}>
           {/* Fundo do Gemini, cortado no canto de fora da moldura */}
@@ -217,21 +219,23 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car }: CarC
           />
         </div>
         {/* O carro sai da carta: fica por cima da moldura e passa da borda de baixo */}
-        <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={carSrc}
-            alt=""
-            className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
-            style={{ transform: carFlip }}
-          />
-        </div>
+        {!hideCar && (
+          <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={carSrc}
+              alt=""
+              className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
+              style={{ transform: carFlip }}
+            />
+          </div>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="relative isolate pb-[30%]" style={style}>
+    <div className={`relative isolate ${hideCar ? "" : "pb-[30%]"}`} style={style}>
       <RarityPieces frame={frame} />
       <CardFrame frame={frame}>
         <article
@@ -254,15 +258,17 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car }: CarC
       </CardFrame>
 
       {/* O carro sai da carta: fica por cima da moldura e passa da borda de baixo */}
-      <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={carSrc}
-          alt=""
-          className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
-          style={{ transform: carFlip }}
-        />
-      </div>
+      {!hideCar && (
+        <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={carSrc}
+            alt=""
+            className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
+            style={{ transform: carFlip }}
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
-import { CARD_MONTH, getCardPosition } from "@/lib/card-data";
+import { CARD_MONTH, getAllMonthsNumbers, getCardPosition, getDefaultSettings } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
 import { CURRENT_MONTH, getResults } from "@/lib/data";
 import { WELCOME_PACK, editionPack, podiumPack, salesFichas, weeklyMissions } from "@/lib/economy";
@@ -42,6 +42,7 @@ async function MyBox() {
   return (
     <BoxView
       sellerId={me.id}
+      owner={{ seller: me, numbers: getAllMonthsNumbers(me.id), defaults: getDefaultSettings() }}
       salesFichas={salesFichas(getResults(CURRENT_MONTH).get(me.id))}
       missions={weeklyMissions(me.id)}
       giftPacks={[

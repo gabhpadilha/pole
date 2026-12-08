@@ -3,12 +3,17 @@
 import { useEffect, useRef } from "react";
 import { CardBack } from "@/components/card-back";
 import { DrivingCar } from "@/components/driving-car";
-import { FrameSwatch } from "@/components/card-frame";
+import { CarCard } from "@/components/car-card";
 import { PackCover } from "@/components/pack-cover";
 import { RARITY_STYLE } from "@/components/rarity-tag";
+import type { Seller } from "@/lib/data";
 import type { Pack, RevealItem } from "@/lib/economy";
 import { eventCarForFrame, eventCarImage } from "@/lib/event-cars";
+import type { ScoreSettings, SellerNumbers } from "@/lib/score";
 import { RARITIES, type Rarity } from "@/lib/skins";
+
+/** De quem é a carta que aparece no pacote. */
+export type CardOwner = { seller: Seller; numbers: SellerNumbers[]; defaults: ScoreSettings };
 
 /** Cor de cada raridade em "r,g,b" (as mesmas do `RarityTag`). */
 const RARITY_RGB: Record<Rarity, string> = {
@@ -34,6 +39,8 @@ type PackStageProps = {
   pack: Pack;
   /** A moldura mais rara do pacote: é a que gira. */
   item: RevealItem;
+  /** A carta sai inteira, com os números do piloto. */
+  owner: CardOwner;
   /** Movimento reduzido: o resultado direto, sem animação. */
   reduced: boolean;
   /** Chamado quando a moldura e os textos já estão na tela (o pai mostra os botões). */
@@ -43,9 +50,9 @@ type PackStageProps = {
 /**
  * A abertura do pacote (ideia do `pack-stage.tsx` do Cancha Club, que usa vídeo; aqui é tudo em código): o pacote balança,
  * a tampa rasga e voa, a luz da raridade estoura, a carta sobe de costas (o verso já mostra a cor da raridade) e gira
- * mostrando a moldura. O carro da raridade chega andando e para na frente da carta. Só `transform` e `opacity`.
+ * mostrando a carta inteira. O carro da raridade chega andando e para na frente da carta. Só `transform` e `opacity`.
  */
-export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
+export function PackStage({ pack, item, owner, reduced, onReady }: PackStageProps) {
   const { frame, duplicate, refund } = item;
   const rarity = frame.rarity;
   const car = eventCarForFrame(frame.id);
@@ -156,7 +163,15 @@ export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
                 className="absolute inset-0"
                 style={{ animation: anim(`pk-front-half ${ms(HALF_TURN_MS + 140)} cubic-bezier(.2,.8,.3,1.2) both ${ms(flipIn)}`), opacity: reduced ? 1 : 0 }}
               >
-                <FrameSwatch frame={frame} size={CARD_SIZE} />
+                <CarCard
+                  seller={owner.seller}
+                  numbers={owner.numbers}
+                  defaults={owner.defaults}
+                  frame={frame}
+                  carName={car?.name ?? frame.name}
+                  car={car}
+                  hideCar
+                />
               </div>
             </div>
           </div>

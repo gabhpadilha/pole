@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { FrameSwatch } from "@/components/card-frame";
+import { CarCard } from "@/components/car-card";
+import type { CardOwner } from "@/components/pack-stage";
 import { RarityTag } from "@/components/rarity-tag";
 import type { RevealItem } from "@/lib/economy";
+import { eventCarForFrame } from "@/lib/event-cars";
 import { RARITY_ORDER } from "@/lib/skins";
 
 /** Da mais rara para a mais comum (lendária primeiro). */
@@ -11,6 +13,7 @@ export function sortByRarity(items: RevealItem[]): RevealItem[] {
 
 type PackContentsProps = {
   items: RevealItem[];
+  owner: CardOwner;
   /** Linha de cima, ex.: "Vácuo completo · Pacote Lendário". */
   subtitle: string;
   /** Texto do botão principal ("Fechar" ou "Abrir o próximo (N)"). */
@@ -22,10 +25,10 @@ type PackContentsProps = {
 };
 
 /**
- * Tela "O que veio no pacote" (ideia do `pack-contents.tsx` do Cancha Club): depois da animação, que mostra a moldura mais
+ * Tela "O que veio no pacote" (ideia do `pack-contents.tsx` do Cancha Club): depois da animação, que mostra a carta mais
  * rara, aparecem todas lado a lado, da mais rara para a mais comum.
  */
-export function PackContents({ items, subtitle, continueLabel, onContinue, hasNext, onLeave }: PackContentsProps) {
+export function PackContents({ items, owner, subtitle, continueLabel, onContinue, hasNext, onLeave }: PackContentsProps) {
   const sorted = sortByRarity(items);
   const refund = sorted.reduce((sum, item) => sum + item.refund, 0);
   return (
@@ -33,13 +36,23 @@ export function PackContents({ items, subtitle, continueLabel, onContinue, hasNe
       <header className="flex flex-col items-center gap-1 text-center motion-safe:animate-pop">
         <span className="text-xs font-semibold tracking-[0.2em] text-kerb-red uppercase">{subtitle}</span>
         <h2 className="race text-3xl uppercase">O que veio no pacote</h2>
-        <p className="text-sm text-muted">{sorted.length} molduras</p>
+        <p className="text-sm text-muted">{sorted.length} itens</p>
       </header>
 
       <ol className="grid w-full max-w-sm grid-cols-3 gap-x-3 gap-y-4">
         {sorted.map((item, index) => (
           <li key={index} className="flex flex-col items-center gap-1.5 text-center motion-safe:animate-pop" style={{ animationDelay: `${index * 120}ms` }}>
-            <FrameSwatch frame={item.frame} size={96} />
+            {/* O par inteiro, carta e carro, em miniatura. */}
+            <div className="w-full">
+              <CarCard
+                seller={owner.seller}
+                numbers={owner.numbers}
+                defaults={owner.defaults}
+                frame={item.frame}
+                carName={eventCarForFrame(item.frame.id)?.name ?? item.frame.name}
+                car={eventCarForFrame(item.frame.id)}
+              />
+            </div>
             <span className="mt-1 text-sm leading-tight font-bold">{item.frame.name}</span>
             <RarityTag rarity={item.frame.rarity} />
             {item.duplicate ? (
