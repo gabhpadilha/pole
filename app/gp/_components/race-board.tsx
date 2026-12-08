@@ -42,6 +42,89 @@ const CAR_H = 34;
 /** Balão com a foto acima do carro. */
 const BALLOON_R = 12;
 const BALLOON_UP = 34;
+/** Espaço que cada balão ocupa, a partir do centro do círculo: a placa do número fica embaixo. */
+const BALLOON_HALF_W = 15;
+const BALLOON_TOP = -BALLOON_R - 3;
+/** O seu balão tem o "VOCÊ" em cima. */
+const BALLOON_TOP_ME = -BALLOON_R - 16;
+const BALLOON_BOTTOM = BALLOON_R + 13;
+/** Meia largura das placas de nota (70, 80, 100) ao lado da pista. */
+const MARKER_HALF = 19;
+
+type Point = { x: number; y: number };
+type Box = { x: number; y: number; top: number; bottom: number; half: number };
+
+/** Quanto duas caixas se sobrepõem; negativo em qualquer eixo = não encostam. */
+function overlap(a: Box, b: Box) {
+  const dx = b.x - a.x;
+  const aTop = a.y + a.top;
+  const aBottom = a.y + a.bottom;
+  const bTop = b.y + b.top;
+  const bBottom = b.y + b.bottom;
+  const dy = (bTop + bBottom) / 2 - (aTop + aBottom) / 2;
+  return {
+    x: a.half + b.half - Math.abs(dx),
+    y: Math.min(aBottom, bBottom) - Math.max(aTop, bTop),
+    dx,
+    dy,
+  };
+}
+
+/**
+ * Afasta os balões que se encostam: cada par que se sobrepõe é empurrado pelo lado de
+ * menor sobreposição (lado a lado ou um acima do outro), e uma mola leve puxa cada balão
+ * de volta para cima do seu carro. Os balões também desviam das placas de nota. A haste
+ * estica até o carro.
+ */
+function spreadBalloons(
+  anchors: (Point & { isMe: boolean })[],
+  markers: Point[],
+  width: number,
+  height: number,
+): Point[] {
+  const boxes: Box[] = anchors.map((a) => ({
+    x: a.x,
+    y: a.y,
+    top: a.isMe ? BALLOON_TOP_ME : BALLOON_TOP,
+    bottom: BALLOON_BOTTOM,
+    half: BALLOON_HALF_W,
+  }));
+  const fixed: Box[] = markers.map((m) => ({ ...m, top: -MARKER_HALF, bottom: MARKER_HALF, half: MARKER_HALF }));
+  for (let step = 0; step < 80; step++) {
+    if (step < 60) {
+      boxes.forEach((box, i) => {
+        box.x += (anchors[i].x - box.x) * 0.04;
+        box.y += (anchors[i].y - box.y) * 0.04;
+      });
+    }
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const o = overlap(boxes[i], boxes[j]);
+        if (o.x <= 0 || o.y <= 0) continue;
+        if (o.x < o.y) {
+          const push = (o.x / 2) * (o.dx === 0 ? (i % 2 ? 1 : -1) : Math.sign(o.dx));
+          boxes[i].x -= push;
+          boxes[j].x += push;
+        } else {
+          const push = (o.y / 2) * (o.dy === 0 ? 1 : Math.sign(o.dy));
+          boxes[i].y -= push;
+          boxes[j].y += push;
+        }
+      }
+      for (const marker of fixed) {
+        const o = overlap(marker, boxes[i]);
+        if (o.x <= 0 || o.y <= 0) continue;
+        if (o.x < o.y) boxes[i].x += o.x * (o.dx === 0 ? 1 : Math.sign(o.dx));
+        else boxes[i].y += o.y * (o.dy === 0 ? 1 : Math.sign(o.dy));
+      }
+    }
+    for (const box of boxes) {
+      box.x = Math.min(width - BALLOON_HALF_W, Math.max(BALLOON_HALF_W, box.x));
+      box.y = Math.min(height - box.bottom, Math.max(-box.top, box.y));
+    }
+  }
+  return boxes.map(({ x, y }) => ({ x, y }));
+}
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/);
@@ -50,23 +133,47 @@ function initials(name: string): string {
   return (first + last).toUpperCase();
 }
 
+/** Onde fica a placa de nota de uma casa: ao lado da pista, para fora da curva. */
+function markerSpot(square: number): Point {
+  if (square >= LAP_SQUARES) return offsetPoint(1, HALF_ROAD + 30);
+  const t = square / LAP_SQUARES;
+  const side = trackPoint(t).x > TRACK.width / 2 ? 1 : -1;
+  return offsetPoint(t, side * (HALF_ROAD + 26));
+}
+
 type BalloonProps = {
   row: StandingRow;
+  /** Centro do balão. */
   x: number;
   y: number;
+  /** Centro do carro, para onde a haste aponta. */
+  car: Point;
   isMe: boolean;
   isLeader: boolean;
   photo: string | null;
 };
 
 /** Foto (ou iniciais) num balão acima do carro, com o número embaixo. */
-function Balloon({ row, x, y, isMe, isLeader, photo }: BalloonProps) {
+function Balloon({ row, x, y, car, isMe, isLeader, photo }: BalloonProps) {
   const clip = `balloon-${row.seller.id}`;
   const ring = isMe ? "var(--color-kerb-red)" : isLeader ? "url(#metal-gold)" : "var(--color-muted)";
+  // A haste sai de baixo da placa e para um pouco antes do centro do carro.
+  const fromY = BALLOON_R + 12;
+  const toX = car.x - x;
+  const toY = car.y - y;
+  const length = Math.hypot(toX, toY - fromY);
+  const stop = length > 0 ? Math.max(0, (length - 8) / length) : 0;
   return (
-    <g transform={`translate(${x.toFixed(1)} ${(y - BALLOON_UP).toFixed(1)})`}>
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
       {/* Haste até o carro */}
-      <line x1={0} y1={BALLOON_R + 7} x2={0} y2={BALLOON_UP - CAR_H / 2 + 6} stroke={ring} strokeWidth={1.5} />
+      <line
+        x1={0}
+        y1={fromY}
+        x2={(toX * stop).toFixed(1)}
+        y2={(fromY + (toY - fromY) * stop).toFixed(1)}
+        stroke={ring}
+        strokeWidth={1.5}
+      />
       <clipPath id={clip}>
         <circle r={BALLOON_R - 1.5} />
       </clipPath>
@@ -207,6 +314,12 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
     .reverse();
 
   const leaderId = rows[0]?.seller.id;
+  const balloons = spreadBalloons(
+    cars.map(({ row, point }) => ({ x: point.x, y: point.y - BALLOON_UP, isMe: row.seller.id === meId })),
+    milestones.map((item) => markerSpot(item.square)),
+    TRACK.width,
+    TRACK.height,
+  );
 
   return (
     <figure className="relative -mx-4 overflow-hidden">
@@ -306,10 +419,7 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
           {milestones
             .filter((item) => item.square < LAP_SQUARES)
             .map((item) => {
-              const t = item.square / LAP_SQUARES;
-              const center = trackPoint(t);
-              const side = center.x > TRACK.width / 2 ? 1 : -1;
-              const spot = offsetPoint(t, side * (HALF_ROAD + 26));
+              const spot = markerSpot(item.square);
               return (
                 <g key={item.square} transform={`translate(${spot.x} ${spot.y})`}>
                   <polygon points={hexPoints(17)} fill={`url(#metal-${item.tier})`} />
@@ -328,7 +438,7 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
           {milestones
             .filter((item) => item.square === LAP_SQUARES)
             .map((item) => {
-              const top = offsetPoint(1, HALF_ROAD + 30);
+              const top = markerSpot(item.square);
               return (
                 <g key="finish" transform={`translate(${top.x} ${top.y})`}>
                   <polygon points={hexPoints(17)} fill={`url(#metal-${item.tier})`} />
@@ -356,14 +466,16 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
           ))}
 
           {/* Balões por cima de todos os carros; o seu por último, para ficar na frente */}
-          {[...cars]
+          {cars
+            .map((car, index) => ({ ...car, balloon: balloons[index] }))
             .sort((a, b) => Number(a.row.seller.id === meId) - Number(b.row.seller.id === meId))
-            .map(({ row, point }) => (
+            .map(({ row, point, balloon }) => (
               <Balloon
                 key={row.seller.id}
                 row={row}
-                x={point.x}
-                y={point.y}
+                x={balloon.x}
+                y={balloon.y}
+                car={point}
                 isMe={row.seller.id === meId}
                 isLeader={row.seller.id === leaderId}
                 photo={row.seller.id === meId ? myPhoto : null}
