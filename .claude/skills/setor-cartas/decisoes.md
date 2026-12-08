@@ -2,6 +2,15 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Carro preso à carta, raridade com peças externas e animação no Blender
+- **O carro vai junto com a carta.** A cor do piloto continua: é a referência do piloto no carro e na carta.
+- **O que a skin muda na carta:** o desenho da borda, o padrão do fundo e outros detalhes.
+- **Peças fora da carta marcam a raridade**, como no Cancha. Exemplo: a Destino tem um círculo que gira atrás da carta e runas flutuando em volta.
+- **Carros no estilo carrinho de Hot Wheels.** Os mais simples ficam nos níveis mais baixos, e os mais sofisticados nos mais raros.
+- **Animação de revelação no Blender**, com as skills `blender-*` (as mesmas do Cancha). O carro fica em destaque e a carta surge no fundo.
+- **Motivo:** o dono gostou do conceito retrô, mas não do desenho da prévia em código (veja `recusados.md`).
+- **Código:** nada ainda. A prévia `/estudio` (`RetroCard`) fica só como rascunho do conceito.
+
 ### 2026-12-08 · Como as artes vão ser feitas: só a arte pela IA, o texto pelo código
 - **Quem gera o quê:** a IA gera só a moldura, a textura ou o carro, sem texto e com o miolo vazio. Nome, nota, número, tier e foto são escritos pelo código.
 - **Uma carta por vez:** primeiro uma carta perfeita (a do dono), depois replicar.
