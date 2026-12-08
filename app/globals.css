@@ -404,3 +404,14 @@ dialog[open]::backdrop {
 @keyframes car-sharp-in { 0%, 35% { opacity: 0; } 85%, 100% { opacity: 1; } }
 @keyframes car-lines { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translateX(-90%); } }
 @keyframes car-puff { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 0.6; } 100% { opacity: 0; transform: translate(35%, -25%) scale(1.7); } }
+
+/* Carta com o carro (prévia no Estúdio): peças de fora que marcam a raridade. */
+@keyframes carcard-spin { to { rotate: 360deg; } }
+@keyframes carcard-streak { 0% { opacity: 0; translate: 30% 0; } 30% { opacity: 1; } 100% { opacity: 0; translate: -30% 0; } }
+@keyframes carcard-spark { 0%, 100% { opacity: 0; scale: 0.4; } 50% { opacity: 1; scale: 1.2; } }
+@keyframes carcard-idle { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.5%; } }
+.carcard-spin { animation: carcard-spin 6s linear infinite; }
+.carcard-spin-slow { animation: carcard-spin 28s linear infinite; }
+.carcard-streak { animation: carcard-streak 1.8s ease-in infinite; }
+.carcard-spark { animation: carcard-spark 2.4s ease-in-out infinite; }
+.carcard-car { animation: carcard-idle 3.2s ease-in-out infinite; }
