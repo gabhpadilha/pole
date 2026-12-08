@@ -23,3 +23,8 @@ export function closedGpKey(month: string) {
 export function liveryKey(sellerId: string) {
   return `pole:cor:${sellerId}`;
 }
+
+/** Fichas gastas, coleção de molduras e pacotes abertos (protótipo: no aparelho). */
+export function economyKey(sellerId: string) {
+  return `pole:economia:${sellerId}`;
+}
