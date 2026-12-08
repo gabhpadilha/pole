@@ -5,7 +5,7 @@ import { CARD_MONTH, getCardPosition } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
 import { CURRENT_MONTH, getResults } from "@/lib/data";
 import { WELCOME_PACK, editionPack, podiumPack, salesFichas, weeklyMissions } from "@/lib/economy";
-import { shortDate } from "@/lib/format";
+import { monthName, shortDate } from "@/lib/format";
 import { editionEndsOn, editionFor, editionFrames } from "@/lib/skins";
 import { BoxView } from "./_components/box-view";
 
@@ -44,7 +44,10 @@ async function MyBox() {
       sellerId={me.id}
       salesFichas={salesFichas(getResults(CURRENT_MONTH).get(me.id))}
       missions={weeklyMissions(me.id)}
-      giftPacks={podium ? [WELCOME_PACK, podium] : [WELCOME_PACK]}
+      giftPacks={[
+        { pack: WELCOME_PACK, origin: "Presente de boas-vindas" },
+        ...(podium ? [{ pack: podium, origin: `${podium.name} · ${monthName(CARD_MONTH).slice(0, 3).toLowerCase()}` }] : []),
+      ]}
       edition={{
         name: edition.name,
         endsLabel: shortDate(editionEndsOn(CURRENT_MONTH)),
