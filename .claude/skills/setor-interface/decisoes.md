@@ -2,6 +2,10 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Aba Box (5 abas)
+- **O que mudou:** a barra de baixo passa a ter 5 abas: Início, Corrida, Box, Garagem, Eu. O Box é a loja de pacotes (com a cara da Loja do Cancha). A Garagem ganhou a seção Molduras (`#molduras`) e a carta no perfil mostra a moldura escolhida.
+- **Motivo:** fichas e pacotes do plano aprovado; o dono pediu a loja "igual é do Cancha".
+
 ### 2026-12-07 · Limpeza da navegação
 - **O que mudou:**
   - **barra de baixo:** 4 abas com nome sempre escrito (Início, Corrida, Garagem, Eu);

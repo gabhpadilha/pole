@@ -1,6 +1,6 @@
 ---
 name: setor-interface
-description: Setor Interface do Pole. Use para telas e navegação (barra de 4 abas Início, Corrida, Garagem, Eu; barra lateral no PC), o perfil do piloto, a página Como funciona, a Gestão, o design system (cores, fontes, tokens), foto do piloto, estados vazios e de erro, acessibilidade, layout do PC e a revisão geral de UI/UX e textos.
+description: Setor Interface do Pole. Use para telas e navegação (barra de 5 abas Início, Corrida, Box, Garagem, Eu; barra lateral no PC), o perfil do piloto, a página Como funciona, a Gestão, o design system (cores, fontes, tokens), foto do piloto, estados vazios e de erro, acessibilidade, layout do PC e a revisão geral de UI/UX e textos.
 ---
 
 # Setor: Interface

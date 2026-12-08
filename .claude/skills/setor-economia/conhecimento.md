@@ -3,7 +3,8 @@
 O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em `decisoes.md`.
 
 ## Já no código (protótipo, dados fictícios em `lib/data.ts`, "hoje" fixo em 18/12/2026)
-- **Sem moeda, sem banco, sem login.** Foto, carro escolhido, cores e regras ficam só no aparelho (`lib/storage-keys.ts`).
+- **Sem banco, sem login.** Foto, carro escolhido, cores, regras e a economia ficam só no aparelho (`lib/storage-keys.ts`).
+- **Fichas e Box (protótipo, desde 2026-12-08):** `lib/economy.ts` e `lib/skins.ts`, salvos em `pole:economia:<id>` (`hooks/use-economy.ts`). Saldo = vendas do GP atual (carro 10, com acessório +5, financiado +5) + missões cumpridas (20 cada) + repetidas − gasto. 3 missões por semana sorteadas por vendedor e semana, alvo de 1/4 da média mensal. Pacotes: boas-vindas (1 rara), pódio do último GP (P1 épica, P2/P3 rara), edição do mês (100 fichas), Pacote Lendário da Garra (a cada 10 pacotes abertos). Skins da v1 são só molduras: 24 comuns no código e 12 edições (2 raras, 1 épica, 1 lendária cada, provisórias no código).
 - **Tiers** (`lib/garage.ts` `TIERS`): Rua 0, Pista 70, Elite 80, pela nota da carta no GP. Chegou ao tier, a garagem dele abre.
 - **Garagem por objetivos** (`lib/garage.ts`): `CARS` com 9 carros (3 por tier), `LAUNCHES` com 1 lançamento, "Temporada 1" (GPs 2026-06 a 2026-12).
 - **Entrega automática**: `evaluateGarage` passa os GPs em ordem; o carro cai no primeiro GP em que o objetivo está cumprido e o vendedor tem o tier do carro. Objetivo cumprido sem tier fica `isWaitingTier`. Carro entregue é para sempre, mesmo se a nota cair.
@@ -14,7 +15,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - **Nota**: nota do mês decide a corrida (pódio); nota geral é a da carta. Pesos Carros 65 / Acessórios 20 / F&I 15 (README e `docs/criterios-novos.md`).
 - Encerrar GP é manual pelo gestor (Gestão); venda lançada com data do mês anterior ainda entra no GP até ele encerrar.
 
-## Plano aprovado (`docs/plano-gamificacao.md`): NADA disto está no código
+## Plano aprovado (`docs/plano-gamificacao.md`): o que ainda não está no código é encalhado, GP automático no dia 5, banco e edições especiais
 - Princípio: motor automático, conteúdo feito uma vez, gerente administra a loja e não o jogo, dono só entra no extra.
 - **Fichas por venda**: carro 10; com acessório +5; financiado (F&I) +5; encalhado (mais de 90 dias) +10. Missão cumprida: 20.
 - **Missões**: toda segunda, 3 por vendedor, sorteadas de uma lista de modelos, alvo ajustado à média do próprio vendedor.

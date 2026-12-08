@@ -177,6 +177,32 @@ export function podiumPack(month: string, position: number): Pack | undefined {
   };
 }
 
+/** Garra: cada pacote aberto enche 1; a cada GARRA_GOAL sai um Pacote Lendário (ideia copiada do Cancha). */
+export const GARRA_GOAL = 10;
+
+export function garraPack(number: number): Pack {
+  return {
+    id: `garra-${number}`,
+    name: "Pacote Lendário",
+    description: "Garra cheia · 1 lendária garantida",
+    price: 0,
+    guaranteed: "lendaria",
+  };
+}
+
+export function isGarraPack(pack: Pack): boolean {
+  return pack.id.startsWith("garra-");
+}
+
+/** Barra da Garra e os Pacotes Lendários ganhos que ainda não foram abertos. */
+export function garraStatus(state: EconomyState): { current: number; goal: number; sealed: Pack[] } {
+  const earned = Math.floor(state.garra / GARRA_GOAL);
+  const sealed = Array.from({ length: earned }, (_, index) => garraPack(index + 1)).filter(
+    (pack) => !state.opened.includes(pack.id),
+  );
+  return { current: state.garra % GARRA_GOAL, goal: GARRA_GOAL, sealed };
+}
+
 function rollRarity(random: () => number): Rarity {
   let roll = random() * 100;
   for (const rarity of [...RARITY_ORDER].reverse()) {
@@ -224,6 +250,8 @@ export type EconomyState = {
   opened: string[];
   /** Moldura na carta, ou null para a padrão. */
   equipped: string | null;
+  /** Pacotes abertos que contam para a Garra (o Pacote Lendário não conta). */
+  garra: number;
 };
 
 export const EMPTY_ECONOMY: EconomyState = {
@@ -232,6 +260,7 @@ export const EMPTY_ECONOMY: EconomyState = {
   collection: {},
   opened: [],
   equipped: null,
+  garra: 0,
 };
 
 export function parseEconomy(raw: string | null): EconomyState {
@@ -269,6 +298,7 @@ export function applyPack(
       refunds,
       spent: state.spent + pack.price,
       opened: pack.price === 0 ? [...state.opened, pack.id] : state.opened,
+      garra: isGarraPack(pack) ? state.garra : state.garra + 1,
     },
     reveal,
   };

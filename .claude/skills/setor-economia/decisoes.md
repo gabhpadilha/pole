@@ -2,6 +2,16 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Box com a cara da Loja do Cancha, e Garra
+- **O que foi decidido:** o Box copia a Loja do Cancha: saldo em pílula, "Meus pacotes" lacrados, capa do pacote, animação de abrir e "O que veio no pacote". Das mecânicas do Cancha, entra só a **Garra**: cada pacote aberto enche 1 e, a cada 10, sai um Pacote Lendário com 1 lendária garantida. O Pacote Lendário não conta para a Garra. Ficaram de fora: pacotes de faixas, bônus diário e Mercado.
+- **Motivo:** "Dá pra gente copiar a loja igual é do Cancha? Pra ficar algo bem legal." Na pergunta das mecânicas, o dono escolheu só a Garra.
+- **Número a calibrar:** a meta de 10 pacotes é proposta da Direção (com uns 4 pacotes por mês, sai um Lendário a cada 2 ou 3 meses).
+- **Código:** `GARRA_GOAL`, `garraPack`, `garraStatus` e o campo `garra` em `lib/economy.ts`; telas em `app/box/`.
+
+### 2026-12-08 · Primeira versão das fichas no protótipo
+- **O que entrou:** fichas por venda do GP atual, 3 missões da semana, pacote de boas-vindas (1 rara garantida), prêmio do pódio do último GP, pacote da edição do mês (100 fichas, 3 molduras, 70/22/7/1), repetida vira fichas, molduras na Garagem e na carta. Tudo salvo no aparelho (`pole:economia:<id>`).
+- **Ficou para depois:** encalhado (+10) até existir a data de entrada no estoque; missões e fichas no banco.
+
 ### 2026-12-08 · Gamificação que roda sozinha (plano aprovado)
 - **O que foi aprovado:** o plano de `docs/plano-gamificacao.md` ("acho que fica bom assim"). São três camadas:
   - **o motor:** fichas por venda, 3 missões automáticas por semana, pacotes, encerramento automático do GP no dia 5;
