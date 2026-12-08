@@ -4,76 +4,52 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { FichasPill } from "@/components/fichas-pill";
-import { type SlipstreamGain, PackOpener } from "@/components/pack-opener";
+import { PackOpener } from "@/components/pack-opener";
 import type { CardOwner } from "@/components/pack-stage";
 import { useEconomy } from "@/hooks/use-economy";
-import {
-  FICHAS,
-  SLIPSTREAM_GOAL,
-  type Mission,
-  type Pack,
-  type RevealItem,
-  applyPack,
-  slipstreamStatus,
-  isSlipstreamPack,
-  rollPack,
-} from "@/lib/economy";
-import type { Frame } from "@/lib/skins";
+import { FICHAS, type Mission, type Pack, type RevealItem, applyPack, rollPack } from "@/lib/economy";
 import { FichasRules } from "./fichas-rules";
-import { SlipstreamCard } from "./slipstream-card";
 import { MissionList } from "./mission-list";
 import { MyPacks, type SealedPack } from "./my-packs";
-import { ShopEdition } from "./shop-edition";
+import { ShopPacks } from "./shop-packs";
 
 type BoxViewProps = {
   sellerId: string;
   /** Para a carta aparecer inteira na abertura do pacote. */
   owner: CardOwner;
-  /** Cor do piloto no cadastro (1 a 20); a salva no aparelho vence. */
+  /** Fichas das vendas de todos os GPs (não vencem). */
   salesFichas: number;
   missions: Mission[];
   giftPacks: SealedPack[];
-  edition: { name: string; endsLabel: string; frames: Frame[]; pack: Pack };
 };
 
-/** Pacotes da fila de abertura e o que saiu do pacote da vez. */
-type Session = { queue: Pack[]; index: number; reveal: RevealItem[]; slipstream: SlipstreamGain | null };
+/** Pacotes da fila de abertura e o carro que saiu do pacote da vez. */
+type Session = { queue: Pack[]; index: number; reveal: RevealItem };
 
-export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks, edition }: BoxViewProps) {
+export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks }: BoxViewProps) {
   const { state, save } = useEconomy(sellerId);
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState(false);
 
   const missionFichas = missions.filter((mission) => mission.done).length * FICHAS.mission;
   const balance = salesFichas + missionFichas + state.refunds - state.spent;
-  const slipstream = slipstreamStatus(state);
-  const sealed: SealedPack[] = [
-    ...giftPacks.filter(({ pack }) => !state.opened.includes(pack.id)),
-    ...slipstream.sealed.map((pack) => ({ pack, origin: "Vácuo completo · 1 lendária" })),
-  ];
+  const sealed = giftPacks.filter(({ pack }) => !state.opened.includes(pack.id));
 
   /** Sorteia, aplica e salva o pacote `index` da fila; mostra a cena. Falha ao salvar encerra a fila. */
   function openAt(queue: Pack[], index: number) {
     const pack = queue[index];
     if (pack.price > balance) return;
-    const result = applyPack(state, pack, rollPack(pack));
+    const frame = rollPack(pack, state);
+    if (!frame) return;
+    const result = applyPack(state, pack, frame);
     if (!save(result.state)) {
       setError(true);
       setSession(null);
       return;
     }
     setError(false);
-    // Se este pacote completou o Vácuo, o Pacote Lendário entra no fim da fila.
-    const fresh = slipstreamStatus(result.state).sealed.filter((item) => !queue.some((queued) => queued.id === item.id));
-    setSession({
-      queue: fresh.length > 0 ? [...queue, ...fresh] : queue,
-      index,
-      reveal: result.reveal,
-      slipstream: isSlipstreamPack(pack) ? null : { after: result.state.slipstream, full: result.state.slipstream % SLIPSTREAM_GOAL === 0 },
-    });
+    setSession({ queue, index, reveal: result.reveal });
   }
-
-  const nextPack = session ? session.queue[session.index + 1] : undefined;
 
   return (
     <div className="flex flex-col gap-5">
@@ -82,12 +58,12 @@ export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks, edi
           <h1 className="race text-3xl leading-tight">Box</h1>
           <FichasPill value={balance} />
         </div>
-        <Link href="/garagem#molduras" className="flex items-center gap-1 text-sm text-muted">
-          Suas molduras ficam em <span className="text-ink underline underline-offset-2">Garagem → Molduras</span>
+        <Link href="/garagem" className="flex items-center gap-1 text-sm text-muted">
+          Seus carros ficam na <span className="text-ink underline underline-offset-2">Garagem</span>
           <ChevronRight aria-hidden className="size-4 shrink-0" />
         </Link>
         <p className="text-sm text-muted tabular-nums">
-          Vendas do GP {salesFichas} · Missões {missionFichas} · Repetidas {state.refunds}
+          Vendas {salesFichas} · Missões {missionFichas} · Repetidas {state.refunds}
           {state.spent > 0 && <> · Gastas −{state.spent}</>}
         </p>
       </header>
@@ -98,18 +74,9 @@ export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks, edi
         </p>
       )}
 
-      <SlipstreamCard current={slipstream.current} goal={slipstream.goal} />
-
       <MyPacks sealed={sealed} onOpen={(packs) => openAt(packs, 0)} />
 
-      <ShopEdition
-        name={edition.name}
-        endsLabel={edition.endsLabel}
-        frames={edition.frames}
-        pack={edition.pack}
-        balance={balance}
-        onBuy={() => openAt([edition.pack], 0)}
-      />
+      <ShopPacks state={state} balance={balance} onBuy={(pack) => openAt([pack], 0)} />
 
       <MissionList missions={missions} />
 
@@ -120,9 +87,7 @@ export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks, edi
           pack={session.queue[session.index]}
           reveal={session.reveal}
           owner={owner}
-          slipstream={session.slipstream}
           remaining={session.queue.length - session.index - 1}
-          nextIsSlipstream={nextPack !== undefined && isSlipstreamPack(nextPack)}
           onNext={() => openAt(session.queue, session.index + 1)}
           onClose={() => setSession(null)}
         />

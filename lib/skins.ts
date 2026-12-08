@@ -14,14 +14,19 @@ export type Rarity = "comum" | "rara" | "epica" | "lendaria";
 
 export const RARITY_ORDER: Rarity[] = ["comum", "rara", "epica", "lendaria"];
 
-export const RARITIES: Record<
-  Rarity,
-  { label: string; chance: number; refund: number }
-> = {
-  comum: { label: "Comum", chance: 70, refund: 5 },
-  rara: { label: "Rara", chance: 22, refund: 15 },
-  epica: { label: "Épica", chance: 7, refund: 40 },
-  lendaria: { label: "Lendária", chance: 1, refund: 100 },
+export const RARITIES: Record<Rarity, { label: string }> = {
+  comum: { label: "Comum" },
+  rara: { label: "Rara" },
+  epica: { label: "Épica" },
+  lendaria: { label: "Lendária" },
+};
+
+/** Cor de cada raridade em "r,g,b" (as mesmas do `RarityTag`). */
+export const RARITY_RGB: Record<Rarity, string> = {
+  comum: "170,184,198",
+  rara: "86,150,255",
+  epica: "184,112,255",
+  lendaria: "255,173,51",
 };
 
 /** Como a moldura é desenhada (ver `components/card-frame.tsx`). */

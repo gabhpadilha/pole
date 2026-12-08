@@ -1,20 +1,12 @@
 /**
  * Economia do jogo (plano aprovado em `docs/plano-gamificacao.md`).
  *
- * Protótipo: as fichas ganhas saem das vendas fictícias do GP atual e das
- * missões da semana; o que foi gasto, a coleção e os pacotes abertos ficam
+ * Protótipo: as fichas ganhas saem das vendas fictícias de todos os GPs (fichas
+ * não vencem) e das missões da semana; o que foi gasto, a coleção e os pacotes abertos ficam
  * no aparelho (`hooks/use-economy.ts`). No app de verdade, tudo vai pro banco.
  */
 import { CURRENT_MONTH, DEMO_TODAY, type MonthResult, getResults } from "./data";
-import {
-  COMMON_FRAMES,
-  type Frame,
-  RARITIES,
-  RARITY_ORDER,
-  type Rarity,
-  editionFor,
-  editionFrames,
-} from "./skins";
+import { type Frame, RARITIES, type Rarity } from "./skins";
 import { eventFrames } from "./event-cars";
 import { closedMonths } from "./trophies";
 
@@ -25,9 +17,6 @@ export const FICHAS = {
   mission: 20,
 } as const;
 
-export const PACK_PRICE = 100;
-export const ITEMS_PER_PACK = 3;
-
 /** Fichas que as vendas de um mês renderam. */
 export function salesFichas(result: MonthResult | undefined): number {
   if (!result) return 0;
@@ -36,6 +25,11 @@ export function salesFichas(result: MonthResult | undefined): number {
     result.carsWithAccessories * FICHAS.withAccessory +
     result.carsFinanced * FICHAS.financed
   );
+}
+
+/** Fichas das vendas de todos os GPs, fechados e o atual: fichas não vencem. */
+export function totalSalesFichas(sellerId: string): number {
+  return [...closedMonths, CURRENT_MONTH].reduce((sum, month) => sum + salesFichas(getResults(month).get(sellerId)), 0);
 }
 
 // ---------- Missões da semana ----------
@@ -138,106 +132,76 @@ export function weeklyMissions(sellerId: string, today: Date = DEMO_TODAY): Miss
 
 // ---------- Pacotes ----------
 
+/**
+ * Um pacote por raridade (decisão do dono em 2026-12-08: nada de loot box). A sorte é só
+ * qual carro daquela raridade vem, e sai sempre um que o piloto ainda não tem. Os carros
+ * de todos os eventos ficam no pacote (cumulativo) e as fichas não vencem.
+ */
+export const PACK_PRICES: Record<Rarity, number> = { comum: 60, rara: 150, epica: 400, lendaria: 800 };
+
+/** Nome do pacote de cada raridade ("Pacote Raro"). */
+export const PACK_NAMES: Record<Rarity, string> = { comum: "Comum", rara: "Raro", epica: "Épico", lendaria: "Lendário" };
+
 export type Pack = {
   id: string;
   name: string;
   description: string;
   /** 0 para os pacotes de presente (boas-vindas, pódio). */
   price: number;
-  /** O último item sai com pelo menos esta raridade. */
-  guaranteed?: Rarity;
+  /** A raridade do carro que vem. */
+  rarity: Rarity;
 };
 
-export function editionPack(month: string = CURRENT_MONTH): Pack {
-  const { edition, year } = editionFor(month);
+export function rarityPack(rarity: Rarity): Pack {
   return {
-    id: `edicao-${edition.id}-${year}`,
-    name: `Pacote ${edition.name}`,
-    description: `${ITEMS_PER_PACK} molduras`,
-    price: PACK_PRICE,
+    id: `pacote-${rarity}`,
+    name: `Pacote ${PACK_NAMES[rarity]}`,
+    description: `1 carro ${RARITIES[rarity].label.toLowerCase()} com a carta`,
+    price: PACK_PRICES[rarity],
+    rarity,
   };
 }
 
 export const WELCOME_PACK: Pack = {
   id: "boas-vindas",
   name: "Pacote de boas-vindas",
-  description: "Presente de largada · 1 rara garantida",
+  description: "Presente de largada · 1 carro raro",
   price: 0,
-  guaranteed: "rara",
+  rarity: "rara",
 };
 
-/** Prêmio do pódio de um GP fechado: P1 ganha épica garantida, P2 e P3 rara. */
+/** Prêmio do pódio de um GP fechado: P1 ganha um pacote Épico, P2 e P3 um Raro. */
 export function podiumPack(month: string, position: number): Pack | undefined {
   if (position < 1 || position > 3) return undefined;
+  const rarity: Rarity = position === 1 ? "epica" : "rara";
   return {
     id: `podio-${month}`,
     name: `Prêmio do pódio · P${position}`,
-    description: position === 1 ? "1 épica garantida" : "1 rara garantida",
+    description: `Pacote ${PACK_NAMES[rarity]}`,
     price: 0,
-    guaranteed: position === 1 ? "epica" : "rara",
+    rarity,
   };
 }
 
-/** Vácuo (a Garra do Cancha): cada pacote aberto enche 1; a cada SLIPSTREAM_GOAL sai um Pacote Lendário (ideia copiada do Cancha). */
-export const SLIPSTREAM_GOAL = 10;
-
-export function slipstreamPack(number: number): Pack {
-  return {
-    id: `vacuo-${number}`,
-    name: "Pacote Lendário",
-    description: "Vácuo completo · 1 lendária garantida",
-    price: 0,
-    guaranteed: "lendaria",
-  };
+/** Todos os carros (com a carta) que podem sair no pacote de uma raridade. */
+export function packPool(rarity: Rarity): Frame[] {
+  return eventFrames(rarity);
 }
 
-export function isSlipstreamPack(pack: Pack): boolean {
-  return pack.id.startsWith("vacuo-");
+/** Os carros do pacote que o piloto ainda não tem. */
+export function missingFrames(state: EconomyState, rarity: Rarity): Frame[] {
+  return packPool(rarity).filter((frame) => (state.collection[frame.id] ?? 0) === 0);
 }
 
-/** Barra do Vácuo e os Pacotes Lendários ganhos que ainda não foram abertos. */
-export function slipstreamStatus(state: EconomyState): { current: number; goal: number; sealed: Pack[] } {
-  const earned = Math.floor(state.slipstream / SLIPSTREAM_GOAL);
-  const sealed = Array.from({ length: earned }, (_, index) => slipstreamPack(index + 1)).filter(
-    (pack) => !state.opened.includes(pack.id),
-  );
-  return { current: state.slipstream % SLIPSTREAM_GOAL, goal: SLIPSTREAM_GOAL, sealed };
-}
-
-function rollRarity(random: () => number): Rarity {
-  let roll = random() * 100;
-  for (const rarity of [...RARITY_ORDER].reverse()) {
-    roll -= RARITIES[rarity].chance;
-    if (roll < 0) return rarity;
-  }
-  return "comum";
-}
-
-function atLeast(rarity: Rarity, floor: Rarity | undefined): Rarity {
-  if (!floor) return rarity;
-  return RARITY_ORDER.indexOf(rarity) >= RARITY_ORDER.indexOf(floor) ? rarity : floor;
-}
-
-function framesOf(rarity: Rarity, month: string): Frame[] {
-  // Comum e rara: os pares carro + carta da Temporada 90. Épica e lendária ficam com as
-  // molduras provisórias da edição até os pares delas chegarem do Gemini.
-  if (rarity === "comum" || rarity === "rara") return eventFrames(rarity);
-  const { edition, year } = editionFor(month);
-  return editionFrames(edition, year).filter((frame) => frame.rarity === rarity);
-}
-
-/** Sorteia os itens de um pacote: comuns e raras são pares de carro, épicas e lendárias saem da edição do mês. */
-export function rollPack(
-  pack: Pack,
-  random: () => number = Math.random,
-  month: string = CURRENT_MONTH,
-): Frame[] {
-  return Array.from({ length: ITEMS_PER_PACK }, (_, index) => {
-    const last = index === ITEMS_PER_PACK - 1;
-    const rarity = last ? atLeast(rollRarity(random), pack.guaranteed) : rollRarity(random);
-    const pool = framesOf(rarity, month);
-    return pool[Math.floor(random() * pool.length)] ?? COMMON_FRAMES[0];
-  });
+/**
+ * Sorteia o carro do pacote: um que o piloto ainda não tem. Com a raridade completa (só
+ * acontece num presente, porque a loja não vende), vem um repetido, que vira fichas.
+ * Sem carro nenhum nessa raridade ainda, devolve undefined.
+ */
+export function rollPack(pack: Pack, state: EconomyState, random: () => number = Math.random): Frame | undefined {
+  const missing = missingFrames(state, pack.rarity);
+  const pool = missing.length > 0 ? missing : packPool(pack.rarity);
+  return pool[Math.floor(random() * pool.length)];
 }
 
 // ---------- O que fica no aparelho ----------
@@ -247,14 +211,12 @@ export type EconomyState = {
   spent: number;
   /** Fichas devolvidas por repetidas. */
   refunds: number;
-  /** Moldura → quantas vezes já saiu. */
+  /** Moldura (par carro + carta) → quantas vezes já saiu. */
   collection: Record<string, number>;
   /** Pacotes de presente já abertos. */
   opened: string[];
-  /** Moldura na carta, ou null para a padrão. */
+  /** Par ativo (carro e carta), ou null para o padrão. */
   equipped: string | null;
-  /** Pacotes abertos que contam para o Vácuo (o Pacote Lendário não conta). */
-  slipstream: number;
 };
 
 export const EMPTY_ECONOMY: EconomyState = {
@@ -263,7 +225,6 @@ export const EMPTY_ECONOMY: EconomyState = {
   collection: {},
   opened: [],
   equipped: null,
-  slipstream: 0,
 };
 
 export function parseEconomy(raw: string | null): EconomyState {
@@ -279,30 +240,18 @@ export function parseEconomy(raw: string | null): EconomyState {
 
 export type RevealItem = { frame: Frame; duplicate: boolean; refund: number };
 
-/** Abre o pacote: novas entram na coleção, repetidas viram fichas. */
-export function applyPack(
-  state: EconomyState,
-  pack: Pack,
-  items: Frame[],
-): { state: EconomyState; reveal: RevealItem[] } {
-  const collection = { ...state.collection };
-  let refunds = state.refunds;
-  const reveal = items.map((frame) => {
-    const duplicate = (collection[frame.id] ?? 0) > 0;
-    collection[frame.id] = (collection[frame.id] ?? 0) + 1;
-    const refund = duplicate ? RARITIES[frame.rarity].refund : 0;
-    refunds += refund;
-    return { frame, duplicate, refund };
-  });
+/** Abre o pacote: carro novo entra na coleção; repetido vira metade do preço do pacote em fichas. */
+export function applyPack(state: EconomyState, pack: Pack, frame: Frame): { state: EconomyState; reveal: RevealItem } {
+  const duplicate = (state.collection[frame.id] ?? 0) > 0;
+  const refund = duplicate ? PACK_PRICES[pack.rarity] / 2 : 0;
   return {
     state: {
       ...state,
-      collection,
-      refunds,
+      collection: { ...state.collection, [frame.id]: (state.collection[frame.id] ?? 0) + 1 },
+      refunds: state.refunds + refund,
       spent: state.spent + pack.price,
       opened: pack.price === 0 ? [...state.opened, pack.id] : state.opened,
-      slipstream: isSlipstreamPack(pack) ? state.slipstream : state.slipstream + 1,
     },
-    reveal,
+    reveal: { frame, duplicate, refund },
   };
 }

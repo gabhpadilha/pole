@@ -10,18 +10,10 @@ import type { Seller } from "@/lib/data";
 import type { Pack, RevealItem } from "@/lib/economy";
 import { eventCarForFrame, eventCarImage } from "@/lib/event-cars";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
-import { RARITIES, type Rarity } from "@/lib/skins";
+import { RARITIES, RARITY_RGB, type Rarity } from "@/lib/skins";
 
 /** De quem é a carta que aparece no pacote. */
 export type CardOwner = { seller: Seller; numbers: SellerNumbers[]; defaults: ScoreSettings };
-
-/** Cor de cada raridade em "r,g,b" (as mesmas do `RarityTag`). */
-const RARITY_RGB: Record<Rarity, string> = {
-  comum: "170,184,198",
-  rara: "86,150,255",
-  epica: "184,112,255",
-  lendaria: "255,173,51",
-};
 
 /** Quando a carta gira, em ms depois do começo (a lendária segura mais). */
 const FLIP_AT: Record<Rarity, number> = { comum: 2800, rara: 3000, epica: 3150, lendaria: 3500 };

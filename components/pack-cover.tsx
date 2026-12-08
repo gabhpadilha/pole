@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { type Pack, isSlipstreamPack } from "@/lib/economy";
-import { EDITIONS } from "@/lib/skins";
+import { PACK_NAMES, type Pack } from "@/lib/economy";
+import { RARITY_RGB, type Rarity } from "@/lib/skins";
 
 /**
  * Capa do pacote, feita em código (ideia do `pack-cover.tsx` do Cancha Club): uma arte só, usada na vitrine, em "Meus pacotes"
@@ -24,71 +24,24 @@ type PackArt = {
   title: string;
 };
 
-function hexToRgb(hex: string): [number, number, number] {
-  const value = hex.replace("#", "");
-  return [0, 2, 4].map((start) => parseInt(value.slice(start, start + 2), 16)) as [number, number, number];
-}
+/** Fundo de cada raridade: a cor dela escurecida. */
+const RARITY_BG: Record<Rarity, { from: string; to: string }> = {
+  comum: { from: "#2a3038", to: "#0f1215" },
+  rara: { from: "#0f2552", to: "#060c1c" },
+  epica: { from: "#2e1250", to: "#10061c" },
+  lendaria: { from: "#4a2a06", to: "#180d02" },
+};
 
-function luminance([r, g, b]: [number, number, number]): number {
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-}
-
-/** Mistura a cor com preto: `amount` 0 deixa a cor, 1 deixa preto. */
-function darken(hex: string, amount: number): string {
-  const [r, g, b] = hexToRgb(hex).map((channel) => Math.round(channel * (1 - amount)));
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
-function editionArt(pack: Pack): PackArt {
-  const match = /^edicao-([a-z]+)-(\d{4})$/.exec(pack.id);
-  const edition = EDITIONS.find((item) => item.id === match?.[1]) ?? EDITIONS[0];
-  const year = match?.[2] ?? "";
-  // Edição de cor escura (Black Nitro) usa o apoio como destaque.
-  const [main, accent] = edition.colors;
-  const accentHex = luminance(hexToRgb(main)) < 0.25 ? accent : main;
-  return {
-    rgb: hexToRgb(accentHex).join(","),
-    from: darken(accentHex, 0.72),
-    to: darken(accentHex, 0.93),
-    name: edition.stampName,
-    caption: pack.description,
-    label: `${edition.stampName} ${year}`,
-    title: pack.name,
-  };
-}
-
-/** Os dados visuais de qualquer pacote do Box. */
+/** Os dados visuais de qualquer pacote do Box: a cor é a da raridade do carro que vem. */
 export function packArt(pack: Pack): PackArt {
-  if (isSlipstreamPack(pack)) {
-    return {
-      rgb: "251,146,60",
-      from: "#3d1c08",
-      to: "#140803",
-      name: "Lendário",
-      caption: "3 molduras · 1 lendária",
-      label: "Vácuo completo",
-      title: pack.name,
-    };
-  }
-  if (pack.id.startsWith("podio-")) {
-    return {
-      rgb: "245,197,66",
-      from: "#3a2f10",
-      to: "#15100a",
-      name: pack.name.match(/P\d/)?.[0] ?? "Pódio",
-      caption: pack.guaranteed === "epica" ? "1 épica garantida" : "1 rara garantida",
-      label: "Prêmio do pódio",
-      title: "Pacote do pódio",
-    };
-  }
-  if (pack.id.startsWith("edicao-")) return editionArt(pack);
+  const { rarity } = pack;
+  const gift = pack.price === 0;
   return {
-    rgb: "232,32,42",
-    from: "#3a0d10",
-    to: "#120405",
-    name: "Largada",
-    caption: "1 rara garantida",
-    label: "Boas-vindas",
+    rgb: RARITY_RGB[rarity],
+    ...RARITY_BG[rarity],
+    name: PACK_NAMES[rarity],
+    caption: "1 carro com a carta",
+    label: pack.id.startsWith("podio-") ? "Prêmio do pódio" : gift ? "Boas-vindas" : "Pacote",
     title: pack.name,
   };
 }

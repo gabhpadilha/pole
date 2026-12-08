@@ -1,6 +1,16 @@
 # Decisões · Economia do jogo
 
-A mais nova em cima. Formato: `### 2026-12-08 · Garagem mostra só o que saiu no pacote; pacote mostra a carta inteira
+A mais nova em cima. Formato: `### 2026-12-08 · Um pacote por raridade, sempre com um carro que falta; fichas não vencem
+- **Decisão:** sai o pacote de 3 itens sorteados por chance (100 fichas) e sai o Vácuo. No Box ficam 4 pacotes, um por raridade: Comum 60, Rara 150, Épica 400, Lendária 800. Cada um traz 1 carro com a carta daquela raridade, sorteado entre os que o piloto ainda não tem. Com todos da raridade, o pacote mostra "Completo"; sem carro na raridade ainda, "Em breve". É cumulativo: os carros de um evento continuam nos pacotes depois que ele acaba, e os do evento mais novo ganham o selo "Novo". Fichas não vencem (o saldo soma as vendas de todos os GPs). Presentes: boas-vindas vira Pacote Raro; pódio P1 Pacote Épico, P2 e P3 Pacote Raro. Presente de raridade já completa vira metade do preço do pacote em fichas.
+- **Motivo:** "botar loot box dentro de um negócio de trabalho é meio estranho… a aleatoriedade ser qual das skins daquela raridade que vai vir"; "a lendária bem mais cara… pro cara ter que vender carro e ir farmando ficha"; "um cara que bater a meta uns 2 meses consegue juntar a fichinha pra comprar a lendária"; "acabou o evento, mas continua a skin no pacote". Aprovou com "Isso, pode implementar assim".
+- **O que mudou:**
+  - `lib/economy.ts`: `PACK_PRICES`, `PACK_NAMES`, `rarityPack`, `packPool`, `missingFrames`, `rollPack(pack, state)` com 1 carro, `applyPack` com 1 item, `totalSalesFichas`. Saíram `PACK_PRICE`, `ITEMS_PER_PACK`, `editionPack`, o Vácuo e as chances e devoluções de `RARITIES`.
+  - Box: `shop-packs.tsx` no lugar de `shop-edition.tsx` e `slipstream-card.tsx`; "Meus pacotes" deixa lacrado (Em breve) o presente de raridade sem carro.
+  - Abertura: um carro só, sem a tela "O que veio no pacote" (saiu `pack-contents.tsx`). Capa do pacote na cor da raridade.
+  - `lib/event-cars.ts`: campo `event` e `LATEST_EVENT` para o selo "Novo".
+  - Textos: "Como ganhar fichas" mostra o preço dos pacotes; `/como-funciona` e README reescritos.
+
+### 2026-12-08 · Garagem mostra só o que saiu no pacote; pacote mostra a carta inteira
 - **Decisão:** a Garagem lista só os carros que o piloto tirou (mais o Hatch de largada): sem silhueta dos que faltam, sem "Em breve" e sem molduras avulsas. Tocar no carro abre a carta com o carro, e dali se ativa. Na abertura do pacote e no "O que veio no pacote", a carta aparece inteira (fundo, faixas e números), não só a borda.
 - **Motivo:** "só o que o cara tirou ali no pacote… num fluxo mais simples"; "tem que ter o design completo ali na demonstração, mesmo que seja uma carta comum ou rara".
 - **O que mudou:** `car-collection.tsx` sem bloqueados; saiu `frame-collection.tsx`; `CarCard` ganhou `hideCar`; `PackStage` e `PackContents` recebem o dono da carta (`CardOwner`) a partir do Box.

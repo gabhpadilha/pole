@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import { ChevronRight, Coins } from "lucide-react";
-import { FICHAS } from "@/lib/economy";
-import { RARITIES, RARITY_ORDER } from "@/lib/skins";
+import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
+import { RARITY_ORDER } from "@/lib/skins";
 
 const EARN: { label: string; value: string }[] = [
   { label: "Carro vendido", value: `+${FICHAS.car}` },
@@ -41,7 +41,7 @@ export function FichasRules() {
             <h2 id="rules-title" className="race text-2xl uppercase">
               Como ganhar fichas
             </h2>
-            <p className="text-sm text-muted">Vale para as vendas do GP e as missões da semana.</p>
+            <p className="text-sm text-muted">Vale para as vendas e as missões da semana. Fichas não vencem.</p>
           </div>
           <ul className="flex flex-col divide-y divide-line">
             {EARN.map((rule) => (
@@ -52,14 +52,12 @@ export function FichasRules() {
             ))}
           </ul>
           <div className="flex flex-col gap-1">
-            <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Chances de cada moldura</h3>
+            <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">Preço dos pacotes</h3>
             <ul className="flex flex-col divide-y divide-line">
               {RARITY_ORDER.map((rarity) => (
                 <li key={rarity} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <span>{RARITIES[rarity].label}</span>
-                  <span className="tabular-nums">
-                    {RARITIES[rarity].chance}% <span className="text-muted">· repetida +{RARITIES[rarity].refund}</span>
-                  </span>
+                  <span>Pacote {PACK_NAMES[rarity]}</span>
+                  <span className="race text-base tabular-nums">{PACK_PRICES[rarity]}</span>
                 </li>
               ))}
             </ul>

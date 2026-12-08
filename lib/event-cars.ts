@@ -19,7 +19,12 @@ export type EventCar = {
   stripes: [string, string];
   /** Só na rara: o fio por dentro da moldura (o detalhe a mais). */
   pinstripe?: string;
+  /** O evento em que o carro entrou nos pacotes (depois ele fica neles para sempre). */
+  event: string;
 };
+
+/** O evento mais novo: os carros dele ganham o selo "Novo" no Box. */
+export const LATEST_EVENT = "Temporada 90";
 
 /** Carros da temporada: os 6 de hoje e as 3 épicas e 3 lendárias que ainda vêm do Gemini. */
 export const SEASON_CARS = 12;
@@ -29,12 +34,12 @@ export type CarView = "34" | "lado" | "cima";
 const FRAME_PREFIX = "t90-";
 
 export const EVENT_CARS: EventCar[] = [
-  { id: "hatch-clube", name: "Hatch Clube", rarity: "comum", body: "#eef1f5", stripes: ["#e0242c", "#1f4fd1"] },
-  { id: "seda-copa", name: "Sedã Copa", rarity: "comum", body: "#1f5fbf", stripes: ["#f5c400", "#eef1f5"] },
-  { id: "picape-box", name: "Picape de Box", rarity: "comum", body: "#d6262c", stripes: ["#eef1f5", "#2747b8"] },
-  { id: "hatch-turismo", name: "Hatch Turismo", rarity: "rara", body: "#1b2a5c", stripes: ["#f2c230", "#eef1f5"], pinstripe: "#f2c230" },
-  { id: "cupe-grupo-a", name: "Cupê Grupo A", rarity: "rara", body: "#17181c", stripes: ["#e0242c", "#eef1f5"], pinstripe: "#e0242c" },
-  { id: "seda-turismo", name: "Sedã Turismo", rarity: "rara", body: "#1e3a9e", stripes: ["#eef1f5", "#d32f3a"], pinstripe: "#eef1f5" },
+  { id: "hatch-clube", name: "Hatch Clube", rarity: "comum", body: "#eef1f5", stripes: ["#e0242c", "#1f4fd1"], event: LATEST_EVENT },
+  { id: "seda-copa", name: "Sedã Copa", rarity: "comum", body: "#1f5fbf", stripes: ["#f5c400", "#eef1f5"], event: LATEST_EVENT },
+  { id: "picape-box", name: "Picape de Box", rarity: "comum", body: "#d6262c", stripes: ["#eef1f5", "#2747b8"], event: LATEST_EVENT },
+  { id: "hatch-turismo", name: "Hatch Turismo", rarity: "rara", body: "#1b2a5c", stripes: ["#f2c230", "#eef1f5"], pinstripe: "#f2c230", event: LATEST_EVENT },
+  { id: "cupe-grupo-a", name: "Cupê Grupo A", rarity: "rara", body: "#17181c", stripes: ["#e0242c", "#eef1f5"], pinstripe: "#e0242c", event: LATEST_EVENT },
+  { id: "seda-turismo", name: "Sedã Turismo", rarity: "rara", body: "#1e3a9e", stripes: ["#eef1f5", "#d32f3a"], pinstripe: "#eef1f5", event: LATEST_EVENT },
 ];
 
 export function eventCarImage(car: EventCar, view: CarView): string {

@@ -59,20 +59,15 @@ Cadastrar uma edição é colocar as artes numa pasta e preencher uma linha na a
 **Outras fichas**
 - Cada missão cumprida: 20, com 3 por semana.
 
-**Pacotes**
-- Preço: 100 fichas, com 3 itens cada.
-- Um vendedor médio (12 carros por mês) ganha cerca de 180 fichas em vendas e 240 em missões, o que dá uns 4 pacotes por mês.
-
-**Chance de cada item**
-- Comum 70%, rara 22%, épica 7%, lendária 1%.
-- Numa loja de 8 vendedores, sai mais ou menos 1 lendária por mês na loja inteira. É raro, mas acontece.
+**Pacotes** (mudou em 2026-12-08: um por raridade, sem loot box)
+- Comum 60, Rara 150, Épica 400, Lendária 800 fichas. Cada pacote traz 1 carro com a carta daquela raridade, sempre um que o piloto ainda não tem.
+- Um vendedor médio (12 carros por mês) ganha cerca de 180 fichas em vendas e 240 em missões, uns 420 por mês: a lendária sai em uns 2 meses.
+- Fichas não vencem. Os carros de um evento ficam nos pacotes depois que ele acaba; os do evento mais novo ganham o selo "Novo".
 
 **Prêmio do pódio do GP**
-- P1: pacote com 1 épica garantida.
-- P2 e P3: pacote com 1 rara garantida.
-
-**Item repetido vira fichas**
-- Comum 5, rara 15, épica 40, lendária 100.
+- P1: Pacote Épico.
+- P2 e P3: Pacote Raro.
+- Se o piloto já tem todos daquela raridade, o prêmio vira metade do preço do pacote em fichas.
 - Quem completa a coleção continua ganhando.
 
 **Sem dinheiro de verdade.** Tudo sai das vendas.

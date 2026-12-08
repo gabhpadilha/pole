@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { TierBadge } from "@/components/tier-badge";
 import { getDefaultSettings } from "@/lib/card-data";
-import { FICHAS, ITEMS_PER_PACK, PACK_PRICE, SLIPSTREAM_GOAL } from "@/lib/economy";
-import { RARITIES, RARITY_ORDER } from "@/lib/skins";
+import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
+import { RARITY_ORDER } from "@/lib/skins";
 import { TIERS } from "@/lib/garage";
 import { PillarWeights } from "./_components/pillar-weights";
 
@@ -62,22 +62,26 @@ export default function HowItWorksPage() {
         <ul className="flex list-disc flex-col gap-1 pl-5">
           <li>Cada carro vendido rende {FICHAS.car} fichas. Com acessório, +{FICHAS.withAccessory}. Financiado pela loja, +{FICHAS.financed}.</li>
           <li>Toda segunda saem 3 missões novas, ajustadas à média do seu próprio ritmo. Cada missão cumprida vale +{FICHAS.mission}.</li>
+          <li>Fichas não vencem: as de um GP passam para o próximo.</li>
           <li>
-            Um pacote custa {PACK_PRICE} fichas e traz {ITEMS_PER_PACK} molduras para a sua carta.
+            Tem um pacote para cada raridade: {RARITY_ORDER.map((rarity) => `${PACK_NAMES[rarity]} ${PACK_PRICES[rarity]}`).join(", ")} fichas.
+            Cada um traz 1 carro daquela raridade, com a carta, e sempre um que você ainda não tem.
           </li>
-          <li>Chances: {RARITY_ORDER.map((rarity) => `${RARITIES[rarity].label} ${RARITIES[rarity].chance}%`).join(", ")}.</li>
-          <li>Moldura repetida vira fichas: {RARITY_ORDER.map((rarity) => `${RARITIES[rarity].label} ${RARITIES[rarity].refund}`).join(", ")}.</li>
-          <li>Prêmio do pódio: o 1º lugar ganha um pacote com 1 épica garantida; o 2º e o 3º, com 1 rara garantida.</li>
-          <li>Vácuo: a cada {SLIPSTREAM_GOAL} pacotes abertos, você ganha um Pacote Lendário com 1 lendária garantida. É como pegar o vácuo de quem vai na frente.</li>
-          <li>Todo mês tem uma edição, e ela volta todo ano com um selo novo.</li>
+          <li>Com todos os carros de uma raridade na garagem, o pacote dela fica completo.</li>
+          <li>Todo mês um evento põe carros novos nos pacotes, e os antigos continuam lá.</li>
+          <li>Pacote de boas-vindas: 1 carro raro de presente.</li>
+          <li>
+            Prêmio do pódio: o 1º lugar ganha um Pacote Épico; o 2º e o 3º, um Pacote Raro. Se você já tiver todos daquela
+            raridade, o prêmio vira metade do preço do pacote em fichas.
+          </li>
         </ul>
         <p className="text-muted">Em breve: carro encalhado vendido rende +10 fichas.</p>
       </Rule>
 
       <Rule title="Garagem">
         <p>
-          Cada carro tem um objetivo de venda. Cumpriu o objetivo num GP em que você está no tier do carro, ele cai na sua
-          garagem sozinho. O carro é seu para sempre, mesmo se a nota cair.
+          A garagem guarda os carros que você tirou nos pacotes, mais o hatch de largada que todo piloto ganha. Toque num carro
+          para ver a carta dele e ativar: o carro vai para a pista e a carta dele vira a sua.
         </p>
       </Rule>
     </div>

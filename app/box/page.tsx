@@ -3,10 +3,8 @@ import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
 import { CARD_MONTH, getAllMonthsNumbers, getCardPosition, getDefaultSettings } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
-import { CURRENT_MONTH, getResults } from "@/lib/data";
-import { WELCOME_PACK, editionPack, podiumPack, salesFichas, weeklyMissions } from "@/lib/economy";
-import { monthName, shortDate } from "@/lib/format";
-import { editionEndsOn, editionFor, editionFrames } from "@/lib/skins";
+import { WELCOME_PACK, podiumPack, totalSalesFichas, weeklyMissions } from "@/lib/economy";
+import { monthName } from "@/lib/format";
 import { BoxView } from "./_components/box-view";
 
 export const metadata = { title: "Box · Pole" };
@@ -37,24 +35,17 @@ async function MyBox() {
     );
   }
 
-  const { edition, year } = editionFor(CURRENT_MONTH);
   const podium = podiumPack(CARD_MONTH, getCardPosition(me.id, CARD_MONTH));
   return (
     <BoxView
       sellerId={me.id}
       owner={{ seller: me, numbers: getAllMonthsNumbers(me.id), defaults: getDefaultSettings() }}
-      salesFichas={salesFichas(getResults(CURRENT_MONTH).get(me.id))}
+      salesFichas={totalSalesFichas(me.id)}
       missions={weeklyMissions(me.id)}
       giftPacks={[
         { pack: WELCOME_PACK, origin: "Presente de boas-vindas" },
-        ...(podium ? [{ pack: podium, origin: `${podium.name} · ${monthName(CARD_MONTH).slice(0, 3).toLowerCase()}` }] : []),
+        ...(podium ? [{ pack: podium, origin: `${podium.description} · ${monthName(CARD_MONTH).slice(0, 3).toLowerCase()}` }] : []),
       ]}
-      edition={{
-        name: edition.name,
-        endsLabel: shortDate(editionEndsOn(CURRENT_MONTH)),
-        frames: editionFrames(edition, year),
-        pack: editionPack(CURRENT_MONTH),
-      }}
     />
   );
 }
