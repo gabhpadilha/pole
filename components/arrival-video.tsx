@@ -64,7 +64,6 @@ export function ArrivalVideo({ src, poster, aspect, delay, reduced, onEnd }: Arr
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
     const video = document.createElement("video");
-    video.src = src;
     video.muted = true;
     video.playsInline = true;
     video.preload = "auto";
@@ -105,21 +104,45 @@ export function ArrivalVideo({ src, poster, aspect, delay, reduced, onEnd }: Arr
     };
     video.addEventListener("ended", finish);
 
-    const timer = window.setTimeout(() => {
-      schedule();
-      video.play().catch(() => {
-        // Sem autoplay: mostra o carro parado.
-        if (posterRef.current) posterRef.current.style.opacity = "1";
+    // Baixa o vídeo inteiro antes (sem isso, no 4G ele para no meio esperando chegar)
+    // e só dá o play quando ele pode tocar até o fim sem pausa.
+    let cancelled = false;
+    let url = "";
+    const ready = fetch(src)
+      .then((response) => response.blob())
+      .then((blob) => {
+        if (cancelled) return;
+        url = URL.createObjectURL(blob);
+        video.src = url;
+        return new Promise<void>((resolve) => {
+          if (video.readyState >= 4) resolve();
+          else video.addEventListener("canplaythrough", () => resolve(), { once: true });
+        });
       });
+    const showStill = () => {
+      if (posterRef.current) posterRef.current.style.opacity = "1";
+    };
+
+    const timer = window.setTimeout(() => {
+      ready
+        .then(() => {
+          if (cancelled) return;
+          schedule();
+          // Sem autoplay: mostra o carro parado.
+          return video.play().catch(showStill);
+        })
+        .catch(showStill);
     }, delay);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(timer);
       cancelAnimationFrame(raf);
       video.removeEventListener("ended", finish);
       video.pause();
       video.removeAttribute("src");
       video.load();
+      if (url) URL.revokeObjectURL(url);
     };
   }, [src, delay, reduced]);
 
