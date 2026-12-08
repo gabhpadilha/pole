@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Na pista, balão com foto e número em vez da cor
+- **O que mudou:** cada carro na pista é a arte vista de cima, na pintura original, com um balão acima: foto (ou iniciais), número de corrida embaixo. O seu balão tem a zebra e o "VOCÊ"; o do líder, anel dourado. Carro por posição (provisório): P1 lendária, P2–P3 épica, até P7 rara, o resto comum.
+- **Motivo:** o dono pediu para eliminar as cores e "encontrar outra forma de identificar o piloto na pista"; aprovou a prévia.
+- **Código:** `app/gp/_components/race-board.tsx` (`Balloon`, `trackCar`), `app/gp/page.tsx` (lê quem é você no cookie).
+
 ### 2026-12-07 · Uma classificação só, pela nota do mês
 - **O que mudou:** a Corrida e o Início mostram só a classificação pela nota. Carros e acessórios viraram "Destaques do mês" (quem vendeu mais de cada um), e a tabela "GP a GP" do perfil mostra a posição só na nota.
 - **Motivo:** o dono achou o app "meio confuso, com muita informação". Três classificações deixavam a corrida sem um vencedor claro.

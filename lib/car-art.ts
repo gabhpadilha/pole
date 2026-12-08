@@ -70,8 +70,11 @@ export const CAR_ART: Record<Rarity, CarArt> = {
 
 export type CarView = "34" | "cima" | "lado";
 
-/** Caminho da arte do carro na cor do piloto (`hex` com ou sem `#`). */
-export function carImage(rarity: Rarity, view: CarView, hex: string): string {
+/** Pintura original das artes (o azul em que o Gemini gerou): o carro não muda de cor. */
+export const ORIGINAL_PAINT = "#3b82f6";
+
+/** Caminho da arte do carro (`hex` com ou sem `#`; por padrão, a pintura original). */
+export function carImage(rarity: Rarity, view: CarView, hex: string = ORIGINAL_PAINT): string {
   return `/carros/${rarity}/${view}-${hex.replace("#", "").toLowerCase()}.webp`;
 }
 

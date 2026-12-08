@@ -4,9 +4,7 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Trophy } from "lucide-react";
 import { CarArt } from "@/components/car-art";
-import { liveryFill } from "@/components/livery";
 import { TierBadge } from "@/components/tier-badge";
-import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useGarage } from "@/hooks/use-garage";
 import { useLocalValue, writeLocalValue } from "@/hooks/use-local-value";
 import type { CardMonth } from "@/lib/card-data";
@@ -35,8 +33,6 @@ export function ConquestModal({ seller, history, defaults }: ConquestModalProps)
   const dialogRef = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const firstName = seller.name.split(" ")[0];
-  const livery = useDriverLivery(seller.id, seller.livery);
-  const paint = liveryFill(livery);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -73,7 +69,7 @@ export function ConquestModal({ seller, history, defaults }: ConquestModalProps)
                 <span className="race text-lg leading-tight">{car.name}</span>
                 <TierBadge tier={getTier(car.tier)} size="sm" />
               </span>
-              <CarArt car={car} paint={paint} className="w-full" />
+              <CarArt car={car} className="w-full" />
               <span className="text-sm text-muted">Objetivo: {car.objective.text.charAt(0).toLowerCase() + car.objective.text.slice(1)}</span>
             </li>
           ))}

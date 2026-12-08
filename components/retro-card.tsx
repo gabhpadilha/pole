@@ -1,7 +1,6 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
@@ -9,7 +8,6 @@ import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pil
 import { photoKey } from "@/lib/storage-keys";
 import { tierForScore } from "@/lib/garage";
 import { TierBadge } from "./tier-badge";
-import { liveryFill, liveryTextFill } from "./livery";
 
 type RetroCardProps = {
   seller: Seller;
@@ -42,13 +40,12 @@ function Rivet({ className }: { className: string }) {
 /**
  * A carta do piloto no tema Stock Car anos 90 / VHS.
  * - O tier é o material da carta: Rua vinil gasto, Pista alumínio rebitado, Elite cromo e ouro.
- * - A cor do piloto vai nas faixas da pintura, no número de porta e na faixa de para-brisa.
+ * - A cor do tier vai nas faixas da pintura, no número de porta e na faixa de para-brisa.
  * - Por cima, a textura de fita: linhas de varredura e o texto da tela do videocassete.
  */
 export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
-  const livery = useDriverLivery(seller.id, seller.livery);
   const { overall, stats } = averageScore(numbers, settings);
   const score = previewScore ?? displayScore(overall);
   const tier = tierForScore(score);
@@ -57,8 +54,8 @@ export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCard
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;
   const style = {
-    "--livery": liveryFill(livery),
-    "--on-livery": liveryTextFill(livery),
+    "--livery": tier.color,
+    "--on-livery": "var(--color-on-bright)",
     "--len": Math.max(5, surname.length),
   } as CSSProperties;
 

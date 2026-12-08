@@ -19,12 +19,6 @@
   --color-bronze: #d08c4e;
   --color-gain: #3dd68c;
   --color-danger: #ff8a80;
-  --color-livery-1: #e1252f;
-  --color-livery-2: #ff7a1a;
-  --color-livery-3: #ffc93c;
-  --color-livery-4: #9be34a;
-  --color-livery-5: #2ec4e6;
-  --color-livery-6: #e85dba;
 
   --radius-sm: 8px;
   --radius-lg: 20px;
@@ -107,7 +101,7 @@
 }
 
 /* Carta do vendedor: o acabamento do fundo segue o tier (Rua, Pista, Elite);
-   a borda fina, o brilho e os detalhes carregam a cor do piloto (--livery). */
+   a borda fina, o brilho e os detalhes carregam a cor do tier (--livery). */
 @layer components {
   .card-face {
     background:
@@ -152,7 +146,7 @@
   border: 1px solid color-mix(in oklab, var(--livery) 30%, rgba(255, 255, 255, 0.12));
 }
 
-/* O número de corrida em contorno, atrás da foto, na cor do piloto. */
+/* O número de corrida em contorno, atrás da foto, na cor do tier. */
 @utility card-ghost {
   color: transparent;
   -webkit-text-stroke: 3px color-mix(in oklab, var(--livery) 45%, rgba(255, 255, 255, 0.25));
@@ -183,9 +177,9 @@
 }
 
 /* Carta retrô (Stock Car anos 90 / VHS). O material da carta segue o tier;
-   a cor do piloto (--livery) vai nas faixas, no número e na faixa de para-brisa. */
+   a cor do tier (--livery) vai nas faixas, no número e na faixa de para-brisa. */
 @layer components {
-  /* Rua: adesivo de vinil gasto, na cor do piloto, com riscos e corte branco. */
+  /* Rua: adesivo de vinil gasto, na cor do tier, com riscos e corte branco. */
   .retro-card {
     background:
       radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22) 0 0.6px, transparent 1.4px) 0 0 / 7px 9px,
@@ -219,7 +213,7 @@
       0 22px 52px -10px rgba(245, 197, 66, 0.45);
   }
 
-  /* A janela: transmissão de corrida à noite, tingida pela cor do piloto. */
+  /* A janela: transmissão de corrida à noite, tingida pela cor do tier. */
   .retro-window {
     background:
       radial-gradient(120% 60% at 30% 0%, color-mix(in oklab, var(--livery) 30%, transparent), transparent 70%),
@@ -245,7 +239,7 @@
   opacity: 0.85;
 }
 
-/* Três faixas da pintura dos anos 90: cor do piloto, filete branco, cor escura. */
+/* Três faixas da pintura dos anos 90: cor do tier, filete branco, cor escura. */
 .retro-swoosh {
   background: linear-gradient(
     180deg,

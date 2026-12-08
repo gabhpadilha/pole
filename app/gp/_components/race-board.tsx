@@ -36,9 +36,6 @@ function trackCar(position: number): Rarity {
   return "comum";
 }
 
-/** Pintura original das artes (o azul em que o Gemini gerou). */
-const ORIGINAL_PAINT = "#3b82f6";
-
 /** O carro na pista (as artes de cima têm cerca de 1 de largura para 1,9 de altura). */
 const CAR_W = 18;
 const CAR_H = 34;
@@ -348,7 +345,7 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
             <g key={row.seller.id} transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)}) rotate(${heading.toFixed(1)})`}>
               <ellipse rx={CAR_W / 2 + 2} ry={CAR_H / 2 + 1} fill="var(--color-pit)" opacity={0.7} filter="url(#car-shadow)" />
               <image
-                href={carImage(trackCar(row.position), "cima", ORIGINAL_PAINT)}
+                href={carImage(trackCar(row.position), "cima")}
                 x={-CAR_W / 2}
                 y={-CAR_H / 2}
                 width={CAR_W}

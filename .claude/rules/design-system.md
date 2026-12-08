@@ -7,7 +7,7 @@ Decisões visuais que valem para toda tela. Os tokens ficam no bloco `@theme` de
 - **Só tema escuro.** Fundo grafite quase preto (`night`, `surface-1`, `surface-2`) e acento vermelho de zebra de pista (`kerb-red`).
 - **A zebra** (`zebra`: vermelho e branco em diagonal) é o motivo do Pole. Use só em destaques: o card do GP no Início, o carro na pista e os avisos de conquista.
 - **Ouro, prata e bronze só no pódio.** Verde (`gain`) para quem subiu e rosa-claro (`danger`) para erro ou queda.
-- **Cor do piloto:** 20 cores em `components/livery.ts`. É a única cor viva fora do pódio e vai na carta, no carro e no número.
+- **Sem cor do piloto** (removida em 2026-12-08). O piloto é reconhecido pela foto, pelo número e pelo nome. A carta usa a cor do tier (`--livery`), os carros ficam na pintura original das artes e as placas de número são brancas com número preto.
 - **Tema futuro:** Stock Car retrô anos 90 / VHS (`setor-cartas/decisoes.md`). Quando for aplicado, a paleta e as fontes mudam aqui.
 
 ## Tipografia

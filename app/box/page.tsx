@@ -42,7 +42,6 @@ async function MyBox() {
   return (
     <BoxView
       sellerId={me.id}
-      livery={me.livery}
       salesFichas={salesFichas(getResults(CURRENT_MONTH).get(me.id))}
       missions={weeklyMissions(me.id)}
       giftPacks={[

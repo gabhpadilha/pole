@@ -15,7 +15,7 @@ O **Pole** transforma as vendas de uma concessionária numa corrida. Cada mês �
 
 **Estado atual:** protótipo sem banco e sem login.
 - Os dados são fictícios (`lib/data.ts`), e o "hoje" é fixo em 18/12/2026.
-- Foto, carro escolhido, cores dos pilotos, regras e GP encerrado ficam salvos só no aparelho.
+- Foto, carro escolhido, regras e GP encerrado ficam salvos só no aparelho.
 - Telas e rotas: `README.md`.
 
 **Foco agora (combinado em 2026-12-07):**
@@ -108,7 +108,7 @@ A organização foi copiada da do Cancha Club, outro app do dono, e enxugada par
 ## ✍️ Estilo de código
 
 - Nunca `any` explícito: use `unknown` e uma checagem de tipo.
-- Tailwind para tudo. Variável CSS por `style` só para o que sai de dado, como a cor do piloto.
+- Tailwind para tudo. Variável CSS por `style` só para o que sai de dado, como a cor do tier na carta.
 - Arquivos em kebab-case e componentes em PascalCase.
 - Commits em inglês, no imperativo, terminando com as linhas de atribuição pedidas pela sessão.
 

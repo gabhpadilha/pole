@@ -7,8 +7,6 @@ export type Seller = {
   id: string;
   name: string;
   raceNumber: number;
-  /** De 1 a 20: a cor do piloto, atribuída pelo gestor no cadastro. */
-  livery: number;
 };
 
 export type MonthResult = {
@@ -36,14 +34,14 @@ export const LAP_SQUARES = 20;
 export const ACCESSORIES_PER_SQUARE = 1000;
 
 export const sellers: Seller[] = [
-  { id: "marcos", name: "Marcos Ramos", raceNumber: 7, livery: 1 },
-  { id: "ana", name: "Ana Paula", raceNumber: 11, livery: 2 },
-  { id: "rafael", name: "Rafael Costa", raceNumber: 23, livery: 3 },
-  { id: "juliana", name: "Juliana Rocha", raceNumber: 5, livery: 4 },
-  { id: "diego", name: "Diego Martins", raceNumber: 44, livery: 5 },
-  { id: "camila", name: "Camila Souza", raceNumber: 16, livery: 6 },
-  { id: "bruno", name: "Bruno Lima", raceNumber: 3, livery: 7 },
-  { id: "fernanda", name: "Fernanda Alves", raceNumber: 88, livery: 8 },
+  { id: "marcos", name: "Marcos Ramos", raceNumber: 7 },
+  { id: "ana", name: "Ana Paula", raceNumber: 11 },
+  { id: "rafael", name: "Rafael Costa", raceNumber: 23 },
+  { id: "juliana", name: "Juliana Rocha", raceNumber: 5 },
+  { id: "diego", name: "Diego Martins", raceNumber: 44 },
+  { id: "camila", name: "Camila Souza", raceNumber: 16 },
+  { id: "bruno", name: "Bruno Lima", raceNumber: 3 },
+  { id: "fernanda", name: "Fernanda Alves", raceNumber: 88 },
 ];
 
 /** Meses na ordem, do mais antigo ao atual. O último está em andamento. */

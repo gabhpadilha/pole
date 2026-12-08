@@ -28,7 +28,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 
 ## O que fica no aparelho
 - localStorage via `lib/storage-keys.ts` (prefixo `pole:`): `pole:regras`, `pole:foto:<id>`, `pole:carro:<id>`, `pole:vistos:<id>`, `pole:gp-encerrado:<mês>`, `pole:cor:<id>`.
-- `hooks/use-local-value.ts`: `useLocalValue` (useSyncExternalStore; no servidor e no 1º desenho devolve `null`) e `writeLocalValue`. Outros hooks: `use-score-settings`, `use-garage`, `use-driver-livery`.
+- `hooks/use-local-value.ts`: `useLocalValue` (useSyncExternalStore; no servidor e no 1º desenho devolve `null`) e `writeLocalValue`. Outros hooks: `use-score-settings`, `use-garage`.
 - Cookie `pole_eu` (`lib/me.ts`): quem é você. Gravado por `app/eu/_actions/choose-driver.ts` (`httpOnly`, `sameSite: lax`, 1 ano), apagado por `forgetDriver`. Lido em `lib/current-seller.ts` (`getMe`).
 - Nada disso vale entre aparelhos nem para o gerente ver o time: é só protótipo.
 
@@ -47,7 +47,6 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 
 ## Pendências
 - Hoje o encerramento do GP é manual e fica no aparelho (`pole:gp-encerrado:`); o plano manda encerrar sozinho no dia 5, e exigirá banco e agendador.
-- `app/equipe/_components/team-list.tsx:105` lê `pole:cor:` direto do `localStorage`, sem usar `liveryKey` de `lib/storage-keys.ts`.
 - `CLAUDE.md` diz que Supabase e Vercel estão conectados à sessão, mas o app não usa nenhum; definir esquema, auth e RLS antes de migrar.
 - Definir de onde vêm os dados reais (lançamento manual e/ou importação de planilha) e o que acontece com os dados salvos no aparelho.
 - Sem testes automatizados; só type-check, lint e build.

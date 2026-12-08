@@ -13,7 +13,7 @@ Como a carta e as skins são, e como as artes são feitas. A economia (quem ganh
 - `decisoes.md` e `recusados.md`: leia antes de propor arte ou moldura. A carta genérica do Gemini já foi recusada.
 - `referencias.md`: o print do Cancha Club e o que aproveitar dele.
 - Planos: `docs/plano-cartas-e-garagem.md` (cores e acabamento por tier) e `docs/plano-gamificacao.md` (edições, raridades, kits).
-- Código: `components/seller-card.tsx`, `components/mini-card.tsx`, `components/car-art.tsx`, `components/livery.ts`, `components/tier-badge.tsx`, classes `card-*` em `app/globals.css`.
+- Código: `components/seller-card.tsx`, `components/mini-card.tsx`, `components/car-art.tsx`, `components/tier-badge.tsx`, classes `card-*` em `app/globals.css`.
 
 ## Skills externas e subagentes deste setor
 

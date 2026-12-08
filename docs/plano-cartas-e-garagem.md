@@ -7,6 +7,8 @@ Combinado com o dono do projeto em 2026-12-05. Ainda é plano: nada daqui foi co
 - **20 cores oficiais de piloto:** definidas para manter contraste no fundo grafite e não confundir um carro com outro na pista.
 - **Atribuição no cadastro:** o gestor escolhe a cor de cada vendedor em Gestão → Equipe (a tela mostra quais cores já estão com outro piloto).
 - **A cor pertence ao piloto:** acompanha o vendedor na carta, nos carros, na pista e na classificação.
+> Atualização 2026-12-08: a cor do piloto saiu do app. A carta usa a cor do tier e os carros ficam na pintura original.
+
 - **Na carta:** o acabamento do fundo segue o **tier** (Rua = grafite fosco, Pista = metal escovado, Elite = ouro e carbono), enquanto a borda fina, o brilho externo e o número em contorno usam a **cor do piloto**.
 - **Nos carros:** a cor base da carroceria é sempre a **cor do piloto**; a **raridade/tier** muda a personalização (Rua = acabamento limpo de rua; Pista = faixa esportiva, aerofólio e rodas prata; Elite = faixa dupla dourada/branca, asa GT alta, splitter e rodas douradas).
 

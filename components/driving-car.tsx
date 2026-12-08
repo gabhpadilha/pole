@@ -9,8 +9,6 @@ const ms = (value: number): string => `${Math.round(value)}ms`;
 
 type DrivingCarProps = {
   rarity: Rarity;
-  /** Cor do piloto em hex. */
-  paint: string;
   /** Quando o carro entra, em ms depois do começo da cena. */
   delay: number;
   /** Movimento reduzido: o carro já parado, sem animação. */
@@ -23,9 +21,9 @@ type DrivingCarProps = {
  * as rodas giram e desaceleram junto, ele freia (o bico abaixa e volta), solta poeira
  * atrás e fica ligado, balançando de leve. Só `transform`, `opacity` e um filtro fixo.
  */
-export function DrivingCar({ rarity, paint, delay, reduced, className = "" }: DrivingCarProps) {
+export function DrivingCar({ rarity, delay, reduced, className = "" }: DrivingCarProps) {
   const art = CAR_ART[rarity];
-  const src = carImage(rarity, "lado", paint);
+  const src = carImage(rarity, "lado");
   const stopAt = delay + DRIVE_MS;
   const anim = (value: string): string | undefined => (reduced ? undefined : value);
 

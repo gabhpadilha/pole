@@ -3,7 +3,6 @@
 import type { CSSProperties } from "react";
 import { CarArt } from "@/components/car-art";
 import { TierBadge } from "@/components/tier-badge";
-import { liveryFill } from "@/components/livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import { type Seller, DEALERSHIP_NAME } from "@/lib/data";
@@ -28,17 +27,16 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
   const savedCar = getCarById(useLocalValue(carKey(seller.id)));
   const score = displayScore(cardScore(numbers, settings).overall);
   const car = savedCar ?? STARTER_CAR;
-  const paint = liveryFill(seller.livery);
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.join(" ") || firstName;
 
   return (
     <article
-      style={{ "--livery": paint } as CSSProperties}
+      style={{ "--livery": "var(--color-gold)" } as CSSProperties}
       aria-label={`Pôster: ${seller.name}, P1 no ${gpLabel}`}
       className="relative isolate aspect-[4/5] w-full overflow-hidden rounded-lg bg-night"
     >
-      {/* Diagonal na cor do vencedor, embaixo */}
+      {/* Diagonal dourada de P1, embaixo */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[42%] bg-[var(--livery)] [clip-path:polygon(0_0,50%_45%,100%_0,100%_100%,0_100%)]" />
       <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(90%_60%_at_50%_10%,var(--color-surface-2),transparent)]" />
 
@@ -80,7 +78,7 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
         )}
       </div>
 
-      <CarArt car={car} paint={paint} className="absolute inset-x-[4%] bottom-[9%] z-20 w-[92%] drop-shadow-xl" />
+      <CarArt car={car} className="absolute inset-x-[4%] bottom-[9%] z-20 w-[92%] drop-shadow-xl" />
 
       <div className="absolute inset-x-[5%] bottom-[3%] z-20 flex items-end justify-between gap-2 text-white">
         <span className="flex items-center gap-2">

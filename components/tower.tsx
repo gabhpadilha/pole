@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import type { StandingRow } from "@/lib/standings";
-import { liveryStyle } from "./livery";
 import { PositionChip } from "./position-chip";
 
 type TowerProps = {
@@ -10,7 +9,7 @@ type TowerProps = {
   formatGap: (gap: number) => string;
 };
 
-/** Torre de classificação no estilo F1 moderno: limpa, arejada e com badge na cor do piloto. */
+/** Torre de classificação no estilo F1 moderno: limpa, arejada e com placa de número branca. */
 export function Tower({ rows, formatValue, formatGap }: TowerProps) {
   return (
     <ol className="flex flex-col gap-2">
@@ -28,8 +27,7 @@ export function Tower({ rows, formatValue, formatGap }: TowerProps) {
             >
               <PositionChip position={row.position} />
               <span
-                style={liveryStyle(row.seller.livery)}
-                className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums shadow-sm"
+                className="bg-ink text-on-bright flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums shadow-sm"
               >
                 {row.seller.raceNumber}
               </span>

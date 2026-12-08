@@ -7,7 +7,7 @@ e os reflexos da original; grafismos, rodas, vidros e cromados não mudam.
 
 Como rodar (Pillow e NumPy):
     python pintar.py entrada.png saida/ --nome lendaria --cores e1252f,2ec4e6,f5c542
-    python pintar.py entrada.png saida/ --nome lendaria --todas   # as 20 cores de components/livery.ts
+    python pintar.py entrada.png saida/ --nome lendaria --todas   # só o azul original (o app não pinta mais na cor do piloto)
 Saída: <saida>/<nome>-<cor>.webp com fundo transparente, cortada rente ao carro.
 O recorte usa o rembg (modelo isnet-general-use, gratuito, roda na máquina: `pip install "rembg[cpu]"`);
 sem ele, cai no recorte pela cor do fundo, que só funciona com fundo liso.
@@ -16,18 +16,15 @@ sem ele, cai no recorte pela cor do fundo, que só funciona com fundo liso.
 import argparse
 import json
 import colorsys
-import re
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
 
-LIVERY_FILE = Path(__file__).resolve().parents[2] / "components" / "livery.ts"
-
-
 def livery_colors() -> list[str]:
-    text = LIVERY_FILE.read_text(encoding="utf-8")
-    return re.findall(r'hex:\s*"#([0-9a-fA-F]{6})"', text)
+    """O app não usa mais a cor do piloto (2026-12-08): o carro fica na pintura original.
+    `--todas` gera só a versão no azul original das artes."""
+    return ["3b82f6"]
 
 
 def hex_rgb(value: str) -> np.ndarray:

@@ -3,9 +3,7 @@
 import type { ReactNode } from "react";
 import { Check, Clock } from "lucide-react";
 import { CarArt } from "@/components/car-art";
-import { liveryFill } from "@/components/livery";
 import { TierBadge } from "@/components/tier-badge";
-import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useGarage } from "@/hooks/use-garage";
 import { writeLocalValue } from "@/hooks/use-local-value";
 import type { CardMonth } from "@/lib/card-data";
@@ -24,7 +22,6 @@ type GarageBoardProps = { seller: Seller; history: CardMonth[]; defaults: ScoreS
  */
 export function GarageBoard({ seller, history, defaults, frames }: GarageBoardProps) {
   const { statuses, owned, selected } = useGarage(seller.id, history, defaults);
-  const paint = liveryFill(useDriverLivery(seller.id, seller.livery));
   const launch = LAUNCHES[0];
   const choose = (carId: string) => writeLocalValue(carKey(seller.id), carId);
 
@@ -46,7 +43,7 @@ export function GarageBoard({ seller, history, defaults, frames }: GarageBoardPr
           </h2>
           <TierBadge tier={getTier(selected.tier)} />
         </div>
-        <CarArt car={selected} paint={paint} className="mx-auto w-full max-w-sm" />
+        <CarArt car={selected} className="mx-auto w-full max-w-sm" />
       </section>
 
       {launch && (
@@ -68,7 +65,7 @@ export function GarageBoard({ seller, history, defaults, frames }: GarageBoardPr
                 <OwnedCar
                   name={STARTER_CAR.name}
                   note="Carro de largada"
-                  art={<CarArt car={STARTER_CAR} paint={paint} className="w-full" />}
+                  art={<CarArt car={STARTER_CAR} className="w-full" />}
                   isSelected={selected.id === STARTER_CAR.id}
                   onChoose={() => choose(STARTER_CAR.id)}
                 />
@@ -79,12 +76,12 @@ export function GarageBoard({ seller, history, defaults, frames }: GarageBoardPr
                     key={status.car.id}
                     name={status.car.name}
                     note={`Conquistado em ${monthName(status.deliveredMonth).toLowerCase()}`}
-                    art={<CarArt car={status.car} paint={paint} className="w-full" />}
+                    art={<CarArt car={status.car} className="w-full" />}
                     isSelected={selected.id === status.car.id}
                     onChoose={() => choose(status.car.id)}
                   />
                 ) : (
-                  <LockedCar key={status.car.id} status={status} paint={paint} />
+                  <LockedCar key={status.car.id} status={status} />
                 ),
               )}
             </ul>
@@ -121,13 +118,13 @@ function OwnedCar({ name, note, art, isSelected, onChoose }: OwnedCarProps) {
   );
 }
 
-function LockedCar({ status, paint }: { status: CarStatus; paint: string }) {
+function LockedCar({ status }: { status: CarStatus }) {
   const { car, progress, isWaitingTier } = status;
   const percent = (progress / car.objective.target) * 100;
 
   return (
     <li className="chamfer-sm flex h-full flex-col gap-1 bg-surface-1/60 p-2.5">
-      <CarArt car={car} paint={paint} locked className="w-full" />
+      <CarArt car={car} locked className="w-full" />
       <span className="text-sm leading-tight font-semibold text-muted">{car.name}</span>
       <span className="text-xs leading-snug">{car.objective.text}</span>
       {isWaitingTier ? (

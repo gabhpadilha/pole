@@ -1,7 +1,6 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useDriverLivery } from "@/hooks/use-driver-livery";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { Seller } from "@/lib/data";
@@ -9,7 +8,6 @@ import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pil
 import { photoKey } from "@/lib/storage-keys";
 import { tierForScore } from "@/lib/garage";
 import { TierBadge } from "./tier-badge";
-import { liveryFill } from "./livery";
 
 type SellerCardProps = {
   seller: Seller;
@@ -32,11 +30,10 @@ function Silhouette() {
   );
 }
 
-/** A carta do vendedor: acabamento do tier com borda fina e detalhes na cor do piloto. */
+/** A carta do vendedor: acabamento do tier com borda fina e detalhes na cor do tier. */
 export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
-  const livery = useDriverLivery(seller.id, seller.livery);
   const { overall, stats } = averageScore(numbers, settings);
   const score = displayScore(overall);
   const tier = tierForScore(score);
@@ -45,7 +42,7 @@ export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;
   const style = {
-    "--livery": liveryFill(livery),
+    "--livery": tier.color,
     "--len": Math.max(4, surname.length),
   } as CSSProperties;
 

@@ -33,8 +33,6 @@ type PackStageProps = {
   pack: Pack;
   /** A moldura mais rara do pacote: é a que gira. */
   item: RevealItem;
-  /** Cor do piloto em hex: o carro da raridade chega pintado nela. */
-  paint: string;
   /** Movimento reduzido: o resultado direto, sem animação. */
   reduced: boolean;
   /** Chamado quando a moldura e os textos já estão na tela (o pai mostra os botões). */
@@ -46,7 +44,7 @@ type PackStageProps = {
  * a tampa rasga e voa, a luz da raridade estoura, a carta sobe de costas (o verso já mostra a cor da raridade) e gira
  * mostrando a moldura. O carro da raridade chega andando e para na frente da carta. Só `transform` e `opacity`.
  */
-export function PackStage({ pack, item, paint, reduced, onReady }: PackStageProps) {
+export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
   const { frame, duplicate, refund } = item;
   const rarity = frame.rarity;
   const rgb = RARITY_RGB[rarity];
@@ -165,7 +163,7 @@ export function PackStage({ pack, item, paint, reduced, onReady }: PackStageProp
 
       {/* O carro da raridade chega andando e para na frente da carta, que surge atrás dele. */}
       <div className="absolute inset-x-0 top-[calc(50%+96px)] flex justify-center">
-        <DrivingCar rarity={rarity} paint={paint} delay={TEAR_AT + 150} reduced={reduced} className="w-[94%] max-w-[400px]" />
+        <DrivingCar rarity={rarity} delay={TEAR_AT + 150} reduced={reduced} className="w-[94%] max-w-[400px]" />
       </div>
 
       {/* Raridade e nome, acima da carta. */}

@@ -1,7 +1,6 @@
 import { LAP_SQUARES } from "@/lib/data";
 import { CIRCUIT, outwardNormal, pointOnTrack, trackPath } from "@/lib/circuit";
 import type { StandingRow } from "@/lib/standings";
-import { liveryFill, liveryTextFill } from "./livery";
 
 type CircuitProps = {
   rows: StandingRow[];
@@ -137,7 +136,7 @@ export function Circuit({ rows, legend, caption }: CircuitProps) {
                 width={28}
                 height={14}
                 rx={7}
-                fill={liveryFill(row.seller.livery)}
+                fill="var(--color-ink)"
                 stroke="var(--color-night)"
                 strokeWidth={1.5}
               />
@@ -146,7 +145,7 @@ export function Circuit({ rows, legend, caption }: CircuitProps) {
                 textAnchor="middle"
                 className="race"
                 fontSize={10}
-                fill={liveryTextFill(row.seller.livery)}
+                fill="var(--color-on-bright)"
               >
                 {row.seller.raceNumber}
               </text>

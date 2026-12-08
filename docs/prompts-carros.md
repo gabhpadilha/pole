@@ -4,7 +4,7 @@ Carros no nível de miniatura de colecionador (referências do dono, 2026-12-08:
 
 ## Regras
 - **Desenho inventado.** Nada de marca, logo, nome ou formato reconhecível de carro real. As referências servem só para o estilo.
-- **Pintura sempre azul na geração.** É a única coisa azul da imagem, para o script achar a pintura e trocar pela cor do piloto. Grafismos só em preto, branco e prata; rodas cromadas, prata ou douradas.
+- **Pintura sempre azul na geração.** É a única coisa azul da imagem, para o script achar a pintura (hoje o app usa o carro na pintura original, sem cor do piloto). Grafismos só em preto, branco e prata; rodas cromadas, prata ou douradas.
 - **Mesmo ângulo, mesma luz, mesmo fundo** em todos os carros (prompt-base abaixo). Só muda o trecho da raridade.
 - **Duas vistas por carro:**
   - 3/4 de frente: abertura de pacote, garagem e carta;

@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · O piloto é reconhecido por foto, número e nome (sem cor)
+- **O que mudou:** a cor do piloto saiu de todas as telas. As placas de número (torre, importar, escolher piloto, Equipe, circuito) são brancas com número preto. A Equipe virou só a lista de pilotos (sem trocar cor). A carta usa a cor do tier.
+- **Motivo:** o dono achou as cores "algo a mais desnecessário" e um gargalo para as artes dos carros.
+- **Código:** `components/tower.tsx`, `app/importar/_components/import-panel.tsx`, `app/eu/_components/driver-picker.tsx`, `components/circuit.tsx`, `app/equipe/`, `.claude/rules/design-system.md`.
+
 ### 2026-12-08 · Aba Box (5 abas)
 - **O que mudou:** a barra de baixo passa a ter 5 abas: Início, Corrida, Box, Garagem, Eu. O Box é a loja de pacotes (com a cara da Loja do Cancha). A Garagem ganhou a seção Molduras (`#molduras`) e a carta no perfil mostra a moldura escolhida.
 - **Motivo:** fichas e pacotes do plano aprovado; o dono pediu a loja "igual é do Cancha".

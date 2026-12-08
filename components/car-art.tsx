@@ -2,17 +2,18 @@ import { type OwnedCar, getTier } from "@/lib/garage";
 
 type CarArtProps = {
   car: OwnedCar;
-  /** Cor do piloto: sempre pinta a carroceria base; a raridade muda a personalização. */
-  paint: string;
+  /** Cor da carroceria; por padrão, a do tier do carro. */
+  paint?: string;
   locked?: boolean;
   className?: string;
 };
 
 /**
- * Carro de lado: a cor base é sempre a do piloto; a raridade (Rua, Pista, Elite)
+ * Carro de lado: a cor base é a do tier do carro; a raridade (Rua, Pista, Elite)
  * adiciona faixas, aerofólio, saias e acabamento das rodas.
  */
-export function CarArt({ car, paint, locked = false, className = "" }: CarArtProps) {
+export function CarArt({ car, paint: paintProp, locked = false, className = "" }: CarArtProps) {
+  const paint = paintProp ?? getTier(car.tier).color;
   const tierLevel = getTier(car.tier).level; // 0 = Rua, 1 = Pista, 2 = Elite
   const variant = (Number(car.id.at(-1)) || 0) % 2;
   const level = tierLevel * 2 + variant;
@@ -35,7 +36,7 @@ export function CarArt({ car, paint, locked = false, className = "" }: CarArtPro
           </g>
         )}
 
-        {/* Carroceria base na cor do piloto */}
+        {/* Carroceria base na cor do tier do carro */}
         <path
           d={`M10 50 L18 ${38 - level} L60 ${34 - level} L84 ${roof} L126 ${roof - 2} L150 32 L188 ${36 + level} L194 48 L190 52 L10 52 Z`}
           fill={locked ? "var(--color-line)" : paint}

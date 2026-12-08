@@ -46,5 +46,4 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 ## Pendências
 - Gestão aparece para todos (falta login/gerente). Equipe: "Cadastrar vendedor" desligado, depende do banco.
 - Código x docs: README diz Início mostra "os 3 primeiros" (confere) e "Eu" tem "último GP"; o perfil atual não tem bloco de último GP separado (só a tabela GP a GP e as cartas).
-- Código x docs: `@theme` só define `livery-1..6`, mas `data.ts` fala em cores de 1 a 20 (as 20 vêm de `components/livery.ts`).
 - Artes de carta, carros e troféus virão do Gemini (README).
