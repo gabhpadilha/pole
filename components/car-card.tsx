@@ -6,6 +6,7 @@ import { RARITY_STYLE } from "@/components/rarity-tag";
 import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import { carImage } from "@/lib/car-art";
+import { artForFrame } from "@/lib/card-art";
 import type { Seller } from "@/lib/data";
 import { tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
@@ -39,8 +40,10 @@ function Silhouette() {
 }
 
 /** Peças fora da carta que marcam a raridade (comum não tem). */
-function RarityPieces({ frame }: { frame: Frame }) {
+function RarityPieces({ frame, art = false }: { frame: Frame; art?: boolean }) {
   const [main, accent] = frame.colors;
+  // Com arte do Gemini, a épica já tem o neon da moldura: o anel de código sai.
+  if (art && frame.rarity === "epica") return null;
   if (frame.rarity === "rara") {
     return (
       <div aria-hidden className="pointer-events-none absolute inset-y-[14%] -inset-x-[12%] -z-10">
@@ -121,6 +124,116 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
   const [main, accent] = frame.colors;
   const rarity = RARITY_STYLE[frame.rarity];
   const style = { "--main": main, "--accent": accent, "--rarity": rarity.text } as CSSProperties;
+  const art = artForFrame(frame);
+
+  const content = (
+    <>
+      <span aria-hidden className="race absolute top-[8%] -right-[4%] -z-10 text-[70cqw] leading-[0.8] text-white/[0.07]">
+        {seller.raceNumber}
+      </span>
+
+      {/* Nota e tier */}
+      <div className="absolute top-[4%] left-[6%] z-30 flex flex-col items-start">
+        <span className="race text-[24cqw] leading-[0.85] text-white tabular-nums [text-shadow:0_4px_18px_rgb(0_0_0/0.5)]">
+          {score}
+        </span>
+        <span className="mt-1 flex items-center gap-1.5">
+          <TierBadge tier={tier} size="sm" />
+        </span>
+      </div>
+
+      {/* Número de porta */}
+      <span className="race absolute top-[5%] right-[6%] z-30 flex h-[14cqw] min-w-[20cqw] -rotate-6 items-center justify-center rounded-[2.5cqw] bg-white px-[2cqw] text-[11cqw] leading-none text-night tabular-nums shadow-[0_0_0_0.8cqw_var(--main),0_6px_14px_rgb(0_0_0/0.5)]">
+        {seller.raceNumber}
+      </span>
+
+      {/* Piloto */}
+      <div className="absolute inset-x-[10%] top-[13%] bottom-[33%] z-10">
+        {photo ? (
+          // A foto mora no aparelho (data URL): o otimizador do Next não se aplica.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photo} alt="" className="card-photo-mask size-full object-cover object-top" />
+        ) : (
+          <Silhouette />
+        )}
+      </div>
+
+      {/* Nome numa faixa de para-brisa */}
+      <div className="absolute inset-x-0 top-[60%] z-20 flex flex-col items-center">
+        <span className="relative z-10 -mb-[3cqw] -rotate-6 font-script text-[10cqw] leading-none text-gold [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
+          {firstName}
+        </span>
+        <span className="race w-full bg-black/70 py-[1.5cqw] text-center text-[12cqw] leading-none text-white uppercase backdrop-blur-sm">
+          {surname}
+        </span>
+      </div>
+
+      {/* Chão do box, onde o carro estaciona */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 z-10 h-[30%]"
+        style={{
+          background: "linear-gradient(180deg, transparent, rgb(0 0 0 / 0.75) 40%), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 14cqw)",
+        }}
+      />
+      <div aria-hidden className="absolute inset-x-[8%] bottom-[7%] z-10 h-[5%] rounded-[50%] blur-md" style={{ background: `color-mix(in oklab, ${rarity.text} 45%, transparent)` }} />
+
+      {/* Plaquinha do carro */}
+      <div className="absolute top-[73.5%] inset-x-0 z-30 flex items-center justify-center gap-1.5">
+        <span className="rounded-sm px-1.5 py-0.5 text-[3.6cqw] font-bold tracking-wide uppercase" style={{ color: rarity.text, background: rarity.bg }}>
+          {RARITIES[frame.rarity].label}
+        </span>
+        <span className="text-[3.8cqw] font-semibold text-white/80">{carName}</span>
+      </div>
+    </>
+  );
+
+  if (art) {
+    return (
+      <div className="relative isolate pb-[14%]" style={style}>
+        <RarityPieces frame={frame} art />
+        <div className="relative w-full" style={{ aspectRatio: art.aspect }}>
+          {/* Fundo do Gemini, cortado no canto de fora da moldura */}
+          <div
+            aria-hidden
+            className="absolute inset-0 overflow-hidden bg-night"
+            style={{ borderRadius: `${art.radius.x}% / ${art.radius.y}%` }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.background} alt="" className="size-full object-cover" />
+            <div className="absolute inset-0 bg-[radial-gradient(70%_45%_at_50%_32%,rgb(0_0_0/0.35),transparent)]" />
+          </div>
+          {/* O conteúdo fica no miolo, livre da moldura */}
+          <article
+            aria-label={`Carta de ${seller.name} com o carro ${carName} (${RARITIES[frame.rarity].label}): nota geral ${score}`}
+            className="@container absolute isolate"
+            style={{ top: `${art.hole.top}%`, right: `${art.hole.right}%`, bottom: `${art.hole.bottom}%`, left: `${art.hole.left}%` }}
+          >
+            {content}
+          </article>
+          {/* A moldura por cima de tudo (os enfeites passam da carta) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={art.frame}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute z-10 max-w-none"
+            style={{ left: `${art.frameBox.left}%`, top: `${art.frameBox.top}%`, width: `${art.frameBox.width}%`, height: `${art.frameBox.height}%` }}
+          />
+        </div>
+        {/* O carro sai da carta: fica por cima da moldura e passa da borda de baixo */}
+        <div className="carcard-car pointer-events-none absolute right-[4%] bottom-0 left-[4%] z-20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={carImage(frame.rarity, "34")}
+            alt=""
+            className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
+            style={{ transform: FACES_RIGHT.has(frame.rarity) ? "scaleX(-1)" : undefined }}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative isolate pb-[14%]" style={style}>
@@ -141,63 +254,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
           <div aria-hidden className="absolute top-[30%] -left-[30%] -z-10 h-[16%] w-[160%] -rotate-[24deg] opacity-80" style={{ background: main }} />
           <div aria-hidden className="absolute top-[47%] -left-[30%] -z-10 h-[3%] w-[160%] -rotate-[24deg] bg-white/85" />
           <div aria-hidden className="absolute top-[51.5%] -left-[30%] -z-10 h-[6%] w-[160%] -rotate-[24deg] opacity-90" style={{ background: accent }} />
-          <span aria-hidden className="race absolute top-[8%] -right-[4%] -z-10 text-[70cqw] leading-[0.8] text-white/[0.07]">
-            {seller.raceNumber}
-          </span>
-
-          {/* Nota e tier */}
-          <div className="absolute top-[4%] left-[6%] z-30 flex flex-col items-start">
-            <span className="race text-[24cqw] leading-[0.85] text-white tabular-nums [text-shadow:0_4px_18px_rgb(0_0_0/0.5)]">
-              {score}
-            </span>
-            <span className="mt-1 flex items-center gap-1.5">
-              <TierBadge tier={tier} size="sm" />
-            </span>
-          </div>
-
-          {/* Número de porta */}
-          <span className="race absolute top-[5%] right-[6%] z-30 flex h-[14cqw] min-w-[20cqw] -rotate-6 items-center justify-center rounded-[2.5cqw] bg-white px-[2cqw] text-[11cqw] leading-none text-night tabular-nums shadow-[0_0_0_0.8cqw_var(--main),0_6px_14px_rgb(0_0_0/0.5)]">
-            {seller.raceNumber}
-          </span>
-
-          {/* Piloto */}
-          <div className="absolute inset-x-[10%] top-[13%] bottom-[33%] z-10">
-            {photo ? (
-              // A foto mora no aparelho (data URL): o otimizador do Next não se aplica.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={photo} alt="" className="card-photo-mask size-full object-cover object-top" />
-            ) : (
-              <Silhouette />
-            )}
-          </div>
-
-          {/* Nome numa faixa de para-brisa */}
-          <div className="absolute inset-x-0 top-[60%] z-20 flex flex-col items-center">
-            <span className="relative z-10 -mb-[3cqw] -rotate-6 font-script text-[10cqw] leading-none text-gold [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
-              {firstName}
-            </span>
-            <span className="race w-full bg-black/70 py-[1.5cqw] text-center text-[12cqw] leading-none text-white uppercase backdrop-blur-sm">
-              {surname}
-            </span>
-          </div>
-
-          {/* Chão do box, onde o carro estaciona */}
-          <div
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 z-10 h-[30%]"
-            style={{
-              background: "linear-gradient(180deg, transparent, rgb(0 0 0 / 0.75) 40%), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 14cqw)",
-            }}
-          />
-          <div aria-hidden className="absolute inset-x-[8%] bottom-[7%] z-10 h-[5%] rounded-[50%] blur-md" style={{ background: `color-mix(in oklab, ${rarity.text} 45%, transparent)` }} />
-
-          {/* Plaquinha do carro */}
-          <div className="absolute top-[73.5%] inset-x-0 z-30 flex items-center justify-center gap-1.5">
-            <span className="rounded-sm px-1.5 py-0.5 text-[3.6cqw] font-bold tracking-wide uppercase" style={{ color: rarity.text, background: rarity.bg }}>
-              {RARITIES[frame.rarity].label}
-            </span>
-            <span className="text-[3.8cqw] font-semibold text-white/80">{carName}</span>
-          </div>
+          {content}
         </article>
       </CardFrame>
 

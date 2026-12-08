@@ -4,6 +4,10 @@ A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o 
 
 ### 2026-12-08 · Épicas e lendárias no Gemini, no padrão do Cancha
 - **Decisão:** o dono vai gerar a moldura e o fundo das épicas e lendárias no Gemini, "no padrão do Cancha Club de qualidade". É uma camada por mensagem, com o gabarito 5 : 8,3, sobre preto puro, sem texto, pessoa ou carro. A lendária ganha peças soltas por trás (anel girando, bandeirinhas, gotas). Primeira leva: Trenó Turbo (épica) e Bandeirada de Ouro (lendária), da edição de dezembro.
+- **Primeira arte (Trenó Turbo, épica):** a moldura e o fundo do dono vieram já na proporção da carta, 1552 × 2576. Os originais ficam em `docs/cartas/natal/`. O `scripts/cartas/montar-carta.py` faz duas coisas:
+  - Moldura: o miolo sai vazio, a faixa de metal fica sólida, e o neon e o brilho entram só como luz, com a cor desmultiplicada.
+  - Fundo: recorta na caixa da carta.
+- **Na carta:** a saída fica em `public/cartas/natal/`, e as medidas, em `lib/card-art.ts`. A `CarCard` usa a arte quando a moldura da edição tem uma. Ordem das camadas: fundo, conteúdo no miolo, moldura por cima e carro por cima de tudo. Na épica com arte, o anel de código sai.
 - **Arquivos:** prompts em `docs/prompts-cartas.md`, gabarito em `docs/cartas/gabarito-5x8.png`. A prévia da carta com o carro (`components/car-card.tsx`, em `/estudio`) é a base onde as artes vão entrar.
 
 ### 2026-12-08 · Cor do piloto sai do app inteiro
