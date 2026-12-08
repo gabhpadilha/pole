@@ -48,6 +48,7 @@ export const CAR_ART: Record<Rarity, CarArt> = {
   },
   epica: {
     sideAspect: 902 / 303,
+    arrivalAspect: 960 / 268,
     wheels: [
       { x: 20.43, y: 74.35, d: 11.69 },
       { x: 76.78, y: 73.38, d: 11.69 },
