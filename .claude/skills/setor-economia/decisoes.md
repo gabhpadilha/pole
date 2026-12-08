@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · O carro sai no pacote, junto com a skin
+- **Decisão:** a skin do pacote passa a ser borda, fundo e carro, todos na raridade dela. Os objetivos do tier deixam de entregar carro e passam a dar pacotes.
+- **Motivo:** "Isso, o carro sai no pacote". O dono também quer o carro chegando andando na animação do pacote.
+- **Código:** nada ainda. Ainda falta decidir quantos pacotes cada objetivo dá e o que acontece com os 9 carros da Temporada 1 e o carro de largada (`lib/garage.ts`).
+
 ### 2026-12-08 · Garra vira Vácuo, nas cores do Pole
 - **O que mudou:** a mecânica da Garra do Cancha ganhou nome próprio no Pole: **Vácuo** (pegar o vácuo de quem vai na frente). A barra saiu do laranja e passou para o vermelho e branco da zebra. Na abertura do pacote não aparece a chance do pacote.
 - **Motivo:** "Passa para paleta de cores do pole, e muda o nome também". Sobre a chance: "se os pacotes têm raridade garantida, não precisa".
