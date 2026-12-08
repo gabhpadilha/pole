@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Garra vira Vácuo, nas cores do Pole
+- **O que mudou:** a mecânica da Garra do Cancha ganhou nome próprio no Pole: **Vácuo** (pegar o vácuo de quem vai na frente). A barra saiu do laranja e passou para o vermelho e branco da zebra. Na abertura do pacote não aparece a chance do pacote.
+- **Motivo:** "Passa para paleta de cores do pole, e muda o nome também". Sobre a chance: "se os pacotes têm raridade garantida, não precisa".
+- **Código:** `SLIPSTREAM_GOAL`, `slipstreamPack`, `slipstreamStatus`, campo `slipstream` em `lib/economy.ts`; id do pacote `vacuo-<n>`; `app/box/_components/slipstream-card.tsx`.
+
 ### 2026-12-08 · Box com a cara da Loja do Cancha, e Garra
 - **O que foi decidido:** o Box copia a Loja do Cancha: saldo em pílula, "Meus pacotes" lacrados, capa do pacote, animação de abrir e "O que veio no pacote". Das mecânicas do Cancha, entra só a **Garra**: cada pacote aberto enche 1 e, a cada 10, sai um Pacote Lendário com 1 lendária garantida. O Pacote Lendário não conta para a Garra. Ficaram de fora: pacotes de faixas, bônus diário e Mercado.
 - **Motivo:** "Dá pra gente copiar a loja igual é do Cancha? Pra ficar algo bem legal." Na pergunta das mecânicas, o dono escolheu só a Garra.

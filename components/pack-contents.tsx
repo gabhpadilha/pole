@@ -11,7 +11,7 @@ export function sortByRarity(items: RevealItem[]): RevealItem[] {
 
 type PackContentsProps = {
   items: RevealItem[];
-  /** Linha de cima, ex.: "Garra cheia · Pacote Lendário". */
+  /** Linha de cima, ex.: "Vácuo completo · Pacote Lendário". */
   subtitle: string;
   /** Texto do botão principal ("Fechar" ou "Abrir o próximo (N)"). */
   continueLabel: string;

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type Pack, isGarraPack } from "@/lib/economy";
+import { type Pack, isSlipstreamPack } from "@/lib/economy";
 import { EDITIONS } from "@/lib/skins";
 
 /**
@@ -59,14 +59,14 @@ function editionArt(pack: Pack): PackArt {
 
 /** Os dados visuais de qualquer pacote do Box. */
 export function packArt(pack: Pack): PackArt {
-  if (isGarraPack(pack)) {
+  if (isSlipstreamPack(pack)) {
     return {
       rgb: "251,146,60",
       from: "#3d1c08",
       to: "#140803",
       name: "Lendário",
       caption: "3 molduras · 1 lendária",
-      label: "Garra cheia",
+      label: "Vácuo completo",
       title: pack.name,
     };
   }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { TierBadge } from "@/components/tier-badge";
 import { getDefaultSettings } from "@/lib/card-data";
-import { FICHAS, ITEMS_PER_PACK, PACK_PRICE } from "@/lib/economy";
+import { FICHAS, ITEMS_PER_PACK, PACK_PRICE, SLIPSTREAM_GOAL } from "@/lib/economy";
 import { RARITIES, RARITY_ORDER } from "@/lib/skins";
 import { TIERS } from "@/lib/garage";
 import { PillarWeights } from "./_components/pillar-weights";
@@ -68,6 +68,7 @@ export default function HowItWorksPage() {
           <li>Chances: {RARITY_ORDER.map((rarity) => `${RARITIES[rarity].label} ${RARITIES[rarity].chance}%`).join(", ")}.</li>
           <li>Moldura repetida vira fichas: {RARITY_ORDER.map((rarity) => `${RARITIES[rarity].label} ${RARITIES[rarity].refund}`).join(", ")}.</li>
           <li>Prêmio do pódio: o 1º lugar ganha um pacote com 1 épica garantida; o 2º e o 3º, com 1 rara garantida.</li>
+          <li>Vácuo: a cada {SLIPSTREAM_GOAL} pacotes abertos, você ganha um Pacote Lendário com 1 lendária garantida. É como pegar o vácuo de quem vai na frente.</li>
           <li>Todo mês tem uma edição, e ela volta todo ano com um selo novo.</li>
         </ul>
         <p className="text-muted">Em breve: carro encalhado vendido rende +10 fichas.</p>

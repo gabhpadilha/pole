@@ -4,22 +4,22 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { FichasPill } from "@/components/fichas-pill";
-import { type GarraGain, PackOpener } from "@/components/pack-opener";
+import { type SlipstreamGain, PackOpener } from "@/components/pack-opener";
 import { useEconomy } from "@/hooks/use-economy";
 import {
   FICHAS,
-  GARRA_GOAL,
+  SLIPSTREAM_GOAL,
   type Mission,
   type Pack,
   type RevealItem,
   applyPack,
-  garraStatus,
-  isGarraPack,
+  slipstreamStatus,
+  isSlipstreamPack,
   rollPack,
 } from "@/lib/economy";
 import type { Frame } from "@/lib/skins";
 import { FichasRules } from "./fichas-rules";
-import { GarraCard } from "./garra-card";
+import { SlipstreamCard } from "./slipstream-card";
 import { MissionList } from "./mission-list";
 import { MyPacks, type SealedPack } from "./my-packs";
 import { ShopEdition } from "./shop-edition";
@@ -33,7 +33,7 @@ type BoxViewProps = {
 };
 
 /** Pacotes da fila de abertura e o que saiu do pacote da vez. */
-type Session = { queue: Pack[]; index: number; reveal: RevealItem[]; garra: GarraGain | null };
+type Session = { queue: Pack[]; index: number; reveal: RevealItem[]; slipstream: SlipstreamGain | null };
 
 export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }: BoxViewProps) {
   const { state, save } = useEconomy(sellerId);
@@ -42,10 +42,10 @@ export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }:
 
   const missionFichas = missions.filter((mission) => mission.done).length * FICHAS.mission;
   const balance = salesFichas + missionFichas + state.refunds - state.spent;
-  const garra = garraStatus(state);
+  const slipstream = slipstreamStatus(state);
   const sealed: SealedPack[] = [
     ...giftPacks.filter(({ pack }) => !state.opened.includes(pack.id)),
-    ...garra.sealed.map((pack) => ({ pack, origin: "Garra cheia · 1 lendária" })),
+    ...slipstream.sealed.map((pack) => ({ pack, origin: "Vácuo completo · 1 lendária" })),
   ];
 
   /** Sorteia, aplica e salva o pacote `index` da fila; mostra a cena. Falha ao salvar encerra a fila. */
@@ -59,13 +59,13 @@ export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }:
       return;
     }
     setError(false);
-    // Se este pacote completou a Garra, o Pacote Lendário entra no fim da fila.
-    const fresh = garraStatus(result.state).sealed.filter((item) => !queue.some((queued) => queued.id === item.id));
+    // Se este pacote completou o Vácuo, o Pacote Lendário entra no fim da fila.
+    const fresh = slipstreamStatus(result.state).sealed.filter((item) => !queue.some((queued) => queued.id === item.id));
     setSession({
       queue: fresh.length > 0 ? [...queue, ...fresh] : queue,
       index,
       reveal: result.reveal,
-      garra: isGarraPack(pack) ? null : { after: result.state.garra, full: result.state.garra % GARRA_GOAL === 0 },
+      slipstream: isSlipstreamPack(pack) ? null : { after: result.state.slipstream, full: result.state.slipstream % SLIPSTREAM_GOAL === 0 },
     });
   }
 
@@ -94,7 +94,7 @@ export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }:
         </p>
       )}
 
-      <GarraCard current={garra.current} goal={garra.goal} />
+      <SlipstreamCard current={slipstream.current} goal={slipstream.goal} />
 
       <MyPacks sealed={sealed} onOpen={(packs) => openAt(packs, 0)} />
 
@@ -115,9 +115,9 @@ export function BoxView({ sellerId, salesFichas, missions, giftPacks, edition }:
         <PackOpener
           pack={session.queue[session.index]}
           reveal={session.reveal}
-          garra={session.garra}
+          slipstream={session.slipstream}
           remaining={session.queue.length - session.index - 1}
-          nextIsGarra={nextPack !== undefined && isGarraPack(nextPack)}
+          nextIsSlipstream={nextPack !== undefined && isSlipstreamPack(nextPack)}
           onNext={() => openAt(session.queue, session.index + 1)}
           onClose={() => setSession(null)}
         />

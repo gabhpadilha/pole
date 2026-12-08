@@ -177,30 +177,30 @@ export function podiumPack(month: string, position: number): Pack | undefined {
   };
 }
 
-/** Garra: cada pacote aberto enche 1; a cada GARRA_GOAL sai um Pacote Lendário (ideia copiada do Cancha). */
-export const GARRA_GOAL = 10;
+/** Vácuo (a Garra do Cancha): cada pacote aberto enche 1; a cada SLIPSTREAM_GOAL sai um Pacote Lendário (ideia copiada do Cancha). */
+export const SLIPSTREAM_GOAL = 10;
 
-export function garraPack(number: number): Pack {
+export function slipstreamPack(number: number): Pack {
   return {
-    id: `garra-${number}`,
+    id: `vacuo-${number}`,
     name: "Pacote Lendário",
-    description: "Garra cheia · 1 lendária garantida",
+    description: "Vácuo completo · 1 lendária garantida",
     price: 0,
     guaranteed: "lendaria",
   };
 }
 
-export function isGarraPack(pack: Pack): boolean {
-  return pack.id.startsWith("garra-");
+export function isSlipstreamPack(pack: Pack): boolean {
+  return pack.id.startsWith("vacuo-");
 }
 
-/** Barra da Garra e os Pacotes Lendários ganhos que ainda não foram abertos. */
-export function garraStatus(state: EconomyState): { current: number; goal: number; sealed: Pack[] } {
-  const earned = Math.floor(state.garra / GARRA_GOAL);
-  const sealed = Array.from({ length: earned }, (_, index) => garraPack(index + 1)).filter(
+/** Barra do Vácuo e os Pacotes Lendários ganhos que ainda não foram abertos. */
+export function slipstreamStatus(state: EconomyState): { current: number; goal: number; sealed: Pack[] } {
+  const earned = Math.floor(state.slipstream / SLIPSTREAM_GOAL);
+  const sealed = Array.from({ length: earned }, (_, index) => slipstreamPack(index + 1)).filter(
     (pack) => !state.opened.includes(pack.id),
   );
-  return { current: state.garra % GARRA_GOAL, goal: GARRA_GOAL, sealed };
+  return { current: state.slipstream % SLIPSTREAM_GOAL, goal: SLIPSTREAM_GOAL, sealed };
 }
 
 function rollRarity(random: () => number): Rarity {
@@ -250,8 +250,8 @@ export type EconomyState = {
   opened: string[];
   /** Moldura na carta, ou null para a padrão. */
   equipped: string | null;
-  /** Pacotes abertos que contam para a Garra (o Pacote Lendário não conta). */
-  garra: number;
+  /** Pacotes abertos que contam para o Vácuo (o Pacote Lendário não conta). */
+  slipstream: number;
 };
 
 export const EMPTY_ECONOMY: EconomyState = {
@@ -260,7 +260,7 @@ export const EMPTY_ECONOMY: EconomyState = {
   collection: {},
   opened: [],
   equipped: null,
-  garra: 0,
+  slipstream: 0,
 };
 
 export function parseEconomy(raw: string | null): EconomyState {
@@ -298,7 +298,7 @@ export function applyPack(
       refunds,
       spent: state.spent + pack.price,
       opened: pack.price === 0 ? [...state.opened, pack.id] : state.opened,
-      garra: isGarraPack(pack) ? state.garra : state.garra + 1,
+      slipstream: isSlipstreamPack(pack) ? state.slipstream : state.slipstream + 1,
     },
     reveal,
   };
