@@ -11,3 +11,9 @@ O que o dono testou e não quis, para não repetir. Formato: `### AAAA-MM-DD · 
 - **O que era:** o tier como material da carta (Rua vinil, Pista alumínio rebitado, Elite cromo e ouro), número de porta, faixa de para-brisa, faixas da pintura e linhas de fita VHS, tudo em CSS.
 - **O que o dono disse:** "gostei do conceito, mas não dos designs".
 - **O que ele preferiu:** o carro preso à carta, a skin mudando borda e padrão do fundo, peças externas por raridade, carros estilo Hot Wheels e a revelação no Blender (veja `decisoes.md`).
+
+### 2026-12-08 · Carrinhos montados por script no Blender (`scripts/blender/carrinhos.py`)
+- **O que era:** 4 carros (comum hatch, rara hatch preparado, épica cupê com asa, lendária hot rod com motor cromado), feitos só com blocos, cilindros e perfis extrudados.
+- **O que o dono disse:** "não curti muito, gostaria de algo ainda mais detalhado, tô achando muito design de carro genérico, tipo carrinho de imitação de Hot Wheels".
+- **Por quê:** modelar só com formas simples por código tem limite: sem caixas de roda, vincos, interior, grafismos pintados nem acabamento de die-cast.
+- **O que ele quer:** carros bem mais detalhados, com cara de produto de verdade e não de imitação.
