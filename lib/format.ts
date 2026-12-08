@@ -52,3 +52,8 @@ export function pluralize(count: number, singular: string, plural: string) {
 export function formatScore(value: number): string {
   return value.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
+
+/** Data curta para o fim da edição: 31/12/2026 → "31 de dez". */
+export function shortDate(date: Date): string {
+  return `${date.getDate()} de ${MONTH_NAMES[date.getMonth()].slice(0, 3).toLowerCase()}`;
+}

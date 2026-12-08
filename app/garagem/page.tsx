@@ -3,6 +3,9 @@ import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
 import { getCardHistory, getDefaultSettings } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
+import { CURRENT_MONTH } from "@/lib/data";
+import { COMMON_FRAMES, editionFor, editionFrames } from "@/lib/skins";
+import { FrameCollection } from "./_components/frame-collection";
 import { GarageBoard } from "./_components/garage-board";
 
 export const metadata = { title: "Garagem · Pole" };
@@ -32,5 +35,13 @@ async function MyGarage() {
       </div>
     );
   }
-  return <GarageBoard seller={me} history={getCardHistory(me.id)} defaults={getDefaultSettings()} />;
+  const { edition, year } = editionFor(CURRENT_MONTH);
+  return (
+    <GarageBoard
+      seller={me}
+      history={getCardHistory(me.id)}
+      defaults={getDefaultSettings()}
+      frames={<FrameCollection sellerId={me.id} commons={COMMON_FRAMES} currentEdition={editionFrames(edition, year)} />}
+    />
+  );
 }

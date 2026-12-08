@@ -1,13 +1,14 @@
 import { type ReactNode, Suspense } from "react";
 import Link from "next/link";
-import { CarFront, ChevronRight, Crown, Trophy, UserRound } from "lucide-react";
+import { CarFront, ChevronRight, Crown, Package, Trophy, UserRound } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
 import { ConquestModal } from "@/components/profile/conquest-modal";
 import { CARD_MONTH, getCardHistory, getDefaultSettings } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
 import { CURRENT_MONTH, DEMO_TODAY, type Seller } from "@/lib/data";
-import { formatScore, gpName, monthName, pluralize } from "@/lib/format";
+import { formatScore, gpName, monthName, pluralize, shortDate } from "@/lib/format";
 import { CARS, LAUNCHES } from "@/lib/garage";
+import { editionEndsOn, editionFor } from "@/lib/skins";
 import { type StandingRow, getStandings } from "@/lib/standings";
 import { getStoreRecords } from "@/lib/trophies";
 
@@ -165,12 +166,19 @@ function News() {
   const winner = getStandings(CARD_MONTH, "score")[0];
   const launch = LAUNCHES[0];
   const record = getStoreRecords().cars;
+  const { edition } = editionFor(CURRENT_MONTH);
 
   return (
     <section aria-labelledby="news-title" className="flex flex-col gap-2">
       <h2 id="news-title" className="race text-lg">
         Novidades
       </h2>
+      <NewsRow
+        href="/box"
+        icon={<Package className="size-5 text-kerb-red" strokeWidth={1.5} aria-hidden />}
+        title={`Edição ${edition.name} no Box`}
+        text={`Molduras novas para a sua carta · até ${shortDate(editionEndsOn(CURRENT_MONTH))}`}
+      />
       {winner && (
         <NewsRow
           href={`/historico/${CARD_MONTH}`}

@@ -17,11 +17,12 @@ Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS 4 e Lucide. O visual 
 
 ## Telas
 
-Barra de baixo com 4 abas: **Início · Corrida · Garagem · Eu**. A navegação foi simplificada em 2026-12-07: a carta aparece num lugar só, a corrida tem uma classificação só (pela nota) e não há abas dentro de abas.
+Barra de baixo com 5 abas: **Início · Corrida · Box · Garagem · Eu**. A navegação foi simplificada em 2026-12-07: a carta aparece num lugar só, a corrida tem uma classificação só (pela nota) e não há abas dentro de abas.
 
 - **Início** (`/`): a sua posição no GP em andamento (P, nota do mês, distância para quem está perto), as novidades e os 3 primeiros.
 - **Corrida** (`/gp`): o tabuleiro e a classificação pela nota do mês, os destaques (mais carros, mais acessórios) e o link para os **GPs anteriores** (`/historico`, com o pôster do pódio de cada GP). Tocar num nome abre o perfil do colega (`/vendedores/[id]`).
-- **Garagem** (`/garagem`): o carro na pista e, por tier, os carros que você tem (toque para correr com ele) e os que faltam, com o objetivo e o progresso.
+- **Box** (`/box`): as suas fichas (vendas do GP + missões + repetidas − gastas), as 3 missões da semana, os pacotes de presente (boas-vindas e prêmio do pódio) e a edição do mês, com o pacote de 3 molduras por 100 fichas e a revelação item a item. Fichas e coleção ficam no aparelho.
+- **Garagem** (`/garagem`): o carro na pista e, por tier, os carros que você tem (toque para correr com ele) e os que faltam, com o objetivo e o progresso. Embaixo, **Molduras** (`#molduras`): a coleção e a moldura que vai na carta.
 - **Eu** (`/eu`): o seu perfil, o mesmo que os colegas veem: a carta, vitórias, pódios e carros, "Como sai a nota", o último GP, troféus, GP a GP e as cartas de cada GP. Embaixo: **Como funciona** (`/como-funciona`, todas as regras num lugar), **Gestão** e trocar de piloto. Sem login no protótipo: pergunta "quem é você?" uma vez.
 - **Gestão** (`/gestao`): encerrar o GP, nova venda, importar planilha, regras da nota e equipe (cores dos pilotos). No celular abre pelo Eu; no PC fica no pé da barra lateral. No app de verdade, só o gerente vê.
 

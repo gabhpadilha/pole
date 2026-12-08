@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CarFront, Flag, House, Settings2, UserRound, type LucideIcon } from "lucide-react";
+import { CarFront, Flag, House, Package, Settings2, UserRound, type LucideIcon } from "lucide-react";
 import { DEALERSHIP_NAME } from "@/lib/data";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; matches: string[] };
 
-/** As 4 abas do vendedor. A Gestão fica fora: no celular, abre pelo Eu; no PC, no pé da barra lateral. */
+/** As 5 abas do vendedor. A Gestão fica fora: no celular, abre pelo Eu; no PC, no pé da barra lateral. */
 const items: NavItem[] = [
   { href: "/", label: "Início", icon: House, matches: [] },
   { href: "/gp", label: "Corrida", icon: Flag, matches: ["/gp", "/historico", "/vendedores"] },
+  { href: "/box", label: "Box", icon: Package, matches: ["/box"] },
   { href: "/garagem", label: "Garagem", icon: CarFront, matches: ["/garagem"] },
   {
     href: "/eu",
@@ -31,7 +32,7 @@ function isActive(pathname: string, item: NavItem) {
   return startsWithAny(pathname, item.matches);
 }
 
-/** Barra de baixo do celular: 4 abas, sempre com o nome escrito. */
+/** Barra de baixo do celular: 5 abas, sempre com o nome escrito. */
 export function BottomNav() {
   const pathname = usePathname();
 
@@ -40,7 +41,7 @@ export function BottomNav() {
       aria-label="Menu principal"
       className="fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-surface-1/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+      <ul className="mx-auto grid max-w-md grid-cols-5">
         {items.map((item) => {
           const active = isActive(pathname, item);
           const Icon = item.icon;
@@ -65,7 +66,7 @@ export function BottomNav() {
   );
 }
 
-/** Barra lateral do PC: as mesmas 4 abas e, separada no pé, a Gestão. */
+/** Barra lateral do PC: as mesmas 5 abas e, separada no pé, a Gestão. */
 export function SideNav() {
   const pathname = usePathname();
   const isManagement = startsWithAny(pathname, MANAGEMENT_PATHS);

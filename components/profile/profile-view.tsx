@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BadgeRoom } from "@/components/badge-room";
+import { FramedCard } from "@/components/profile/framed-card";
 import { MiniCard } from "@/components/mini-card";
 import { SellerCard } from "@/components/seller-card";
 import { getBadges } from "@/lib/badges";
@@ -37,7 +38,9 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       <section aria-label={`Carta de ${seller.name}`} className="flex flex-col gap-4 lg:sticky lg:top-8 lg:col-span-5">
         <div className="mx-auto w-full max-w-[20rem]">
-          <SellerCard seller={seller} numbers={numbers} defaults={defaults} />
+          <FramedCard sellerId={seller.id}>
+            <SellerCard seller={seller} numbers={numbers} defaults={defaults} />
+          </FramedCard>
         </div>
         <dl className="grid grid-cols-3 gap-2">
           <CareerNumber label="Vitórias" value={career.wins} />

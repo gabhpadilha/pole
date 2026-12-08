@@ -15,14 +15,14 @@ import { CARS, type CarStatus, LAUNCHES, STARTER_CAR, TIERS, getTier } from "@/l
 import type { ScoreSettings } from "@/lib/score";
 import { carKey } from "@/lib/storage-keys";
 
-type GarageBoardProps = { seller: Seller; history: CardMonth[]; defaults: ScoreSettings };
+type GarageBoardProps = { seller: Seller; history: CardMonth[]; defaults: ScoreSettings; frames?: ReactNode };
 
 /**
  * A garagem e os objetivos numa tela só: o carro na pista em cima e, por
  * tier, os carros que você tem (toque para correr com ele) e os que faltam,
  * com o objetivo e o progresso.
  */
-export function GarageBoard({ seller, history, defaults }: GarageBoardProps) {
+export function GarageBoard({ seller, history, defaults, frames }: GarageBoardProps) {
   const { statuses, owned, selected } = useGarage(seller.id, history, defaults);
   const paint = liveryFill(useDriverLivery(seller.id, seller.livery));
   const launch = LAUNCHES[0];
@@ -91,6 +91,8 @@ export function GarageBoard({ seller, history, defaults }: GarageBoardProps) {
           </section>
         );
       })}
+
+      {frames}
     </div>
   );
 }
