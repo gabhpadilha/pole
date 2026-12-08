@@ -2,6 +2,13 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Carros no nível de miniatura de colecionador, com arte do Gemini
+- **Nível de detalhe:** o das 3 fotos de miniaturas premium que o dono mandou (`referencias.md`).
+- **Arte do Gemini:** "se quiser poderíamos fazer a arte pelo Gemini". Os carros montados por script no Blender foram recusados (`recusados.md`).
+- **Onde o carro aparece:** abertura de pacote, garagem e pista do GP.
+- **Proposta da Direção:** duas vistas por carro (3/4 de frente e de cima), fundo recortado e pintura trocada por script para as 20 cores. O Blender fica para o palco da revelação, com o carro entrando por cima. Prompts em `docs/prompts-carros.md`.
+- **Código:** nada ainda.
+
 ### 2026-12-08 · Carro preso à carta, raridade com peças externas e animação no Blender
 - **O carro vai junto com a carta.** A cor do piloto continua: é a referência do piloto no carro e na carta.
 - **O que a skin muda na carta:** o desenho da borda, o padrão do fundo e outros detalhes.
