@@ -2,6 +2,10 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-08 · Chegada do carro em vídeo do Gemini (Veo), não em imagem parada
+- **Decisão:** o carro chega no pacote num vídeo gerado pelo Gemini a partir da vista de lado (câmera parada, fundo cinza liso, pintura azul). `scripts/carros/video.py` recorta quadro a quadro, tira o cinza das bordas e pinta nas 20 cores; o MP4 leva a transparência na metade de baixo e o `components/arrival-video.tsx` junta as duas no navegador (toca em iPhone). Raridade sem vídeo ainda usa a imagem de lado.
+- **Por quê:** o dono achou a imagem parada deslizando uma colagem, com cinza do fundo na pintura e roda que não rola. No vídeo a roda rola, a suspensão afunda e o reflexo anda. Primeiro teste: lendária.
+
 ### 2026-12-08 · O carro chega andando na abertura do pacote
 - **Pedido:** "queria que ele chegasse andando na animação do pacote", e mais sensação de movimento na pista.
 - **Como ficou:** sem 3D. Com a vista de lado do Gemini, os aros recortados giram e a chegada é feita em código (`components/driving-car.tsx`). Converter imagem em 3D ficou de fora por agora: o resultado costuma sair com detalhe derretido e rodas grudadas, e não há placa de vídeo aqui.

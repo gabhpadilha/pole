@@ -17,3 +17,5 @@ O que o dono testou e não quis, para não repetir. Formato: `### AAAA-MM-DD · 
 - **O que o dono disse:** "não curti muito, gostaria de algo ainda mais detalhado, tô achando muito design de carro genérico, tipo carrinho de imitação de Hot Wheels".
 - **Por quê:** modelar só com formas simples por código tem limite: sem caixas de roda, vincos, interior, grafismos pintados nem acabamento de die-cast.
 - **O que ele quer:** carros bem mais detalhados, com cara de produto de verdade e não de imitação.
+
+- **2026-12-08 · Carro chegando como imagem parada (aros girando por cima):** pareceu colagem, sobrou cinza do fundo na pintura e a roda não parecia rolar. Trocado por vídeo do Gemini.

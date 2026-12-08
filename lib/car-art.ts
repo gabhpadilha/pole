@@ -23,6 +23,11 @@ type CarArt = {
   /** Largura ÷ altura da imagem de lado. */
   sideAspect: number;
   wheels: [Wheel, Wheel];
+  /**
+   * Vídeo do carro chegando (`chegada-<hex>.mp4`, de `scripts/carros/video.py`): largura ÷
+   * altura de um quadro. Sem vídeo, a chegada usa a imagem de lado com os aros girando.
+   */
+  arrivalAspect?: number;
 };
 
 /** Medidas que o script grava em `lado-rodas.json`. */
@@ -50,6 +55,7 @@ export const CAR_ART: Record<Rarity, CarArt> = {
   },
   lendaria: {
     sideAspect: 918 / 293,
+    arrivalAspect: 960 / 246,
     wheels: [
       { x: 22.82, y: 72.24, d: 11.91 },
       { x: 83.88, y: 71.58, d: 11.91 },
@@ -62,6 +68,12 @@ export type CarView = "34" | "cima" | "lado";
 /** Caminho da arte do carro na cor do piloto (`hex` com ou sem `#`). */
 export function carImage(rarity: Rarity, view: CarView, hex: string): string {
   return `/carros/${rarity}/${view}-${hex.replace("#", "").toLowerCase()}.webp`;
+}
+
+/** Vídeo do carro chegando na cor do piloto, e o último quadro dele (`.webp`). */
+export function arrivalVideo(rarity: Rarity, hex: string): { src: string; poster: string } {
+  const base = `/carros/${rarity}/chegada-${hex.replace("#", "").toLowerCase()}`;
+  return { src: `${base}.mp4`, poster: `${base}.webp` };
 }
 
 /** Aro da vista de lado (0 = dianteiro, 1 = traseiro). Não muda com a cor. */

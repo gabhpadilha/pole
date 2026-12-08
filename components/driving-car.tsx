@@ -1,8 +1,11 @@
 import type { CSSProperties } from "react";
-import { CAR_ART, carImage, wheelImage } from "@/lib/car-art";
+import { ArrivalVideo } from "@/components/arrival-video";
+import { CAR_ART, arrivalVideo, carImage, wheelImage } from "@/lib/car-art";
 import type { Rarity } from "@/lib/skins";
 
 const DRIVE_MS = 1200;
+/** Duração do vídeo de chegada (3,6 s em `video.py`). */
+const ARRIVAL_MS = 3600;
 
 const ms = (value: number): string => `${Math.round(value)}ms`;
 
@@ -27,6 +30,19 @@ export function DrivingCar({ rarity, paint, delay, reduced, className = "" }: Dr
   const src = carImage(rarity, "lado", paint);
   const stopAt = delay + DRIVE_MS;
   const anim = (value: string): string | undefined => (reduced ? undefined : value);
+
+  if (art.arrivalAspect) {
+    // Vídeo do Gemini: o carro chega rolando de verdade; depois fica ligado, balançando.
+    const video = arrivalVideo(rarity, paint);
+    return (
+      <div className={`relative ${className}`}>
+        <div aria-hidden className="absolute inset-x-[8%] bottom-[2%] h-[12%] rounded-[50%] bg-black/60 blur-md" style={{ opacity: reduced ? 1 : 0, animation: anim(`car-sharp-in 1.4s linear both ${ms(delay + 600)}`) }} />
+        <div className="origin-bottom" style={{ animation: anim(`car-idle 1.6s ease-in-out infinite ${ms(delay + ARRIVAL_MS)}`) }}>
+          <ArrivalVideo src={video.src} poster={video.poster} aspect={art.arrivalAspect} delay={delay} reduced={reduced} />
+        </div>
+      </div>
+    );
+  }
 
   const wheel = (index: 0 | 1, extra: string) => {
     const { x, y, d } = art.wheels[index];
