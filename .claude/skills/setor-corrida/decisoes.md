@@ -1,0 +1,13 @@
+# Decisões · Corrida
+
+A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+
+### 2026-12-07 · Uma classificação só, pela nota do mês
+- **O que mudou:** a Corrida e o Início mostram só a classificação pela nota. Carros e acessórios viraram "Destaques do mês" (quem vendeu mais de cada um), e a tabela "GP a GP" do perfil mostra a posição só na nota.
+- **Motivo:** o dono achou o app "meio confuso, com muita informação". Três classificações deixavam a corrida sem um vencedor claro.
+- **Código:** `app/gp/page.tsx`, `app/gp/_components/gp-board.tsx`, `app/page.tsx`, `components/profile/history-table.tsx`.
+
+### 2026-12-07 · Ticket médio do carro (TKT) saiu da nota (feito no Antigravity)
+- **Motivo:** "não muda nada para a concessionária".
+- **O que mudou:** o pilar Carros ficou com 65%, só de quantidade.
+- **Onde estão os outros critérios e decisões de 2026-12-06:** `docs/criterios-novos.md` (F&I, nota do mês e geral, demonstrativo, cadastro manual, encerramento do GP, casa decimal).

@@ -1,0 +1,14 @@
+# Referências · Estúdio de cartas
+
+Referências que o dono mandou ou aprovou, com o que aproveitar de cada uma. Imagens ficam fora daqui: só a descrição ou o caminho.
+
+### 2026-12-08 · Print do Cancha Club: evento "Destino" (pacotes de dezembro)
+- **O que é:** cartas em leque, com a do meio maior. A moldura "Destino" é lendária: metal rebitado, runas, cristais e um capuz em cima. Ao lado, as épicas "Rajada" (raio), "Labareda" (fogo) e "Cartada" (cristal). Fundo quase preto, um acento verde-limão, um botão só ("Abrir pacotes"), luzinhas de Natal no cabeçalho e na barra de baixo, e o selo "Só até 31 de dez".
+- **O que aproveitar:**
+  - a moldura como objeto físico (material, luz, sombra), e não como borda colorida;
+  - um elemento por carta (raio, fogo, cristal);
+  - carta com nome e edição com prazo;
+  - um destaque por tela;
+  - toda a cor na arte, e a interface neutra;
+  - um toque sazonal, que mostra que o app está vivo.
+- **Fonte das regras:** o setor de cartas do Cancha Club fica em `gabhpadilha/peladApp`, `.claude/skills/setor-cartas/`. É só leitura, como referência.

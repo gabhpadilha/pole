@@ -1,0 +1,24 @@
+# Decisões · Interface
+
+A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+
+### 2026-12-07 · Limpeza da navegação
+- **O que mudou:**
+  - **barra de baixo:** 4 abas com nome sempre escrito (Início, Corrida, Garagem, Eu);
+  - **Gestão:** sai da barra; no celular abre pelo Eu, no PC fica no pé da barra lateral;
+  - **Início:** sua posição no GP, as novidades e os 3 primeiros;
+  - **Corrida:** uma classificação, os destaques do mês e o link para os GPs anteriores;
+  - **Garagem:** junta a garagem com os objetivos;
+  - **perfil:** uma tela só, sem abas, a mesma para o Eu e para os colegas;
+  - **regras:** vão para `/como-funciona`;
+  - **rotas antigas:** redirecionam.
+- **Motivo:** o dono disse "ainda tá meio confuso, ainda com muita informação; parece que eu tô meio perdido nesse fluxo de informações". Ele pediu para usar as skills de UI e UX "pra deixar o fluxo mais coerente".
+- **Código:** commit "Simplify navigation into four tabs and remove repeated information". Saíram a grade Pilotos, o painel Vendas do perfil, o placar de três abas e o slider de novidades.
+
+### 2026-12-07 · Paleta grafite e vermelho, visual de vidro escuro e layout de PC (feito no Antigravity)
+- **O que mudou:** paleta "Asfalto", pílulas, barra lateral fixa no PC e grades com várias colunas.
+- **O que veio depois:** o dock flutuante, que só mostrava ícones, foi trocado pela barra com nomes na limpeza da navegação.
+
+### 2026-12-05 · Disposição das telas segue a do Cancha Club
+- **Situação:** aprovado pelo dono nessa data.
+- **O que veio depois:** a limpeza de 2026-12-07 manteve a ideia, com menos repetição.

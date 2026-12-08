@@ -1,6 +1,6 @@
 # Plano: gamificação que roda sozinha
 
-Proposta de 2026-12-08, a aprovar pelo dono. Quando aprovada, substitui a parte de "objetivos que liberam carros" de `plano-cartas-e-garagem.md`.
+Aprovado pelo dono em 2026-12-08 ("acho que fica bom assim"). Quando for implementado, substitui a parte de "objetivos que liberam carros" de `plano-cartas-e-garagem.md`. Ainda não há código.
 
 ## O princípio
 

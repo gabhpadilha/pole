@@ -1,8 +1,10 @@
 # Pole
 
-As vendas da equipe viram uma corrida. Cada mês é um Grande Prêmio, cada vendedor é um carro com número de corrida, e cada venda faz o carro andar no circuito. São duas corridas por GP: **carros** (1 casa por carro vendido) e **acessórios** (1 casa a cada R$ 1 mil). O histórico de todos os GPs e a galeria de troféus de cada vendedor ficam guardados.
+As vendas da equipe viram uma corrida. Cada mês é um Grande Prêmio, cada vendedor é um carro com número de corrida, e cada venda faz o carro andar no circuito. A **nota do mês** decide a corrida: pódio e vitória saem dela. O histórico de todos os GPs e as cartas de cada vendedor ficam guardados.
 
 > **Protótipo.** Tudo usa dados fictícios (`lib/data.ts`), sem banco e sem login. O "hoje" é fixo em 18/12/2026.
+
+Como o trabalho é organizado (setores, subagentes e modelos): `CLAUDE.md`.
 
 ## Rodar
 
