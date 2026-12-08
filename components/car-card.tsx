@@ -7,6 +7,7 @@ import { useLocalValue } from "@/hooks/use-local-value";
 import { useScoreSettings } from "@/hooks/use-score-settings";
 import { carImage } from "@/lib/car-art";
 import { artForFrame } from "@/lib/card-art";
+import { type EventCar, eventCarImage } from "@/lib/event-cars";
 import type { Seller } from "@/lib/data";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
 import { type Frame, RARITIES } from "@/lib/skins";
@@ -20,6 +21,8 @@ type CarCardProps = {
   frame: Frame;
   /** Nome do carro na plaquinha. */
   carName: string;
+  /** Carro de evento: a carta sai nas cores da pintura dele e mostra a arte dele. */
+  car?: EventCar;
 };
 
 /** As artes de 3/4 saem viradas para a esquerda, menos a rara: espelha para todas olharem igual. */
@@ -111,7 +114,7 @@ function RarityPieces({ frame, art = false }: { frame: Frame; art?: boolean }) {
  * o carro estaciona embaixo e sai pela borda da carta; a raridade ganha peças por fora.
  * Prévia do Estúdio: as molduras ainda são de código, até chegarem as artes.
  */
-export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardProps) {
+export function CarCard({ seller, numbers, defaults, frame, carName, car }: CarCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
   const { overall, stats } = averageScore(numbers, settings);
@@ -123,6 +126,10 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
   const rarity = RARITY_STYLE[frame.rarity];
   const style = { "--main": main, "--accent": accent, "--rarity": rarity.text } as CSSProperties;
   const art = artForFrame(frame);
+  const [stripeA, stripeB] = car?.stripes ?? [main, accent];
+  const carSrc = car ? eventCarImage(car, "34") : carImage(frame.rarity, "34");
+  // As artes dos carros de evento já saem viradas para a esquerda.
+  const carFlip = !car && FACES_RIGHT.has(frame.rarity) ? "scaleX(-1)" : undefined;
 
   const content = (
     <>
@@ -213,10 +220,10 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
         <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={carImage(frame.rarity, "34")}
+            src={carSrc}
             alt=""
             className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
-            style={{ transform: FACES_RIGHT.has(frame.rarity) ? "scaleX(-1)" : undefined }}
+            style={{ transform: carFlip }}
           />
         </div>
       </div>
@@ -239,9 +246,9 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
               background: `radial-gradient(120% 70% at 50% 0%, color-mix(in oklab, ${main} 38%, #0b0d12), #07080b 70%)`,
             }}
           />
-          <div aria-hidden className="absolute top-[30%] -left-[30%] -z-10 h-[16%] w-[160%] -rotate-[24deg] opacity-80" style={{ background: main }} />
+          <div aria-hidden className="absolute top-[30%] -left-[30%] -z-10 h-[16%] w-[160%] -rotate-[24deg] opacity-80" style={{ background: stripeA }} />
           <div aria-hidden className="absolute top-[47%] -left-[30%] -z-10 h-[3%] w-[160%] -rotate-[24deg] bg-white/85" />
-          <div aria-hidden className="absolute top-[51.5%] -left-[30%] -z-10 h-[6%] w-[160%] -rotate-[24deg] opacity-90" style={{ background: accent }} />
+          <div aria-hidden className="absolute top-[51.5%] -left-[30%] -z-10 h-[6%] w-[160%] -rotate-[24deg] opacity-90" style={{ background: stripeB }} />
           {content}
         </article>
       </CardFrame>
@@ -250,10 +257,10 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
       <div className="carcard-car pointer-events-none absolute right-[9%] bottom-0 left-[9%] z-20">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={carImage(frame.rarity, "34")}
+          src={carSrc}
           alt=""
           className="w-full drop-shadow-[0_14px_14px_rgb(0_0_0/0.7)]"
-          style={{ transform: FACES_RIGHT.has(frame.rarity) ? "scaleX(-1)" : undefined }}
+          style={{ transform: carFlip }}
         />
       </div>
     </div>
