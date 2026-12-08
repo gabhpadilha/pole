@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
 import { BadgeRoom } from "@/components/badge-room";
+import { CollectionCount } from "@/components/profile/collection-count";
 import { FramedCard } from "@/components/profile/framed-card";
 import { MiniCard } from "@/components/mini-card";
 import { SellerCard } from "@/components/seller-card";
 import { getBadges } from "@/lib/badges";
-import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings, getDeliveredCount, getSellerNumbers } from "@/lib/card-data";
+import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
 import { type Seller, sellers } from "@/lib/data";
 import { gpName, monthName } from "@/lib/format";
-import { CARS } from "@/lib/garage";
 import { closedMonths, getCareer } from "@/lib/trophies";
+import { SEASON_CARS } from "@/lib/event-cars";
 import { HistoryTable } from "./history-table";
 import { ScoreStatement } from "./score-statement";
 import { StatsSummary } from "./stats-summary";
@@ -38,14 +39,14 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       <section aria-label={`Carta de ${seller.name}`} className="flex flex-col gap-4 lg:sticky lg:top-8 lg:col-span-5">
         <div className="mx-auto w-full max-w-[20rem]">
-          <FramedCard sellerId={seller.id}>
+          <FramedCard seller={seller} numbers={numbers} defaults={defaults}>
             <SellerCard seller={seller} numbers={numbers} defaults={defaults} />
           </FramedCard>
         </div>
         <dl className="grid grid-cols-3 gap-2">
           <CareerNumber label="Vitórias" value={career.wins} />
           <CareerNumber label="Pódios" value={career.podiums} />
-          <CareerNumber label="Carros" value={`${getDeliveredCount(seller.id)}/${CARS.length}`} />
+          <CareerNumber label="Carros" value={<CollectionCount sellerId={seller.id} total={SEASON_CARS} />} />
         </dl>
         <ScoreStatement
           firstName={seller.name.split(" ")[0]}
@@ -103,7 +104,7 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
   );
 }
 
-function CareerNumber({ label, value }: { label: string; value: number | string }) {
+function CareerNumber({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="chamfer-sm flex flex-col items-center gap-1 bg-surface-1 py-3">
       <dd className="race text-2xl leading-none tabular-nums">{value}</dd>

@@ -8,6 +8,8 @@
  *   chegarem as artes do dono, entram no lugar sem mudar os ids.
  */
 
+import { eventCarForFrame, eventCarFrame } from "./event-cars";
+
 export type Rarity = "comum" | "rara" | "epica" | "lendaria";
 
 export const RARITY_ORDER: Rarity[] = ["comum", "rara", "epica", "lendaria"];
@@ -131,8 +133,10 @@ export function editionFrames(edition: Edition, year: number): Frame[] {
   ];
 }
 
-/** Acha a moldura pelo id (comum ou de qualquer edição e ano). */
+/** Acha a moldura pelo id (par de carro, comum ou de qualquer edição e ano). */
 export function getFrame(id: string): Frame | undefined {
+  const car = eventCarForFrame(id);
+  if (car) return eventCarFrame(car);
   if (id.startsWith("c-")) return COMMON_FRAMES.find((frame) => frame.id === id);
   const match = /^e-([a-z]+)-(\d{4})-(r1|r2|ep|le)$/.exec(id);
   if (!match) return undefined;

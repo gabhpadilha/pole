@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
-import { getCardHistory, getDefaultSettings } from "@/lib/card-data";
+import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
 import { CURRENT_MONTH } from "@/lib/data";
-import { COMMON_FRAMES, editionFor, editionFrames } from "@/lib/skins";
+import { editionFor, editionFrames } from "@/lib/skins";
+import { CarCollection } from "./_components/car-collection";
 import { FrameCollection } from "./_components/frame-collection";
-import { GarageBoard } from "./_components/garage-board";
 
 export const metadata = { title: "Garagem · Pole" };
 
@@ -36,12 +36,12 @@ async function MyGarage() {
     );
   }
   const { edition, year } = editionFor(CURRENT_MONTH);
+  // Épicas e lendárias ainda são molduras avulsas da edição, até os pares delas chegarem.
+  const rareEdition = editionFrames(edition, year).filter((frame) => frame.rarity === "epica" || frame.rarity === "lendaria");
   return (
-    <GarageBoard
-      seller={me}
-      history={getCardHistory(me.id)}
-      defaults={getDefaultSettings()}
-      frames={<FrameCollection sellerId={me.id} commons={COMMON_FRAMES} currentEdition={editionFrames(edition, year)} />}
-    />
+    <div className="flex flex-col gap-8">
+      <CarCollection seller={me} numbers={getAllMonthsNumbers(me.id)} defaults={getDefaultSettings()} />
+      <FrameCollection sellerId={me.id} currentEdition={rareEdition} />
+    </div>
   );
 }

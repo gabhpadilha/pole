@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-08 · No pacote, comum e rara só surgem paradas; vídeo na épica e na lendária
+A mais nova em cima. Formato: `### 2026-12-08 · Cartas comuns e raras da Temporada 90 aprovadas
+- **Decisão:** a carta de código de cada carro comum e raro sai das cores dele: moldura na cor da carroceria, faixas diagonais do fundo nas cores da plotagem. A rara ganha um fio colorido por dentro da moldura.
+- **Motivo:** "ficaram ótimas, essa já pode colocar no app, aprovado!"
+- **O que mudou:** catálogo em `lib/event-cars.ts`, artes em `public/carros/<id>/` (34, lado, cima) e a prop `car` em `components/car-card.tsx`. A Cupê Grupo A ficou como está.
+
+### 2026-12-08 · No pacote, comum e rara só surgem paradas; vídeo na épica e na lendária
 - **Decisão:** ao abrir o pacote, o carro comum ou raro não chega andando: a imagem parada de lado surge num clarão, com a sombra no chão. O carro chegando em vídeo fica só para a épica e a lendária.
 - **Motivo:** "pode ser a imagem parada do carro mesmo no pacotinho, pra ser uma animação mais simples… a gente já economiza também um pouco de trabalho".
 - **O que mudou:** `components/driving-car.tsx` (ramo sem vídeo vira o surgir, `car-appear` em `globals.css`); saíram os aros que giravam (`lado-roda-*.webp`, `wheels` e `wheelImage` em `lib/car-art.ts`) e as animações de andar. Comum e rara não precisam mais de `--rodas` nem de vídeo.

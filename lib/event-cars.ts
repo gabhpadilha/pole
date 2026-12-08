@@ -21,7 +21,12 @@ export type EventCar = {
   pinstripe?: string;
 };
 
+/** Carros da temporada: os 6 de hoje e as 3 épicas e 3 lendárias que ainda vêm do Gemini. */
+export const SEASON_CARS = 12;
+
 export type CarView = "34" | "lado" | "cima";
+
+const FRAME_PREFIX = "t90-";
 
 export const EVENT_CARS: EventCar[] = [
   { id: "hatch-clube", name: "Hatch Clube", rarity: "comum", body: "#eef1f5", stripes: ["#e0242c", "#1f4fd1"] },
@@ -39,10 +44,22 @@ export function eventCarImage(car: EventCar, view: CarView): string {
 /** A moldura da carta de código do carro: lisa na comum, com o fio por dentro na rara. */
 export function eventCarFrame(car: EventCar): Frame {
   return {
-    id: `t90-${car.id}`,
+    id: `${FRAME_PREFIX}${car.id}`,
     name: car.name,
     rarity: car.rarity,
     pattern: car.pinstripe ? "faixa" : "liso",
     colors: [car.body, car.pinstripe ?? car.body],
   };
+}
+
+
+/** O carro de um par pelo id da moldura (`t90-<carro>`); undefined se a moldura não é de carro. */
+export function eventCarForFrame(frameId: string | null | undefined): EventCar | undefined {
+  if (!frameId?.startsWith(FRAME_PREFIX)) return undefined;
+  return EVENT_CARS.find((car) => car.id === frameId.slice(FRAME_PREFIX.length));
+}
+
+/** As molduras dos pares de uma raridade (as que saem no pacote). */
+export function eventFrames(rarity: Rarity): Frame[] {
+  return EVENT_CARS.filter((car) => car.rarity === rarity).map(eventCarFrame);
 }

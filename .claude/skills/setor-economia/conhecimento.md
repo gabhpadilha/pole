@@ -3,6 +3,7 @@
 O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em `decisoes.md`.
 
 ## Já no código (protótipo, dados fictícios em `lib/data.ts`, "hoje" fixo em 18/12/2026)
+- **Coleção da Temporada 90 (desde 2026-12-08):** comum e rara do pacote são pares carro + carta (`lib/event-cars.ts`, ids `t90-<carro>`). A Garagem é a coleção (`app/garagem/_components/car-collection.tsx`): ativar um carro grava `equipped` e a carta do perfil segue o par. Épica e lendária ainda saem como molduras avulsas da edição. A garagem por objetivos saiu da tela (o `lib/garage.ts` ainda é usado pelos tiers e pelo pôster do pódio).
 - **Sem banco, sem login.** Foto, carro escolhido, cores, regras e a economia ficam só no aparelho (`lib/storage-keys.ts`).
 - **Fichas e Box (protótipo, desde 2026-12-08):** `lib/economy.ts` e `lib/skins.ts`, salvos em `pole:economia:<id>` (`hooks/use-economy.ts`). Saldo = vendas do GP atual (carro 10, com acessório +5, financiado +5) + missões cumpridas (20 cada) + repetidas − gasto. 3 missões por semana sorteadas por vendedor e semana, alvo de 1/4 da média mensal. Pacotes: boas-vindas (1 rara), pódio do último GP (P1 épica, P2/P3 rara), edição do mês (100 fichas), Pacote Lendário do Vácuo (a cada 10 pacotes abertos; é a Garra do Cancha com outro nome). Skins da v1 são só molduras: 24 comuns no código e 12 edições (2 raras, 1 épica, 1 lendária cada, provisórias no código).
 - **Tiers** (`lib/garage.ts` `TIERS`): Rua 0, Pista 70, Elite 80, pela nota da carta no GP. Chegou ao tier, a garagem dele abre.

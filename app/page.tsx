@@ -2,12 +2,11 @@ import { type ReactNode, Suspense } from "react";
 import Link from "next/link";
 import { CarFront, ChevronRight, Crown, Package, Trophy, UserRound } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
-import { ConquestModal } from "@/components/profile/conquest-modal";
-import { CARD_MONTH, getCardHistory, getDefaultSettings } from "@/lib/card-data";
+import { CARD_MONTH } from "@/lib/card-data";
 import { getMe } from "@/lib/current-seller";
 import { CURRENT_MONTH, DEMO_TODAY, type Seller } from "@/lib/data";
 import { formatScore, gpName, monthName, pluralize, shortDate } from "@/lib/format";
-import { CARS, LAUNCHES } from "@/lib/garage";
+import { SEASON_CARS } from "@/lib/event-cars";
 import { editionEndsOn, editionFor } from "@/lib/skins";
 import { type StandingRow, getStandings } from "@/lib/standings";
 import { getStoreRecords } from "@/lib/trophies";
@@ -35,7 +34,6 @@ async function HomeContent() {
     <div className="flex flex-col gap-6 pt-1">
       <h1 className="race text-xl lg:text-3xl">{me ? `Fala, ${me.name.split(" ")[0]}` : "Bem-vindo ao Pole"}</h1>
 
-      {me && <ConquestModal seller={me} history={getCardHistory(me.id)} defaults={getDefaultSettings()} />}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="flex flex-col gap-6 lg:col-span-7">
@@ -164,7 +162,6 @@ function TopOfRace({ race, meId }: { race: StandingRow[]; meId?: string }) {
 /** Novidades: o pódio que saiu, o lançamento de carros e o recorde da loja. */
 function News() {
   const winner = getStandings(CARD_MONTH, "score")[0];
-  const launch = LAUNCHES[0];
   const record = getStoreRecords().cars;
   const { edition } = editionFor(CURRENT_MONTH);
 
@@ -187,14 +184,12 @@ function News() {
           text={`Nota ${formatScore(winner.value)}. Veja o pódio.`}
         />
       )}
-      {launch && (
-        <NewsRow
-          href="/garagem"
-          icon={<CarFront className="size-5 text-kerb-red" strokeWidth={1.5} aria-hidden />}
-          title={`${launch.name}: ${CARS.length} carros para conquistar`}
-          text="Cada carro sai de um objetivo de venda."
-        />
-      )}
+      <NewsRow
+        href="/garagem"
+        icon={<CarFront className="size-5 text-kerb-red" strokeWidth={1.5} aria-hidden />}
+        title={`Temporada 90: ${SEASON_CARS} carros para colecionar`}
+        text="Cada carro sai no Box com a carta dele."
+      />
       {record && (
         <NewsRow
           href="/historico"

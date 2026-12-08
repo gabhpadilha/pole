@@ -7,6 +7,7 @@ import { FrameSwatch } from "@/components/card-frame";
 import { PackCover } from "@/components/pack-cover";
 import { RARITY_STYLE } from "@/components/rarity-tag";
 import type { Pack, RevealItem } from "@/lib/economy";
+import { eventCarForFrame, eventCarImage } from "@/lib/event-cars";
 import { RARITIES, type Rarity } from "@/lib/skins";
 
 /** Cor de cada raridade em "r,g,b" (as mesmas do `RarityTag`). */
@@ -47,6 +48,7 @@ type PackStageProps = {
 export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
   const { frame, duplicate, refund } = item;
   const rarity = frame.rarity;
+  const car = eventCarForFrame(frame.id);
   const rgb = RARITY_RGB[rarity];
   const color = RARITY_STYLE[rarity].text;
   const label = RARITIES[rarity].label;
@@ -163,7 +165,13 @@ export function PackStage({ pack, item, reduced, onReady }: PackStageProps) {
 
       {/* O carro da raridade chega andando e para na frente da carta, que surge atrás dele. */}
       <div className="absolute inset-x-0 top-[calc(50%+96px)] flex justify-center">
-        <DrivingCar rarity={rarity} delay={TEAR_AT + 150} reduced={reduced} className="w-[94%] max-w-[400px]" />
+        <DrivingCar
+          rarity={rarity}
+          carSrc={car ? eventCarImage(car, "lado") : undefined}
+          delay={TEAR_AT + 150}
+          reduced={reduced}
+          className="w-[94%] max-w-[400px]"
+        />
       </div>
 
       {/* Raridade e nome, acima da carta. */}

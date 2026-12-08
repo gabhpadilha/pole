@@ -15,6 +15,7 @@ import {
   editionFor,
   editionFrames,
 } from "./skins";
+import { eventFrames } from "./event-cars";
 import { closedMonths } from "./trophies";
 
 export const FICHAS = {
@@ -218,12 +219,14 @@ function atLeast(rarity: Rarity, floor: Rarity | undefined): Rarity {
 }
 
 function framesOf(rarity: Rarity, month: string): Frame[] {
-  if (rarity === "comum") return COMMON_FRAMES;
+  // Comum e rara: os pares carro + carta da Temporada 90. Épica e lendária ficam com as
+  // molduras provisórias da edição até os pares delas chegarem do Gemini.
+  if (rarity === "comum" || rarity === "rara") return eventFrames(rarity);
   const { edition, year } = editionFor(month);
   return editionFrames(edition, year).filter((frame) => frame.rarity === rarity);
 }
 
-/** Sorteia os itens de um pacote. Raras, épicas e lendárias saem da edição do mês. */
+/** Sorteia os itens de um pacote: comuns e raras são pares de carro, épicas e lendárias saem da edição do mês. */
 export function rollPack(
   pack: Pack,
   random: () => number = Math.random,

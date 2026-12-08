@@ -1,6 +1,16 @@
 # Decisões · Economia do jogo
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-08 · Os 6 pares comuns e raros entram no app; a garagem vira a coleção
+- **Decisão:** o dono aprovou as cartas de código dos 6 carros comuns e raros da Temporada 90 e mandou colocar no app.
+- **Motivo:** "ficaram ótimas, essa já pode colocar no app, aprovado!"
+- **O que mudou:**
+  - Pacotes: comum e rara sorteiam os pares (`eventFrames` em `lib/event-cars.ts`, usado em `lib/economy.ts`). Épica e lendária seguem com as molduras provisórias da edição até os pares delas chegarem.
+  - Garagem (`app/garagem/_components/car-collection.tsx`): carro na pista, coleção da temporada com o par padrão, os 6 carros (bloqueados em silhueta) e as 6 épicas e lendárias "Em breve". Tocar no carro abre a carta com o carro; "Ativar" troca a carta junto.
+  - Saíram a garagem por objetivos (`garage-board.tsx`) e o aviso de carro conquistado (`conquest-modal.tsx`). O "Carros" do perfil conta a coleção (x/12), e o Início anuncia a Temporada 90.
+  - Perfil: a carta segue o par ativo (`components/profile/framed-card.tsx`), com o padrão Largada quando não há carro ativo.
+  - Abertura do pacote: o carro do par surge parado (`carSrc` em `DrivingCar`).
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-08 · O carro é a estrela, evento mensal, garagem com modal e galeria de troféus
 - **Padrão base aprovado:** a carta "Largada" com o hatch ("gostei do padrão").

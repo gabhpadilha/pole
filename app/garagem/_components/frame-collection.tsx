@@ -1,26 +1,28 @@
 "use client";
 
 import { type ReactNode, useState } from "react";
-import Link from "next/link";
 import { Check, Lock } from "lucide-react";
 import { FrameSwatch } from "@/components/card-frame";
 import { RarityTag } from "@/components/rarity-tag";
 import { useEconomy } from "@/hooks/use-economy";
+import { eventCarForFrame } from "@/lib/event-cars";
 import { type Frame, getFrame } from "@/lib/skins";
 
-type Props = { sellerId: string; commons: Frame[]; currentEdition: Frame[] };
+type Props = { sellerId: string; currentEdition: Frame[] };
 
-/** As molduras que o piloto tem. Tocar numa coloca na carta. */
-export function FrameCollection({ sellerId, commons, currentEdition }: Props) {
+/**
+ * As molduras avulsas (as que não vêm com carro): épicas e lendárias provisórias da edição
+ * e as comuns antigas que o piloto já tinha. Tocar numa coloca na carta.
+ */
+export function FrameCollection({ sellerId, currentEdition }: Props) {
   const { state, save } = useEconomy(sellerId);
   const [error, setError] = useState(false);
 
   const owned = Object.keys(state.collection)
-    .filter((id) => state.collection[id] > 0)
+    .filter((id) => state.collection[id] > 0 && !eventCarForFrame(id))
     .map(getFrame)
     .filter((frame): frame is Frame => Boolean(frame));
   const ownedIds = new Set(owned.map((frame) => frame.id));
-  const total = commons.length + currentEdition.length;
 
   const ownedCommons = owned.filter((frame) => !frame.stamp);
   const stamps = new Map<string, Frame[]>();
@@ -35,11 +37,8 @@ export function FrameCollection({ sellerId, commons, currentEdition }: Props) {
     <section id="molduras" aria-labelledby="frames-title" className="flex scroll-mt-4 flex-col gap-4">
       <header className="flex items-baseline justify-between gap-3">
         <h2 id="frames-title" className="race text-2xl leading-tight">
-          Molduras
+          Molduras avulsas
         </h2>
-        <span className="text-sm text-muted tabular-nums">
-          {owned.length} de {total}
-        </span>
       </header>
 
       {error && (
@@ -48,33 +47,12 @@ export function FrameCollection({ sellerId, commons, currentEdition }: Props) {
         </p>
       )}
 
-      {owned.length === 0 ? (
-        <Link href="/box" className="chamfer flex flex-col gap-1 bg-surface-1 p-4">
-          <span className="font-semibold">Abra o pacote de boas-vindas no Box</span>
-          <span className="text-sm text-muted">Suas molduras aparecem aqui e vão na carta.</span>
-        </Link>
-      ) : (
-        <>
-          <button
-            type="button"
-            aria-pressed={state.equipped === null}
-            onClick={() => equip(null)}
-            className={`chamfer-sm flex h-11 items-center justify-between px-4 text-sm font-semibold ${
-              state.equipped === null ? "bg-surface-2 ring-2 ring-kerb-red ring-inset" : "bg-surface-1"
-            }`}
-          >
-            Sem moldura
-            {state.equipped === null && <span className="text-kerb-red">Na carta</span>}
-          </button>
-
-          {ownedCommons.length > 0 && (
-            <Group title="Comuns">
-              {ownedCommons.map((frame) => (
-                <Tile key={frame.id} frame={frame} equipped={state.equipped === frame.id} onChoose={() => equip(frame.id)} />
-              ))}
-            </Group>
-          )}
-        </>
+      {ownedCommons.length > 0 && (
+        <Group title="Comuns">
+          {ownedCommons.map((frame) => (
+            <Tile key={frame.id} frame={frame} equipped={state.equipped === frame.id} onChoose={() => equip(frame.id)} />
+          ))}
+        </Group>
       )}
 
       {[...stamps.entries()].map(([stamp, frames]) => (

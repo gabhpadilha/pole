@@ -15,6 +15,8 @@ type DrivingCarProps = {
   /** Movimento reduzido: o carro já parado, sem animação. */
   reduced: boolean;
   className?: string;
+  /** Vista de lado de um carro de evento: surge parada, no lugar do carro da raridade. */
+  carSrc?: string;
 };
 
 /**
@@ -22,12 +24,12 @@ type DrivingCarProps = {
  * Épica e lendária: o vídeo do Gemini, com o carro chegando rolando.
  * Comum e rara: a imagem parada surge num clarão, sem andar (decisão do dono em 2026-12-08).
  */
-export function DrivingCar({ rarity, delay, reduced, className = "" }: DrivingCarProps) {
+export function DrivingCar({ rarity, delay, reduced, className = "", carSrc }: DrivingCarProps) {
   const art = CAR_ART[rarity];
-  const src = carImage(rarity, "lado");
+  const src = carSrc ?? carImage(rarity, "lado");
   const anim = (value: string): string | undefined => (reduced ? undefined : value);
 
-  if (art.arrivalAspect) {
+  if (art.arrivalAspect && !carSrc) {
     // Vídeo do Gemini, com a sombra real no chão: o carro chega rolando de verdade;
     // depois fica ligado, balançando.
     const video = arrivalVideo(rarity);
@@ -42,7 +44,7 @@ export function DrivingCar({ rarity, delay, reduced, className = "" }: DrivingCa
 
   // Comum e rara: sem andar. A imagem parada do carro surge num clarão, com a sombra no chão.
   return (
-    <div className={`relative ${className}`} style={{ aspectRatio: art.sideAspect } as CSSProperties}>
+    <div className={`relative ${className}`} style={carSrc ? undefined : ({ aspectRatio: art.sideAspect } as CSSProperties)}>
       <div
         aria-hidden
         className="absolute inset-x-[4%] bottom-[-4%] h-[16%] rounded-[50%] bg-black/70 blur-md"
@@ -52,7 +54,7 @@ export function DrivingCar({ rarity, delay, reduced, className = "" }: DrivingCa
       <img
         src={src}
         alt=""
-        className="absolute inset-0 size-full"
+        className={carSrc ? "relative block w-full" : "absolute inset-0 size-full"}
         style={{ animation: anim(`car-appear ${ms(APPEAR_MS)} cubic-bezier(.2,.9,.3,1.2) both ${ms(delay)}`) }}
       />
     </div>
