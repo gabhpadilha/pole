@@ -37,6 +37,17 @@ O Pole precisa continuar vivo mesmo se ninguém mexer nele por um ano. Então:
 - Arte nova para substituir a de um mês do calendário.
 - Missão especial criada pelo gerente, como "venda um encalhado esta semana".
 
+## Como preparar edições com antecedência (combinado em 2026-12-08)
+
+O dono produz em lote, num fim de semana livre, várias edições de uma vez. Cada edição é um "kit" que fica guardado e entra no ar sozinho no mês certo:
+
+- **Data:** o mês em que a edição vale.
+- **Nome e tema:** por exemplo, "Chuva na pista".
+- **Artes:** a lendária e a épica, sem texto e com o miolo vazio.
+- **Cores e padrão das raras:** usados pelo código para montar as raras.
+
+Cadastrar uma edição é colocar as artes numa pasta e preencher uma linha na agenda. Mês sem kit novo usa a edição do calendário daquele mês (camada 2), então nunca fica vazio.
+
 ## A economia (primeira proposta, a calibrar com dados reais)
 
 **Fichas por venda**
