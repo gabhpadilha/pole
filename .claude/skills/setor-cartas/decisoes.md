@@ -8,7 +8,7 @@ A mais nova em cima. Formato: `### 2026-12-08 · O carro fica na cor original, s
 
 ### 2026-12-08 · Chegada do carro em vídeo do Gemini (Veo), não em imagem parada
 - **Decisão:** o carro chega no pacote num vídeo gerado pelo Gemini a partir da vista de lado (câmera parada, fundo cinza liso, pintura azul). `scripts/carros/video.py` recorta quadro a quadro, tira o cinza das bordas e pinta nas 20 cores; o MP4 leva a transparência na metade de baixo e o `components/arrival-video.tsx` junta as duas no navegador (toca em iPhone). Raridade sem vídeo ainda usa a imagem de lado.
-- **Por quê:** o dono achou a imagem parada deslizando uma colagem, com cinza do fundo na pintura e roda que não rola. No vídeo a roda rola, a suspensão afunda e o reflexo anda. Primeiro teste: lendária. O dono achou travado a 24 quadros: o script cria quadros intermediários e grava a 60 (cerca de 320 KB por cor).
+- **Por quê:** o dono achou a imagem parada deslizando uma colagem, com cinza do fundo na pintura e roda que não rola. No vídeo a roda rola, a suspensão afunda e o reflexo anda. Primeiro teste: lendária. O dono achou travado a 24 quadros: o script cria quadros intermediários e grava a 60. Depois achou o carro piscando parado (cada quadro recortado sai um pouco diferente na asa, sombra e cinza): o vídeo agora acaba quando o carro para e congela numa imagem montada dos quadros finais; o balanço de motor ligado é do app.
 
 ### 2026-12-08 · O carro chega andando na abertura do pacote
 - **Pedido:** "queria que ele chegasse andando na animação do pacote", e mais sensação de movimento na pista.

@@ -236,6 +236,23 @@ def main() -> None:
         print(f"carro parado a partir do quadro {stop}", flush=True)
         frames = smooth(frames)
 
+        # Parado, não há o que animar, e cada quadro recortado sai um pouco diferente
+        # (asa, sombra, cinza da pintura): o carro "pisca". O vídeo acaba logo depois que
+        # ele para e o último quadro vira a imagem parada (mediana dos quadros finais, já
+        # assentado), com os quadros de antes se fundindo nela. O balanço de motor ligado
+        # fica com o app.
+        still = (
+            np.median([c for c, _ in frames[-12:]], axis=0),
+            np.median([a for _, a in frames[-12:]], axis=0),
+        )
+        end = min(len(frames), stop + 8)
+        frames = frames[:end]
+        for k in range(4):
+            i = end - 4 + k
+            w = (k + 1) / 4
+            frames[i] = (frames[i][0] * (1 - w) + still[0] * w, frames[i][1] * (1 - w) + still[1] * w)
+        print(f"duração do vídeo {round(end / source_fps * 1000)} ms", flush=True)
+
         # Recorte vertical: a faixa onde aparece carro ou sombra em algum quadro (a largura
         # toda, porque ele entra pela borda direita).
         rows = np.where(np.max([a.max(axis=1) for _, a in frames], axis=0) > 0.05)[0]
@@ -250,10 +267,10 @@ def main() -> None:
             col, a = col[top:bottom], a[top:bottom]
             stacked = np.concatenate([col, np.repeat(a[..., None], 3, axis=2)], axis=0)
             Image.fromarray((stacked * 255).round().astype(np.uint8)).resize((width, height * 2), Image.LANCZOS).save(seq / f"{i:03d}.png")
-            if i == len(frames) - 1:
-                rgba = np.concatenate([np.clip(col / np.maximum(a[..., None], 1e-3), 0, 1), a[..., None]], axis=2)
-                poster = Image.fromarray((rgba * 255).round().astype(np.uint8), "RGBA").resize((width, height), Image.LANCZOS)
-                poster.save(out / "chegada.webp", quality=88, method=6)
+        col, a = still[0][top:bottom], still[1][top:bottom]
+        rgba = np.concatenate([np.clip(col / np.maximum(a[..., None], 1e-3), 0, 1), a[..., None]], axis=2)
+        poster = Image.fromarray((rgba * 255).round().astype(np.uint8), "RGBA").resize((width, height), Image.LANCZOS)
+        poster.save(out / "chegada.webp", quality=90, method=6)
         subprocess.run(
             [
                 "ffmpeg", "-v", "error", "-y", "-framerate", str(source_fps), "-i", str(seq / "%03d.png"),

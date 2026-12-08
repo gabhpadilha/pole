@@ -4,8 +4,6 @@ import { CAR_ART, arrivalVideo, carImage, wheelImage } from "@/lib/car-art";
 import type { Rarity } from "@/lib/skins";
 
 const DRIVE_MS = 1200;
-/** Duração do vídeo de chegada (3,6 s em `video.py`). */
-const ARRIVAL_MS = 3600;
 
 const ms = (value: number): string => `${Math.round(value)}ms`;
 
@@ -37,7 +35,7 @@ export function DrivingCar({ rarity, paint, delay, reduced, className = "" }: Dr
     const video = arrivalVideo(rarity);
     return (
       <div className={`relative ${className}`}>
-        <div className="origin-bottom" style={{ animation: anim(`car-idle 1.6s ease-in-out infinite ${ms(delay + ARRIVAL_MS)}`) }}>
+        <div className="origin-bottom" style={{ animation: anim(`car-idle 1.6s ease-in-out infinite ${ms(delay + (art.arrivalMs ?? 2000))}`) }}>
           <ArrivalVideo src={video.src} poster={video.poster} aspect={art.arrivalAspect} delay={delay} reduced={reduced} />
         </div>
       </div>
