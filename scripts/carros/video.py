@@ -71,6 +71,22 @@ def cut(img: Image.Image, plate: np.ndarray, session) -> tuple[np.ndarray, np.nd
     return fg * a[..., None], alpha
 
 
+def smooth(frames: list[tuple[np.ndarray, np.ndarray]]) -> list[tuple[np.ndarray, np.ndarray]]:
+    out = list(frames)
+    for i in range(1, len(frames) - 1):
+        trio = frames[i - 1 : i + 2]
+        motion = max(float(np.abs(trio[k + 1][1] - trio[k][1]).mean()) for k in range(2))
+        weight = float(np.clip(1 - (motion - 0.004) / 0.006, 0, 1))
+        print(f"suaviza {i}: movimento {motion:.4f} peso {weight:.2f}", flush=True)
+        if weight == 0:
+            continue
+        col = np.median([c for c, _ in trio], axis=0)
+        alpha = np.median([a for _, a in trio], axis=0)
+        c0, a0 = frames[i]
+        out[i] = (c0 * (1 - weight) + col * weight, a0 * (1 - weight) + alpha * weight)
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("video")
@@ -98,17 +114,28 @@ def main() -> None:
         subprocess.run(
             [
                 "ffmpeg", "-v", "error", "-y", "-ss", str(args.inicio), "-t", str(args.duracao), "-i", args.video,
-                "-vf", f"minterpolate=fps={args.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
                 str(tmpd / "quadros" / "%03d.png"),
             ],
             check=True,
         )
+
+        rate = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", args.video],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+        num, _, den = rate.partition("/")
+        source_fps = round(int(num) / int(den or 1))
 
         session = new_session("isnet-general-use")
         frames = []
         for path in sorted((tmpd / "quadros").glob("*.png")):
             frames.append(cut(Image.open(path).convert("RGB"), plate, session))
             print(f"recorte {path.name}", flush=True)
+
+        # O recorte de cada quadro sai um pouco diferente do vizinho e a borda "pisca".
+        # Com o carro quase parado, faz a mediana de três quadros (com ele rápido, não:
+        # borraria o movimento).
+        frames = smooth(frames)
 
         # Recorte vertical: a faixa onde aparece carro ou sombra em algum quadro (a largura
         # toda, porque ele entra pela borda direita).
@@ -130,7 +157,10 @@ def main() -> None:
                 poster.save(out / "chegada.webp", quality=88, method=6)
         subprocess.run(
             [
-                "ffmpeg", "-v", "error", "-y", "-framerate", str(args.fps), "-i", str(seq / "%03d.png"),
+                "ffmpeg", "-v", "error", "-y", "-framerate", str(source_fps), "-i", str(seq / "%03d.png"),
+                # Quadros intermediários só agora, sobre o recorte pronto (cor e transparência
+                # juntas): assim eles não pulam em relação aos quadros reais.
+                "-vf", f"minterpolate=fps={args.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "slow",
                 "-movflags", "+faststart", "-an", str(out / "chegada.mp4"),
             ],
