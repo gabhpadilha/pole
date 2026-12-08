@@ -8,11 +8,9 @@ import { useScoreSettings } from "@/hooks/use-score-settings";
 import { carImage } from "@/lib/car-art";
 import { artForFrame } from "@/lib/card-art";
 import type { Seller } from "@/lib/data";
-import { tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
 import { type Frame, RARITIES } from "@/lib/skins";
 import { photoKey } from "@/lib/storage-keys";
-import { TierBadge } from "./tier-badge";
 
 type CarCardProps = {
   seller: Seller;
@@ -119,7 +117,6 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
   const { overall, stats } = averageScore(numbers, settings);
   const pillars = pillarScores(stats, settings.weights);
   const score = displayScore(overall);
-  const tier = tierForScore(score);
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;
   const [main, accent] = frame.colors;
@@ -133,14 +130,6 @@ export function CarCard({ seller, numbers, defaults, frame, carName }: CarCardPr
       <span aria-hidden className="race absolute top-[14%] -left-[6%] -z-10 text-[78cqw] leading-[0.8] text-white/[0.08]">
         {seller.raceNumber}
       </span>
-
-      {/* Tier e número no alto à esquerda */}
-      <div className="absolute top-[4%] left-[6%] z-30 flex flex-col items-start gap-[1.5cqw]">
-        <TierBadge tier={tier} size="sm" />
-        <span className="race flex h-[8cqw] min-w-[10cqw] -skew-x-10 items-center justify-center rounded-[1.2cqw] bg-white px-[1.5cqw] text-[6cqw] leading-none text-night tabular-nums shadow-[0_4px_10px_rgb(0_0_0/0.4)]">
-          <span className="skew-x-10">{seller.raceNumber}</span>
-        </span>
-      </div>
 
       {/* Nota geral grande no alto à direita */}
       <div className="absolute top-[2%] right-[5%] z-30 flex flex-col items-end text-white">
