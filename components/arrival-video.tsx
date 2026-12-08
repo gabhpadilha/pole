@@ -89,7 +89,13 @@ export function ArrivalVideo({ src, poster, aspect, delay, reduced, onEnd }: Arr
           if (posterRef.current) posterRef.current.style.opacity = "0";
         }
       }
-      if (!video.ended) raf = requestAnimationFrame(draw);
+      if (!video.ended) schedule();
+    };
+    // Desenha cada quadro do vídeo quando ele fica pronto (sem pular nem repetir);
+    // navegador antigo cai no requestAnimationFrame.
+    const schedule = () => {
+      if ("requestVideoFrameCallback" in video) video.requestVideoFrameCallback(draw);
+      else raf = requestAnimationFrame(draw);
     };
     const finish = () => {
       // Fica no último quadro: o pôster é o mesmo quadro, mais nítido.
@@ -100,9 +106,8 @@ export function ArrivalVideo({ src, poster, aspect, delay, reduced, onEnd }: Arr
     video.addEventListener("ended", finish);
 
     const timer = window.setTimeout(() => {
-      video.play().then(() => {
-        raf = requestAnimationFrame(draw);
-      }).catch(() => {
+      schedule();
+      video.play().catch(() => {
         // Sem autoplay: mostra o carro parado.
         if (posterRef.current) posterRef.current.style.opacity = "1";
       });

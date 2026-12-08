@@ -46,6 +46,7 @@ def main() -> None:
     p.add_argument("--inicio", type=float, default=0.0)
     p.add_argument("--duracao", type=float, default=4.0)
     p.add_argument("--largura", type=int, default=960)
+    p.add_argument("--fps", type=int, default=60, help="cria quadros intermediários (o Veo grava a 24)")
     p.add_argument("--tom", type=float, default=None, help="tom da pintura (0-1); sem ele, mede no último quadro")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--cores", nargs="+")
@@ -61,7 +62,11 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         tmpd = Path(tmp)
         subprocess.run(
-            ["ffmpeg", "-v", "error", "-y", "-ss", str(args.inicio), "-t", str(args.duracao), "-i", args.video, str(tmpd / "%03d.png")],
+            [
+                "ffmpeg", "-v", "error", "-y", "-ss", str(args.inicio), "-t", str(args.duracao), "-i", args.video,
+                "-vf", f"minterpolate=fps={args.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+                str(tmpd / "%03d.png"),
+            ],
             check=True,
         )
         paths = sorted(tmpd.glob("*.png"))
@@ -108,7 +113,7 @@ def main() -> None:
                     poster.save(out / f"chegada-{name}.webp", quality=88, method=6)
             subprocess.run(
                 [
-                    "ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", str(seq / "%03d.png"),
+                    "ffmpeg", "-v", "error", "-y", "-framerate", str(args.fps), "-i", str(seq / "%03d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-preset", "slow",
                     "-movflags", "+faststart", "-an", str(out / f"chegada-{name}.mp4"),
                 ],
