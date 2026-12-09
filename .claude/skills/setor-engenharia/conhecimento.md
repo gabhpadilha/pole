@@ -43,6 +43,6 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 - Stop hook `.claude/hooks/check.sh`: type-check e lint no fim do turno.
 
 ## Pendências
-- Criar a loja e o gerente de verdade (o amigo) quando os testes acabarem. Hoje existe só a "Loja Teste" com o gerente `master` (acesso de teste do dono).
+- O acesso `master` virou o do amigo, o gerente de verdade (2026-12-10): nome "Paulo Henrique", chefe de equipe (`corre = false`). A loja ainda se chama "Loja Teste" e a conta ainda tem o que sobrou dos testes do dono (7 carros, 790 fichas dos 3.000 de bônus).
 - Encerramento automático do GP no dia 5 e missões de segunda: hoje as missões são calculadas na hora; o GP é encerrado pelo gerente.
 - Sem testes automatizados; só type-check, lint, build e o percurso com Playwright.

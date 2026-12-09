@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · O acesso `master` vira o do amigo, chefe de equipe
+- **Decisão:** o perfil `master` passou a "Paulo Henrique", com `corre = false` (chefe de equipe). Esse vai ser o acesso do amigo, o gerente de verdade.
+- **Motivo:** "Sim, e de o nome dele de Paulo Henrique"; "Já vai ser o acesso do meu amigo".
+- **O que mudou:** só o banco (`perfis`). Ficaram os restos dos testes do dono: 7 carros na coleção, 790 fichas (sobra do bônus de 3.000), 1 presente e 3 missões antigas.
+
 ### 2026-12-10 · Migration do chefe de equipe aplicada
 - **Decisão:** aplicada no Supabase a `20261210200000_chefe_de_equipe.sql` (motivo `equipe` em `fichas_movimentos`; `private.meta_carros`, `private.bonus_equipe` e `private.pagar_bonus_equipe`, sem acesso de fora; `private.saldo` com o ramo do gerente que não corre; `encerrar_gp` paga o bônus antes de gravar o GP). Testada antes no PGlite. Produção não tinha GP encerrado nem venda: nada foi pago na hora.
 - **Motivo:** "Pode aplicar!".
