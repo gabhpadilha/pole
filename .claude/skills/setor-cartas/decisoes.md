@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Foto na largura toda da carta, até o pé, por baixo do nome
+A mais nova em cima. Formato: `### 2026-12-10 · Troféus no tema de cada evento, 5 artes por evento
+- **Decisão:** cada evento traz os seus troféus no tema dele. São 5 artes do Gemini por evento: o troféu do GP em ouro, prata e bronze (a mesma peça em 3 metais), o do Recorde da loja e um de estatística, com um disco liso onde o app escreve VOL, ACE, FIN, PEN, APC ou CON. Na Temporada 90: um stock car dourado numa curva inclinada, um capacete e um volante, todos sobre uma base pintada como a plotagem dos carros do evento.
+- **Motivo:** escolheu "5 artes" em vez de uma por estatística; "queria na temática dos anos 90 Stock car, cada evento vai trazer o troféu na temática" (a primeira versão, com uma taça genérica, foi trocada).
+- **O que mudou:** roteiro em `docs/eventos/roteiros/13-trofeus.md`. A arte entra no `TrophyEmblem` quando chegar.
+
+### 2026-12-09 · Foto na largura toda da carta, até o pé, por baixo do nome
 - **Decisão:** na carta com o carro (`CarCard`), a foto ocupa a largura inteira do miolo e desce até o pé da carta, passando por baixo do nome; sai o esmaecido de 28% no pé da foto (fica o degradê escuro do rodapé, que segura a leitura do nome). A faixa de notas continua por cima da foto. A área ficou com 0,69 de proporção, a mesma do recorte (0,70): as fotos já salvas não precisam ser refeitas.
 - **Motivo:** "quero que a foto ocupe a largura completa da carta, e vá até o final na parte de baixo, surgindo por baixo das letras do nome" (print da carta do Paulo Henrique no celular).
 - **O que mudou:** `components/car-card.tsx` (caixa da foto `inset-x-0 top-[13%] bottom-0`, sem `card-photo-mask`); comentário de `CARD_PHOTO_RATIO` em `lib/photo/cutout.ts`.
