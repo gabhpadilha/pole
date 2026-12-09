@@ -5,6 +5,7 @@ A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o 
 ### 2026-12-09 · Login por usuário e senha criados pelo gerente; plano do banco aprovado
 - **Decisão:** sem código por e-mail. O gerente cria a conta do vendedor e o app gera uma senha aleatória, mostrada uma vez para ele copiar e mandar (como no Cancha Club). O vendedor pode trocar a senha em Eu; se esquecer, o gerente gera outra. Também aprovados: regra nova vale para o GP aberto e os próximos; venda corrigida ou apagada ajusta as fichas sozinha. Se um dia houver várias lojas ou dado sensível, volta o código por e-mail.
 - **Motivo:** "dá pro próprio gerente criar igual é no Cancha… gera uma senha automática que ele copia e cola e manda pro vendedor"; "as outras recomendações pode seguir".
+- **Reforço do dono:** todo o controle fica com o gerente: ele cria e desliga os vendedores. E-mail no login só se a loja quiser no futuro, e por conta dela (domínio e e-mail profissional); o dono não usa o e-mail pessoal para o app. Motivo: "por e-mail… a gente teria que ter um e-mail do app também. É um rolo danado".
 - **O que mudou:** `docs/plano-banco.md`, seção 3 e decisões. Nada de SMTP.
 
 ### 2026-12-09 · O banco começa do zero e só com serviços grátis

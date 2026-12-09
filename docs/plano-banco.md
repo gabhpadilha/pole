@@ -54,7 +54,8 @@ Todas decididas em 2026-12-09:
 - Em **Eu**, o vendedor pode trocar a senha. Se esquecer, o gerente gera uma nova na tela da equipe (não há recuperação por e-mail).
 - O gerente pode desativar um vendedor que saiu: a conta é bloqueada (`ban_duration`) e o histórico fica.
 - Desligar "allow new users to sign up" e a confirmação de e-mail no Supabase. Supabase já limita tentativas de login.
-- A conta do gerente (o amigo) é criada por nós no lançamento, do mesmo jeito.
+- A conta do gerente (o amigo) é criada por nós no lançamento, do mesmo jeito. Se o gerente sair da loja, nós desligamos a conta dele e criamos a do novo gerente; o gerente não cria nem desliga outro gerente.
+- **E-mail no futuro:** só se a loja pedir, e pago por ela (domínio e e-mail profissional). Nunca o e-mail pessoal do dono.
 - **Por que é seguro o bastante agora:** a loja é uma só, quem usa é a equipe e o dado é de vendas, não de pagamento. O ponto fraco é a senha passar pelo WhatsApp; por isso ela é aleatória, aparece uma vez e o vendedor pode trocar. Se um dia tiver várias lojas ou dados sensíveis, volta o código por e-mail.
 
 ## 4. Fotos (Storage) e remove.bg
