@@ -21,6 +21,7 @@ type BoxViewProps = {
   /** Fichas das vendas de todos os GPs (não vencem). */
   salesFichas: number;
   missionFichas: number;
+  bonusFichas: number;
   missions: Mission[];
   giftPacks: SealedPack[];
 };
@@ -31,7 +32,7 @@ type QueueItem = { pack: Pack; request: OpenRequest };
 /** Pacotes da fila de abertura e o carro que saiu do pacote da vez. */
 type Session = { queue: QueueItem[]; index: number; reveal: RevealItem };
 
-export function BoxView({ owner, state, balance, salesFichas, missionFichas, missions, giftPacks }: BoxViewProps) {
+export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, missions, giftPacks }: BoxViewProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -71,6 +72,7 @@ export function BoxView({ owner, state, balance, salesFichas, missionFichas, mis
         </Link>
         <p className="text-sm text-muted tabular-nums">
           Vendas {salesFichas} · Missões {missionFichas} · Repetidas {state.refunds}
+          {bonusFichas > 0 && <> · Bônus {bonusFichas}</>}
           {state.spent > 0 && <> · Gastas −{state.spent}</>}
         </p>
       </header>

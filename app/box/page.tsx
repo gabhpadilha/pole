@@ -43,6 +43,7 @@ async function MyBox() {
       balance={box.balance}
       salesFichas={box.salesFichas}
       missionFichas={box.missionFichas}
+      bonusFichas={box.bonusFichas ?? 0}
       missions={box.missions}
       giftPacks={box.gifts}
     />

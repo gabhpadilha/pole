@@ -22,7 +22,7 @@ export type Me = {
   role: Role;
   name: string;
   username: string;
-  /** O piloto, se for vendedor. O gerente não corre. */
+  /** O piloto, se corre: todo vendedor e o gerente marcado com `corre` no banco. */
   seller: Seller | null;
   seenCars: string[];
 };
@@ -147,6 +147,7 @@ type ProfileRow = {
   carro_escolhido: string | null;
   par_equipado: string | null;
   carros_vistos: string[] | null;
+  corre: boolean;
 };
 
 type DayRow = {
@@ -186,7 +187,7 @@ async function loadFromDb(): Promise<Store> {
   const [profiles, shop, days, gps, rules, collection] = await Promise.all([
     supabase
       .from("perfis")
-      .select("id, user_id, usuario, nome, numero, papel, ativo, foto_path, carro_escolhido, par_equipado, carros_vistos")
+      .select("id, user_id, usuario, nome, numero, papel, ativo, foto_path, carro_escolhido, par_equipado, carros_vistos, corre")
       .order("numero"),
     supabase.from("lojas").select("nome").maybeSingle(),
     supabase.rpc("vendas_por_dia"),
@@ -203,7 +204,7 @@ async function loadFromDb(): Promise<Store> {
   if (!mine) return emptyStore(today);
 
   const counts = new Map(((collection.data ?? []) as { vendedor_id: string; carros: number }[]).map((row) => [row.vendedor_id, row.carros]));
-  const racers = rows.filter((row) => row.papel === "vendedor" && row.ativo);
+  const racers = rows.filter((row) => (row.papel === "vendedor" || row.corre) && row.ativo);
 
   // Fotos: endereços assinados, num pedido só.
   const paths = racers.map((row) => row.foto_path).filter((path): path is string => Boolean(path));

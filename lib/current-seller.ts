@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { type Me, getMe as storeMe, loadStore } from "./store";
 import type { Seller } from "./types";
 
-/** O piloto que está usando o app (vendedor logado), ou undefined (gerente ou ninguém). Carrega a loja. */
+/** O piloto que está usando o app (vendedor, ou gerente que corre), ou undefined. Carrega a loja. */
 export async function getMe(): Promise<Seller | undefined> {
   await loadStore();
   return storeMe()?.seller ?? undefined;

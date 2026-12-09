@@ -31,6 +31,8 @@ export type BoxData = {
   balance: number;
   salesFichas: number;
   missionFichas: number;
+  /** Fichas dadas à mão (ajuste), como no acesso de teste. */
+  bonusFichas?: number;
   missions: Mission[];
   gifts: Gift[];
 };
@@ -105,7 +107,7 @@ function demoBox(sellerId: string): BoxData {
 type GiftRow = { id: string; tipo: string; raridade: Rarity; ref: string; posicao: number | null };
 
 /** Coleção, fichas gastas e devolvidas do piloto logado. */
-async function loadState(me: Me): Promise<EconomyState> {
+async function loadState(me: Me): Promise<EconomyState & { bonus: number }> {
   const supabase = await createClient();
   const [collection, moves] = await Promise.all([
     supabase.from("colecao").select("carta_id, quantidade"),
@@ -114,13 +116,16 @@ async function loadState(me: Me): Promise<EconomyState> {
   if (collection.error || moves.error) throw new Error("Não deu para ler a coleção.");
   let spent = 0;
   let refunds = 0;
+  let bonus = 0;
   for (const move of moves.data as { delta: number; motivo: string }[]) {
-    if (move.delta < 0) spent -= move.delta;
+    if (move.motivo === "ajuste") bonus += move.delta;
+    else if (move.delta < 0) spent -= move.delta;
     else refunds += move.delta;
   }
   return {
     spent,
     refunds,
+    bonus,
     collection: Object.fromEntries((collection.data as { carta_id: string; quantidade: number }[]).map((row) => [row.carta_id, row.quantidade])),
     opened: [],
     equipped: me.seller?.equipped ?? null,
@@ -153,7 +158,8 @@ export async function loadBox(me: Me): Promise<BoxData> {
     state,
     balance: total,
     salesFichas: sales,
-    missionFichas: Math.max(0, total - sales - state.refunds + state.spent),
+    missionFichas: Math.max(0, total - sales - state.refunds - state.bonus + state.spent),
+    bonusFichas: state.bonus,
     missions: (missions.data as { tipo: string; alvo: number; progresso: number; semana: string }[])
       .filter((row) => isMissionKind(row.tipo))
       .map((row) => makeMission(`${row.semana}-${row.tipo}`, row.tipo as Mission["kind"], row.alvo, row.progresso)),

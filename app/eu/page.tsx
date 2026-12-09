@@ -18,7 +18,7 @@ export default function MePage() {
   );
 }
 
-/** Eu: o seu perfil (o mesmo que os colegas veem), a foto da carta e a conta. O gerente vê só a conta. */
+/** Eu: o seu perfil (o mesmo que os colegas veem), a foto da carta e a conta. O gerente que não corre vê só a conta. */
 async function MyDriver() {
   const viewer = await getViewer();
   const demo = isDemoMode();

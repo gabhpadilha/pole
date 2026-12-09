@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · O gerente também pode correr (acesso de teste do dono)
+- **Decisão:** o acesso `master` do dono é gerente e piloto ao mesmo tempo: carro na corrida (nº 1), vendas, Box, Garagem e carta, além da Gestão. Ganhou o pacote de boas-vindas e 3.000 fichas de bônus para testar.
+- **Motivo:** "libera tudo no meu acesso, box, tudo. Como se eu fosse piloto… eu quero testar tudo".
+- **O que mudou:** coluna `perfis.corre` (só muda pelo SQL; ninguém consegue se marcar pelo app), migração `20261209200000_gerente_corre.sql`. Fichas dadas à mão usam o motivo `ajuste` e aparecem como "Bônus" no Box.
+
 ### 2026-12-09 · Banco ligado no app (Supabase), sem chave secreta
 - **Decisão:** o dono mandou fazer tudo sem pedir de novo ("pode já botando tudo no app"). O app passou a ler e gravar no Supabase.
 - **Como ficou, e onde desvia do plano:**
