@@ -146,7 +146,7 @@ async function loadState(me: Me): Promise<EconomyState & { bonus: number }> {
     bonus,
     collection: Object.fromEntries((collection.data as { carta_id: string; quantidade: number }[]).map((row) => [row.carta_id, row.quantidade])),
     opened: [],
-    equipped: me.seller?.equipped ?? null,
+    equipped: (me.seller ?? me.chief)?.equipped ?? null,
   };
 }
 

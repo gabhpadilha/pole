@@ -104,7 +104,7 @@ export function PackStage({ pack, item, owner, reduced, onReady }: PackStageProp
         </div>
       )}
 
-      {/* Estouro de luz da raridade e clarão branco curto. */}
+      {/* Estouro de luz da raridade e um clarão curto saindo do pacote (sem lavar a tela). */}
       {!reduced && (
         <>
           <div
@@ -115,7 +115,14 @@ export function PackStage({ pack, item, owner, reduced, onReady }: PackStageProp
               animation: `pk-burst .9s ease-out both ${ms(TEAR_AT + 80)}`,
             }}
           />
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-white opacity-0" style={{ animation: `pk-flash .5s ease-out both ${ms(TEAR_AT + 60)}` }} />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-0"
+            style={{
+              background: `radial-gradient(circle at 50% 46%, rgba(255,255,255,.85), rgba(${rgb},.45) 22%, transparent 58%)`,
+              animation: `pk-flash .45s ease-out both ${ms(TEAR_AT + 60)}`,
+            }}
+          />
         </>
       )}
 

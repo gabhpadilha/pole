@@ -6,6 +6,11 @@ A mais nova em cima. Formato: `### 2026-12-10 · Fichas das vendas só quando o 
 - **O que mudou:** `private.saldo` conta só as vendas de GPs encerrados (migration `20261212120000_fichas_no_fim_do_gp.sql`); `lib/economy-server.ts` (`pendingSalesFichas`, `pendingFichas` no Box), `lib/team.ts` (`managerEarnedFichas` só GPs encerrados, `managerPendingFichas`), textos do Box, de Como funciona, do card da equipe e das estatísticas do chefe.
 - **Cuidado que fica:** a missão também conta as vendas lançadas; se uma venda errada completar uma missão e depois for apagada, a missão volta a ficar incompleta e as fichas dela saem do saldo.
 
+### 2026-12-09 · Correções antes de a loja começar a usar
+- **Garagem do chefe de equipe:** o acesso do gerente que não corre sempre mostrava o Hatch de largada "Na pista", e a troca de carro parecia não funcionar (o banco gravava). Corrigido em `lib/economy-server.ts` (`loadState` lê o carro ativo do chefe também).
+- **Abertura do pacote:** o clarão começava com 80% de branco desde o primeiro quadro (a animação com `both` aplica o 0% durante a espera), e a tela ficava "branco fosco" até o rasgo. Agora o clarão começa invisível e é uma luz da cor da raridade saindo do pacote, sem lavar a tela (`pk-flash` e `components/pack-stage.tsx`).
+- **Acesso master (do dono):** recebeu 4.080 fichas (motivo `ajuste`) para abrir os 11 carros que faltavam e ver todas as animações. Motivo: "como é acesso master eu não vou usar isso para nada".
+
 ### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-09 · Capa dos pacotes com a marca nova

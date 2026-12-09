@@ -43,6 +43,6 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 - Stop hook `.claude/hooks/check.sh`: type-check e lint no fim do turno.
 
 ## Pendências
-- O acesso `master` virou o do amigo, o gerente de verdade (2026-12-10): nome "Paulo Henrique", chefe de equipe (`corre = false`). Conta zerada no mesmo dia (sem fichas, carros nem missões; o presente de boas-vindas voltou a ficar fechado). A loja ainda se chama "Loja Teste".
+- Loja "Lelac Hyundai Pato Branco" (conferido no banco em 2026-12-09): o gerente de verdade é `paulohenrique` (Paulo Henrique, chefe de equipe) e o acesso do dono é `master` ("Acesso do dono", gerente que não corre). O `master` ganhou 4.080 fichas de ajuste para ver as animações. Ainda sem vendedores e sem vendas.
 - Encerramento automático do GP no dia 5 e missões de segunda: hoje as missões são calculadas na hora; o GP é encerrado pelo gerente.
 - Sem testes automatizados; só type-check, lint, build e o percurso com Playwright.

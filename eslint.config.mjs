@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // WASM do MediaPipe copiado no postinstall.
     "public/mediapipe/**",
+    // Scripts que geram os tutoriais e o guia da marca (Node, fora do app).
+    "docs/**",
   ]),
 ]);
 
