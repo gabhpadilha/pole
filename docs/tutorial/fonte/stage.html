@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pole · Tutorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#fff;font-family:Archivo,system-ui,sans-serif}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 0%,rgba(255,255,255,.08),transparent 70%),#000}
+.grid{position:absolute;inset:0;opacity:.35;background-image:linear-gradient(#1c1c1e 1px,transparent 1px),linear-gradient(90deg,#1c1c1e 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(60% 70% at 30% 50%,#000,transparent)}
+.phone{position:absolute;left:250px;top:50%;transform:translateY(-50%);width:414px;height:868px;border-radius:56px;border:12px solid #1c1c1e;box-shadow:0 0 0 1px #3a3a3c,0 40px 80px rgba(0,0,0,.6);overflow:hidden;background:#000}
+.phone iframe{width:390px;height:844px;border:0;display:block}
+.side{position:absolute;left:820px;right:140px;top:50%;transform:translateY(-50%)}
+.chap{display:flex;align-items:center;gap:14px;color:#8e8e93;font-size:26px;font-weight:500;margin-bottom:22px}
+.chap i{display:block;width:28px;height:28px;background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/14px 14px;border:1px solid #333}
+h1{font-stretch:125%;font-weight:800;font-size:68px;line-height:1.02;letter-spacing:-.02em;margin:0 0 26px}
+p{font-size:34px;line-height:1.38;margin:0;color:#e5e5ea;max-width:900px}
+p b{color:#fff}
+.tip{margin-top:30px;display:inline-flex;gap:14px;align-items:flex-start;font-size:26px;line-height:1.35;color:#fff;background:#1c1c1e;border-left:6px solid #e10600;border-radius:10px;padding:18px 22px;max-width:900px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:8px;background:#1c1c1e}
+.prog span{display:block;height:100%;background:#e10600;transition:width .6s}
+.logo{position:absolute;left:250px;top:44px;height:30px}
+.tap{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(225,6,0,.35);border:3px solid #e10600;pointer-events:none;opacity:0;transform:scale(.4);transition:opacity .15s,transform .35s}
+.tap.on{opacity:1;transform:scale(1)}
+.cover{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;justify-content:center;padding:0 200px;opacity:0;transition:opacity .5s;pointer-events:none}
+.cover.on{opacity:1}
+.cover svg{height:110px;width:auto;margin-bottom:56px;align-self:flex-start}
+.cover h2{font-stretch:125%;font-weight:800;font-size:92px;line-height:1;letter-spacing:-.02em;margin:0 0 24px}
+.cover p{font-size:38px;color:#8e8e93}
+.cover .flag{position:absolute;left:0;right:0;bottom:0;height:64px;background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/32px 32px;mask-image:linear-gradient(90deg,#000,transparent 80%)}
+.fade{transition:opacity .35s}
+.card{pointer-events:none;position:absolute;left:120px;top:50%;transform:translateY(-50%);width:650px;background:#0e0e10;border:1px solid #2c2c2e;border-radius:28px;padding:40px;opacity:0;transition:opacity .4s;font-size:26px;line-height:1.35}
+.card.on{opacity:1}
+.card h3{font-stretch:125%;font-weight:800;font-size:34px;margin:0 0 22px;letter-spacing:-.01em}
+.card table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.card td,.card th{padding:12px 8px;border-bottom:1px solid #2c2c2e;text-align:left;vertical-align:top}
+.card th{color:#8e8e93;font-weight:600;font-size:.8em}
+.card td.n,.card th.n{text-align:right}
+.card tr.tot td{border-bottom:0;font-weight:800;font-size:1.25em;color:#fff}
+.card .big{font-stretch:125%;font-weight:800;font-size:2.6em;line-height:1;color:#fff}
+.card .red{color:#e10600}.card .g{color:#30d158}.card .m{color:#8e8e93}
+.card ul{margin:0;padding-left:1.1em}.card li{margin:.35em 0}
+.phone{transition:opacity .4s}
+.phone.off{opacity:0}
+/* vertical */
+body.v{width:1080px;height:1920px}
+body.v .grid{mask-image:radial-gradient(70% 50% at 50% 40%,#000,transparent)}
+body.v .logo{left:60px;top:56px;height:34px}
+body.v .phone{left:50%;top:140px;transform:translateX(-50%);width:790px;height:1284px;border-radius:52px;border-width:10px}
+body.v .phone iframe{width:390px;height:640px;transform:scale(1.9744);transform-origin:0 0}
+body.v .side{left:64px;right:64px;top:1470px;transform:none}
+body.v .chap{position:absolute;top:-1372px;right:0;margin:0;font-size:26px}
+body.v h1{font-size:58px;margin-bottom:18px}
+body.v p{font-size:33px;max-width:none}
+body.v .tip{margin-top:22px;font-size:27px;max-width:none;padding:16px 20px}
+body.v .card{left:50%;top:140px;transform:translateX(-50%);width:790px;min-height:1284px;padding:56px;font-size:34px;display:flex;flex-direction:column;justify-content:center}
+body.v .card h3{font-size:46px}
+body.v .prog{top:0;bottom:auto;height:10px}
+body.v .cover{padding:0 80px}
+body.v .cover h2{font-size:96px}
+body.v .cover p{font-size:40px}
+
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+<svg class="logo" viewBox="0 0 141 40" fill="#fff"><g fill-rule="evenodd"><path d="M0 0H20A14 14 0 0 1 20 28H0Z M12 10H20A4 4 0 0 1 20 18H12Z M6 28H12V34H6Z M0 34H6V40H0Z"/><path transform="translate(39 0)" d="M14 0H22A14 14 0 0 1 36 14V26A14 14 0 0 1 22 40H14A14 14 0 0 1 0 26V14A14 14 0 0 1 14 0Z M15 10H21A4 4 0 0 1 25 14V26A4 4 0 0 1 21 30H15A4 4 0 0 1 11 26V14A4 4 0 0 1 15 10Z"/><path transform="translate(80 0)" d="M0 0H12V30H28V40H0Z"/><path transform="translate(113 0)" d="M0 0H28V10H12V15H24V25H12V30H28V40H0Z"/></g><rect y="28" width="6" height="6" fill="#e10600"/></svg>
+<div class="phone"><iframe id="app" src="about:blank"></iframe></div>
+<div class="side fade" id="side"><div class="chap"><i></i><span id="chap"></span></div><h1 id="title"></h1><p id="text"></p><div class="tip" id="tip" style="display:none"></div></div>
+<div class="card" id="card"></div><div class="tap" id="tap"></div>
+<div class="prog"><span id="bar" style="width:0"></span></div>
+<div class="cover" id="cover"><svg viewBox="0 0 141 40" fill="#fff"><use href="#"/></svg><h2 id="ct"></h2><p id="cs"></p><div class="flag"></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+if(location.search.includes('v=1'))document.body.classList.add('v');
+$('cover').querySelector('svg').outerHTML=document.querySelector('.logo').outerHTML.replace('class="logo"','');
+window.scene=(o)=>{const s=$('side');s.style.opacity=0;setTimeout(()=>{$('chap').textContent=o.chap||'';$('title').textContent=o.title||'';$('text').innerHTML=o.text||'';const t=$('tip');if(o.tip){t.style.display='';t.textContent=o.tip}else t.style.display='none';s.style.opacity=1},350);if(o.p!=null)$('bar').style.width=(o.p*100)+'%'};
+window.cover=(t,sub,on=true)=>{$('ct').textContent=t;$('cs').textContent=sub||'';$('cover').classList.toggle('on',on)};
+window.tap=(x,y)=>{const e=$('tap');e.style.left=x+'px';e.style.top=y+'px';e.classList.add('on');setTimeout(()=>e.classList.remove('on'),700)};
+window.go=(url)=>{$('app').src=url};
+window.card=(h)=>{const c=$('card');if(h){c.innerHTML=h;c.classList.add('on');document.querySelector('.phone').classList.add('off')}else{c.classList.remove('on');document.querySelector('.phone').classList.remove('off')}};
+}
+</script>
+</body>
+</html>
