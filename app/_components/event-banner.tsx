@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { EVENT_CARS, LATEST_EVENT, SEASON_CARS, eventCarImage } from "@/lib/event-cars";
 
-/** As lendárias em fila na diagonal, de trás para a frente: posição e tamanho de cada uma. */
+/** As lendárias lado a lado, do mesmo tamanho e na mesma linha do asfalto, como num grid de largada. */
 const FORMATION = [
-  { id: "gt-marinho", className: "right-[1%] bottom-[50%] w-[44%] brightness-[0.8]" },
-  { id: "gt-flecha", className: "right-[3%] bottom-[33%] w-[57%] brightness-90" },
-  { id: "gt-sol", className: "left-[-3%] bottom-[15%] w-[74%]" },
+  { id: "gt-marinho", className: "left-[0%] bottom-[17%] w-[35.5%]" },
+  { id: "gt-flecha", className: "left-[32.25%] bottom-[17%] w-[35.5%]" },
+  { id: "gt-sol", className: "left-[64.5%] bottom-[17%] w-[35.5%]" },
 ];
 
 /** Cromado de abertura de TV: claro em cima, uma linha escura no meio e reflexo embaixo. */
@@ -23,7 +23,6 @@ export function EventBanner() {
     const car = EVENT_CARS.find((c) => c.id === spot.id);
     return car ? { ...spot, car } : null;
   }).filter((spot) => spot !== null);
-  const front = lineup.at(-1);
   // "Temporada 90": a palavra em cima e o número grande, cromado.
   const [, word = LATEST_EVENT, number = ""] = /^(.*?)\s*(\d+)?$/.exec(LATEST_EVENT) ?? [];
 
@@ -41,16 +40,8 @@ export function EventBanner() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#07080b_0%,rgb(7_8_11/0.55)_34%,transparent_52%,rgb(7_8_11/0.35)_74%,#07080b_100%)]"
       />
 
-      {/* As lendárias, com o reflexo da da frente no asfalto molhado. */}
+      {/* As lendárias lado a lado no asfalto molhado. */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        {front && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={eventCarImage(front.car, "34")}
-            alt=""
-            className="absolute bottom-[-4%] left-[-3%] w-[74%] -scale-y-100 opacity-25 blur-[1px] [mask-image:linear-gradient(to_top,black,transparent_55%)]"
-          />
-        )}
         {lineup.map((spot) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
