@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Carro vem do Gemini com insulfilm bem escuro
+A mais nova em cima. Formato: `### 2026-12-09 · Épica sem vídeo; o Stock 90 entra no app
+- **Decisão:** a épica usa a animação básica do pacote (o carro surge parado, num clarão). O vídeo do carro chegando fica só para a lendária. O Stock 90 (primeira épica) foi aprovado com o vidro escuro.
+- **Motivo:** "as épicas vão fazer com a animação básica. Só nas lendárias que vão fazer o vídeo dela entrando".
+- **O que mudou:** nada no código (carro de evento já surge parado). Documentação: `linha-de-montagem`, `conhecimento.md`, `docs/prompts-carros.md` e os roteiros 07 a 09. A carta do Stock 90 está em `lib/card-art.ts` (`t90-stock-90`), montada com `scripts/cartas/montar-carta.py ... 77` (o 4º argumento é a espessura da borda).
+
+### 2026-12-09 · Carro vem do Gemini com insulfilm bem escuro
 - **Decisão:** o prompt do carro pede vidro com insulfilm bem escuro, quase preto, sem mostrar o banco por dentro. Nada de simular a transparência do vidro no código.
 - **Motivo:** "se ele vier com um isofilme bem escuro, não precisa recortar nada, daí fica certo… a gente quer ficar simulando essa transparência do vidro… isso vai ficar muito ruim".
 - **O que mudou:** `docs/prompts-carros.md`, os roteiros 07 a 10 (a 3/4 pede o vidro escuro; a de lado e a de cima repetem "the same very dark tinted windows") e a skill `linha-de-montagem`. O Stock 90 é refeito nas 3 vistas com o vidro escuro.

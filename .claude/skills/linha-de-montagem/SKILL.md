@@ -32,7 +32,7 @@ Nome do evento, tema, paleta, ideia da plotagem e a lista de pares com nome e ra
 
 ### 2. Carro do par (dono gera no Gemini, Direção recorta)
 - Prompt-base em `docs/prompts-carros.md`: miniatura 1:64, mesma pose 3/4 de frente, mesma luz, **fundo cinza-claro liso**. Troque o trecho da pintura pela plotagem do evento.
-- Três vistas a partir da 3/4 aprovada: de cima (pista) e de lado virado para a esquerda (no pacote). Só na épica e na lendária, o vídeo da chegada (Veo, prompt no mesmo arquivo); a comum e a rara surgem paradas no pacote, sem vídeo.
+- Três vistas a partir da 3/4 aprovada: de cima (pista) e de lado virado para a esquerda (no pacote). Só na lendária, o vídeo da chegada (Veo, prompt no mesmo arquivo); a comum, a rara e a épica surgem paradas no pacote, sem vídeo (épica sem vídeo desde 2026-12-09).
 - Recorte: `scripts/carros/pintar.py` (fundo) e `scripts/carros/video.py` (vídeo). Saída em `public/carros/<id-do-carro>/`.
 - Vidros: o prompt já pede insulfilm bem escuro (decisão de 2026-12-09), então o vidro vem quase preto e o recorte não deixa cinza. Conferir num fundo escuro e ampliado; se mesmo assim sobrar cinza, pedir ao Gemini "same image, but with very dark tinted windows" em vez de corrigir no código. O `scripts/carros/vidro.py` fica só para os carros antigos.
 - Prévia do carro na garagem e na pista antes de seguir.

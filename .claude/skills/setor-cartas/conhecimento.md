@@ -53,8 +53,8 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 
 ## Carro chegando no pacote (2026-12-08)
 - Vista de lado de cada carro (`lado-<hex>.webp`); as medidas ficam em `lib/car-art.ts` (`CAR_ART`).
-- `components/driving-car.tsx`: comum e rara surgem paradas num clarão, com a sombra no chão (sem andar); épica e lendária chegam em vídeo e ficam balançando de leve. Com movimento reduzido, o carro aparece já parado.
-- `components/pack-stage.tsx`: o carro da raridade da moldura chega na pintura original (vídeo de chegada na lendária e na épica) e para na frente da carta, enquanto ela sobe. O selo "Nova na coleção"/"Repetida" foi para baixo do nome.
+- `components/driving-car.tsx`: comum, rara e épica surgem paradas num clarão, com a sombra no chão (sem andar); só a lendária chega em vídeo e ficam balançando de leve. Com movimento reduzido, o carro aparece já parado.
+- `components/pack-stage.tsx`: o carro da raridade da moldura chega na pintura original (vídeo de chegada só na lendária) e para na frente da carta, enquanto ela sobe. O selo "Nova na coleção"/"Repetida" foi para baixo do nome.
 
 ## Pendências
 - Nenhuma arte do Gemini existe ainda: carros são SVG em código e a carta é só CSS; não há pasta de imagens de carta/carro no repositório.

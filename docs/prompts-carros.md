@@ -10,7 +10,7 @@ Carros no nível de miniatura de colecionador (referências do dono, 2026-12-08:
 - **Vidro com insulfilm bem escuro** (decisão do dono em 2026-12-09): o vidro vem quase preto, sem mostrar o banco por dentro. Assim o recorte não deixa o cinza do fundo no vidro e não é preciso simular transparência.
 - **Três vistas por carro**, todas a partir da 3/4 aprovada:
   - 3/4 de frente: carta, garagem e abertura de pacote;
-  - de lado, virado para a esquerda: chegada no pacote (e o vídeo, na épica e na lendária);
+  - de lado, virado para a esquerda: chegada no pacote (e o vídeo, só na lendária);
   - de cima: o carrinho na pista do GP.
 
 ## Prompt-base (3/4 de frente)

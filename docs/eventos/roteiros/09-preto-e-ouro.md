@@ -57,4 +57,4 @@ Using the attached template, the frame and the car for color and lighting, creat
 
 ---
 
-Pronto: são 5 imagens ✅ para a Direção (3 do carro, a moldura e o fundo). O vídeo de chegada fica para depois do par aprovado.
+Pronto: são 5 imagens ✅ para a Direção (3 do carro, a moldura e o fundo). Na épica não tem vídeo: o carro surge parado no pacote (decisão de 2026-12-09).
