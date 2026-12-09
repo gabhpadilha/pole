@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Camera, ChartColumn, Trophy } from "lucide-react";
+import { ChartColumn, Trophy } from "lucide-react";
 import { FramedCard } from "@/components/profile/framed-card";
 import { SellerCard } from "@/components/seller-card";
 import { TierBadge } from "@/components/tier-badge";
@@ -70,13 +70,6 @@ export function MyCardSummary({ seller, numbers, defaults, wins, podiums, trophi
           </div>
         ))}
       </dl>
-
-      {!seller.photoUrl && (
-        <Link href="/eu" className="flex h-11 items-center justify-center gap-2 rounded-xl bg-kerb-red text-sm font-semibold text-white">
-          <Camera className="size-4" strokeWidth={1.75} aria-hidden />
-          Pôr sua foto na carta
-        </Link>
-      )}
 
       <div className="grid grid-cols-2 gap-2">
         <Link href={profile} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold">

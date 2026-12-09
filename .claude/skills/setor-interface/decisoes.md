@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Início no formato do Cancha Club
+- **Decisão:** o Início fica: status da corrida (mantido) → card "Minha carta" (carta com a skin, números, atalhos Estatísticas e Troféus, missões da semana no pé) → slider de novidades (campanha do mês, pódio do último GP, recorde da loja) → "Na frente". As missões saem do Box. A lista antiga de Novidades sai. O botão "Pôr sua foto na carta" não fica no Início, só no Eu. A arte da campanha (3 carros da Temporada 90) é provisória: troca por uma arte nova com os carros lendários quando estiverem prontos.
+- **Motivo:** "estrutura a home igual é feita no Cancha"; "aquele quadradinho ali do status da corrida… pode manter"; "ao invés de ficar uma página só para objetivo, pode ficar ali também os objetivos"; "a parte do pôr sua foto na carta, deixa pra ficar lá no eu"; "a arte… a gente vai fazer com os carros lendários… deixa esse provisório por enquanto".
+- **O que mudou:** `app/page.tsx`; novos `app/_components/my-card-summary.tsx`, `mission-list.tsx` (veio do Box), `news-slider.tsx`, `news-carousel.tsx`; `loadMissions` em `lib/economy-server.ts`; o Box perdeu as missões.
+
 ### 2026-12-09 · Eu separado em páginas; atalhos no card "Minha carta" do Início
 - **Decisão:** o Eu vira só configuração (foto, senha, conta). Estatísticas (a carta com foto, números e carro, mais o detalhe) e Sala de troféus viram páginas próprias. Para não crescer a barra de baixo, o Início ganha o card "Minha carta", como o `MyCardSummary` do Cancha, com os atalhos Estatísticas e Troféus. A barra segue com 5 abas. Pela classificação dá para abrir as estatísticas e os troféus de um colega.
 - **Motivo:** "tá tudo misturado ali, tá muito feio"; "pra gente dar um capricho a mais em cada parte"; "a gente poderia usar essa mesma solução, porque daí economizaria espaço ali na navbar".

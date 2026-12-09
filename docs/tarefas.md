@@ -4,19 +4,11 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## A fazer (pedido de 2026-12-09)
 
-### 1. Início: slider de novidades e campanhas
-- **O que é:** um carrossel no Início com novidades do app, campanhas da loja, eventos do mês etc., igual ao `NewsSlider` do Cancha Club (`peladApp/app/_components/news-slider.tsx`, só leitura).
-- **Junto:** revisão geral do Início (`app/page.tsx`).
-- **Setor:** Interface.
-- **Em aberto:**
-  - Quem cria os slides de campanha: o gerente (pela Gestão) ou só o dono do app?
-  - O que mais muda no Início além do slider?
-
 ### 2. Missões: interruptor do gerente e saem da Box
 - **Decidido (2026-12-09):**
   - O gerente tem um **interruptor** em Regras: missões ligadas ou desligadas. **Sem configurar, ficam desligadas** e não aparecem em lugar nenhum.
   - Ligadas, ele escolhe os desafios, a meta de cada um e quantas fichas cada um paga.
-  - As missões **saem da Box**.
+  - As missões **saem da Box** (feito em 2026-12-10: estão no Início, no card "Minha carta").
   - O app pode ser lançado **sem missões** no começo, para ficar simples.
 - **Para pensar:** levar as missões para o Início, talvez no lugar do ranking (Top da corrida).
 - **Setores:** Economia (missões e fichas), Corrida (tela de Regras) e Interface (Início).
@@ -89,4 +81,5 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## Feito
 
+- **2026-12-10 · Início no formato do Cancha (tarefa 1).** Status da corrida, card "Minha carta" com atalhos e missões, slider de novidades e "Na frente". As missões saíram do Box. **Pendente:** arte nova da campanha com os carros lendários (a de hoje é provisória); os atalhos Estatísticas e Troféus apontam para o perfil até as tarefas 4 e 5.
 - **2026-12-09 · Conquistas apagadas.** Saíram as conquistas de bronze, prata e ouro (`lib/badges.ts`, `badge-room`, `badge-emblem`) e a seção "Troféus" do perfil, que só mostrava elas. O dono não tinha pedido. A meta de 12 carros foi para `lib/default-settings.ts`.
