@@ -28,15 +28,6 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 - **Setores:** Corrida (quem ganha), Estúdio de cartas (arte do troféu) e Interface (galeria).
 - **Próximo passo:** prévia da galeria no tamanho do celular, para o dono aprovar.
 
-### 5. Estatísticas do vendedor (tela gerencial)
-- **Decidido (2026-12-09):** tela bem detalhada e gerencial, útil também para o gerente acompanhar cada vendedor.
-- **Base:** as estatísticas que formam a nota (as 6 acima, com meta = 70 e recorde da loja = 100, em `lib/score.ts`) e os dados que o gerente informa ao lançar a venda.
-- **Não se perdeu:** o extrato da nota e o resumo das estatísticas existem no perfil do piloto (`components/profile/score-statement.tsx` e `stats-summary.tsx`). A tela nova parte deles.
-- **Setores:** Interface e Corrida.
-- **Em aberto:**
-  - Quais números entram além das 6: evolução mês a mês, comparação com a média da loja, o quanto falta para a meta e para o recorde?
-  - O gerente vê uma tela com todos os vendedores lado a lado, ou abre um por um?
-
 ### 6. Foto do piloto: tirar o fundo igual ao Cancha Club
 - **Pedido (2026-12-09):** o recorte da foto fica exatamente no padrão do Cancha, que o dono considera perfeito.
 - **Hoje no Pole:** só o remove.bg (`app/api/remove-bg/route.ts`, `components/profile/photo-picker.tsx`). Tem a opção "Tirar o fundo da foto"; se falhar, salva a foto com fundo.
@@ -71,6 +62,7 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## Feito
 
+- **2026-12-10 · Estatísticas do piloto (tarefa 5).** `/vendedores/[id]` virou a página de Estatísticas (`components/stats/stats-view.tsx`, `lib/seller-stats.ts`): carta grande, GP de agora com cada estatística contra meta e recorde, gráfico da nota GP a GP, comparação com a loja, carreira, "Como sai a nota" e GP a GP. "Cartas de cada GP" saiu daqui (proposta: Sala de troféus). **Depois:** detalhes por venda (modelo, 0 km ou seminovo, tempo em estoque), que pedem uma consulta nova no banco.
 - **2026-12-10 · Missões nas mãos do gerente (tarefa 2).** Interruptor em Regras (desligadas por padrão); ele escolhe os desafios, a meta da semana e as fichas de cada um. Migration `20261210130000_missoes_do_gerente.sql` aplicada no Supabase em 2026-12-10, com o ok do dono.
 - **2026-12-10 · Início no formato do Cancha (tarefa 1).** Status da corrida, card "Minha carta" com atalhos e missões, slider de novidades e "Na frente". As missões saíram do Box. **Pendente:** arte nova da campanha com os carros lendários (a de hoje é provisória); os atalhos Estatísticas e Troféus apontam para o perfil até as tarefas 4 e 5.
 - **2026-12-09 · Conquistas apagadas.** Saíram as conquistas de bronze, prata e ouro (`lib/badges.ts`, `badge-room`, `badge-emblem`) e a seção "Troféus" do perfil, que só mostrava elas. O dono não tinha pedido. A meta de 12 carros foi para `lib/default-settings.ts`.

@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Página de Estatísticas do piloto
+- **Decisão:** `/vendedores/[id]` vira Estatísticas: carta grande (foto, skin, carro), nome, número, tier e nota geral/vitórias/pódios/carros; o GP de agora (posição, nota do mês, cada estatística numa barra até o recorde com risco na meta, frase do que falta e o peso); gráfico de barras da nota do mês GP a GP com a linha da meta; comparação com a média da loja; carreira (carros, R$ em acessórios, % financiados, % com acessório, melhores meses, retorno do F&I); "Como sai a nota" e GP a GP. "Cartas de cada GP" saiu (proposta: ir para a Sala de troféus).
+- **Motivo:** "tela de estatísticas bem gerencial mesmo, detalhada… pro gerente ver como que tá o desempenho de cada vendedor"; aprovou a prévia: "Aprovado".
+- **O que mudou:** `components/stats/stats-view.tsx`, `lib/seller-stats.ts`, `app/vendedores/[id]/page.tsx`. O Eu segue com o `ProfileView` até a tarefa 7.
+
 ### 2026-12-10 · Início no formato do Cancha Club
 - **Decisão:** o Início fica: status da corrida (mantido) → card "Minha carta" (carta com a skin, números, atalhos Estatísticas e Troféus, missões da semana no pé) → slider de novidades (campanha do mês, pódio do último GP, recorde da loja) → "Na frente". As missões saem do Box. A lista antiga de Novidades sai. O botão "Pôr sua foto na carta" não fica no Início, só no Eu. A arte da campanha (3 carros da Temporada 90) é provisória: troca por uma arte nova com os carros lendários quando estiverem prontos.
 - **Motivo:** "estrutura a home igual é feita no Cancha"; "aquele quadradinho ali do status da corrida… pode manter"; "ao invés de ficar uma página só para objetivo, pode ficar ali também os objetivos"; "a parte do pôr sua foto na carta, deixa pra ficar lá no eu"; "a arte… a gente vai fazer com os carros lendários… deixa esse provisório por enquanto".
