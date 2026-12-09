@@ -45,8 +45,9 @@ Setor(es): Engenharia (banco, o próximo); Estúdio de cartas (épicas e lendár
 - Conferido: type-check, lint, build e o percurso no celular com o gerente e a vendedora de teste (Playwright, sem erros).
 - Variáveis públicas do Supabase já estão na Vercel. A `main` ainda não tem esse código.
 
+- Com o ok do dono, foi para a `main`. Banco limpo; criada a "Loja Teste" com o gerente `master` (acesso de teste do dono, para testar em produção). A senha foi passada ao dono no chat e não fica no repositório.
+
 ## Esperando o dono
-- Ok para juntar `claude/lucid-wozniak-wm9ybj` na `main`.
-- Nome da loja, nome e usuário do gerente (o amigo), para criar a conta de verdade e apagar a loja de teste.
+- Nome da loja, nome e usuário do gerente (o amigo), quando terminarem os testes: criar com `private.criar_loja` e decidir se a "Loja Teste" é apagada.
 - No painel do Supabase: desligar o cadastro aberto e ligar a proteção contra senha vazada.
 - Mandar as artes do GT Flecha.
