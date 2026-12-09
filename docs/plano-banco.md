@@ -1,18 +1,23 @@
 # Plano do banco do Pole no Supabase
 
-**Situação:** proposta de 2026-12-09, esperando a aprovação do dono. Nada foi criado.
-Projeto na organização **pole-app**, região **sa-east-1** (São Paulo). Ainda não aparece nas sessões: o conector do Supabase precisa ser reconectado escolhendo a pole-app.
+**Situação:** proposta de 2026-12-09, esperando a aprovação do dono. Nada foi criado no banco.
+Projeto `vrcrpqmepavxjmdgyafn` na organização **poleapp**, região **sa-east-1** (São Paulo), plano grátis. Visto pelo conector em 2026-12-09.
+
+**Começa do zero (dono, 2026-12-09):** tudo o que está no app hoje (nomes, vendas, GPs, acessos) é exemplo visual. O banco nasce vazio, só com a loja e a conta do gerente (o amigo do dono). Ele cadastra os vendedores dele.
+**Só serviços grátis:** o Pole não tem fins lucrativos; o dono ajuda o amigo sem receber.
 
 ## Resumo para o dono
 - Cada loja fica separada no banco. O gerente lança vendas, muda as regras, cadastra vendedores e encerra o GP. O vendedor entra pelo celular com um código que chega no e-mail dele.
 - As fichas são contadas no servidor e o celular só mostra o saldo. Pacote só abre no servidor, então ninguém inventa fichas nem carros.
-- A migração vai em 8 passos pequenos, e o app continua funcionando depois de cada um. Os dados fictícios viram a "Loja Demo", para mostrar o app a clientes.
+- A migração vai em 8 passos pequenos, e o app continua funcionando depois de cada um. Os dados de exemplo não vão para o banco.
 
-## Decisões do dono (com recomendação)
-1. **Login por e-mail com código (grátis) ou por SMS/WhatsApp (pago por mensagem)?** Recomendo e-mail agora e telefone depois, se os vendedores reclamarem.
+## Decisões do dono
+- **Decidido:** login por e-mail com código (o SMS é pago) e só planos grátis.
+
+**Ainda abertas (com recomendação):**
+1. **De onde sai o e-mail do código?** O envio que vem no Supabase só manda para a equipe do projeto. Recomendo um Gmail criado para o Pole (grátis, cerca de 500 por dia). A outra opção é o Resend grátis, que pede um domínio próprio.
 2. **Regra nova vale para quê?** Recomendo: para o GP aberto e os próximos. GP encerrado fica como estava.
 3. **Venda corrigida ou apagada pelo gerente mexe nas fichas?** Recomendo que sim, porque as fichas saem das vendas. O saldo pode ficar negativo até a próxima venda; o Box mostra 0.
-4. **Plano grátis ou pago?** Recomendo testar no grátis e passar para o Pro antes da primeira loja pagante (backup e projeto que não pausa).
 
 ## 1. Tabelas (técnico)
 | Tabela | Colunas principais | Chaves e observações |
@@ -48,30 +53,29 @@ Projeto na organização **pole-app**, região **sa-east-1** (São Paulo). Ainda
 - O vendedor abre `/entrar`, digita o e-mail e recebe o código (`signInWithOtp` com `shouldCreateUser: false`). A sessão dura bastante.
 - Código é melhor que link mágico no celular: o link costuma abrir em outro navegador.
 - Desligar "allow new users to sign up".
-- **E-mail:** o envio que vem pronto no Supabase tem limite baixo; ligar um SMTP próprio (Resend, com domínio da Pole).
+- **E-mail:** o envio que vem pronto no Supabase só manda para a equipe do projeto; ligar um SMTP grátis (decisão aberta 1).
 - **Telefone:** SMS/WhatsApp exige provedor pago. Fica para depois.
 
 ## 4. Fotos (Storage) e remove.bg
 - Bucket privado `fotos`, caminho `<loja_id>/<vendedor_id>.png`. Leitura pela loja; gravação só do próprio arquivo ou do gerente.
 - URLs assinadas geradas em lote no servidor (1 h), no lugar do `useLocalValue(photoKey(...))`.
-- `app/api/remove-bg/route.ts`: exige sessão, recorta, sobe no Storage e grava `perfis.foto_path`. Sem chave ou crédito, sobe sem recorte. Limite de 3 trocas por dia.
+- `app/api/remove-bg/route.ts`: exige sessão, recorta, sobe no Storage e grava `perfis.foto_path`. Usa só a cota grátis do remove.bg; sem chave ou sem crédito, sobe a foto sem recorte. Limite de 3 trocas por dia.
 
 ## 5. Ordem da migração (cada passo deixa o app no ar)
 1. **Camada de dados sem banco:** `lib/repo/` com funções assíncronas que ainda leem `lib/data.ts`; os ~35 arquivos passam a usá-la. Nada muda na tela.
-2. **Banco criado:** `@supabase/supabase-js` e `@supabase/ssr`, `supabase/migrations/` (tabelas, views, RLS, funções), seed da Loja Demo, tipos gerados e variáveis na Vercel.
+2. **Banco criado:** `@supabase/supabase-js` e `@supabase/ssr`, `supabase/migrations/` (tabelas, views, RLS, funções), a loja e a conta do gerente criadas vazias, tipos gerados e variáveis na Vercel.
 3. **Login:** `proxy.ts` (conferir na doc do Next 16), tela `/entrar`, `getMe()` lendo a sessão, `requireGerente()` para Gestão, Regras, Importar e Nova venda. O cookie `pole_eu` fica num modo demo.
 4. **Leitura do banco:** `lib/repo/` troca para o Supabase. A loja é resolvida pela sessão fora do cache; a classificação usa `"use cache"` + `cacheTag("loja:"+id)`. Fichas, coleção e missões sem cache.
 5. **Escritas do gerente:** server actions com `requireGerente()` e `updateTag`. O encerramento chama a RPC `encerrar_gp`.
-6. **Perfil:** foto e carro para Storage e `perfis`; no 1º login, oferecer "trazer do aparelho".
+6. **Perfil:** foto e carro para Storage e `perfis`. O que está salvo no aparelho é exemplo e é descartado.
 7. **Economia:** saldo, missões, pacotes e presentes vindos das views e RPCs; sai `hooks/use-economy.ts`.
 8. **GP automático e limpeza:** tarefa no dia 5 (`pg_cron` ou Cron da Vercel) e remoção de `lib/data.ts`, `lib/storage-keys.ts` e `useLocalValue` do caminho de produção.
 
-## 6. Custos e cotas (conferir os preços do dia)
-- **Supabase Free:** 500 MB de banco, 1 GB de arquivos, 50 mil usuários ativos/mês; pausa após 7 dias sem uso; sem backup; limite de projetos grátis por organização.
-- **Supabase Pro:** cerca de US$ 25/mês, com backup diário.
-- **Vercel Hobby:** não pode uso comercial; cron uma vez por dia. Pro: cerca de US$ 20 por membro/mês.
-- **Resend:** grátis até cerca de 3 mil e-mails/mês.
-- **remove.bg:** pago por crédito; o limite diário segura o gasto.
+## 6. Cotas grátis (conferir na página de cada serviço)
+- **Supabase Free:** 500 MB de banco e 1 GB de arquivos. Pausa depois de 7 dias sem uso, o que não deve acontecer com a loja usando todo dia. Não tem backup automático: exportar o banco de vez em quando.
+- **Vercel Hobby:** serve para projeto sem fins lucrativos. A tarefa agendada roda no máximo uma vez por dia, o que basta para o encerramento do GP.
+- **E-mail do código:** Gmail (cerca de 500 por dia) ou Resend grátis (cerca de 3 mil por mês).
+- **remove.bg:** só a cota grátis do mês. Quando acaba, a foto entra sem recorte.
 
 ## Antes de implementar
 - Conferir na doc local do Next 16 (`node_modules/next/dist/docs/`): `proxy.ts`, `updateTag` e `"use cache"` sem cookies.

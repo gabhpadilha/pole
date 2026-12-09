@@ -36,10 +36,10 @@ Setor(es): Engenharia (banco, o próximo); Estúdio de cartas (épicas e lendár
 - **`api.supabase.com` pelo proxy:** mostra outra conta (só o peladApp). Não usar para o Pole.
 
 ## Atualização 2026-12-09 (sessão seguinte)
-- **Supabase conferido: o projeto da pole-app ainda NÃO aparece.** A sessão não tinha conector do Supabase, e `api.supabase.com` pelo proxy continua mostrando só o peladApp (`us-east-1`). O dono precisa reconectar escolhendo a pole-app e abrir sessão nova.
+- **Supabase conferido:** o conector apareceu no meio da sessão e mostra o projeto `vrcrpqmepavxjmdgyafn` na organização poleapp, em `sa-east-1`. (`api.supabase.com` pelo proxy continua no peladApp: não usar.)
+- **Dono decidiu:** banco do zero (tudo no app é exemplo; o amigo, como gerente, cadastra os vendedores) e só serviços grátis. Em `setor-engenharia/decisoes.md`.
 - **Plano do banco escrito** (subagente em `opus`): `docs/plano-banco.md`, com 4 decisões para o dono no topo.
 
 ## Esperando o dono
-- Reconectar o Supabase na organização pole-app e confirmar numa sessão nova.
-- Aprovar o plano do banco (`docs/plano-banco.md`) e responder às 4 decisões.
+- Aprovar o plano do banco (`docs/plano-banco.md`) e responder às 3 decisões abertas.
 - Mandar as artes do GT Flecha.

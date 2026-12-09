@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · O banco começa do zero e só com serviços grátis
+- **Decisão:** nada do que está no app hoje vai para o banco. Nomes, vendas, GPs e acessos são exemplo visual. O banco nasce com a loja e a conta do gerente, o amigo do dono, que cadastra os próprios vendedores. Só serviços grátis: Supabase Free, Vercel Hobby, um e-mail grátis para o código de login e a cota grátis do remove.bg. Login por e-mail com código, sem SMS.
+- **Motivo:** "tudo que tem ali é só exemplo visual… a gente vai começar do zero"; "os serviços que a gente for utilizar vai ser tudo de graça por enquanto, porque isso não tem fundo para fins de lucro… só tô ajudando ele".
+- **O que mudou:** `docs/plano-banco.md` (sem a Loja Demo, sem trazer dados do aparelho, cotas grátis). O projeto do Supabase foi achado pelo conector: `vrcrpqmepavxjmdgyafn`, organização poleapp, `sa-east-1`.
+
 ### 2026-12-09 · O Supabase do Pole fica na organização do sócio, em São Paulo
 - **Decisão:** o banco do Pole é um projeto na organização **pole-app** do Supabase, que é do amigo do dono. O dono entrou nela como membro. A região é **São Paulo** (`sa-east-1`), porque os vendedores estão no Brasil.
 - **Motivo:** "é outro acesso do Supabase, que é o do projeto do meu amigo… o meu acesso eu já usei todos os bancos".
