@@ -2,6 +2,7 @@ import { type ReactNode, Suspense } from "react";
 import Link from "next/link";
 import { ChartColumn, ChevronRight, CircleHelp, Settings2 } from "lucide-react";
 import { PhotoPicker } from "@/components/profile/photo-picker";
+import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
 import { getViewer } from "@/lib/current-seller";
 import { getSellers, isDemoMode } from "@/lib/store";
 import type { Seller } from "@/lib/types";
@@ -44,7 +45,7 @@ async function MyAccount() {
       {seller && (
         <Group title="Sua foto" id="sua-foto">
           <p className="text-sm text-muted">A foto vai na sua carta. Use uma do peito para cima, com o celular em pé.</p>
-          <PhotoPicker seller={seller} />
+          <PhotoPicker seller={seller} numbers={getAllMonthsNumbers(seller.id)} defaults={getDefaultSettings()} />
         </Group>
       )}
 
