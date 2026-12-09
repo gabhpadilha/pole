@@ -19,6 +19,8 @@ export type CardArt = {
   hole: { top: number; right: number; bottom: number; left: number };
   /** Raio do canto de fora, em % da largura e da altura. */
   radius: { x: number; y: number };
+  /** Só na lendária: o anel que gira atrás da carta (`scripts/cartas/peca.py`). */
+  ring?: string;
 };
 
 const CARD_ART: Record<string, CardArt> = {
@@ -48,6 +50,16 @@ const CARD_ART: Record<string, CardArt> = {
     frameBox: { left: -11.88, top: -14.09, width: 123.76, height: 128.29 },
     hole: { top: 3.88, right: 6.22, bottom: 3.88, left: 6.22 },
     radius: { x: 5.4, y: 3.2 },
+  },
+  // Temporada 90 · GT Flecha (lendária). Arte: docs/cartas/t90/gt-flecha/.
+  "t90-gt-flecha": {
+    background: "/cartas/t90/gt-flecha-fundo.webp",
+    frame: "/cartas/t90/gt-flecha-moldura.webp",
+    aspect: 1220 / 1935,
+    frameBox: { left: -13.61, top: -16.64, width: 127.21, height: 133.13 },
+    hole: { top: 4.6, right: 7.3, bottom: 4.6, left: 7.3 },
+    radius: { x: 5.4, y: 3.2 },
+    ring: "/cartas/t90/gt-flecha-anel.webp",
   },
 };
 

@@ -8,7 +8,7 @@ import { PackCover } from "@/components/pack-cover";
 import { RARITY_STYLE } from "@/components/rarity-tag";
 import type { Seller } from "@/lib/types";
 import type { Pack, RevealItem } from "@/lib/economy";
-import { eventCarForFrame, eventCarImage } from "@/lib/event-cars";
+import { eventCarArrival, eventCarForFrame, eventCarImage } from "@/lib/event-cars";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
 import { RARITIES, RARITY_RGB, type Rarity } from "@/lib/skins";
 
@@ -176,6 +176,7 @@ export function PackStage({ pack, item, owner, reduced, onReady }: PackStageProp
         <DrivingCar
           rarity={rarity}
           carSrc={car ? eventCarImage(car, "lado") : undefined}
+          arrival={car ? eventCarArrival(car) : undefined}
           delay={TEAR_AT + 150}
           reduced={reduced}
           className="w-[94%] max-w-[400px]"
