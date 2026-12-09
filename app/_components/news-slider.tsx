@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { getCardMonth } from "@/lib/card-data";
-import { EVENT_CARS, LATEST_EVENT, SEASON_CARS, eventCarImage } from "@/lib/event-cars";
+import { LATEST_EVENT } from "@/lib/event-cars";
 import { formatScore, gpName, monthName, pluralize } from "@/lib/format";
 import { type StandingRow, getStandings } from "@/lib/standings";
 import { getStoreRecords } from "@/lib/trophies";
+import { EventBanner } from "./event-banner";
 import { NewsCarousel } from "./news-carousel";
 
 /** Moldura dos slides: o palco com a arte em cima, texto e um botão embaixo. */
@@ -38,42 +39,6 @@ function Asphalt({ children }: { children: ReactNode }) {
         className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(255_255_255/0.035)_0_1px,transparent_1px_3px)]"
       />
     </div>
-  );
-}
-
-/** Campanha do mês: os carros da temporada, um de cada raridade, na largada. */
-function SeasonStage() {
-  const lineup = ["hatch-clube", "stock-90", "cupe-grupo-a"]
-    .map((id) => EVENT_CARS.find((car) => car.id === id))
-    .filter((car) => car !== undefined);
-
-  return (
-    <Asphalt>
-      <span
-        aria-hidden
-        className="race absolute -top-6 right-2 text-[11rem] leading-none text-transparent [-webkit-text-stroke:2px_rgb(232_32_42/0.55)]"
-      >
-        90
-      </span>
-      <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-night/80 px-2.5 py-1 text-xs font-semibold">
-        <span aria-hidden className="size-2 animate-pulse rounded-full bg-kerb-red motion-reduce:animate-none" />
-        Campanha do mês
-      </span>
-      <div className="absolute inset-x-0 bottom-3 flex items-end justify-center">
-        {lineup.map((car, index) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={car.id}
-            src={eventCarImage(car, "34")}
-            alt=""
-            className={`drop-shadow-[0_10px_10px_rgb(0_0_0/0.7)] ${
-              index === 1 ? "z-10 -mx-6 w-48" : "w-32 opacity-90"
-            }`}
-          />
-        ))}
-      </div>
-      <span aria-hidden className="zebra absolute inset-x-0 bottom-0 h-2" />
-    </Asphalt>
   );
 }
 
@@ -135,15 +100,7 @@ export function NewsSlider() {
     {
       key: "campanha",
       title: LATEST_EVENT,
-      content: (
-        <Slide
-          stage={<SeasonStage />}
-          title={LATEST_EVENT}
-          text={`${SEASON_CARS} carros de Stock Car dos anos 90 para colecionar. Cada um vem no Box com a carta dele.`}
-          href="/box"
-          cta="Abrir pacotes no Box"
-        />
-      ),
+      content: <EventBanner />,
     },
     ...(cardMonth && podium[0]
       ? [
