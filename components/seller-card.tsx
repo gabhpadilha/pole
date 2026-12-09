@@ -51,9 +51,11 @@ export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
       className="@container card-face relative isolate aspect-[5/8.3] w-full overflow-hidden rounded-[26px]"
     >
       <div aria-hidden className="card-panel absolute top-[11%] right-[6%] bottom-[18%] left-[12%] -z-20 rounded-2xl opacity-85" />
-      <span aria-hidden className="race card-ghost absolute top-[16%] -right-[6%] -z-10 text-[82cqw] leading-[0.8] tracking-[-0.04em]">
-        {seller.raceNumber}
-      </span>
+      {seller.raceNumber > 0 && (
+        <span aria-hidden className="race card-ghost absolute top-[16%] -right-[6%] -z-10 text-[82cqw] leading-[0.8] tracking-[-0.04em]">
+          {seller.raceNumber}
+        </span>
+      )}
 
       <div className="absolute top-[5.5%] left-[7%] z-40 flex flex-col items-start gap-1">
         <span className="race -skew-x-10 rounded-sm bg-white px-2.5 py-1 text-[22px] leading-none text-night shadow-lg">

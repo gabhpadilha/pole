@@ -2,6 +2,7 @@ import { type ReactNode, Suspense } from "react";
 import Link from "next/link";
 import { ChartColumn, ChevronRight, CircleHelp, Settings2 } from "lucide-react";
 import { PhotoPicker } from "@/components/profile/photo-picker";
+import { teamNumbers } from "@/lib/team";
 import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
 import { getViewer } from "@/lib/current-seller";
 import { getSellers, isDemoMode } from "@/lib/store";
@@ -29,23 +30,25 @@ async function MyAccount() {
   const demo = isDemoMode();
   if (!viewer) return demo ? <DriverPicker sellers={getSellers()} /> : null;
   const seller = viewer.seller;
+  // A carta do perfil: a do piloto, ou a do chefe de equipe (com a nota da equipe).
+  const card = seller ?? viewer.chief;
 
   return (
     <div className="flex flex-col gap-8 lg:max-w-xl">
       <header className="flex items-center gap-4">
-        <Avatar seller={seller} name={viewer.name} />
+        <Avatar seller={card} name={viewer.name} />
         <div className="flex min-w-0 flex-col gap-0.5">
           <h1 className="race truncate text-2xl leading-tight">{viewer.name}</h1>
           <p className="text-sm text-muted">
-            {seller ? `Piloto nº ${seller.raceNumber}` : "Gerente da loja"}
+            {seller ? `Piloto nº ${seller.raceNumber}` : viewer.chief ? "Gerente · chefe de equipe" : "Gerente da loja"}
           </p>
         </div>
       </header>
 
-      {seller && (
+      {card && (
         <Group title="Sua foto" id="sua-foto">
           <p className="text-sm text-muted">A foto vai na sua carta. Use uma do peito para cima, com o celular em pé.</p>
-          <PhotoPicker seller={seller} numbers={getAllMonthsNumbers(seller.id)} defaults={getDefaultSettings()} />
+          <PhotoPicker seller={card} numbers={seller ? getAllMonthsNumbers(card.id) : teamNumbers()} defaults={getDefaultSettings()} />
         </Group>
       )}
 

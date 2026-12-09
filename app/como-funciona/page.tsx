@@ -6,6 +6,7 @@ import { getDefaultSettings } from "@/lib/card-data";
 import { loadStore } from "@/lib/store";
 import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
 import { RARITY_ORDER } from "@/lib/skins";
+import { MANAGER_FICHAS } from "@/lib/team-fichas";
 import { TIERS } from "@/lib/garage";
 import { PillarWeights } from "./_components/pillar-weights";
 
@@ -79,6 +80,21 @@ export default function HowItWorksPage() {
           </li>
         </ul>
         <p className="text-muted">Em breve: carro encalhado vendido rende +10 fichas.</p>
+      </Rule>
+
+      <Rule title="Chefe de equipe">
+        <p>
+          O gerente não corre: ele é o chefe de equipe. Tem carta, carro, Box e Garagem como os pilotos, e a nota da carta
+          dele é a média da equipe.
+        </p>
+        <ul className="flex list-disc flex-col gap-1 pl-5">
+          <li>Cada carro que a loja vende rende {MANAGER_FICHAS.perCar} fichas para ele.</li>
+          <li>
+            Quando o GP encerra: +{MANAGER_FICHAS.perSellerOnGoal} por vendedor que bateu a meta de carros, +
+            {MANAGER_FICHAS.teamGoal} se a loja somou a meta de todos e +{MANAGER_FICHAS.storeRecord} se alguém quebrou um
+            recorde da loja.
+          </li>
+        </ul>
       </Rule>
 
       <Rule title="Garagem">

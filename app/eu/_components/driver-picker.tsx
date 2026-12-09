@@ -1,6 +1,8 @@
 "use client";
 
 import { useTransition } from "react";
+import { Flag } from "lucide-react";
+import { DEMO_MANAGER } from "@/lib/data";
 import type { Seller } from "@/lib/types";
 import { chooseDriver, forgetDriver } from "../_actions/choose-driver";
 
@@ -32,6 +34,22 @@ export function DriverPicker({ sellers }: { sellers: Seller[] }) {
             </button>
           </li>
         ))}
+        <li>
+          <button
+            type="button"
+            disabled={isPending}
+            onClick={() => startTransition(async () => void (await chooseDriver(DEMO_MANAGER.id)))}
+            className="chamfer-sm flex h-14 w-full items-center gap-3 bg-surface-1 px-3 text-left disabled:opacity-60"
+          >
+            <span className="flex h-9 w-12 shrink-0 -skew-x-10 items-center justify-center rounded-sm bg-kerb-red text-on-red">
+              <Flag className="size-4 skew-x-10" strokeWidth={2} aria-hidden />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate font-semibold">{DEMO_MANAGER.name}</span>
+              <span className="text-xs text-muted">Gerente · chefe de equipe</span>
+            </span>
+          </button>
+        </li>
       </ul>
     </div>
   );

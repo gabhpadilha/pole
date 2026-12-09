@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
-import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
-import { getMe, getViewer } from "@/lib/current-seller";
+import { getDefaultSettings } from "@/lib/card-data";
+import { getCardOwner, getViewer } from "@/lib/current-seller";
 import { loadBox } from "@/lib/economy-server";
 import { BoxView } from "./_components/box-view";
 
@@ -17,8 +17,8 @@ export default function BoxPage() {
 }
 
 async function MyBox() {
-  const me = await getMe();
-  if (!me) {
+  const owner = await getCardOwner();
+  if (!owner) {
     return (
       <div className="flex flex-col gap-4">
         <h1 className="race text-3xl leading-tight">Box</h1>
@@ -38,12 +38,13 @@ async function MyBox() {
   const box = await loadBox(viewer!);
   return (
     <BoxView
-      owner={{ seller: me, numbers: getAllMonthsNumbers(me.id), defaults: getDefaultSettings() }}
+      owner={{ seller: owner.seller, numbers: owner.numbers, defaults: getDefaultSettings() }}
       state={box.state}
       balance={box.balance}
       salesFichas={box.salesFichas}
       missionFichas={box.missionFichas}
       bonusFichas={box.bonusFichas ?? 0}
+      teamFichas={box.teamFichas}
       giftPacks={box.gifts}
     />
   );

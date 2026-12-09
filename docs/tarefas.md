@@ -29,11 +29,9 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 - **Feito (2026-12-10):** a sala, com emblemas provisórios (veja "Feito").
 - **Falta:** a arte de cada troféu no Gemini, com a campanha do mês (entra no `TrophyEmblem`). Fica para o fim, junto com o Blender.
 
-### 8. Algo específico para o gerente
-- **Pedido (2026-12-10):** depois de terminar as tarefas desta lista, criar uma experiência própria para o gerente (hoje ele vê o mesmo Eu, sem a foto).
-- **Em aberto:** tudo; conversar com o dono antes.
-
 ## Feito
+
+- **2026-12-10 · Chefe de equipe (tarefa 8).** O gerente tem carta (nota da equipe), carro, Box e Garagem; ganha fichas pela equipe (2 por carro; no fim do GP +20 por vendedor na meta, +100 pela meta da loja, +100 por recorde). Migration `20261210200000_chefe_de_equipe.sql`.
 
 - **2026-12-10 · Foto do piloto igual ao Cancha (tarefa 6).** Recorte em cascata e grátis (Space do HF do Cancha → remove.bg → MODNet local; MediaPipe no aparelho sem rede), prévia dentro da carta e "Usar foto", enquadramento para a carta do Pole. **Falta:** pôr `HF_SPACE_URL` e `HF_TOKEN` na Vercel do Pole (o dono), conferir com fotos reais de vendedores e ver se o plano grátis do remove.bg continua. Mais tarde: um Space só do Pole.
 

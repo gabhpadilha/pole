@@ -4,8 +4,9 @@ import { ChevronRight, Settings2, UserRound } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
 import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
 import { getViewer } from "@/lib/current-seller";
-import { loadMissions } from "@/lib/economy-server";
-import { getCurrentMonth, getToday, isDemoMode } from "@/lib/store";
+import { loadBox, loadMissions } from "@/lib/economy-server";
+import { getCurrentMonth, getSellers, getToday, isDemoMode } from "@/lib/store";
+import { teamGp, teamNumbers } from "@/lib/team";
 import type { Seller } from "@/lib/types";
 import { formatScore, gpName, pluralize } from "@/lib/format";
 import { type StandingRow, getStandings } from "@/lib/standings";
@@ -13,6 +14,8 @@ import { getCareer } from "@/lib/trophies";
 import { MissionList } from "./_components/mission-list";
 import { MyCardSummary } from "./_components/my-card-summary";
 import { NewsSlider } from "./_components/news-slider";
+import { TeamCardSummary } from "./_components/team-card-summary";
+import { TeamRace } from "./_components/team-race";
 
 function daysLeft(today: Date) {
   const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
@@ -38,6 +41,9 @@ async function HomeContent() {
   const race = getStandings(getCurrentMonth(), "score");
   const missions = me && viewer ? await loadMissions(viewer) : [];
   const career = me ? getCareer(me.id) : undefined;
+  // Chefe de equipe: o gerente que não corre. Loja sem vendedores ainda: o atalho para cadastrar.
+  const chief = !me && viewer?.chief && race.length > 0 ? viewer.chief : undefined;
+  const chiefFichas = chief && viewer ? (await loadBox(viewer)).balance : 0;
 
   return (
     <div className="flex flex-col gap-6 pt-1">
@@ -47,6 +53,8 @@ async function HomeContent() {
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
           {me ? (
             <MyRace me={me} race={race} />
+          ) : chief ? (
+            <TeamRace gp={teamGp()} daysLeft={daysLeft(getToday()).left} />
           ) : viewer?.role === "gerente" ? (
             <ManagerShortcut empty={race.length === 0} />
           ) : isDemoMode() ? (
@@ -61,6 +69,15 @@ async function HomeContent() {
               podiums={career.podiums}
               trophies={career.trophies.length}
               footer={missions.length > 0 && <MissionList missions={missions} />}
+            />
+          )}
+          {chief && (
+            <TeamCardSummary
+              manager={chief}
+              numbers={teamNumbers()}
+              defaults={getDefaultSettings()}
+              sellers={getSellers().length}
+              fichas={chiefFichas}
             />
           )}
         </div>

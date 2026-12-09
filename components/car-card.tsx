@@ -165,9 +165,11 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
   const content = designOnly ? null : (
     <>
       {/* Número grande atrás do piloto, bem apagado */}
-      <span aria-hidden className="race absolute top-[14%] -left-[6%] -z-10 text-[78cqw] leading-[0.8] text-white/[0.08]">
-        {seller.raceNumber}
-      </span>
+      {seller.raceNumber > 0 && (
+        <span aria-hidden className="race absolute top-[14%] -left-[6%] -z-10 text-[78cqw] leading-[0.8] text-white/[0.08]">
+          {seller.raceNumber}
+        </span>
+      )}
 
       {/* Nota geral grande no alto à direita */}
       <div className="absolute top-[2%] right-[5%] z-30 flex flex-col items-end text-white">
