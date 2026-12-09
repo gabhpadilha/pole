@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Migration do chefe de equipe aplicada
+- **Decisão:** aplicada no Supabase a `20261210200000_chefe_de_equipe.sql` (motivo `equipe` em `fichas_movimentos`; `private.meta_carros`, `private.bonus_equipe` e `private.pagar_bonus_equipe`, sem acesso de fora; `private.saldo` com o ramo do gerente que não corre; `encerrar_gp` paga o bônus antes de gravar o GP). Testada antes no PGlite. Produção não tinha GP encerrado nem venda: nada foi pago na hora.
+- **Motivo:** "Pode aplicar!".
+- **O que mudou:** o banco; os avisos de segurança seguem os de antes. O acesso de teste do dono ainda está com `corre = true` (continua piloto até alguém desmarcar).
+
 ### 2026-12-10 · Recorte da foto igual ao Cancha, com o Space do Cancha por enquanto
 - **Decisão:** a foto do piloto passa pelo mesmo recorte do Cancha (Space do HF → remove.bg grátis → MODNet local; MediaPipe no aparelho sem rede). O Space é o do Cancha por enquanto; o endereço fica só em `HF_SPACE_URL`, para trocar depois. Saiu a rota `app/api/remove-bg` e a opção de salvar a foto com fundo.
 - **Motivo:** o recorte do Cancha "é perfeito"; "Da pra usar mesma conta por enquanto e depois mudar?"; aprovou: "Pode sim".
