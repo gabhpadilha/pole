@@ -22,6 +22,8 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 - RLS: cada um só vê a própria loja; o vendedor vê só as próprias vendas e a própria economia; ninguém escreve direto na economia. Escrita por RPCs: equipe (`criar_vendedor`, `editar_vendedor`, `redefinir_senha`, `desligar_vendedor`, `religar_vendedor`), `salvar_regras`, `encerrar_gp`, economia (`abrir_pacote`, `abrir_presente`, `equipar`, `escolher_carro`, `definir_foto`, `marcar_carros_vistos`).
 - Triggers de venda: sem data futura, só o mês atual ou o anterior, e só GP aberto. "Hoje" é o de São Paulo (`private.hoje()`).
 - Loja nova e conta do gerente: `select private.criar_loja(nome, nome_gerente, usuario, senha)` pelo SQL (só nós).
+- Painel do Supabase (2026-12-09, feito pelo dono): cadastro aberto desligado, link mágico e código por e-mail desligados, senha mínima de 8. A proteção contra senha vazada só existe no plano Pro: fica desligada.
+- Funções da Vercel em São Paulo (`vercel.json`, `gru1`), ao lado do banco.
 - **Sem chave secreta** em lugar nenhum do app. Variáveis (públicas, também na Vercel): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Local: `.env.local` (ignorado pelo git).
 - Sem as variáveis: **modo demonstração** com `lib/data.ts` (hoje fixo em 18/12/2026, nada salvo, cookie `pole_eu` escolhe o piloto).
 
@@ -39,7 +41,6 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 - Stop hook `.claude/hooks/check.sh`: type-check e lint no fim do turno.
 
 ## Pendências
-- No painel do Supabase (o conector não alcança): desligar "Allow new users to sign up" e ligar a proteção contra senha vazada.
-- Apagar a loja de teste e criar a loja e o gerente de verdade.
+- Criar a loja e o gerente de verdade (o amigo) quando os testes acabarem. Hoje existe só a "Loja Teste" com o gerente `master` (acesso de teste do dono).
 - Encerramento automático do GP no dia 5 e missões de segunda: hoje as missões são calculadas na hora; o GP é encerrado pelo gerente.
 - Sem testes automatizados; só type-check, lint, build e o percurso com Playwright.
