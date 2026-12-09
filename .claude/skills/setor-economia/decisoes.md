@@ -10,6 +10,11 @@ A mais nova em cima. Formato: `### 2026-12-08 · Um pacote por raridade, sempre 
   - `lib/event-cars.ts`: campo `event` e `LATEST_EVENT` para o selo "Novo".
   - Textos: "Como ganhar fichas" mostra o preço dos pacotes; `/como-funciona` e README reescritos.
 
+### 2026-12-09 · Missões viram regra do gerente, desligadas por padrão, e saem da Box
+- **Decisão:** o gerente tem um interruptor em Regras para ligar ou desligar as missões. Sem configurar, ficam desligadas e não aparecem. Ligadas, ele escolhe os desafios, a meta e as fichas de cada um. As missões saem da Box. O app pode ser lançado sem missões. Ainda a pensar: missões no Início, talvez no lugar do ranking.
+- **Motivo:** "deixar isso a controle do gerente da loja… acho que é mais justo"; "se ele não colocar nada, é porque tá desativado"; "dá até pra gente lançar o aplicativo sem as missões no começo, pra ser simples".
+- **O que mudou:** ainda nada no código (tarefa 2 em `docs/tarefas.md`). Muda o princípio de rodar sozinho só para as missões: sem o gerente, não há missão.
+
 ### 2026-12-08 · Garagem mostra só o que saiu no pacote; pacote mostra a carta inteira
 - **Decisão:** a Garagem lista só os carros que o piloto tirou (mais o Hatch de largada): sem silhueta dos que faltam, sem "Em breve" e sem molduras avulsas. Tocar no carro abre a carta com o carro, e dali se ativa. Na abertura do pacote e no "O que veio no pacote", a carta aparece inteira (fundo, faixas e números), não só a borda.
 - **Motivo:** "só o que o cara tirou ali no pacote… num fluxo mais simples"; "tem que ter o design completo ali na demonstração, mesmo que seja uma carta comum ou rara".

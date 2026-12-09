@@ -12,18 +12,15 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - Quem cria os slides de campanha: o gerente (pela Gestão) ou só o dono do app?
   - O que mais muda no Início além do slider?
 
-### 2. Box: missões controladas pelo gerente
-- **O que é:** hoje as missões da semana são fixas (`lib/economy.ts`: carros, com acessório, financiados, acessórios). Passam a ser uma regra que o gerente ajusta em **Regras** (`app/regras`), junto com as regras do GP.
-- **O gerente decide:**
-  - quais desafios valem na semana;
-  - a meta de cada um;
-  - quantas fichas cada um paga (o peso).
-- **Motivo:** o dono acha mais justo a loja decidir, porque conhece a própria realidade.
-- **Setores:** Economia (missões e fichas) e Corrida (tela de Regras).
-- **Em aberto:**
-  - Se o gerente não mexer, ficam as missões padrão de hoje? (Mantém o princípio de o jogo rodar sozinho.)
-  - O gerente pode criar desafios novos ou só escolher de uma lista e mudar meta e fichas?
-  - Tem teto de fichas por semana, para não inflacionar a Box?
+### 2. Missões: interruptor do gerente e saem da Box
+- **Decidido (2026-12-09):**
+  - O gerente tem um **interruptor** em Regras: missões ligadas ou desligadas. **Sem configurar, ficam desligadas** e não aparecem em lugar nenhum.
+  - Ligadas, ele escolhe os desafios, a meta de cada um e quantas fichas cada um paga.
+  - As missões **saem da Box**.
+  - O app pode ser lançado **sem missões** no começo, para ficar simples.
+- **Para pensar:** levar as missões para o Início, talvez no lugar do ranking (Top da corrida).
+- **Setores:** Economia (missões e fichas), Corrida (tela de Regras) e Interface (Início).
+- **Em aberto:** o gerente cria desafios novos ou escolhe de uma lista? Tem teto de fichas por semana?
 
 ### 3. Corrida: pista animada no Blender
 - **O que é:** a pista fica sempre em movimento. Como a câmera é de cima, a **pista é que se move** e os carros ficam parados, o que dá a sensação de velocidade.
@@ -37,22 +34,28 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - A velocidade muda conforme a posição ou a nota do piloto?
   - Os carros balançam um pouco ou ficam fixos?
 
-### 4. Eu: página de troféus (galeria)
-- **O que é:** tirar os troféus da tela Eu e criar uma página só deles, em formato de galeria. Na Eu fica só um atalho.
-- **Setores:** Interface e Corrida (troféus).
+### 4. Sala de troféus (galeria)
+- **Decidido (2026-12-09):**
+  - Página própria, em formato de galeria. Na tela Eu fica só um atalho.
+  - **Só aparece o que o piloto ganhou.** Nada apagado nem bloqueado: sem troféu, não aparece nada.
+  - Funciona como as **insígnias do Cancha Club**: cada prêmio guardado com o mês em que foi ganho, agrupado por GP. A diferença: **não vai em cima da carta**, fica só na sala de troféus.
+  - **Arte de cada troféu feita no Gemini**, personalizada com a campanha ou o evento do mês.
+  - **Um troféu para quem for o melhor em cada estatística** no GP. São 6: VOL (carros), ACE (R$ em acessórios), FIN (% financiado), PEN (% com acessório), APC (R$ de acessório por carro) e CON (constância).
+- **O que tem hoje no código:** `lib/trophies.ts` (vitória, pódio e recorde da loja) e `lib/badges.ts` (conquistas com bronze, prata e ouro e progresso, inclusive as ainda não ganhas). As conquistas bloqueadas vão contra a regra de não mostrar o que não tem.
+- **Setores:** Corrida (quem ganha), Estúdio de cartas (arte do troféu) e Interface (galeria).
 - **Em aberto:**
-  - Mostrar também os troféus que o piloto ainda não ganhou (apagados), como meta?
-  - A galeria é só do próprio piloto ou dá para ver a de um colega?
+  - Empate numa estatística: todos ganham, como no Cancha?
+  - As conquistas de `lib/badges.ts` viram troféus ou saem?
+  - Os troféus de vitória, pódio e recorde da loja continuam junto dos 6 novos?
 
-### 5. Estatísticas do vendedor
-- **O que é:** uma página com o desempenho de vendas detalhado do piloto, como as estatísticas do atleta no Cancha Club.
-- **De onde vêm os dados:** o que o gerente já informa ao lançar a venda (`app/nova-venda`): carros, acessórios, financiamento etc.
-- **Exemplos de números:** vendas por mês, evolução da nota, melhor GP, % financiado, acessórios por carro, sequência de semanas batendo missão.
+### 5. Estatísticas do vendedor (tela gerencial)
+- **Decidido (2026-12-09):** tela bem detalhada e gerencial, útil também para o gerente acompanhar cada vendedor.
+- **Base:** as estatísticas que formam a nota (as 6 acima, com meta = 70 e recorde da loja = 100, em `lib/score.ts`) e os dados que o gerente informa ao lançar a venda.
+- **Não se perdeu:** o extrato da nota e o resumo das estatísticas existem no perfil do piloto (`components/profile/score-statement.tsx` e `stats-summary.tsx`). A tela nova parte deles.
 - **Setores:** Interface e Corrida.
 - **Em aberto:**
-  - Quais números são os mais importantes para o vendedor?
-  - Pode comparar com a média da loja?
-  - Fica em página própria ou dentro do perfil do piloto?
+  - Quais números entram além das 6: evolução mês a mês, comparação com a média da loja, o quanto falta para a meta e para o recorde?
+  - O gerente vê uma tela com todos os vendedores lado a lado, ou abre um por um?
 
 ## Feito
 
