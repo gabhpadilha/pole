@@ -1,5 +1,6 @@
 import { CONSTANCY_MONTHS, type SellerNumbers } from "./score";
 import { getStandings } from "./standings";
+import { getSettingsFor } from "./default-settings";
 import { getClosedMonths, getResults } from "./store";
 
 /** A carta mostra o último GP que terminou: o do mês em andamento ainda está pela metade. Loja nova: nenhum. */
@@ -23,6 +24,7 @@ export function getSellerNumbers(sellerId: string, month: string | undefined = g
     carsWithAccessories: result?.carsWithAccessories ?? 0,
     carsFinanced: result?.carsFinanced ?? 0,
     recentCars,
+    settings: getSettingsFor(month),
   };
 }
 

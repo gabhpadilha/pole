@@ -7,7 +7,7 @@ import { carImage } from "@/lib/car-art";
 import { artForFrame } from "@/lib/card-art";
 import { type EventCar, eventCarImage } from "@/lib/event-cars";
 import type { Seller } from "@/lib/types";
-import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
+import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
 import { type Frame, RARITIES } from "@/lib/skins";
 
 type CarCardProps = {
@@ -144,8 +144,7 @@ function RarityPieces({ frame, art = false, ring }: { frame: Frame; art?: boolea
 export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCar = false, designOnly = false }: CarCardProps) {
   const settings = defaults;
   const photo = seller.photoUrl;
-  const { overall, stats } = averageScore(numbers, settings);
-  const pillars = pillarScores(stats, settings.weights);
+  const { overall, pillars } = averageScore(numbers, settings);
   const score = displayScore(overall);
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;

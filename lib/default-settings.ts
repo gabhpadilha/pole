@@ -6,11 +6,12 @@ import { getStoreRecords } from "./trophies";
 export const MONTHLY_GOAL_CARS = 12;
 
 /**
- * Regras padrão, até o gerente mudar: as metas da loja e os recordes da
- * história. No app de verdade, o recorde novo só passa a valer na virada do ano.
+ * Regras padrão, até o gerente mudar: as metas da loja e os recordes da história. Com month, o
+ * recorde é o que valia durante aquele GP (o dos GPs de antes dele): um recorde novo não muda a
+ * nota de um GP já encerrado.
  */
-export function baseSettings(): ScoreSettings {
-  const records = getStoreRecords();
+export function baseSettings(month?: string): ScoreSettings {
+  const records = getStoreRecords(month);
   return {
     volume: { goal: MONTHLY_GOAL_CARS, record: records.cars?.value ?? MONTHLY_GOAL_CARS * 2 },
     accessories: { goal: 10000, record: records.accessories?.value ?? 20000 },
@@ -25,7 +26,7 @@ export function baseSettings(): ScoreSettings {
 
 /** As regras que valiam num GP: a última que o gerente salvou até aquele mês, ou a padrão. */
 export function getSettingsFor(month: string): ScoreSettings {
-  return parseSavedRules(savedRulesFor(month), baseSettings());
+  return parseSavedRules(savedRulesFor(month), baseSettings(month));
 }
 
 /** As regras de hoje (as do GP atual): é o que as telas usam. */

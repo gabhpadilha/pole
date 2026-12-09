@@ -157,7 +157,7 @@ function Form({ initial, isCustom, base, isSaved, setIsSaved }: FormProps) {
           Nota do mês = {inScore.map(({ key, short }) => `${short} × ${draft.weights[key]}%`).join(" + ") || "–"}.
           {outOfScore.length > 0 &&
             ` ${outOfScore.map(({ short }) => short).join(", ")} ${outOfScore.length === 1 ? "aparece" : "aparecem"} nas estatísticas, mas não ${outOfScore.length === 1 ? "entra" : "entram"} na conta.`}
-          {" "}A nota do mês decide o GP. A nota geral, a da carta, é a média das notas do mês de todos os GPs.
+          {" "}A nota do mês decide o GP. A nota geral, a da carta, é a média das notas do mês de todos os GPs. Mudar as regras vale do GP de agora em diante: cada GP encerrado fica com a regra que valia nele.
         </p>
       </section>
 

@@ -19,8 +19,9 @@ function average(values: number[]) {
 
 /** Resumo das estatísticas: próximo tier e as estatísticas do último GP contra a média da loja. */
 export function StatsSummary({ history, storeNumbers, defaults }: StatsSummaryProps) {
-  const settings = defaults;
   const latest = history[0];
+  // As do último GP, com a regra que valia nele.
+  const settings = latest?.numbers.settings ?? defaults;
   if (!latest) return <p className="text-sm text-muted">A carta ganha números quando fechar o primeiro GP.</p>;
 
   const { overall, stats } = cardScore(latest.numbers, settings);

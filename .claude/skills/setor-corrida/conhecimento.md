@@ -53,5 +53,5 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Código x docs: `docs/criterios-novos.md` diz que o GP passado espera o gerente; no código todo mês antes do atual já conta como encerrado (`closedMonths`), e o encerramento só marca o aparelho. `LAST_MONTH = "2026-11"` está fixo em `sale-form.tsx`.
 - Regras salvas pelo gerente não mudam classificação, pódio nem troféus (só carta e telas do aparelho).
 - Encalhado "vale ponto extra" e nota de troca ainda não entram na nota (a decidir, `docs/criterios-novos.md`).
-- Recorde novo só deveria valer na virada do ano (`lib/default-settings.ts`); hoje o padrão já usa o maior mês.
+- **Cada GP encerrado fica com a regra que valia nele** (desde 2026-12-10): a regra salva vale do mês dela em diante (`regras.vale_desde`), a carta e a nota geral calculam cada GP com a regra dele (`SellerNumbers.settings`), e o recorde da regra padrão é o dos GPs de antes daquele mês (`baseSettings(month)`). Um recorde novo só passa a contar no GP seguinte.
 - Nenhuma venda lançada ou importada é gravada: depende do banco.

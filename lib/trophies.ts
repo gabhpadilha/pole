@@ -57,10 +57,11 @@ export type StoreRecord = { seller: Seller; month: string; value: number };
 
 type VolumeRace = Exclude<Race, "score">;
 
-/** O maior mês da loja em carros e em acessórios (só GPs encerrados). */
-export function getStoreRecords(): Record<VolumeRace, StoreRecord | undefined> {
+/** O maior mês da loja em carros e em acessórios (só GPs encerrados; com before, só os de antes desse mês). */
+export function getStoreRecords(before?: string): Record<VolumeRace, StoreRecord | undefined> {
   const best: Record<VolumeRace, StoreRecord | undefined> = { cars: undefined, accessories: undefined };
   for (const month of getClosedMonths()) {
+    if (before && month >= before) continue;
     for (const race of ["cars", "accessories"] as const) {
       const leader = getStandings(month, race)[0];
       if (!leader) continue;
