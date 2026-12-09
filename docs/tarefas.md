@@ -71,6 +71,6 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## Feito
 
-- **2026-12-10 · Missões nas mãos do gerente (tarefa 2).** Interruptor em Regras (desligadas por padrão); ele escolhe os desafios, a meta da semana e as fichas de cada um. **Pendente:** aplicar a migration `20261210120000_missoes_do_gerente.sql` no Supabase (precisa do ok do dono) antes de juntar na `main`.
+- **2026-12-10 · Missões nas mãos do gerente (tarefa 2).** Interruptor em Regras (desligadas por padrão); ele escolhe os desafios, a meta da semana e as fichas de cada um. Migration `20261210120000_missoes_do_gerente.sql` aplicada no Supabase em 2026-12-10, com o ok do dono.
 - **2026-12-10 · Início no formato do Cancha (tarefa 1).** Status da corrida, card "Minha carta" com atalhos e missões, slider de novidades e "Na frente". As missões saíram do Box. **Pendente:** arte nova da campanha com os carros lendários (a de hoje é provisória); os atalhos Estatísticas e Troféus apontam para o perfil até as tarefas 4 e 5.
 - **2026-12-09 · Conquistas apagadas.** Saíram as conquistas de bronze, prata e ouro (`lib/badges.ts`, `badge-room`, `badge-emblem`) e a seção "Troféus" do perfil, que só mostrava elas. O dono não tinha pedido. A meta de 12 carros foi para `lib/default-settings.ts`.
