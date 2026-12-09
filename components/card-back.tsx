@@ -1,20 +1,24 @@
+import { PoleSymbol, PoleWordmark } from "@/components/brand/pole-logo";
 import type { Rarity } from "@/lib/skins";
 
 /**
  * Verso da carta, um por raridade (ideia do `card-back.tsx` do Cancha Club: a carta sobe de costas e a cor do verso
- * entrega a raridade antes de virar). Aqui: placa escura, fio na cor da raridade, bandeira xadrez, o "POLE." no
- * meio e a zebra no pé. Mesma proporção da `FrameSwatch`. `size` é a largura em px.
+ * entrega a raridade antes de virar). Marca "Grade de largada": placa preta, fio na cor da raridade, quadriculado
+ * que se desfaz de baixo para cima, o P grande no meio e o logotipo POLE no pé. Mesma proporção da `FrameSwatch`.
+ * `size` é a largura em px.
  */
-const LOOKS: Record<Rarity, { plate: [string, string]; rgb: string; text: string }> = {
-  comum: { plate: ["#22272c", "#111417"], rgb: "170,184,198", text: "#cdd6de" },
-  rara: { plate: ["#14234f", "#0a1330"], rgb: "86,150,255", text: "#dbe9ff" },
-  epica: { plate: ["#2d1559", "#150a2f"], rgb: "184,112,255", text: "#f1dcff" },
-  lendaria: { plate: ["#2b1604", "#0b0602"], rgb: "255,173,51", text: "#ffd9a0" },
+const LOOKS: Record<Rarity, { plate: [string, string]; rgb: string }> = {
+  comum: { plate: ["#1c1c1e", "#000000"], rgb: "170,184,198" },
+  rara: { plate: ["#0c1a38", "#000000"], rgb: "86,150,255" },
+  epica: { plate: ["#1f0c36", "#000000"], rgb: "184,112,255" },
+  lendaria: { plate: ["#3a2205", "#000000"], rgb: "255,173,51" },
 };
 
 export function CardBack({ rarity, size = 200 }: { rarity: Rarity; size?: number }) {
   const look = LOOKS[rarity];
   const radius = Math.round(size * 0.1);
+  const cell = size * 0.08;
+  const checker = `conic-gradient(rgb(${look.rgb}) 25%, transparent 0 50%, rgb(${look.rgb}) 0 75%, transparent 0)`;
   return (
     <span
       aria-hidden
@@ -23,36 +27,40 @@ export function CardBack({ rarity, size = 200 }: { rarity: Rarity; size?: number
         width: size,
         aspectRatio: "5 / 8.3",
         borderRadius: radius,
-        background: `linear-gradient(160deg, ${look.plate[0]}, ${look.plate[1]})`,
-        border: `${Math.max(2, Math.round(size * 0.012))}px solid rgba(${look.rgb},.7)`,
-        boxShadow: `0 0 28px rgba(${look.rgb},.35), inset 0 0 36px rgba(${look.rgb},.16)`,
+        background: `linear-gradient(165deg, ${look.plate[0]}, ${look.plate[1]} 62%)`,
+        border: `${Math.max(2, Math.round(size * 0.012))}px solid rgba(${look.rgb},.75)`,
+        boxShadow: `0 0 28px rgba(${look.rgb},.35)`,
       }}
     >
-      {/* Bandeira xadrez fraca, no alto e no pé. */}
-      <span
-        className="absolute inset-x-[7%] top-[5%] h-[7%] opacity-40"
-        style={{
-          backgroundColor: "transparent",
-          backgroundImage: `conic-gradient(rgb(${look.rgb}) 25%, transparent 0 50%, rgb(${look.rgb}) 0 75%, transparent 0)`,
-          backgroundSize: `${size * 0.07}px ${size * 0.07}px`,
-        }}
-      />
-      <span
-        className="absolute inset-x-[7%] bottom-[12%] h-[7%] opacity-40"
-        style={{
-          backgroundImage: `conic-gradient(rgb(${look.rgb}) 25%, transparent 0 50%, rgb(${look.rgb}) 0 75%, transparent 0)`,
-          backgroundSize: `${size * 0.07}px ${size * 0.07}px`,
-        }}
-      />
-      <span className="race-retro absolute inset-x-0 top-1/2 -translate-y-1/2 text-center leading-none" style={{ fontSize: size * 0.21, color: look.text }}>
-        POLE<span style={{ color: `rgb(${look.rgb})` }}>.</span>
-      </span>
-      <span className="zebra absolute inset-x-0 bottom-0 h-[4.5%] opacity-90" />
-      {/* Linhas de varredura de VHS. */}
+      {/* Quadriculado na cor da raridade, forte no pé e sumindo para cima. */}
       <span
         className="absolute inset-0"
-        style={{ backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px)" }}
+        style={{
+          backgroundImage: checker,
+          backgroundSize: `${cell}px ${cell}px`,
+          backgroundPosition: "0 100%",
+          opacity: 0.5,
+          maskImage: "linear-gradient(to top, black 0%, rgba(0,0,0,.35) 22%, transparent 48%)",
+        }}
       />
+      {/* Luz da raridade atrás do P. */}
+      <span
+        className="absolute inset-0"
+        style={{ background: `radial-gradient(55% 32% at 50% 44%, rgba(${look.rgb},.32), transparent 70%)` }}
+      />
+      {/* Moldura interna fina. */}
+      <span
+        className="absolute"
+        style={{ inset: size * 0.05, borderRadius: radius * 0.6, border: `1px solid rgba(${look.rgb},.35)` }}
+      />
+      <span className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 text-white" style={{ height: size * 0.5 }}>
+        <PoleSymbol className="h-full w-auto" title="" />
+      </span>
+      <span className="absolute left-1/2 -translate-x-1/2 text-white" style={{ bottom: size * 0.14, width: size * 0.38 }}>
+        <PoleWordmark className="h-auto w-full" title="" flag={false} />
+      </span>
+      {/* Brilho metalizado na diagonal. */}
+      <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent_32%,rgba(255,255,255,0.1)_44%,transparent_56%)]" />
     </span>
   );
 }

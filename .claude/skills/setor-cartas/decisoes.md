@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-10 · Troféus no tema de cada evento, 5 artes por evento
+A mais nova em cima. Formato: `### 2026-12-09 · Verso da carta com a marca nova
+- **Decisão:** o verso (`components/card-back.tsx`, o que sobe de costas na abertura do pacote) segue a marca "Grade de largada": placa preta com a cor da raridade no alto, fio e moldura interna na cor da raridade, quadriculado que se desfaz do pé para cima, o P grande com o quadrado vermelho no meio e o logotipo POLE no pé. Saíram a zebra, o "POLE." retrô e as linhas de VHS.
+- **Motivo:** "faz o verso da carta com a identidade nova também".
+- **O que mudou:** só `components/card-back.tsx`.
+
+### 2026-12-10 · Troféus no tema de cada evento, 5 artes por evento
 - **Decisão:** cada evento traz os seus troféus no tema dele. São 5 artes do Gemini por evento: o troféu do GP em ouro, prata e bronze (a mesma peça em 3 metais), o do Recorde da loja e um de estatística, com um disco liso onde o app escreve VOL, ACE, FIN, PEN, APC ou CON. Na Temporada 90: troféu de corrida de verdade dos anos 80 e 90 (taça polida com faixa quadriculada e bonequinho com a bandeira no topo, base de madeira envernizada com plaquinhas pretas; o Recorde é uma torre de madeira laqueada vermelha com taça cônica cromada). A estatística vai escrita numa plaquinha preta lisa.
 - **Motivo:** escolheu "5 artes" em vez de uma por estatística; "queria na temática dos anos 90 Stock car, cada evento vai trazer o troféu na temática" (a primeira versão, com uma taça genérica, foi trocada); a segunda, com stock car dourado, capacete e volante sobre base pintada como os carros, também não: "Não sei se eu curti, queria algo nessa pegada aqui" (fotos de troféus reais dos anos 90).
 - **O que mudou:** roteiro em `docs/eventos/roteiros/13-trofeus.md`; originais em `docs/eventos/t90/trofeus/`, recorte com `scripts/trofeus/recortar.py` (tira o preto da borda e o preto quase puro preso entre as alças; as plaquinhas ficam) para `public/trofeus/t90/`. `lib/trophy-art.ts` escolhe os troféus do evento pelo mês do GP; o `TrophyEmblem` mostra a arte nos tamanhos grandes (galeria, último troféu, painel) e a sigla da estatística em dourado na plaquinha; nos ícones pequenos (filtros e resumo) fica o desenho em SVG.
