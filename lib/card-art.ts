@@ -40,6 +40,15 @@ const CARD_ART: Record<string, CardArt> = {
     hole: { top: 4.38, right: 7.06, bottom: 4.38, left: 7.06 },
     radius: { x: 5.4, y: 3.2 },
   },
+  // Temporada 90 · Turismo Verde (épica). Arte: docs/cartas/t90/turismo-verde/.
+  "t90-turismo-verde": {
+    background: "/cartas/t90/turismo-verde-fundo.webp",
+    frame: "/cartas/t90/turismo-verde-moldura.webp",
+    aspect: 1254 / 2008,
+    frameBox: { left: -11.88, top: -14.09, width: 123.76, height: 128.29 },
+    hole: { top: 3.88, right: 6.22, bottom: 3.88, left: 6.22 },
+    radius: { x: 5.4, y: 3.2 },
+  },
 };
 
 export function cardArt(editionId: string | undefined, rarity: Rarity): CardArt | undefined {

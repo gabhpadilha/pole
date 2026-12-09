@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Fundo da carta de arte não passa da moldura; Preto e Ouro entra
+A mais nova em cima. Formato: `### 2026-12-09 · Turismo Verde entra: as 3 épicas da Temporada 90 estão prontas
+- **Decisão:** o Turismo Verde (3ª e última épica) entra como veio do Gemini. Com Stock 90 e Preto e Ouro, o pacote Épico tem as 3 do evento.
+- **Motivo:** "vamos pro turismo verde, né? a última épica".
+- **O que mudou:** carta `t90-turismo-verde` em `lib/card-art.ts` (borda de 78 px), carro em `lib/event-cars.ts`, artes em `docs/cartas/t90/turismo-verde/`.
+
+### 2026-12-09 · Fundo da carta de arte não passa da moldura; Preto e Ouro entra
 - **Decisão:** o fundo das cartas de arte (épica e lendária) fica dentro da moldura e não vaza nos cantos. O Preto e Ouro (2ª épica) foi aceito como está, mesmo parecido com um sedã alemão real de 1990.
 - **Motivo:** "o fundo parece estar vazando a carta. Ajusta o fundo para ele ficar dentro da borda". Sobre o carro: "não tem problema, pode seguir assim. Por enquanto não tem nada oficial".
 - **O que mudou:** em `components/car-card.tsx` o fundo vai só até o meio da faixa da moldura (metade do `hole` de cada lado), que é sólida e cobre o resto. Vale para todas as cartas de arte, sem medir de novo. Carta do Preto e Ouro: `t90-preto-e-ouro`, montada com a borda de 86 px.
