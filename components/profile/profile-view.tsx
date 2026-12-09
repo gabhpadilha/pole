@@ -38,7 +38,7 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       <section aria-label={`Carta de ${seller.name}`} className="flex flex-col gap-4 lg:sticky lg:top-8 lg:col-span-5">
-        <div className="mx-auto w-full max-w-[20rem]">
+        <div className="mx-auto w-full max-w-[18rem]">
           <FramedCard seller={seller} numbers={numbers} defaults={defaults}>
             <SellerCard seller={seller} numbers={numbers} defaults={defaults} />
           </FramedCard>

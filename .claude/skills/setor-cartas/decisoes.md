@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · GT Flecha aprovado: a 1ª lendária, com vídeo de chegada e anel
+A mais nova em cima. Formato: `### 2026-12-09 · Anel da lendária centrado na carta e carta menor no perfil e na Garagem
+- **Decisão:** em toda tela, o anel fica no centro da carta, atrás dela, e nada passa da largura da tela. No perfil e na Garagem a carta fica menor para caber com o carro.
+- **Motivo:** "a carta tá ocupando mais que o tamanho da tela… o círculo ficar perfeitamente centralizado ao meio da carta… na garagem… ficou maior que o normal e sem mostrar o círculo".
+- **O que mudou:** o anel fica dentro da caixa da carta (sem o carro), centrado, com 116% da largura e recortado num círculo para a rotação não criar rolagem lateral. Perfil: carta com até 18rem (era 20rem). Garagem: janela com `min(78vw, 18rem)` (era `min(92vw, 22rem)`) e `overflow-visible`, porque a janela cortava o anel.
+
+### 2026-12-09 · GT Flecha aprovado: a 1ª lendária, com vídeo de chegada e anel
 - **Decisão:** o GT Flecha entra como a primeira lendária da Temporada 90. Na abertura do pacote, o vídeo do Gemini do carro chegando; atrás da carta, o anel do Gemini girando devagar, com brilho dourado e faíscas; brasão dourado no topo da moldura.
 - **Motivo:** "ficou ótimo, aprovado".
 - **O que mudou:** `EventCar.arrival` (vídeo por carro, `eventCarArrival`) usado no `DrivingCar`; `CardArt.ring` desenhado em `RarityPieces` da `car-card.tsx`; anel recortado por `scripts/cartas/peca.py`; vídeo por `scripts/carros/video.py ... --inicio 0.95` (1.625 ms, quadro 960×348). Carta `t90-gt-flecha` com borda de 89 px. Catálogo do banco: migração `20261210120000_lendaria_gt_flecha.sql`, aplicada depois do deploy.

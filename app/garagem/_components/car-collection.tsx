@@ -118,7 +118,7 @@ export function CarCollection({ seller, state, numbers, defaults }: Props) {
           if (event.target === event.currentTarget) close();
         }}
         aria-label={open === "base" ? BASE_NAME : open?.name}
-        className="m-auto w-[min(92vw,22rem)] bg-transparent p-0 text-ink backdrop:bg-night/85 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(78vw,18rem)] overflow-visible bg-transparent p-0 text-ink backdrop:bg-night/85 backdrop:backdrop-blur-sm"
       >
         {open && (
           <div className="flex flex-col gap-4">
