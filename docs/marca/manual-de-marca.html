@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-dir="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pole · Manual de marca</title>
+<meta name="claude:search" content="Manual de identidade visual do Pole, um app que transforma vendas em corrida. Traz três direções de logo para escolher (quadriculada, itálica em movimento e retrô anos 90), com símbolo, logotipo, grade de construção, cores, tipografia, grafismos, usos incorretos, voz e aplicações em ícone, telas do celular e crachá. Parecido com um brand book de equipe de automobilismo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,400..900;1,50..150,400..900&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Barlow:wght@400;500;600&family=Saira:ital,wdth,wght@0,50..125,400..900;1,50..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  brand book de equipe de fábrica: sóbrio, exato, com um gesto de velocidade
+   IDEA   o caderno técnico que a equipe entrega ao patrocinador: grade, pintura, números
+   PICTURE o logo gigante sobre o fundo da direção, com a grade de construção por trás
+   COLOUR cada direção troca o fundo, a tinta e o acento da página inteira
+   TYPE   A: Archivo larga · B: Saira itálica · C: Anybody itálica + Barlow
+   LAYOUT seletor fixo no topo; faixas largas; no celular tudo em uma coluna */
+:root{color-scheme:dark;--bg:#000;--fg:#fff;--acc:#E10600;--acc2:#fff;--acc3:#8E8E93;--surf:#161618;--line:#2C2C30;--mut:#9A9AA0;--fd:"Archivo",system-ui,sans-serif;--fb:"Archivo",system-ui,sans-serif;--fst:normal;--fwd:125%}
+:root[data-dir=b]{--bg:#0A0A0A;--fg:#F5F5F2;--acc:#FF4D00;--acc2:#F5F5F2;--acc3:#6B6B6B;--surf:#171717;--line:#2A2A2A;--mut:#9C9C98;--fd:"Saira",system-ui,sans-serif;--fb:"Saira",system-ui,sans-serif;--fst:italic;--fwd:118%}
+:root[data-dir=c]{--bg:#0F1230;--fg:#F4F4F0;--acc:#E4252B;--acc2:#FFC629;--acc3:#1EC8E6;--surf:#181C44;--line:#2C3166;--mut:#A6AAD0;--fd:"Anybody","Arial Black",sans-serif;--fb:"Barlow",system-ui,sans-serif;--fst:italic;--fwd:130%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--fb);overflow-x:clip;transition:background .3s}
+h1,h2,h3,.disp{font-family:var(--fd);font-style:var(--fst);font-stretch:var(--fwd);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:62ch}
+.mut{color:var(--mut)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(5vw,16px)}
+.bar .lg{height:22px;display:flex}
+.bar .lg svg{height:22px;width:auto}
+.dirs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.dirs button{font:600 14px/1 var(--fb);color:var(--fg);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:0 16px;height:44px;cursor:pointer}
+.dirs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dirs button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.scroll{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.scroll a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+.scroll a:hover{color:var(--fg);background:var(--surf)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(70% 70% at 60% 50%,#000,transparent)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;min-height:min(78svh,720px)}
+.hero h1{font-size:clamp(34px,4.4vw,58px)}
+.hero .big svg{width:100%;height:auto;max-height:62svh}
+.tag{display:inline-block;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.tile{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.tile .stage{display:grid;place-items:center;min-height:180px;border-radius:10px}
+.tile .stage svg{max-width:80%;max-height:140px;width:auto;height:auto}
+.cap{font-size:14px;color:var(--mut);margin:0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
+.sec-h p{margin:0}
+.cons{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.cons .fig{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;place-items:center}
+.cons .fig svg{width:100%;max-width:460px;height:auto}
+.rules{display:grid;gap:12px;align-content:start}
+.rules div{border-top:1px solid var(--line);padding-top:12px}
+.rules b{display:block;font-family:var(--fd);font-style:var(--fst);font-stretch:var(--fwd);font-size:20px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.chip{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surf)}
+.chip .c{height:120px}
+.chip .t{padding:12px 14px;font-size:14px}
+.chip .t b{display:block;font-size:16px}
+.chip code{font:500 13px/1.4 var(--fb);color:var(--mut);white-space:nowrap}
+.ratio{display:flex;height:44px;border-radius:10px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.ratio span{display:grid;place-items:center;font-size:13px;font-weight:600}
+.spec{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.spec .huge{font-family:var(--fd);font-style:var(--fst);font-stretch:var(--fwd);font-weight:800;font-size:clamp(56px,9vw,128px);line-height:.95;letter-spacing:-.03em}
+.spec .alpha{font-family:var(--fd);font-style:var(--fst);font-stretch:var(--fwd);font-weight:700;font-size:22px;color:var(--mut);margin-top:16px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:baseline}
+th{color:var(--mut);font-weight:500;font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.no{position:relative}
+.no::after{content:"";position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#FF3B30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M8 8l10 10M18 8L8 18' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.phone{width:100%;max-width:300px;aspect-ratio:300/620;margin:0 auto;border-radius:44px;border:8px solid #1c1c1e;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 0 1px #3a3a3c}
+.phone svg{display:block;width:100%;height:100%}
+.icons{display:flex;gap:20px;align-items:end;flex-wrap:wrap;justify-content:center;padding:30px 0}
+.icons div{text-align:center;font-size:13px;color:var(--mut)}
+.icons svg{display:block;margin:0 auto 8px}
+.voz{display:grid;gap:10px}
+.voz .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.voz .row div{border-radius:12px;padding:14px 16px;background:var(--surf);border:1px solid var(--line)}
+.voz .ok{border-left:4px solid #34C759 !important}
+.voz .bad{border-left:4px solid #FF3B30 !important;color:var(--mut)}
+.cmp td:first-child{font-weight:600}
+.pick{background:var(--acc);color:#fff;border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.pick h2{color:#fff}
+.pick p{margin:8px 0 0;color:#fff;opacity:.92}
+foot{display:block}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;gap:24px}.hero .big{order:-1}.sec-h,.cons,.spec,.pick{grid-template-columns:minmax(0,1fr)}.bar .lg{display:none}.dirs{margin-left:0}}
+@media(max-width:600px){.bar>.mut{display:none}.nm{display:none}.voz .row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="lg" id="toplogo"></span>
+    <span class="mut" style="font-size:14px">Manual de marca · versão 1 · dezembro de 2026</span>
+    <div class="dirs" role="group" aria-label="Direção">
+      <button id="bt-a" data-d="a">A · Grade<span class="nm"> de largada</span></button>
+      <button id="bt-b" data-d="b">B · Vácuo</button>
+      <button id="bt-c" data-d="c">C · <span class="nm">Temporada </span>90</button>
+    </div>
+  </div>
+  <nav class="scroll" aria-label="Seções">
+    <a href="#conceito">Conceito</a><a href="#logo">Logo</a><a href="#construcao">Construção</a><a href="#incorreto">Usos incorretos</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#grafismos">Grafismos</a><a href="#aplicacoes">Aplicações</a><a href="#voz">Voz</a><a href="#escolha">Comparativo</a>
+  </nav>
+</header>
+
+<section class="hero band" id="conceito">
+  <div class="grid"></div>
+  <div class="wrap in">
+    <div>
+      <span class="tag" id="h-tag"></span>
+      <h1 id="h-title"></h1>
+      <p id="h-text" style="margin-top:18px;font-size:17px"></p>
+      <p class="mut" id="h-why"></p>
+    </div>
+    <div class="big" id="h-logo"></div>
+  </div>
+</section>
+
+<section class="band" id="logo">
+  <div class="wrap">
+    <div class="sec-h"><h2>Logo</h2><p class="mut">O símbolo é o P: vai no ícone do app, no avatar e onde o espaço é pequeno. O logotipo POLE assina telas, materiais e a loja. A assinatura junta o logotipo e a frase.</p></div>
+    <div class="cols" id="logos"></div>
+  </div>
+</section>
+
+<section class="band" id="construcao" style="background:var(--surf)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Construção</h2><p class="mut">Tudo sai de uma grade de 2 unidades. A haste do P mede 12 unidades e vira a medida x, que define a área de proteção.</p></div>
+    <div class="cons">
+      <div class="fig" id="grid-fig" style="background:var(--bg)"></div>
+      <div class="rules">
+        <div><b>Área de proteção</b><span class="mut">Deixe livre, em volta do logo, um espaço igual à largura da haste do P (x). Nada de texto, borda ou foto dentro dela.</span></div>
+        <div><b>Tamanho mínimo</b><span class="mut">Símbolo com 16 px no digital e 6 mm no impresso. Logotipo com 64 px ou 20 mm de largura.</span></div>
+        <div><b>Curvas</b><span class="mut">A barriga do P e o O usam raio de 14 unidades por fora e 4 por dentro. As letras retas têm cantos vivos.</span></div>
+        <div id="cons-extra"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="incorreto">
+  <div class="wrap">
+    <div class="sec-h"><h2>Usos incorretos</h2><p class="mut">O logo sempre aparece inteiro, nas cores da paleta e sobre fundo liso ou foto escura.</p></div>
+    <div class="cols" id="donts"></div>
+  </div>
+</section>
+
+<section class="band" id="cores" style="background:var(--surf)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Cores</h2><p class="mut" id="cor-text"></p></div>
+    <div class="sw" id="swatches"></div>
+    <div class="ratio" id="ratio"></div>
+    <p class="cap" style="margin-top:10px">Proporção de uso numa tela típica do app.</p>
+    <h3 style="margin:36px 0 12px">Cores de uso fixo</h3>
+    <div class="sw" id="fixed"></div>
+  </div>
+</section>
+
+<section class="band" id="tipografia">
+  <div class="wrap">
+    <div class="sec-h"><h2>Tipografia</h2><p class="mut" id="tipo-text"></p></div>
+    <div class="spec">
+      <div><div class="huge">P3 · 78,4</div><div class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div></div>
+      <div class="scroll" style="padding:0"><table><thead><tr><th>Estilo</th><th>Uso</th><th class="n">Tamanho</th></tr></thead><tbody id="scale"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="grafismos" style="background:var(--surf)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Grafismos</h2><p class="mut" id="graf-text"></p></div>
+    <div class="cols" id="grafs"></div>
+  </div>
+</section>
+
+<section class="band" id="aplicacoes">
+  <div class="wrap">
+    <div class="sec-h"><h2>Aplicações</h2><p class="mut">Ícone, abertura e Início no celular, e o crachá do vendedor para usar na loja. Nomes e notas são de exemplo.</p></div>
+    <div class="tile" style="margin-bottom:20px"><h3>Ícone do app</h3><div class="icons" id="icons"></div></div>
+    <div class="apps">
+      <div><div class="phone" id="ph-splash"></div><p class="cap" style="text-align:center;margin-top:10px">Abertura</p></div>
+      <div><div class="phone" id="ph-home"></div><p class="cap" style="text-align:center;margin-top:10px">Início</p></div>
+      <div><div class="phone" id="ph-badge" style="border-radius:22px;aspect-ratio:300/460;border-color:var(--line)"></div><p class="cap" style="text-align:center;margin-top:10px">Crachá do vendedor</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voz" style="background:var(--surf)">
+  <div class="wrap">
+    <div class="sec-h"><h2>Voz</h2><p class="mut">Fala como o rádio da equipe: curto, direto e com a próxima ação. Vale para as três direções.</p></div>
+    <div class="voz">
+      <div class="row"><div class="ok">Você subiu para P3. Faltam 2 carros para o pódio.</div><div class="bad">Parabéns!!! Você está arrasando no ranking!</div></div>
+      <div class="row"><div class="ok">Não deu para salvar. Confira a conexão e tente de novo.</div><div class="bad">Erro 500: falha na requisição.</div></div>
+      <div class="row"><div class="ok">GP de Dezembro encerrado. Veja o pódio.</div><div class="bad">O período foi finalizado com sucesso.</div></div>
+      <div class="row"><div class="ok">Sua carta subiu para o tier Pista.</div><div class="bad">Sua cartinha evoluiu de nível!</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="escolha">
+  <div class="wrap">
+    <div class="sec-h"><h2>Comparativo</h2><p class="mut">Como cada direção se sai no que o Pole precisa.</p></div>
+    <div class="scroll" style="padding:0;margin-bottom:28px"><table class="cmp"><thead><tr><th>Critério</th><th>A · Grade</th><th>B · Vácuo</th><th>C · Temporada 90</th></tr></thead><tbody>
+      <tr><td>Ícone pequeno (16–40 px)</td><td>Ótimo</td><td>Bom</td><td>Fraco: as sombras somem</td></tr>
+      <tr><td>Recebe os temas dos eventos</td><td>Ótimo: é neutra</td><td>Bom</td><td>Fraco: já é um tema</td></tr>
+      <tr><td>Cara de marca premium</td><td>Ótimo</td><td>Ótimo</td><td>Médio</td></tr>
+      <tr><td>Diversão para o vendedor</td><td>Bom</td><td>Ótimo</td><td>Ótimo</td></tr>
+      <tr><td>Vender para a concessionária e a montadora</td><td>Ótimo</td><td>Bom</td><td>Médio</td></tr>
+      <tr><td>Mudança no app de hoje</td><td>Média: troca fontes e o vermelho fica</td><td>Grande: tudo vira laranja</td><td>Pequena: já usa a Anybody</td></tr>
+    </tbody></table></div>
+    <div class="pick">
+      <div><h2>Recomendação: A como marca, C como evento</h2><p>A Grade de largada é a marca do Pole: neutra, forte no ícone e boa de vender para loja e montadora. A Temporada 90 continua como pele do evento do mês, e cada evento futuro traz a sua. Assim a marca não envelhece quando o evento acaba.</p></div>
+      <div id="pick-logo" style="width:120px"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Pole · Manual de marca, versão 1, 9 de dezembro de 2026. Proposta para aprovação do dono do app.</div></footer>
+
+<script>
+{
+const G={
+  P:{w:34,d:'M0 0H20A14 14 0 0 1 20 28H12V40H0Z M12 10H20A4 4 0 0 1 20 18H12Z'},
+  Pq:{w:34,d:'M0 0H20A14 14 0 0 1 20 28H0Z M12 10H20A4 4 0 0 1 20 18H12Z M6 28H12V34H6Z M0 34H6V40H0Z'},
+  O:{w:36,d:'M14 0H22A14 14 0 0 1 36 14V26A14 14 0 0 1 22 40H14A14 14 0 0 1 0 26V14A14 14 0 0 1 14 0Z M15 10H21A4 4 0 0 1 25 14V26A4 4 0 0 1 21 30H15A4 4 0 0 1 11 26V14A4 4 0 0 1 15 10Z'},
+  L:{w:28,d:'M0 0H12V30H28V40H0Z'},
+  E:{w:28,d:'M0 0H28V10H12V15H24V25H12V30H28V40H0Z'}
+};
+const D={
+  a:{name:'Grade de largada',tag:'Direção A · quadriculada',
+     title:'O P de pole position, com a base virando bandeira.',
+     text:'A haste do P termina em quadriculado: a linha de chegada dentro da letra. Preto, branco e um vermelho só para quem lidera. Sóbrio como uma equipe de fábrica e legível do ícone de 16 px ao adesivo na porta do carro.',
+     why:'Vem das suas referências do 25 e do GT quadriculados.',
+     cols:[['Preto pit','#000000','Fundo de tudo'],['Branco bandeira','#FFFFFF','Logo, títulos e números'],['Vermelho largada','#E10600','Líder, botão principal, ao vivo'],['Asfalto','#1C1C1E','Painéis e cartões'],['Concreto','#8E8E93','Texto de apoio']],
+     ratio:[['#000000',60,'#fff','Preto'],['#1C1C1E',22,'#fff','Asfalto'],['#FFFFFF',12,'#000','Branco'],['#E10600',6,'#fff','Vermelho']],
+     cor:'Preto e branco carregam a marca. O vermelho é raro de propósito: aparece só no líder, no botão principal e no que está ao vivo.',
+     tipo:'Archivo em largura 125% e peso 800 nos títulos e números de corrida; Archivo normal no texto. Uma família só, como num caderno técnico.',
+     faces:['Archivo Expanded ExtraBold','Archivo Expanded Bold','Archivo SemiBold','Archivo Regular','Archivo Medium'],
+     graf:'O quadriculado é o grafismo. Ele entra inteiro só na bandeira de fim de GP; no resto, aparece como uma escada que se desfaz, igual à base do P.'},
+  b:{name:'Vácuo',tag:'Direção B · itálica em movimento',
+     title:'A marca andando no vácuo de quem vem atrás.',
+     text:'Letras inclinadas, cortadas por uma linha horizontal e puxadas por dois rastros. Laranja de muro de box sobre preto. Mais energia e mais cara de esporte e de roupa de rua.',
+     why:'Vem da sua referência do Sunday Money e do laranja do GT.',
+     cols:[['Preto fibra','#0A0A0A','Fundo de tudo'],['Giz','#F5F5F2','Logo, títulos e números'],['Laranja vácuo','#FF4D00','Líder, botão principal, ao vivo'],['Grafite','#171717','Painéis e cartões'],['Fumaça','#6B6B6B','Texto de apoio e rastros']],
+     ratio:[['#0A0A0A',58,'#fff','Preto'],['#171717',22,'#fff','Grafite'],['#F5F5F2',10,'#000','Giz'],['#FF4D00',10,'#fff','Laranja']],
+     cor:'O laranja trabalha mais que o vermelho da A: aparece nos rastros, nos números de quem subiu e no botão principal.',
+     tipo:'Saira itálica em largura 118% e peso 800 nos títulos; Saira normal no texto. A inclinação de 14° do logo se repete nos títulos.',
+     faces:['Saira Expanded Italic ExtraBold','Saira Expanded Italic Bold','Saira SemiBold','Saira Regular','Saira Medium'],
+     graf:'O rastro é o grafismo: barras horizontais com a ponta cortada a 14°. Servem de fundo de número, divisor e barra de progresso.'},
+  c:{name:'Temporada 90',tag:'Direção C · retrô anos 90',
+     title:'A Stock Car dos anos 90, gravada em fita VHS.',
+     text:'Letras em itálico com duas sombras em listras de patrocinador. Vermelho, amarelo e ciano sobre azul-noite. É o tema do evento do mês, levado para a marca inteira.',
+     why:'Segue o tema retrô escolhido em 7 de dezembro e o evento Temporada 90.',
+     cols:[['Noite VHS','#0F1230','Fundo de tudo'],['Branco fita','#F4F4F0','Logo, títulos e números'],['Vermelho Stock','#E4252B','Botão principal, líder'],['Amarelo pódio','#FFC629','Sombra do logo, destaque'],['Ciano fita','#1EC8E6','Ao vivo, terceira listra']],
+     ratio:[['#0F1230',58,'#fff','Noite'],['#181C44',20,'#fff','Painel'],['#F4F4F0',8,'#000','Branco'],['#E4252B',7,'#fff','Vermelho'],['#FFC629',4,'#000','Amarelo'],['#1EC8E6',3,'#000','Ciano']],
+     cor:'Três cores de patrocinador sempre na mesma ordem: vermelho, amarelo, ciano. Juntas só no logo e nas listras; no resto, uma de cada vez.',
+     tipo:'Anybody itálica em largura 130% e peso 800 nos títulos (a mesma do app de hoje); Barlow no texto.',
+     faces:['Anybody Expanded Italic ExtraBold','Anybody Expanded Italic Bold','Barlow SemiBold','Barlow Regular','Barlow Medium'],
+     graf:'As três listras são o grafismo: retas e paralelas, como nas laterais dos carros dos anos 90. Aparecem no logo, na carta e nos avisos de conquista.'}
+};
+let uid=0;
+const word=(dir)=>dir==='a'?['Pq','O','L','E']:['P','O','L','E'];
+function lettersPath(keys){let x=0,out='';for(const k of keys){out+=`<path transform="translate(${x} 0)" d="${G[k].d}"/>`;x+=G[k].w+5}return{svg:out,w:x-5}}
+function logo(dir,kind,o={}){
+  const fg=o.fg||'var(--fg)',acc=o.acc||'var(--acc)';
+  const keys=kind==='sym'?[dir==='a'?'Pq':'P']:word(dir);
+  const L=lettersPath(keys);let w=L.w,body='',pad=0,vb;
+  const id='m'+(++uid);
+  if(dir==='a'){
+    vb=`0 0 ${w} 40`;
+    body=`<g fill="${fg}" fill-rule="evenodd">${L.svg}</g>`;
+    if(o.flag!==false&&kind==='sym')body=`<g fill="${fg}" fill-rule="evenodd">${L.svg}</g><rect x="0" y="28" width="6" height="6" fill="${acc}"/>`;
+  }else if(dir==='b'){
+    pad=kind==='sym'?16:24;const sk=-14,shift=10;
+    vb=`${-pad} 0 ${w+pad+shift} 40`;
+    body=`<defs><mask id="${id}"><rect x="-60" y="-5" width="${w+120}" height="50" fill="#fff"/><rect x="-60" y="18.25" width="${w+120}" height="3.5" fill="#000"/></mask></defs>
+    <g transform="translate(${shift} 0) skewX(${sk})" fill-rule="evenodd"><g fill="${fg}" mask="url(#${id})">${L.svg}</g>
+    <path fill="${acc}" d="M${-pad} 22H-4V28H${-pad+6}Z"/><path fill="${o.fg?fg:'var(--acc3)'}" d="M${-pad*0.6} 12H-4V17.5H${-pad*0.6+5}Z" opacity=".8"/></g>`;
+  }else{
+    pad=kind==='sym'?20:0;const shift=10;
+    vb=`${-pad} 0 ${w+pad+shift+6} 46`;
+    const st=kind==='sym'?`<g transform="skewX(-12)"><rect x="${-pad+4}" y="8" width="${pad+2}" height="5" fill="${o.mono?fg:'var(--acc)'}"/><rect x="${-pad+4}" y="17" width="${pad+2}" height="5" fill="${o.mono?fg:'var(--acc2)'}"/><rect x="${-pad+4}" y="26" width="${pad+2}" height="5" fill="${o.mono?fg:'var(--acc3)'}"/></g>`:'';
+    body=`${st}<g transform="translate(${shift} 0) skewX(-12)" fill-rule="evenodd">
+      <g fill="${o.mono?fg:'var(--acc3)'}" transform="translate(5 5)">${L.svg}</g>
+      <g fill="${o.mono?fg:'var(--acc2)'}" transform="translate(3.4 3.4)" ${o.mono?'opacity="0"':''}>${L.svg}</g>
+      <g fill="${o.mono?fg:'var(--acc)'}" transform="translate(1.8 1.8)" ${o.mono?'opacity="0"':''}>${L.svg}</g>
+      <g fill="${fg}">${L.svg}</g></g>`;
+  }
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pole">${body}</svg>`;
+}
+const $=s=>document.querySelector(s);
+const tile=(title,cap,stage,bg)=>`<div class="tile"><div class="stage" style="background:${bg}">${stage}</div><h3>${title}</h3><p class="cap">${cap}</p></div>`;
+function gridFig(dir){
+  const g=[];for(let i=0;i<=34;i+=2)g.push(`<line x1="${i}" y1="-2" x2="${i}" y2="42" stroke="var(--line)" stroke-width="${i%10?0.08:0.18}"/>`);
+  for(let j=0;j<=40;j+=2)g.push(`<line x1="-2" y1="${j}" x2="36" y2="${j}" stroke="var(--line)" stroke-width="${j%10?0.08:0.18}"/>`);
+  const p=dir==='a'?G.Pq.d:G.P.d;
+  return `<svg viewBox="-14 -12 62 64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="-12" y="-12" width="58" height="64" fill="none" stroke="var(--acc)" stroke-width=".25" stroke-dasharray="1 1"/>
+  ${g.join('')}
+  <path d="${p}" fill="var(--fg)" fill-opacity=".9" fill-rule="evenodd"/>
+  <circle cx="20" cy="14" r="14" fill="none" stroke="var(--acc)" stroke-width=".3"/>
+  <circle cx="20" cy="14" r="4" fill="none" stroke="var(--acc)" stroke-width=".3"/>
+  <line x1="0" y1="-6" x2="12" y2="-6" stroke="var(--acc)" stroke-width=".35"/><text x="6" y="-7.5" font-size="3.2" fill="var(--acc)" text-anchor="middle" font-family="sans-serif">x = 12</text>
+  <rect x="-12" y="14" width="12" height="2" fill="var(--acc)" opacity=".6"/><text x="-6" y="12.5" font-size="3" fill="var(--acc)" text-anchor="middle" font-family="sans-serif">x</text>
+  </svg>`;
+}
+function checker(n,c1,c2){let s='';for(let r=0;r<4;r++)for(let i=0;i<n;i++)if((i+r)%2===0&&i<n-r*2)s+=`<rect x="${i*10}" y="${r*10}" width="10" height="10" fill="${c1}"/>`;return `<svg viewBox="0 0 ${n*10} 40"><rect width="${n*10}" height="40" fill="${c2}"/>${s}</svg>`}
+function trail(){return `<svg viewBox="0 0 200 60"><rect width="200" height="60" fill="var(--bg)"/><g transform="skewX(-14)"><rect x="30" y="10" width="160" height="10" fill="var(--acc)"/><rect x="60" y="26" width="140" height="6" fill="var(--acc3)"/><rect x="90" y="38" width="110" height="10" fill="var(--fg)"/></g></svg>`}
+function stripes(){return `<svg viewBox="0 0 200 60"><rect width="200" height="60" fill="var(--bg)"/><g transform="skewX(-12)"><rect x="10" y="10" width="200" height="10" fill="var(--acc)"/><rect x="10" y="25" width="200" height="10" fill="var(--acc2)"/><rect x="10" y="40" width="200" height="10" fill="var(--acc3)"/></g></svg>`}
+function plate(dir,num){
+  const it=dir==='a'?'':'font-style="italic"';
+  return `<svg viewBox="0 0 120 80"><rect x="4" y="4" width="112" height="72" rx="${dir==='a'?4:10}" fill="#fff"/>${dir==='a'?'<rect x="4" y="64" width="112" height="12" fill="#000"/><g fill="#fff"><rect x="4" y="64" width="6" height="6"/><rect x="16" y="64" width="6" height="6"/><rect x="10" y="70" width="6" height="6"/><rect x="28" y="64" width="6" height="6"/><rect x="22" y="70" width="6" height="6"/></g>':''}<text x="60" y="${dir==='a'?56:58}" text-anchor="middle" font-family="${dir==='a'?'Archivo':dir==='b'?'Saira':'Anybody'}" font-stretch="125%" font-weight="900" ${it} font-size="50" fill="#000">${num}</text></svg>`;
+}
+function badge(dir,label){
+  const cols={elite:'#C9A24A',pista:'#C5CED8',rua:'#8E8E93'};const c=cols[label.toLowerCase()];
+  return `<span style="display:inline-flex;align-items:center;gap:8px;padding:0 14px;height:36px;border-radius:${dir==='a'?'6px':'999px'};border:1.5px solid ${c};color:${c};font:700 15px/1 var(--fd);font-style:var(--fst);font-stretch:var(--fwd)">${label}</span>`;
+}
+function appIcon(dir,s){
+  const r=s*0.225;
+  const bg=dir==='c'?'#0F1230':dir==='b'?'#0A0A0A':'#000';
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="${r/s*100}" fill="${bg}"/><g transform="translate(${dir==='a'?30:dir==='b'?22:18} 25) scale(1.25)">${logo(dir,'sym').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>${dir==='a'?'':''}</svg>`;
+}
+function symInner(dir){return logo(dir,'sym').replace(/^<svg[^>]*>|<\/svg>$/g,'')}
+function wordInner(dir){return logo(dir,'word').replace(/^<svg[^>]*>|<\/svg>$/g,'')}
+function splash(dir){
+  const base=dir==='a'?checker(30,'var(--fg)','var(--bg)').replace('<svg viewBox="0 0 300 40">','').replace('</svg>',''):dir==='b'?'<g transform="skewX(-14)"><rect x="40" y="0" width="300" height="10" fill="var(--acc)"/><rect x="90" y="18" width="260" height="6" fill="var(--acc3)"/></g>':'<g transform="skewX(-12)"><rect x="0" y="0" width="360" height="8" fill="var(--acc)"/><rect x="0" y="12" width="360" height="8" fill="var(--acc2)"/><rect x="0" y="24" width="360" height="8" fill="var(--acc3)"/></g>';
+  const vb=logo(dir,'word').match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+  const sc=150/vb[2];
+  return `<svg viewBox="0 0 300 620"><rect width="300" height="620" fill="var(--bg)"/>
+  <g transform="translate(${150-75-vb[0]*sc} 270) scale(${sc})">${wordInner(dir)}</g>
+  <text x="150" y="340" text-anchor="middle" font-family="var(--fb)" font-size="13" fill="var(--mut)">Concessionária Exemplo</text>
+  <g transform="translate(0 560)">${base}</g></svg>`;
+}
+function home(dir){
+  const it=dir==='a'?'normal':'italic',fd=dir==='a'?'Archivo':dir==='b'?'Saira':'Anybody',fs=dir==='a'?'125%':dir==='b'?'118%':'130%';
+  const T=(x,y,s,t,f='var(--fg)',w=800,a='start')=>`<text x="${x}" y="${y}" font-family="${fd}" font-style="${it}" font-stretch="${fs}" font-weight="${w}" font-size="${s}" fill="${f}" text-anchor="${a}">${t}</text>`;
+  const B=(x,y,s,t,f='var(--mut)',w=500,a='start')=>`<text x="${x}" y="${y}" font-family="var(--fb)" font-weight="${w}" font-size="${s}" fill="${f}" text-anchor="${a}">${t}</text>`;
+  const vb=logo(dir,'word').match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);const sc=58/vb[2];
+  const rows=[['1','27','Rafa Lima','86,2'],['2','08','Bia Souza','81,9'],['3','14','Você','78,4']];
+  const list=rows.map((r,i)=>{const y=372+i*46;const me=r[2]==='Você';return `<rect x="16" y="${y}" width="268" height="40" rx="10" fill="${me?'color-mix(in srgb,var(--acc) 18%,var(--surf))':'var(--surf)'}" stroke="${me?'var(--acc)':'var(--line)'}"/>${T(30,y+26,14,r[0],'var(--mut)')}<rect x="50" y="${y+8}" width="34" height="24" rx="4" fill="#fff"/>${T(67,y+26,14,r[1],'#000',900,'middle')}${B(94,y+25,14,r[2],'var(--fg)',600)}${T(272,y+26,15,r[3],'var(--fg)',800,'end')}`}).join('');
+  const bar=dir==='a'?`<g transform="translate(212 108)">${[0,1,2,3].map(i=>[0,1,2,3,4,5].map(j=>(i+j)%2?'':`<rect x="${j*10}" y="${i*10}" width="10" height="10" fill="var(--fg)" opacity="${0.12+0.05*j}"/>`).join('')).join('')}</g>`:dir==='b'?`<g transform="skewX(-14)"><rect x="240" y="110" width="80" height="8" fill="var(--acc)"/><rect x="260" y="124" width="60" height="5" fill="var(--acc3)"/></g>`:`<g transform="skewX(-12)"><rect x="230" y="108" width="90" height="6" fill="var(--acc)"/><rect x="230" y="118" width="90" height="6" fill="var(--acc2)"/><rect x="230" y="128" width="90" height="6" fill="var(--acc3)"/></g>`;
+  const nav=['Início','Corrida','Box','Garagem','Eu'].map((n,i)=>{const x=30+i*60;return `<rect x="${x-9}" y="566" width="18" height="18" rx="${i===0?4:9}" fill="${i===0?'var(--fg)':'none'}" stroke="${i===0?'none':'var(--mut)'}" stroke-width="1.6"/>${B(x,600,11,n,i===0?'var(--fg)':'var(--mut)',i===0?600:500,'middle')}`}).join('');
+  return `<svg viewBox="0 0 300 620"><rect width="300" height="620" fill="var(--bg)"/>
+  ${B(24,26,13,'9:41','var(--fg)',600)}<rect x="250" y="16" width="26" height="12" rx="3" fill="none" stroke="var(--fg)"/><rect x="252" y="18" width="18" height="8" rx="1.5" fill="var(--fg)"/>
+  <g transform="translate(${20-vb[0]*sc} 48) scale(${sc})">${wordInner(dir)}</g>
+  <circle cx="268" cy="58" r="14" fill="var(--surf)" stroke="var(--line)"/>${B(268,63,12,'VC','var(--fg)',600,'middle')}
+  <rect x="16" y="88" width="268" height="230" rx="18" fill="var(--surf)" stroke="var(--line)"/>
+  ${bar}
+  ${B(32,116,13,'GP de Dezembro · faltam 13 dias')}
+  ${T(32,176,52,'P3')}
+  ${B(32,200,13,'Nota do mês')}${T(32,226,24,'78,4')}
+  ${B(150,200,13,'Para o pódio')}${T(150,226,20,'+2 carros','var(--fg)',700)}
+  <rect x="32" y="246" width="236" height="8" rx="4" fill="var(--line)"/><rect x="32" y="246" width="${236*0.78}" height="8" rx="4" fill="var(--acc)"/>
+  <rect x="32" y="268" width="236" height="36" rx="${dir==='a'?6:18}" fill="var(--acc)"/>${B(150,291,14,'Lançar venda','#fff',600,'middle')}
+  ${T(16,354,18,'Na frente')}
+  ${list}
+  <rect x="0" y="548" width="300" height="72" fill="var(--surf)"/><line x1="0" y1="548" x2="300" y2="548" stroke="var(--line)"/>
+  ${nav}</svg>`;
+}
+function badgeCard(dir){
+  const it=dir==='a'?'normal':'italic',fd=dir==='a'?'Archivo':dir==='b'?'Saira':'Anybody',fs=dir==='a'?'125%':dir==='b'?'118%':'130%';
+  const vb=logo(dir,'word').match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);const sc=90/vb[2];
+  const deco=dir==='a'?`<g>${[0,1].map(i=>[...Array(15)].map((_,j)=>(i+j)%2?'':`<rect x="${j*20}" y="${420+i*20}" width="20" height="20" fill="var(--fg)"/>`).join('')).join('')}</g>`:dir==='b'?`<g transform="skewX(-14)"><rect x="60" y="412" width="300" height="16" fill="var(--acc)"/><rect x="120" y="436" width="260" height="8" fill="var(--acc3)"/></g>`:`<g transform="skewX(-12)"><rect x="0" y="410" width="400" height="10" fill="var(--acc)"/><rect x="0" y="425" width="400" height="10" fill="var(--acc2)"/><rect x="0" y="440" width="400" height="10" fill="var(--acc3)"/></g>`;
+  return `<svg viewBox="0 0 300 460"><rect width="300" height="460" fill="var(--bg)"/>
+  <rect x="135" y="14" width="30" height="8" rx="4" fill="var(--line)"/>
+  <g transform="translate(${24-vb[0]*sc} 40) scale(${sc})">${wordInner(dir)}</g>
+  <text x="284" y="128" text-anchor="end" font-family="${fd}" font-style="${it}" font-stretch="${fs}" font-weight="900" font-size="120" fill="var(--fg)" opacity=".08">14</text>
+  <circle cx="90" cy="170" r="58" fill="var(--surf)" stroke="var(--acc)" stroke-width="3"/>
+  <text x="90" y="184" text-anchor="middle" font-family="${fd}" font-style="${it}" font-stretch="${fs}" font-weight="800" font-size="38" fill="var(--fg)">MC</text>
+  <text x="24" y="282" font-family="${fd}" font-style="${it}" font-stretch="${fs}" font-weight="800" font-size="24" fill="var(--fg)">Marina Costa</text>
+  <text x="24" y="306" font-family="var(--fb)" font-size="15" fill="var(--mut)">Consultora de vendas</text>
+  <rect x="24" y="326" width="60" height="40" rx="5" fill="#fff"/><text x="54" y="356" text-anchor="middle" font-family="${fd}" font-style="${it}" font-stretch="${fs}" font-weight="900" font-size="28" fill="#000">14</text>
+  <text x="98" y="342" font-family="var(--fb)" font-size="13" fill="var(--mut)">Piloto da equipe</text>
+  <text x="98" y="360" font-family="var(--fb)" font-weight="600" font-size="15" fill="var(--fg)">Concessionária Exemplo</text>
+  ${deco}</svg>`;
+}
+function render(dir){
+  const d=D[dir];
+  document.documentElement.dataset.dir=dir;
+  for(const k of 'abc')$('#bt-'+k).setAttribute('aria-pressed',k===dir);
+  $('#toplogo').innerHTML=logo(dir,'word');
+  $('#h-tag').textContent=d.tag;$('#h-title').textContent=d.title;$('#h-text').textContent=d.text;$('#h-why').textContent=d.why;
+  $('#h-logo').innerHTML=logo(dir,'word');
+  const white='#FFFFFF',acc=d.cols[2][1];
+  $('#logos').innerHTML=[
+    tile('Símbolo','O P sozinho. Ícone do app, avatar da loja, favicon.',logo(dir,'sym'),'var(--bg)'),
+    tile('Logotipo','POLE. Topo das telas, materiais, fachada.',logo(dir,'word'),'var(--bg)'),
+    tile('Assinatura','Logotipo com a frase "Corrida de vendas". Apresentações e impressos.',`<div style="display:grid;gap:10px;justify-items:start;width:80%">${logo(dir,'word')}<span style="font:500 15px var(--fb);color:var(--mut)">Corrida de vendas</span></div>`,'var(--bg)'),
+    tile('Positivo','Sobre fundo claro, em preto puro.',logo(dir,'word',{fg:'#000',acc:dir==='a'?'#E10600':acc,mono:true}),white),
+    tile('Sobre a cor','Em branco, sobre a cor de acento.',logo(dir,'word',{fg:'#fff',acc:'#fff',mono:true,flag:false}),'var(--acc)'),
+    tile('Uma cor','Para gravar, bordar ou carimbar.',logo(dir,'sym',{fg:'var(--fg)',acc:'var(--fg)',mono:true}),'var(--surf)')
+  ].join('');
+  $('#grid-fig').innerHTML=gridFig(dir);
+  $('#cons-extra').innerHTML=dir==='a'?'<b>Quadriculado</b><span class="mut">Módulos de 6 unidades. Um só quadrado fica vermelho: o do canto, onde a haste encontra a bandeira.</span>':dir==='b'?'<b>Inclinação e corte</b><span class="mut">14° para a direita. O corte tem 3 unidades e passa a 18,5 do topo, em todas as letras.</span>':'<b>Sombras</b><span class="mut">Três cópias da letra deslocadas 1,8, 3,4 e 5 unidades para baixo e para a direita, em vermelho, amarelo e ciano. Inclinação de 12°.</span>';
+  const w=logo(dir,'word');
+  $('#donts').innerHTML=[
+    tile('Não esticar','Mantenha a proporção.',`<div style="transform:scaleX(1.6);width:50%">${w}</div>`,'var(--bg)'),
+    tile('Não trocar as cores','Só as cores da paleta.',logo(dir,'word',{fg:'#7DD3FC',acc:'#A3E635'}),'var(--bg)'),
+    tile('Não usar só o contorno','O logo é sempre cheio.',w.replace(/fill="var\(--fg\)"/g,'fill="none" stroke="var(--fg)" stroke-width=".8"'),'var(--bg)'),
+    tile('Não pôr brilho nem sombra','Nada de efeitos por cima.',`<div style="filter:drop-shadow(0 0 8px var(--acc)) drop-shadow(4px 4px 0 #555);width:80%">${w}</div>`,'var(--bg)'),
+    tile('Não girar','O logo fica na horizontal.',`<div style="transform:rotate(-18deg);width:70%">${w}</div>`,'var(--bg)'),
+    tile('Não usar sobre fundo confuso','Fundo liso ou foto escura.',w,'repeating-linear-gradient(45deg,#777 0 10px,#bbb 10px 20px)')
+  ].join('').replaceAll('class="tile"','class="tile no"');
+  $('#cor-text').textContent=d.cor;
+  $('#swatches').innerHTML=d.cols.map(c=>{const h=c[1],r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5),16);return `<div class="chip"><div class="c" style="background:${h}"></div><div class="t"><b>${c[0]}</b><code>${h} · RGB ${r} ${g} ${b}</code><div class="mut">${c[2]}</div></div></div>`}).join('');
+  $('#ratio').innerHTML=d.ratio.map(r=>`<span style="flex:${r[1]};background:${r[0]};color:${r[2]}">${r[1]>=10?r[3]+' '+r[1]+'%':''}</span>`).join('');
+  $('#fixed').innerHTML=[['Ouro','#F5C542','1º lugar e tier Elite'],['Prata','#C5CEDB','2º lugar e tier Pista'],['Bronze','#D08C4E','3º lugar'],['Subiu','#34C759','Quem ganhou posição'],['Caiu','#FF8A80','Erro e queda']].map(c=>`<div class="chip"><div class="c" style="background:${c[1]};height:56px"></div><div class="t"><b>${c[0]}</b><code>${c[1]}</code><div class="mut">${c[2]}</div></div></div>`).join('');
+  $('#tipo-text').textContent=d.tipo;
+  const sz=[['Display',"Número de corrida, posição",'56–128 px'],['Título','Nome da tela, nome do GP','32 px'],['Subtítulo','Títulos de seção','20 px'],['Corpo','Texto e listas','16 px'],['Legenda','Rótulos e apoio (piso)','12–13 px']];
+  $('#scale').innerHTML=sz.map((s,i)=>`<tr><td><span style="font-family:var(--${i<2?'fd':'fb'});font-style:${i<2?'var(--fst)':'normal'};font-stretch:${i<2?'var(--fwd)':'100%'};font-weight:${i<2?800:i===2?600:400};font-size:${[22,19,17,16,13][i]}px">${s[0]}</span><div class="cap">${d.faces[i]}</div></td><td>${s[1]}</td><td class="n">${s[2]}</td></tr>`).join('');
+  $('#graf-text').textContent=d.graf;
+  const main=dir==='a'?checker(20,'var(--fg)','var(--bg)'):dir==='b'?trail():stripes();
+  $('#grafs').innerHTML=[
+    tile(dir==='a'?'Quadriculado':dir==='b'?'Rastro':'Listras',dir==='a'?'Escada que se desfaz da esquerda para a direita.':dir==='b'?'Barras cortadas a 14°, sempre saindo da esquerda.':'Vermelho, amarelo e ciano, nessa ordem.',`<div style="width:90%">${main}</div>`,'var(--bg)'),
+    tile('Placa de número','Branca com número preto, como hoje. Vai na carta, na lista e no carro.',`<div style="display:flex;gap:10px;width:90%">${plate(dir,'27')}${plate(dir,'08')}</div>`,'var(--bg)'),
+    tile('Selos de tier','Rua, Pista e Elite com a cor fixa de cada um.',`<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${badge(dir,'Rua')}${badge(dir,'Pista')}${badge(dir,'Elite')}</div>`,'var(--bg)')
+  ].join('');
+  $('#icons').innerHTML=[120,76,40].map(s=>`<div>${appIcon(dir,s)}${s} px</div>`).join('')+`<div style="background:#fff;border-radius:16px;padding:16px">${appIcon(dir,60).replace(/fill="#(000|0A0A0A|0F1230)"/,'fill="#fff"').replace(/var\(--fg\)/g,'#000')}<span style="color:#555">Fundo claro</span></div>`;
+  $('#ph-splash').innerHTML=splash(dir);$('#ph-home').innerHTML=home(dir);$('#ph-badge').innerHTML=badgeCard(dir);
+  $('#pick-logo').innerHTML=logo('a','sym',{fg:'#fff',acc:'#000'});
+}
+function fromHash(){const h=location.hash.slice(1);return h==='vacuo'?'b':h==='temporada-90'?'c':h==='grade'?'a':null}
+let cur=fromHash()||'a';
+document.querySelectorAll('.dirs button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.d;render(cur);try{history.replaceState(null,'','#'+{a:'grade',b:'vacuo',c:'temporada-90'}[cur])}catch(e){}}));
+window.addEventListener('hashchange',()=>{const d=fromHash();if(d&&d!==cur){cur=d;render(cur)}});
+render(cur);
+}
+</script>
+</body>
+</html>
