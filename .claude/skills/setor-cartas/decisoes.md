@@ -1,9 +1,9 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-08 · Vidro do Cupê Grupo A sem o cinza do fundo
-- **Decisão:** o cinza do fundo do Gemini que ficou nos vidros do Cupê Grupo A (vista de lado, a do pacote) virou vidro fumê escuro. As vistas 3/4 e de cima ficaram como estavam.
-- **Motivo:** "o recorte nos vidros ficou estranho, ficou aquele cinza do fundo nos vidros".
-- **O que mudou:** `public/carros/cupe-grupo-a/lado.webp`. Na linha de montagem: depois do recorte, conferir os vidros num fundo escuro. O ajuste automático vaza para lataria branca, então é carro a carro.
+A mais nova em cima. Formato: `### 2026-12-09 · Vidros do Cupê Grupo A refeitos à mão (lado e 3/4)
+- **Decisão:** o cinza do fundo do Gemini nos vidros vira vidro fumê escuro, com o contorno de cada vidro desenhado à mão e transição suave até a borracha. Vale para a vista de lado e a 3/4; a de cima fica como está.
+- **Motivo:** "nas bordas da janela, dá pra reparar a marca do corte ali que tá mal feito"; "do carro na transversal… nos vidros do lado direito, ainda dá pra ver a marca do cinza". A primeira versão (2026-12-08, automática e só na vista de lado) deixou borda dura e esqueceu a 3/4.
+- **O que mudou:** `public/carros/cupe-grupo-a/{lado,34}.webp` e o script `scripts/carros/vidro.py` (polígonos guardados no topo dele). Na linha de montagem: depois do recorte, conferir os vidros num fundo escuro e ampliado; se sobrou cinza, usar o `vidro.py` carro a carro (o modo automático vaza para lataria branca).
 
 ### 2026-12-08 · Cartas comuns e raras da Temporada 90 aprovadas
 - **Decisão:** a carta de código de cada carro comum e raro sai das cores dele: moldura na cor da carroceria, faixas diagonais do fundo nas cores da plotagem. A rara ganha um fio colorido por dentro da moldura.
