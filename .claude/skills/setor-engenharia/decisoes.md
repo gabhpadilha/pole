@@ -1,6 +1,11 @@
 # Decisões · Engenharia
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-10 · Banco limpo para a primeira loja real e acesso escondido do dono
+- **Decisão:** produção limpa (saiu o vendedor `teste` e a venda de teste); a loja virou **Lelac Hyundai Pato Branco**; o gerente é o Paulo Henrique (usuário `paulohenrique`, senha provisória passada ao dono no chat, fora do repositório). A conta `master` fica com o dono como "Acesso do dono": é um segundo gerente, sem número, que não corre. Por isso não aparece na corrida, na classificação nem na Equipe (que só lista vendedores).
+- **Motivo:** "vou colocar para funcionar esse aplicativo amanhã"; "Deixa um acesso master pra mim que eu consiga ver tudo, mas que ninguém consiga me ver".
+- **Cuidado:** o `master` tem os poderes de gerente (lança venda, muda regras, encerra o GP) e também recebe as fichas de chefe de equipe. A foto antiga do `master` ficou no Storage, sem ligação com ninguém.
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-10 · O acesso `master` vira o do amigo, chefe de equipe
 - **Decisão:** o perfil `master` passou a "Paulo Henrique", com `corre = false` (chefe de equipe). Esse vai ser o acesso do amigo, o gerente de verdade.
