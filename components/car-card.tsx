@@ -190,11 +190,12 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
       </dl>
 
       {/* Piloto grande no centro */}
-      <div className="absolute top-[13%] right-[12%] bottom-[12%] left-[4%] z-10">
+      {/* Largura toda e até o pé da carta, passando por baixo do nome (pedido do dono em 2026-12-09) */}
+      <div className="absolute inset-x-0 top-[13%] bottom-0 z-10">
         {photo ? (
           // A foto mora no aparelho (data URL): o otimizador do Next não se aplica.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" className="card-photo-mask size-full object-cover object-top" />
+          <img src={photo} alt="" className="size-full object-cover object-top" />
         ) : (
           <Silhouette />
         )}

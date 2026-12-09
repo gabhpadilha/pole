@@ -26,7 +26,7 @@ const MODEL_URL = "/mediapipe/selfie_multiclass_256x256.tflite";
 /**
  * Área de foto da carta (largura ÷ altura). No Cancha a foto é larga (1,18);
  * no Pole ela é uma coluna em pé, ao lado da faixa de notas: 78% da largura por
- * 68% da altura na `SellerCard` (0,69), 84% por 75% na `CarCard` (0,68). Todas
+ * 68% da altura na `SellerCard` (0,69); na `CarCard`, a largura toda por 87% da altura, até o pé da carta (0,69, desde 2026-12-09). Todas
  * usam `object-cover object-top`, então 0,70 serve às cartas sem corte visível.
  */
 const CARD_PHOTO_RATIO = 0.7;
