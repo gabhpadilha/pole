@@ -139,6 +139,17 @@ export async function loadCollection(me: Me): Promise<EconomyState> {
 }
 
 /** Tudo o que o Box mostra para o piloto logado. */
+/** Só as missões da semana do piloto logado (o Início mostra no card "Minha carta"). */
+export async function loadMissions(me: Me): Promise<Mission[]> {
+  const sellerId = me.seller?.id ?? me.profileId;
+  if (isDemoMode()) return demoMissions(sellerId);
+  const { data, error } = await (await createClient()).rpc("minhas_missoes");
+  if (error) throw new Error("Não deu para ler as missões.");
+  return (data as { tipo: string; alvo: number; progresso: number; semana: string }[])
+    .filter((row) => isMissionKind(row.tipo))
+    .map((row) => makeMission(`${row.semana}-${row.tipo}`, row.tipo as Mission["kind"], row.alvo, row.progresso));
+}
+
 export async function loadBox(me: Me): Promise<BoxData> {
   const sellerId = me.seller?.id ?? me.profileId;
   if (isDemoMode()) return demoBox(sellerId);
