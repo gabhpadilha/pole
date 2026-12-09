@@ -2,7 +2,10 @@
 Monta as camadas de uma carta épica ou lendária a partir das artes do Gemini.
 
 Uso:
-  python scripts/cartas/montar-carta.py <moldura.jpg> <fundo.jpg> <saida-sem-extensao>
+  python scripts/cartas/montar-carta.py <moldura.jpg> <fundo.jpg> <saida-sem-extensao> [faixa-px]
+
+  faixa-px: espessura da borda (do miolo até a borda de fora), em px da arte. Padrão 90;
+  meça na arte se a borda for mais fina (a Stock 90 tem 77).
 
 Saídas:
   <saida>-moldura.webp: a moldura com transparência. O miolo (o preto ligado ao centro) sai
@@ -27,7 +30,7 @@ def smooth(lo: float, hi: float, x: np.ndarray) -> np.ndarray:
     return t * t * (3 - 2 * t)
 
 
-def frame_layer(path: str, out: str, width: int) -> dict:
+def frame_layer(path: str, out: str, width: int, BAND: int = BAND) -> dict:
     rgb = np.asarray(Image.open(path).convert("RGB")).astype(np.float32)
     h, w, _ = rgb.shape
     light = rgb.max(2)
@@ -84,7 +87,8 @@ def background_layer(path: str, out: str, width: int) -> dict:
 
 if __name__ == "__main__":
     frame_path, background_path, prefix = sys.argv[1:4]
-    f = frame_layer(frame_path, f"{prefix}-moldura.webp", 820)
+    band = int(sys.argv[4]) if len(sys.argv) > 4 else BAND
+    f = frame_layer(frame_path, f"{prefix}-moldura.webp", 820, band)
     b = background_layer(background_path, f"{prefix}-fundo.webp", 640)
     w, h = f["size"]
     x0, y0, x1, y1 = f["box"]

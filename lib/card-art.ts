@@ -22,14 +22,24 @@ export type CardArt = {
 };
 
 const CARD_ART: Record<string, CardArt> = {
+  // Temporada 90 · Stock 90 (épica). Arte: docs/cartas/t90/stock-90/.
+  "t90-stock-90": {
+    background: "/cartas/t90/stock-90-fundo.webp",
+    frame: "/cartas/t90/stock-90-moldura.webp",
+    aspect: 1193 / 2034,
+    frameBox: { left: -15.0, top: -13.32, width: 130.09, height: 126.65 },
+    hole: { top: 3.79, right: 6.45, bottom: 3.79, left: 6.45 },
+    radius: { x: 5.4, y: 3.2 },
+  },
 };
 
 export function cardArt(editionId: string | undefined, rarity: Rarity): CardArt | undefined {
   return editionId ? CARD_ART[`${editionId}-${rarity}`] : undefined;
 }
 
-/** A arte de uma moldura de edição (`e-natal-2026-ep`); comuns e raras não têm. */
+/** A arte de uma moldura: par de evento (`t90-stock-90`) ou edição (`e-natal-2026-ep`). Comuns e raras não têm. */
 export function artForFrame(frame: { id: string; rarity: Rarity }): CardArt | undefined {
+  if (CARD_ART[frame.id]) return CARD_ART[frame.id];
   const match = /^e-([a-z]+)-\d{4}-/.exec(frame.id);
   return cardArt(match?.[1], frame.rarity);
 }
