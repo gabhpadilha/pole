@@ -24,6 +24,8 @@ export type Me = {
   username: string;
   /** O piloto, se corre: todo vendedor e o gerente marcado com `corre` no banco. */
   seller: Seller | null;
+  /** A carta do chefe de equipe: o gerente que não corre (nota = média da equipe). */
+  chief: Seller | null;
   seenCars: string[];
 };
 
@@ -118,7 +120,9 @@ function todayInBrazil(): Date {
 
 async function loadDemo(): Promise<Store> {
   const jar = await cookies();
-  const seller = demo.getSeller(jar.get(ME_COOKIE)?.value ?? "");
+  const chosen = jar.get(ME_COOKIE)?.value ?? "";
+  const seller = demo.getSeller(chosen);
+  const chief = chosen === demo.DEMO_MANAGER.id ? demo.DEMO_MANAGER : null;
   return {
     demo: true,
     storeName: demo.DEALERSHIP_NAME,
@@ -130,8 +134,10 @@ async function loadDemo(): Promise<Store> {
     closedGps: new Set(),
     rules: [],
     me: seller
-      ? { profileId: seller.id, role: "vendedor", name: seller.name, username: seller.id, seller, seenCars: [] }
-      : null,
+      ? { profileId: seller.id, role: "vendedor", name: seller.name, username: seller.id, seller, chief: null, seenCars: [] }
+      : chief
+        ? { profileId: chief.id, role: "gerente", name: chief.name, username: chief.id, seller: null, chief, seenCars: [] }
+        : null,
   };
 }
 
@@ -205,16 +211,17 @@ async function loadFromDb(): Promise<Store> {
 
   const counts = new Map(((collection.data ?? []) as { vendedor_id: string; carros: number }[]).map((row) => [row.vendedor_id, row.carros]));
   const racers = rows.filter((row) => (row.papel === "vendedor" || row.corre) && row.ativo);
+  const isChief = mine.papel === "gerente" && !mine.corre;
 
   // Fotos: endereços assinados, num pedido só.
-  const paths = racers.map((row) => row.foto_path).filter((path): path is string => Boolean(path));
+  const paths = [...racers, ...(isChief ? [mine] : [])].map((row) => row.foto_path).filter((path): path is string => Boolean(path));
   const photoUrls = new Map<string, string>();
   if (paths.length > 0) {
     const { data: signed } = await supabase.storage.from("fotos").createSignedUrls(paths, 60 * 60);
     for (const item of signed ?? []) if (item.path && item.signedUrl) photoUrls.set(item.path, item.signedUrl);
   }
 
-  const sellers: Seller[] = racers.map((row) => ({
+  const toSeller = (row: ProfileRow): Seller => ({
     id: row.id,
     name: row.nome,
     raceNumber: row.numero ?? 0,
@@ -222,7 +229,8 @@ async function loadFromDb(): Promise<Store> {
     chosenCar: row.carro_escolhido,
     equipped: row.par_equipado,
     collectionCount: counts.get(row.id) ?? 0,
-  }));
+  });
+  const sellers: Seller[] = racers.map(toSeller);
 
   const todayIso = isoDay(today);
   const currentMonth = todayIso.slice(0, 7);
@@ -265,6 +273,8 @@ async function loadFromDb(): Promise<Store> {
       name: mine.nome,
       username: mine.usuario,
       seller: sellers.find((seller) => seller.id === mine.id) ?? null,
+      // O chefe de equipe não corre: a carta é dele, mas a nota é a da equipe.
+      chief: isChief ? { ...toSeller(mine), raceNumber: 0 } : null,
       seenCars: mine.carros_vistos ?? [],
     },
   };

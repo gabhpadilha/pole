@@ -117,6 +117,17 @@ export function getYesterdayResults(): Map<string, MonthResult> {
   );
 }
 
+/** O gerente de exemplo: chefe de equipe (não corre; a carta é a média da equipe). */
+export const DEMO_MANAGER: Seller = {
+  id: "gerente",
+  name: "Paulo Mendes",
+  raceNumber: 0,
+  photoUrl: null,
+  chosenCar: null,
+  equipped: null,
+  collectionCount: 0,
+};
+
 export function getSeller(id: string): Seller | undefined {
   return sellers.find((seller) => seller.id === id);
 }

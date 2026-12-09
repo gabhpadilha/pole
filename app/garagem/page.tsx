@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
-import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
-import { getMe, getViewer } from "@/lib/current-seller";
+import { getDefaultSettings } from "@/lib/card-data";
+import { getCardOwner, getViewer } from "@/lib/current-seller";
 import { loadCollection } from "@/lib/economy-server";
 import { CarCollection } from "./_components/car-collection";
 
@@ -17,8 +17,8 @@ export default function GaragePage() {
 }
 
 async function MyGarage() {
-  const me = await getMe();
-  if (!me) {
+  const owner = await getCardOwner();
+  if (!owner) {
     return (
       <div className="flex flex-col gap-4">
         <h1 className="race text-3xl leading-tight">Garagem</h1>
@@ -34,5 +34,5 @@ async function MyGarage() {
     );
   }
   const state = await loadCollection((await getViewer())!);
-  return <CarCollection seller={me} state={state} numbers={getAllMonthsNumbers(me.id)} defaults={getDefaultSettings()} />;
+  return <CarCollection seller={owner.seller} state={state} numbers={owner.numbers} defaults={getDefaultSettings()} />;
 }

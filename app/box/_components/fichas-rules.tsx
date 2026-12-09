@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { ChevronRight, Coins } from "lucide-react";
 import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
 import { RARITY_ORDER } from "@/lib/skins";
+import { MANAGER_FICHAS } from "@/lib/team-fichas";
 
 const EARN: { label: string; value: string }[] = [
   { label: "Carro vendido", value: `+${FICHAS.car}` },
@@ -12,11 +13,20 @@ const EARN: { label: string; value: string }[] = [
   { label: "Missão cumprida", value: "o gerente define" },
 ];
 
+/** O chefe de equipe não vende: ganha pela equipe (lib/team-fichas.ts). */
+const CHIEF_EARN: { label: string; value: string }[] = [
+  { label: "Carro que a loja vende", value: `+${MANAGER_FICHAS.perCar}` },
+  { label: "Vendedor que bateu a meta no GP", value: `+${MANAGER_FICHAS.perSellerOnGoal}` },
+  { label: "A loja cobriu a meta de todos", value: `+${MANAGER_FICHAS.teamGoal}` },
+  { label: "Recorde da loja quebrado no GP", value: `+${MANAGER_FICHAS.storeRecord}` },
+];
+
 /**
  * "Como ganhar fichas": uma linha que abre a tabela num painel de baixo (copiado do `coin-rules.tsx` do Cancha Club).
  * Fica fechada para não tomar a tela.
  */
-export function FichasRules() {
+export function FichasRules({ isChief = false }: { isChief?: boolean }) {
+  const earn = isChief ? CHIEF_EARN : EARN;
   const dialogRef = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -41,10 +51,14 @@ export function FichasRules() {
             <h2 id="rules-title" className="race text-2xl uppercase">
               Como ganhar fichas
             </h2>
-            <p className="text-sm text-muted">Vale para as vendas e as missões da semana. Fichas não vencem.</p>
+            <p className="text-sm text-muted">
+              {isChief
+                ? "Chefe de equipe: as fichas vêm do desempenho da equipe. Os bônus caem quando o GP encerra. Fichas não vencem."
+                : "Vale para as vendas e as missões da semana. Fichas não vencem."}
+            </p>
           </div>
           <ul className="flex flex-col divide-y divide-line">
-            {EARN.map((rule) => (
+            {earn.map((rule) => (
               <li key={rule.label} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <span>{rule.label}</span>
                 <span className="race text-base text-gain tabular-nums">{rule.value}</span>

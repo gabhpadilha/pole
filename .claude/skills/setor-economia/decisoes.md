@@ -1,6 +1,13 @@
 # Decisões · Economia do jogo
 
-A mais nova em cima. Formato: `### 2026-12-08 · Um pacote por raridade, sempre com um carro que falta; fichas não vencem
+A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+
+### 2026-12-10 · Chefe de equipe: o gerente ganha fichas pela equipe
+- **Decisão:** o gerente que não corre é o "chefe de equipe": tem carta, carro, Box e Garagem; não entra na classificação. Fichas: 2 por carro que a loja vende (na hora); quando o GP encerra, +20 por vendedor que bateu a meta de carros, +100 se a loja somou a meta de todos e +100 se alguém quebrou um recorde da loja (carros ou acessórios de um vendedor no mês, contra os GPs encerrados antes). Sem missões. Gerente que também vende fica como piloto (por enquanto não existe).
+- **Motivo:** "o gerente pode ter acesso a tudo que os vendedores tem… mas no caso dele ele conseguiria fichas dependendo do desempenho geral dos seus vendedores"; "por enquanto consideramos que o gerente não vende… gostei das suas sugestões"; aprovou a prévia: "Aprovado". A conta dá uns 300 a 400 por mês numa loja de 6 a 8 vendedores, perto de um vendedor médio.
+- **O que mudou:** `lib/team.ts`, `lib/team-fichas.ts`, migration `20261210200000_chefe_de_equipe.sql` (saldo do gerente, `bonus_equipe` no `encerrar_gp`, motivo `equipe`, bônus dos GPs já encerrados pagos na migration), `lib/economy-server.ts` (Box do chefe), "Como ganhar fichas" e Como funciona.
+
+### 2026-12-08 · Um pacote por raridade, sempre com um carro que falta; fichas não vencem
 - **Decisão:** sai o pacote de 3 itens sorteados por chance (100 fichas) e sai o Vácuo. No Box ficam 4 pacotes, um por raridade: Comum 60, Rara 150, Épica 400, Lendária 800. Cada um traz 1 carro com a carta daquela raridade, sorteado entre os que o piloto ainda não tem. Com todos da raridade, o pacote mostra "Completo"; sem carro na raridade ainda, "Em breve". É cumulativo: os carros de um evento continuam nos pacotes depois que ele acaba, e os do evento mais novo ganham o selo "Novo". Fichas não vencem (o saldo soma as vendas de todos os GPs). Presentes: boas-vindas vira Pacote Raro; pódio P1 Pacote Épico, P2 e P3 Pacote Raro. Presente de raridade já completa vira metade do preço do pacote em fichas.
 - **Motivo:** "botar loot box dentro de um negócio de trabalho é meio estranho… a aleatoriedade ser qual das skins daquela raridade que vai vir"; "a lendária bem mais cara… pro cara ter que vender carro e ir farmando ficha"; "um cara que bater a meta uns 2 meses consegue juntar a fichinha pra comprar a lendária"; "acabou o evento, mas continua a skin no pacote". Aprovou com "Isso, pode implementar assim".
 - **O que mudou:**

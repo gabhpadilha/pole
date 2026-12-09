@@ -18,7 +18,7 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 
 ## Banco (Supabase)
 - Projeto `vrcrpqmepavxjmdgyafn`, organização poleapp, `sa-east-1`, plano grátis. Schema em `supabase/migrations/20261209120000_schema.sql`.
-- Tabelas: `lojas`, `perfis` (gerente e vendedores, `user_id` → `auth.users`; `corre` = gerente que também corre, só pelo SQL), `vendas`, `gps` (linha só quando o GP é encerrado), `regras` (`vale_desde`), `catalogo_cartas`, `colecao`, `fichas_movimentos`, `missoes` (com `fichas`), `config_missoes` (missões ligadas e desafios do gerente), `presentes`. Bucket privado `fotos`.
+- Tabelas: `lojas`, `perfis` (gerente e vendedores, `user_id` → `auth.users`; `corre` = gerente que também corre, só pelo SQL), `vendas`, `gps` (linha só quando o GP é encerrado), `regras` (`vale_desde`), `catalogo_cartas`, `colecao`, `fichas_movimentos`, `missoes` (com `fichas`), `fichas_movimentos` (motivos `pacote`, `repetida`, `ajuste` e `equipe`, o bônus do chefe de equipe pago no `encerrar_gp`), `config_missoes` (missões ligadas e desafios do gerente), `presentes`. Bucket privado `fotos`.
 - RLS: cada um só vê a própria loja; o vendedor vê só as próprias vendas e a própria economia; ninguém escreve direto na economia. Escrita por RPCs: equipe (`criar_vendedor`, `editar_vendedor`, `redefinir_senha`, `desligar_vendedor`, `religar_vendedor`), `salvar_regras`, `salvar_missoes`, `encerrar_gp`, economia (`abrir_pacote`, `abrir_presente`, `equipar`, `escolher_carro`, `definir_foto`, `marcar_carros_vistos`).
 - Triggers de venda: sem data futura, só o mês atual ou o anterior, e só GP aberto. "Hoje" é o de São Paulo (`private.hoje()`).
 - Loja nova e conta do gerente: `select private.criar_loja(nome, nome_gerente, usuario, senha)` pelo SQL (só nós).
@@ -43,6 +43,6 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 - Stop hook `.claude/hooks/check.sh`: type-check e lint no fim do turno.
 
 ## Pendências
-- Criar a loja e o gerente de verdade (o amigo) quando os testes acabarem. Hoje existe só a "Loja Teste" com o gerente `master` (acesso de teste do dono).
+- O acesso `master` virou o do amigo, o gerente de verdade (2026-12-10): nome "Paulo Henrique", chefe de equipe (`corre = false`). Conta zerada no mesmo dia (sem fichas, carros nem missões; o presente de boas-vindas voltou a ficar fechado). A loja ainda se chama "Loja Teste".
 - Encerramento automático do GP no dia 5 e missões de segunda: hoje as missões são calculadas na hora; o GP é encerrado pelo gerente.
 - Sem testes automatizados; só type-check, lint, build e o percurso com Playwright.

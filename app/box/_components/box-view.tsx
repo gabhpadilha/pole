@@ -21,6 +21,8 @@ type BoxViewProps = {
   salesFichas: number;
   missionFichas: number;
   bonusFichas: number;
+  /** Só do chefe de equipe: as fichas vêm da equipe, sem vendas nem missões. */
+  teamFichas?: number;
   giftPacks: SealedPack[];
 };
 
@@ -30,7 +32,7 @@ type QueueItem = { pack: Pack; request: OpenRequest };
 /** Pacotes da fila de abertura e o carro que saiu do pacote da vez. */
 type Session = { queue: QueueItem[]; index: number; reveal: RevealItem };
 
-export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, giftPacks }: BoxViewProps) {
+export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, teamFichas, giftPacks }: BoxViewProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -69,7 +71,14 @@ export function BoxView({ owner, state, balance, salesFichas, missionFichas, bon
           <ChevronRight aria-hidden className="size-4 shrink-0" />
         </Link>
         <p className="text-sm text-muted tabular-nums">
-          Vendas {salesFichas} · Missões {missionFichas} · Repetidas {state.refunds}
+          {teamFichas === undefined ? (
+            <>
+              Vendas {salesFichas} · Missões {missionFichas}
+            </>
+          ) : (
+            <>Equipe {teamFichas}</>
+          )}{" "}
+          · Repetidas {state.refunds}
           {bonusFichas > 0 && <> · Bônus {bonusFichas}</>}
           {state.spent > 0 && <> · Gastas −{state.spent}</>}
         </p>
@@ -92,7 +101,7 @@ export function BoxView({ owner, state, balance, salesFichas, missionFichas, bon
         onBuy={(pack) => openAt([{ pack, request: { kind: "shop", rarity: pack.rarity } }], 0)}
       />
 
-      <FichasRules />
+      <FichasRules isChief={teamFichas !== undefined} />
 
       {session && (
         <PackOpener

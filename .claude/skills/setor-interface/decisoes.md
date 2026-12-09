@@ -7,6 +7,11 @@ A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o 
 - **Motivo:** o slide antigo "não está bom". Recusadas no caminho: carros recortados sobre a foto de pista ("uma coisa não tá condizendo com a outra") e numa vitrine desenhada em CSS ("parece só uma colagem de imagens"). O dono sugeriu gerar no Gemini; aprovou: "aprovado, joga na main".
 - **O que mudou:** novo `app/_components/event-banner.tsx`; `news-slider.tsx` perdeu o `SeasonStage`; arte em `public/eventos/t90/banner-lendarias.webp` (original em `docs/eventos/t90/`). Para o próximo evento: gerar a cena inteira com os carros no Gemini, nunca colar carros recortados sobre fundo.
 
+### 2026-12-10 · Início e carta do chefe de equipe
+- **Decisão:** para o gerente que não corre, o Início mostra "Sua equipe" (carros da loja contra a soma das metas, barra, fichas do GP e os bônus do fim do GP) e a carta dele com a nota da equipe (média das notas de todos os vendedores), sem número de corrida, com Pilotos, Fichas, Carros e atalhos Box e Gestão. Box, Garagem e foto no Eu funcionam para ele. No modo demonstração, "Paulo Mendes · Gerente · chefe de equipe" no "Quem é você?".
+- **Motivo:** aprovou a prévia: "Aprovado".
+- **O que mudou:** `app/_components/team-race.tsx`, `team-card-summary.tsx`, `app/page.tsx`, `lib/store.ts` (`Me.chief`), `lib/current-seller.ts` (`getCardOwner`), Box, Garagem, Eu; a carta esconde o número quando é 0.
+
 ### 2026-12-10 · Foto do piloto igual ao Cancha
 - **Decisão:** em Eu → "Sua foto", o fundo sai sempre, a prévia é a carta de verdade e o botão é "Usar foto"; saiu a opção "Tirar o fundo da foto" e salvar com fundo. Enquadramento ajustado para a carta do Pole.
 - **Motivo:** o recorte do Cancha é o padrão que o dono quer; aprovou a prévia: "Pode sim".

@@ -21,6 +21,7 @@ import { monthName, isoDay } from "./format";
 import { getFrame } from "./skins";
 import { eventCarForFrame, eventCarFrame } from "./event-cars";
 import { type Me, getMonths, getResults, getToday, isDemoMode } from "./store";
+import { managerEarnedFichas } from "./team";
 import { createClient } from "./supabase/server";
 import type { Rarity } from "./skins";
 
@@ -34,6 +35,8 @@ export type BoxData = {
   missionFichas: number;
   /** Fichas dadas à mão (ajuste), como no acesso de teste. */
   bonusFichas?: number;
+  /** Só do chefe de equipe: as fichas que a equipe rendeu (por carro e os bônus dos GPs). */
+  teamFichas?: number;
   missions: Mission[];
   gifts: Gift[];
 };
@@ -114,6 +117,7 @@ async function loadState(me: Me): Promise<EconomyState & { bonus: number }> {
   let bonus = 0;
   for (const move of moves.data as { delta: number; motivo: string }[]) {
     if (move.motivo === "ajuste") bonus += move.delta;
+    else if (move.motivo === "equipe") continue;
     else if (move.delta < 0) spent -= move.delta;
     else refunds += move.delta;
   }
@@ -161,6 +165,7 @@ export async function loadMissionSettings(): Promise<MissionSettings> {
 
 export async function loadBox(me: Me): Promise<BoxData> {
   const sellerId = me.seller?.id ?? me.profileId;
+  if (!me.seller && me.chief) return loadChiefBox(me);
   if (isDemoMode()) return demoBox(sellerId);
 
   const supabase = await createClient();
@@ -188,6 +193,40 @@ export async function loadBox(me: Me): Promise<BoxData> {
       }
       return { id: row.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" };
     }),
+  };
+}
+
+/** O Box do chefe de equipe: sem missões; as fichas vêm da equipe (2 por carro e os bônus dos GPs). */
+async function loadChiefBox(me: Me): Promise<BoxData> {
+  if (isDemoMode()) {
+    const team = managerEarnedFichas();
+    return {
+      state: EMPTY_ECONOMY,
+      balance: team,
+      salesFichas: 0,
+      missionFichas: 0,
+      teamFichas: team,
+      missions: [],
+      gifts: [{ id: WELCOME_PACK.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" }],
+    };
+  }
+  const supabase = await createClient();
+  const [state, balance, gifts] = await Promise.all([
+    loadState(me),
+    supabase.rpc("meu_saldo"),
+    supabase.from("presentes").select("id, tipo, raridade, ref, posicao").is("aberto_em", null).order("criado_em"),
+  ]);
+  if (balance.error || gifts.error) throw new Error("Não deu para ler as fichas.");
+  const total = Number(balance.data ?? 0);
+  return {
+    state,
+    balance: total,
+    salesFichas: 0,
+    missionFichas: 0,
+    bonusFichas: state.bonus,
+    teamFichas: Math.max(0, total - state.refunds - state.bonus + state.spent),
+    missions: [],
+    gifts: (gifts.data as GiftRow[]).map((row) => ({ id: row.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" })),
   };
 }
 
