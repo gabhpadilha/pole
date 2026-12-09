@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Material de treinamento: guia em PDF e vídeo para gerente e vendedor
+- **Decisão:** o treinamento da loja é feito com dois PDFs (gerente, mais detalhado; vendedor) e dois vídeos legendados, em `docs/tutorial/`, com os geradores em `docs/tutorial/fonte/` para refazer quando o app mudar.
+- **Motivo:** o dono pediu "um vídeo e um material em PDF, do passo a passo de cada funcionalidade [...] principalmente para o gerente, que ele vai mexer com essas regras de nota, de premiação".
+- **Pendente:** os vídeos não têm narração (sem serviço de voz liberado e sem gasto); o dono pode gravar a voz por cima.
+
 ### 2026-12-09 · Marca do Pole: direção A, "Grade de largada"
 - **Decisão:** a marca é a direção A do manual (`docs/marca/manual-de-marca.html`): o P com a base da haste virando bandeira quadriculada, um quadrado vermelho só; preto, branco e o vermelho largada `#E10600`; Archivo larga (125%) nos títulos e Archivo no texto. A Temporada 90 (direção C) segue só como tema do evento.
 - **Motivo:** pediu um manual de identidade "de nível de grandes empresas" a partir das referências (25 quadriculado, GT, Sunday Money); entre A, B e C, respondeu "A." (achou a melhor identidade).
