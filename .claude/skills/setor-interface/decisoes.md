@@ -3,7 +3,7 @@
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-09 · Eu separado em páginas; atalhos no card "Minha carta" do Início
-- **Decisão:** o Eu vira só configuração (foto, senha, conta). Estatísticas (a carta com foto, números e carro, mais o detalhe) e Sala de troféus viram páginas próprias. Para não crescer a barra de baixo, o Início ganha o card "Minha carta", como o `MyCardSummary` do Cancha, com os atalhos Estatísticas e Troféus. A barra segue com 5 abas.
+- **Decisão:** o Eu vira só configuração (foto, senha, conta). Estatísticas (a carta com foto, números e carro, mais o detalhe) e Sala de troféus viram páginas próprias. Para não crescer a barra de baixo, o Início ganha o card "Minha carta", como o `MyCardSummary` do Cancha, com os atalhos Estatísticas e Troféus. A barra segue com 5 abas. Pela classificação dá para abrir as estatísticas e os troféus de um colega.
 - **Motivo:** "tá tudo misturado ali, tá muito feio"; "pra gente dar um capricho a mais em cada parte"; "a gente poderia usar essa mesma solução, porque daí economizaria espaço ali na navbar".
 - **O que mudou:** ainda nada no código (tarefa 7 em `docs/tarefas.md`).
 
