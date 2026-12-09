@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · GT Sol aprovado: a 2ª lendária
+A mais nova em cima. Formato: `### 2026-12-09 · GT Marinho aprovado: as 3 lendárias da Temporada 90 estão prontas
+- **Decisão:** o GT Marinho (azul-marinho com blocos amarelo e branco, rodas douradas, rosa dos ventos dourada no topo da moldura, fundo de pista molhada à noite) entra como a terceira lendária, com vídeo de chegada e anel. Aceito mesmo lembrando um GT alemão real.
+- **Motivo:** "aprovado, joga na main".
+- **O que mudou:** a moldura do Gemini veio baixa (altura/largura 1,46): o meio das laterais foi alongado (cantos e brasão intactos) e o fundo cortado nas laterais, sem esticar, para ficar no formato das outras (1190 / 1966). `pintar.py --fechar` tapa os buracos que o recorte abre em partes brancas dentro do carro. Vídeo de 1.625 ms (quadro 960×280). Catálogo do banco: migração `20261210200000_lendaria_gt_marinho.sql`, aplicada depois do deploy.
+
+### 2026-12-09 · GT Sol aprovado: a 2ª lendária
 - **Decisão:** o GT Sol (amarelo e branco, sol no capô e na lateral, brasão de sol no topo da moldura) entra como a segunda lendária da Temporada 90, com vídeo de chegada e anel, igual ao GT Flecha. Aceito mesmo parecido com um GT real e com o sol lembrando um emblema de combustível.
 - **Motivo:** "aprovado, pode jogar na main".
 - **O que mudou:** carta `t90-gt-sol` em `lib/card-art.ts` (borda de 68 px, com o `hole` medido à mão porque o vão escuro se juntava ao buraco), carro com vídeo de 2.458 ms (quadro 960×334) em `lib/event-cars.ts`, artes em `docs/cartas/t90/gt-sol/`. Catálogo do banco: migração `20261210180000_lendaria_gt_sol.sql`, aplicada depois do deploy.
