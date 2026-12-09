@@ -54,6 +54,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 ## Carro chegando no pacote (2026-12-08)
 - Vista de lado de cada carro (`lado-<hex>.webp`); as medidas ficam em `lib/car-art.ts` (`CAR_ART`).
 - `components/driving-car.tsx`: comum, rara e épica surgem paradas num clarão, com a sombra no chão (sem andar); só a lendária chega em vídeo e ficam balançando de leve. Com movimento reduzido, o carro aparece já parado.
+- Lendária de arte: o anel do Gemini (`CardArt.ring`, recortado por `scripts/cartas/peca.py`) gira atrás da carta, **centrado no meio dela em toda tela**, com 116% da largura e recortado num círculo (`RarityPieces` em `components/car-card.tsx`). O carro de evento lendário chega no vídeo dele (`EventCar.arrival`).
 - `components/pack-stage.tsx`: o carro da raridade da moldura chega na pintura original (vídeo de chegada só na lendária) e para na frente da carta, enquanto ela sobe. O selo "Nova na coleção"/"Repetida" foi para baixo do nome.
 
 ## Pendências

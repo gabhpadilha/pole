@@ -34,7 +34,7 @@ export function StatsView({ seller, cardActions }: { seller: Seller; cardActions
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       <section aria-labelledby="stats-title" className="flex flex-col items-center gap-4 lg:sticky lg:top-8 lg:col-span-5">
-        <div className="w-full max-w-[19rem]">
+        <div className="w-full max-w-[18rem]">
           <FramedCard seller={seller} numbers={numbers} defaults={defaults}>
             <SellerCard seller={seller} numbers={numbers} defaults={defaults} />
           </FramedCard>

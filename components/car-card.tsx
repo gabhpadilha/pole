@@ -48,11 +48,15 @@ function RarityPieces({ frame, art = false, ring }: { frame: Frame; art?: boolea
   if (art && frame.rarity === "epica") return null;
   // Lendária com arte: o anel do Gemini gira devagar atrás da carta, com o brilho e as faíscas.
   if (art && frame.rarity === "lendaria" && ring) {
+    // Centrado no meio da carta (o pai é a caixa da carta, sem o carro embaixo).
     return (
-      <div aria-hidden className="pointer-events-none absolute inset-x-[-13%] top-[5%] -z-10 aspect-square">
+      <div aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[116%] -translate-x-1/2 -translate-y-1/2">
         <div className="absolute inset-[18%] rounded-full blur-2xl" style={{ background: "rgba(255,160,30,0.3)" }} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={ring} alt="" className="carcard-spin-slow absolute inset-0 size-full" />
+        {/* Recortado num círculo: girando, o quadrado da imagem não passa da tela. */}
+        <div className="absolute inset-0 overflow-hidden rounded-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={ring} alt="" className="carcard-spin-slow size-full" />
+        </div>
         {[
           [6, 24],
           [92, 18],
@@ -213,8 +217,8 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
   if (art) {
     return (
       <div className={`relative isolate ${hideCar ? "" : "pb-[30%]"}`} style={style}>
-        <RarityPieces frame={frame} art ring={art.ring} />
         <div className="relative w-full" style={{ aspectRatio: art.aspect }}>
+          <RarityPieces frame={frame} art ring={art.ring} />
           {/* Fundo do Gemini, recolhido até o meio da faixa da moldura (que é sólida), para não vazar no canto */}
           <div
             aria-hidden
