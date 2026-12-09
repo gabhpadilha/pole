@@ -1,8 +1,8 @@
 # Decisões · Estúdio de cartas
 
 A mais nova em cima. Formato: `### 2026-12-10 · Troféus no tema de cada evento, 5 artes por evento
-- **Decisão:** cada evento traz os seus troféus no tema dele. São 5 artes do Gemini por evento: o troféu do GP em ouro, prata e bronze (a mesma peça em 3 metais), o do Recorde da loja e um de estatística, com um disco liso onde o app escreve VOL, ACE, FIN, PEN, APC ou CON. Na Temporada 90: um stock car dourado numa curva inclinada, um capacete e um volante, todos sobre uma base pintada como a plotagem dos carros do evento.
-- **Motivo:** escolheu "5 artes" em vez de uma por estatística; "queria na temática dos anos 90 Stock car, cada evento vai trazer o troféu na temática" (a primeira versão, com uma taça genérica, foi trocada).
+- **Decisão:** cada evento traz os seus troféus no tema dele. São 5 artes do Gemini por evento: o troféu do GP em ouro, prata e bronze (a mesma peça em 3 metais), o do Recorde da loja e um de estatística, com um disco liso onde o app escreve VOL, ACE, FIN, PEN, APC ou CON. Na Temporada 90: troféu de corrida de verdade dos anos 80 e 90 (taça polida com faixa quadriculada e bonequinho com a bandeira no topo, base de madeira envernizada com plaquinhas pretas; o Recorde é uma torre de madeira laqueada vermelha com taça cônica cromada). A estatística vai escrita numa plaquinha preta lisa.
+- **Motivo:** escolheu "5 artes" em vez de uma por estatística; "queria na temática dos anos 90 Stock car, cada evento vai trazer o troféu na temática" (a primeira versão, com uma taça genérica, foi trocada); a segunda, com stock car dourado, capacete e volante sobre base pintada como os carros, também não: "Não sei se eu curti, queria algo nessa pegada aqui" (fotos de troféus reais dos anos 90).
 - **O que mudou:** roteiro em `docs/eventos/roteiros/13-trofeus.md`. A arte entra no `TrophyEmblem` quando chegar.
 
 ### 2026-12-09 · Foto na largura toda da carta, até o pé, por baixo do nome

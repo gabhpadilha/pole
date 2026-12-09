@@ -2,6 +2,11 @@
 
 Referências que o dono mandou ou aprovou, com o que aproveitar de cada uma. Imagens ficam fora daqui: só a descrição ou o caminho.
 
+### 2026-12-10 · Troféus de corrida reais dos anos 80 e 90 (2 fotos)
+- **O que é:** um piloto da NASCAR com uma taça prateada de faixa quadriculada e bonequinho no topo, sobre base de madeira em degraus com plaquinhas pretas; e uma torre de troféu de arrancada de 1989, de madeira laqueada vermelha com dois pilares, taça cônica cromada no meio e um recorte no topo.
+- **O que aproveitar:** troféu de verdade, não brinquedo; madeira envernizada ou laqueada, metal polido, faixa quadriculada, bonequinho com a bandeira, plaquinhas pretas com borda (lisas no nosso). Nada das marcas, nomes e textos das fotos.
+- **Onde entrou:** `docs/eventos/roteiros/13-trofeus.md`.
+
 ### 2026-12-08 · Plotagens de turismo e GT dos anos 80 e 90 (3 pranchas de ilustração)
 - **O que é:** ilustrações de perfil de carros de corrida com plotagens clássicas de patrocinador:
   - GTs de motor central, largos e rebitados;

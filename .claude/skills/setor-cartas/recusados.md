@@ -24,3 +24,8 @@ O que o dono testou e não quis, para não repetir. Formato: `### AAAA-MM-DD · 
 - **O que ele quer:** carros bem mais detalhados, com cara de produto de verdade e não de imitação.
 
 - **2026-12-08 · Carro chegando como imagem parada (aros girando por cima):** pareceu colagem, sobrou cinza do fundo na pintura e a roda não parecia rolar. Trocado por vídeo do Gemini.
+
+### 2026-12-10 · Troféu como escultura de brinquedo (stock car dourado, capacete, volante sobre base pintada como carro)
+- **O que foi:** roteiro com o stock car numa curva, capacete e volante dourados, sobre uma cunha pintada com a plotagem dos carros.
+- **Por quê:** "Não sei se eu curti, queria algo nessa pegada aqui", com fotos de troféus reais dos anos 90.
+- **O que ele preferiu:** troféu de corrida de verdade da época: taça polida com faixa quadriculada, base de madeira, plaquinhas.
