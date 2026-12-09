@@ -177,8 +177,8 @@ const HEAD_PROPORTION = 1.3;
  * (só o pé some, em `card-photo-mask`). Por isso os ombros ficam um pouco
  * dentro da área, para a borda da silhueta nunca ser cortada reta:
  */
-/** Largura do quadro ÷ largura dos ombros: ombros em ~83% da área (Cancha: 1,08, ombros em 100%). */
-const FRAME_PER_SHOULDERS = 1.2;
+/** Largura do quadro ÷ largura dos ombros: desde 2026-12-09 os ombros vão de borda a borda da carta (antes 1,2, ombros em ~83%; Cancha: 1,08). */
+const FRAME_PER_SHOULDERS = 1.02;
 /** Folga acima da cabeça, em fração da altura do quadro. A área é mais alta que a do Cancha, então a cabeça sobe: ~8% (Cancha: 14,5%). */
 const HEADROOM = 0.08;
 /** Centro do rosto, em fração da largura do quadro: centralizado (Cancha: 0,519, deslocado para o lado do OVR). */
@@ -262,8 +262,15 @@ function bustBox(alpha: Float32Array, width: number, height: number): Box {
   const headCenter = headRows > 0 ? centerSum / headRows : topCenter;
   // Os ombros fixam o tamanho da pessoa na carta.
   const shoulders = measureShoulders(alpha, width, height, top, headWidth, headCenter);
-  const boxWidth = Math.round(shoulders * FRAME_PER_SHOULDERS);
-  const boxHeight = Math.round(boxWidth / CARD_PHOTO_RATIO);
+  let boxWidth = Math.round(shoulders * FRAME_PER_SHOULDERS);
+  let boxHeight = Math.round(boxWidth / CARD_PHOTO_RATIO);
+  // A foto acaba antes do pé do quadro (selfie cortada no peito): aproxima até o pé da
+  // foto bater no pé da carta, para o corpo descer por baixo do nome sem sobrar vazio.
+  const below = height - (top - boxHeight * HEADROOM);
+  if (below < boxHeight) {
+    boxHeight = Math.max(Math.round(headWidth * 2.5), Math.round((height - top) / (1 - HEADROOM)));
+    boxWidth = Math.round(boxHeight * CARD_PHOTO_RATIO);
+  }
   // Posição fixa da cabeça no quadro, mesmo que ele passe das bordas da foto.
   const x = Math.round(headCenter - boxWidth * FACE_X);
   const y = Math.round(top - boxHeight * HEADROOM);
