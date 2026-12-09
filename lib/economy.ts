@@ -13,6 +13,7 @@ export const FICHAS = {
   car: 10,
   withAccessory: 5,
   financed: 5,
+  /** Sugestão de fichas por missão quando o gerente liga as missões. */
   mission: 20,
 } as const;
 
@@ -37,6 +38,8 @@ export type Mission = {
   target: number;
   progress: number;
   done: boolean;
+  /** Fichas que a missão paga, definidas pelo gerente. */
+  fichas: number;
 };
 
 const MISSION_TEXT: Record<MissionKind, (target: number) => string> = {
@@ -60,9 +63,65 @@ export function isMissionKind(value: string): value is MissionKind {
 }
 
 /** Uma missão pronta para a tela. */
-export function makeMission(id: string, kind: MissionKind, target: number, progress: number): Mission {
+export function makeMission(id: string, kind: MissionKind, target: number, progress: number, fichas: number): Mission {
   const clamped = Math.min(target, progress);
-  return { id, kind, title: MISSION_TEXT[kind](target), target, progress: clamped, done: clamped >= target };
+  return { id, kind, title: MISSION_TEXT[kind](target), target, progress: clamped, done: clamped >= target, fichas };
+}
+
+/** Uma missão que o gerente ligou: a meta da semana (igual para a equipe toda) e as fichas que paga. */
+export type MissionRule = { kind: MissionKind; target: number; fichas: number };
+
+/**
+ * Missões da semana, nas mãos do gerente (2026-12-10). Desligadas, ninguém vê missão.
+ * Sem configurar, ficam desligadas.
+ */
+export type MissionSettings = { enabled: boolean; rules: MissionRule[] };
+
+export const MISSIONS_OFF: MissionSettings = { enabled: false, rules: [] };
+
+/** O nome de cada desafio na tela de Regras. */
+export const MISSION_LABELS: Record<MissionKind, string> = {
+  cars: "Carros vendidos",
+  withAccessory: "Carros com acessório",
+  financed: "Carros financiados na loja",
+  accessories: "R$ em acessórios",
+};
+
+/** O que aparece quando o gerente marca um desafio pela primeira vez. */
+export const MISSION_SUGGESTIONS: Record<MissionKind, MissionRule> = {
+  cars: { kind: "cars", target: 4, fichas: FICHAS.mission },
+  withAccessory: { kind: "withAccessory", target: 2, fichas: FICHAS.mission },
+  financed: { kind: "financed", target: 2, fichas: FICHAS.mission },
+  accessories: { kind: "accessories", target: 3000, fichas: FICHAS.mission },
+};
+
+/** Limites que o banco também confere. */
+export const MISSION_LIMITS = { maxTarget: 1_000_000, maxFichas: 200 } as const;
+
+export function isValidMissionRule(rule: MissionRule): boolean {
+  return (
+    Number.isInteger(rule.target) &&
+    rule.target > 0 &&
+    rule.target <= MISSION_LIMITS.maxTarget &&
+    Number.isInteger(rule.fichas) &&
+    rule.fichas > 0 &&
+    rule.fichas <= MISSION_LIMITS.maxFichas
+  );
+}
+
+/** Lê a configuração salva; qualquer coisa estranha vira "desligadas". */
+export function parseMissionSettings(enabled: unknown, rules: unknown): MissionSettings {
+  if (!Array.isArray(rules)) return MISSIONS_OFF;
+  const parsed: MissionRule[] = [];
+  for (const item of rules) {
+    if (typeof item !== "object" || item === null) continue;
+    const { kind, target, fichas } = item as Record<string, unknown>;
+    if (typeof kind !== "string" || !isMissionKind(kind) || parsed.some((rule) => rule.kind === kind)) continue;
+    if (typeof target !== "number" || typeof fichas !== "number") continue;
+    const rule = { kind, target, fichas };
+    if (isValidMissionRule(rule)) parsed.push(rule);
+  }
+  return { enabled: enabled === true && parsed.length > 0, rules: parsed };
 }
 
 // ---------- Pacotes ----------

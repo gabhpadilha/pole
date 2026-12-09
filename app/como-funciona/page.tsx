@@ -64,7 +64,7 @@ export default function HowItWorksPage() {
       <Rule title="Fichas e pacotes">
         <ul className="flex list-disc flex-col gap-1 pl-5">
           <li>Cada carro vendido rende {FICHAS.car} fichas. Com acessório, +{FICHAS.withAccessory}. Financiado pela loja, +{FICHAS.financed}.</li>
-          <li>Toda segunda saem 3 missões novas, ajustadas à média do seu próprio ritmo. Cada missão cumprida vale +{FICHAS.mission}.</li>
+          <li>Se o gerente ligar as missões da semana, elas aparecem no Início toda segunda. O gerente escolhe os desafios, a meta e quantas fichas cada um paga.</li>
           <li>Fichas não vencem: as de um GP passam para o próximo.</li>
           <li>
             Tem um pacote para cada raridade: {RARITY_ORDER.map((rarity) => `${PACK_NAMES[rarity]} ${PACK_PRICES[rarity]}`).join(", ")} fichas.

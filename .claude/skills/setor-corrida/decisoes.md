@@ -2,6 +2,16 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Conquistas apagadas; troféus atuais ficam; empate dá troféu a todos
+- **Decisão:** saem as conquistas (bronze, prata e ouro com progresso). Vitória, pódio e recorde da loja continuam como troféus, junto com os 6 de estatística. Empate numa estatística: todos ganham.
+- **Motivo:** "O de conquista pode apagar. Esse aí eu nem tinha pedido"; "se empatar pode dar o troféu pros dois".
+- **O que mudou:** apagados `lib/badges.ts`, `components/badge-room.tsx` e `components/badge-emblem.tsx`; o perfil (`components/profile/profile-view.tsx`) perdeu a seção "Troféus" até a sala de troféus ficar pronta; `MONTHLY_GOAL_CARS` foi para `lib/default-settings.ts`.
+
+### 2026-12-09 · Sala de troféus em galeria, só com o que foi ganho, e um troféu por estatística
+- **Decisão:** troféus numa página própria (galeria), com atalho na Eu. Só aparece o que o piloto ganhou, nada apagado. Funciona como as insígnias do Cancha Club, mas não vai em cima da carta. Arte de cada troféu no Gemini, com a campanha do mês. Um troféu para o melhor de cada uma das 6 estatísticas no GP. Estatísticas do vendedor viram uma tela gerencial detalhada, útil também para o gerente.
+- **Motivo:** "sou meio contra esse negócio de ficar aparecendo apagado as coisas… quando não tem, não aparece nada"; "pra cada estatística dá pra gente criar um troféu, pra quem for melhor"; "uma tela de estatísticas bem gerencial mesmo… pro gerente ver como que tá o desempenho de cada vendedor".
+- **O que mudou:** ainda nada no código (tarefas 4 e 5 em `docs/tarefas.md`).
+
 ### 2026-12-08 · Na pista, balão com foto e número em vez da cor
 - **O que mudou:** cada carro na pista é a arte vista de cima, na pintura original, com um balão acima: foto (ou iniciais), número de corrida embaixo. O seu balão tem a zebra e o "VOCÊ"; o do líder, anel dourado. Carro por posição (provisório): P1 lendária, P2–P3 épica, até P7 rara, o resto comum.
 - **Motivo:** o dono pediu para eliminar as cores e "encontrar outra forma de identificar o piloto na pista"; aprovou a prévia.

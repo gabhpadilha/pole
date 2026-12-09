@@ -9,7 +9,7 @@ const EARN: { label: string; value: string }[] = [
   { label: "Carro vendido", value: `+${FICHAS.car}` },
   { label: "Com acessório", value: `+${FICHAS.withAccessory}` },
   { label: "Financiado na loja", value: `+${FICHAS.financed}` },
-  { label: "Missão cumprida", value: `+${FICHAS.mission}` },
+  { label: "Missão cumprida", value: "o gerente define" },
 ];
 
 /**

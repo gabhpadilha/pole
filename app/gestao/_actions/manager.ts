@@ -4,6 +4,7 @@ import { randomInt } from "node:crypto";
 import { refresh } from "next/cache";
 import { USERNAME_PATTERN, isDemo } from "@/lib/supabase/env";
 import { createClient, friendlyError } from "@/lib/supabase/server";
+import { parseMissionSettings } from "@/lib/economy";
 
 /** Tudo o que só o gerente faz. O banco confere de novo se quem pede é o gerente da loja. */
 
@@ -166,6 +167,23 @@ export async function saveRules(settings: unknown): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("salvar_regras", { p_settings: settings });
   if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar as regras. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}
+
+/** Liga ou desliga as missões da semana e guarda os desafios, as metas e as fichas de cada um. */
+export async function saveMissionSettings(input: unknown): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (typeof input !== "object" || input === null) return { ok: false, message: "Confira as missões." };
+  const { enabled, rules } = input as Record<string, unknown>;
+  const settings = parseMissionSettings(enabled, rules);
+  if (!Array.isArray(rules) || settings.rules.length !== rules.length) {
+    return { ok: false, message: "Confira a meta e as fichas de cada missão." };
+  }
+  if (enabled === true && settings.rules.length === 0) return { ok: false, message: "Escolha pelo menos uma missão para ligar." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("salvar_missoes", { p_ligadas: enabled === true, p_itens: settings.rules });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar as missões. Tente de novo.") };
   refresh();
   return { ok: true };
 }

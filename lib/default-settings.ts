@@ -1,7 +1,9 @@
-import { MONTHLY_GOAL_CARS } from "./badges";
 import { CONSTANCY_MONTHS, type ScoreSettings } from "./score";
 import { getCurrentMonth, parseSavedRules, savedRulesFor } from "./store";
 import { getStoreRecords } from "./trophies";
+
+/** Meta mensal de carros da loja (fictícia até o gerente definir a real em Regras). */
+export const MONTHLY_GOAL_CARS = 12;
 
 /**
  * Regras padrão, até o gerente mudar: as metas da loja e os recordes da

@@ -5,6 +5,8 @@ import { getDefaultSettings } from "@/lib/card-data";
 import { requireManager } from "@/lib/current-seller";
 import { baseSettings } from "@/lib/default-settings";
 import { getCurrentMonth, savedRulesFor } from "@/lib/store";
+import { loadMissionSettings } from "@/lib/economy-server";
+import { MissionsForm } from "./_components/missions-form";
 import { RulesForm } from "./_components/rules-form";
 
 export const metadata = { title: "Regras da nota · Pole" };
@@ -33,11 +35,15 @@ export default function RulesPage() {
 
 async function Rules() {
   await requireManager();
+  const missions = await loadMissionSettings();
   return (
-    <RulesForm
-      defaults={getDefaultSettings()}
-      base={baseSettings()}
-      isCustom={savedRulesFor(getCurrentMonth()) !== undefined}
-    />
+    <>
+      <RulesForm
+        defaults={getDefaultSettings()}
+        base={baseSettings()}
+        isCustom={savedRulesFor(getCurrentMonth()) !== undefined}
+      />
+      <MissionsForm initial={missions} />
+    </>
   );
 }

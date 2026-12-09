@@ -13,7 +13,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - `GOAL_SCORE = 70` (bateu a meta) e `RECORD_SCORE = 100` (recorde); entre os dois, linha reta; abaixo da meta, 0 a 70 proporcional (`ruleScore`).
 - Pilares da carta (`PILLARS`): Carros 65% (VOL 65), Acessórios 20% (ACE 10 + PEN 5 + APC 5), F&I 15% (FIN). CON (constância) tem peso 0, só estatística.
 - Padrões (`lib/default-settings.ts`, meta/recorde): VOL 12/recorde da loja (ou 24), ACE R$ 10 mil/recorde da loja (ou 20 mil), FIN 50/80 %, PEN 50/90 %, APC R$ 800/1.500, CON 4/6 meses.
-- A meta de carros da loja é `MONTHLY_GOAL_CARS = 12` (`lib/badges.ts`).
+- A meta de carros da loja é `MONTHLY_GOAL_CARS = 12` (`lib/default-settings.ts`).
 
 ## Regras editadas pelo gerente (`/regras`)
 - Meta e recorde de cada estatística e o peso (%) na nota. Pesos precisam somar 100; recorde precisa ser maior que a meta (`rules-form.tsx`, `parseSettings`).
@@ -36,7 +36,6 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 ## Troféus, insígnias e recordes
 - Troféus (`lib/trophies.ts`): `win` (P1), `podium` (P2/P3), `store-record`; vitória e pódio só pela nota do mês; GP atual não conta.
 - Recorde da loja = maior mês em carros e em acessórios entre GPs encerrados (`getStoreRecords`); mostrado em `/historico` e nas Novidades.
-- Insígnias (`lib/badges.ts`, 12): 10/15/20 carros, R$ 10/15/20 mil, meta batida, vitória, pódio (do mês); sequência de 3 pódios, 50 e 100 carros na carreira. Vitória e pódio só valem no fim do GP.
 
 ## Histórico
 - `/historico`: recordes da loja e, por GP encerrado, o pódio pela nota + "Ver pódio" (`/historico/[mês]`: pôster do vencedor, as 3 classificações, botão de compartilhar). Mês não encerrado dá 404.

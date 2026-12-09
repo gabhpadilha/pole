@@ -3,14 +3,15 @@ import { getCardMonth, getCardPosition } from "./card-data";
 import {
   EMPTY_ECONOMY,
   type EconomyState,
-  FICHAS,
   type Mission,
-  MISSION_KINDS,
+  type MissionSettings,
+  MISSIONS_OFF,
   type Pack,
   type RevealItem,
   WELCOME_PACK,
   isMissionKind,
   makeMission,
+  parseMissionSettings,
   pick,
   podiumPack,
   rarityPack,
@@ -19,7 +20,7 @@ import {
 import { monthName, isoDay } from "./format";
 import { getFrame } from "./skins";
 import { eventCarForFrame, eventCarFrame } from "./event-cars";
-import { type Me, getClosedMonths, getMonths, getResults, getToday, isDemoMode } from "./store";
+import { type Me, getMonths, getResults, getToday, isDemoMode } from "./store";
 import { createClient } from "./supabase/server";
 import type { Rarity } from "./skins";
 
@@ -49,36 +50,30 @@ function weekStart(today: Date): Date {
   return monday;
 }
 
-function hash(text: string): number {
-  let value = 2166136261;
-  for (const char of text) {
-    value ^= char.charCodeAt(0);
-    value = Math.imul(value, 16777619);
-  }
-  return value >>> 0;
-}
+/**
+ * Modo demonstração: uma loja em que o gerente ligou três missões. O progresso é a parte
+ * do mês que já correu nesta semana.
+ */
+export const DEMO_MISSION_SETTINGS: MissionSettings = {
+  enabled: true,
+  rules: [
+    { kind: "cars", target: 4, fichas: 20 },
+    { kind: "withAccessory", target: 2, fichas: 20 },
+    { kind: "accessories", target: 3000, fichas: 30 },
+  ],
+};
 
-/** Modo demonstração: as missões saem da média dos GPs passados, e a semana é a parte do mês que já correu. */
-function demoMissions(sellerId: string): Mission[] {
+function demoMissions(sellerId: string, settings: MissionSettings): Mission[] {
+  if (!settings.enabled) return [];
   const today = getToday();
   const monday = weekStart(today);
   const weekId = isoDay(monday);
-  const seed = hash(`${sellerId}:${weekId}`);
-  const kinds = [...MISSION_KINDS]
-    .map((kind, index) => ({ kind, order: hash(`${seed}:${index}`) }))
-    .sort((a, b) => a.order - b.order)
-    .slice(0, 3)
-    .map((item) => item.kind);
-  const history = getClosedMonths().map((month) => getResults(month).get(sellerId)).filter((result) => result !== undefined);
   const current = getResults(getMonths().at(-1) ?? "").get(sellerId);
   const daysThisWeek = Math.min(today.getDate(), Math.round((today.getTime() - monday.getTime()) / 86_400_000) + 1);
   const weekShare = daysThisWeek / today.getDate();
-  return kinds.map((kind) => {
-    const average = history.length ? history.reduce((sum, result) => sum + pick(result, kind), 0) / history.length : 0;
-    const target =
-      kind === "accessories" ? Math.max(500, Math.round(average / 4 / 500) * 500) : Math.max(1, Math.round(average / 4));
-    return makeMission(`${weekId}-${kind}`, kind, target, Math.floor((current ? pick(current, kind) : 0) * weekShare));
-  });
+  return settings.rules.map((rule) =>
+    makeMission(`${weekId}-${rule.kind}`, rule.kind, rule.target, Math.floor((current ? pick(current, rule.kind) : 0) * weekShare), rule.fichas),
+  );
 }
 
 function shortMonth(month: string): string {
@@ -86,9 +81,9 @@ function shortMonth(month: string): string {
 }
 
 function demoBox(sellerId: string): BoxData {
-  const missions = demoMissions(sellerId);
+  const missions = demoMissions(sellerId, DEMO_MISSION_SETTINGS);
   const sales = totalSalesFichas(sellerId);
-  const missionFichas = missions.filter((mission) => mission.done).length * FICHAS.mission;
+  const missionFichas = missions.filter((mission) => mission.done).reduce((sum, mission) => sum + mission.fichas, 0);
   const cardMonth = getCardMonth();
   const podium = cardMonth ? podiumPack(cardMonth, getCardPosition(sellerId, cardMonth)) : undefined;
   return {
@@ -139,6 +134,31 @@ export async function loadCollection(me: Me): Promise<EconomyState> {
 }
 
 /** Tudo o que o Box mostra para o piloto logado. */
+type MissionRow = { tipo: string; alvo: number; progresso: number; semana: string; fichas: number };
+
+function toMissions(rows: MissionRow[]): Mission[] {
+  return rows
+    .filter((row) => isMissionKind(row.tipo))
+    .map((row) => makeMission(`${row.semana}-${row.tipo}`, row.tipo as Mission["kind"], row.alvo, row.progresso, row.fichas));
+}
+
+/** Só as missões da semana do piloto logado (o Início mostra no card "Minha carta"). */
+export async function loadMissions(me: Me): Promise<Mission[]> {
+  const sellerId = me.seller?.id ?? me.profileId;
+  if (isDemoMode()) return demoMissions(sellerId, DEMO_MISSION_SETTINGS);
+  const { data, error } = await (await createClient()).rpc("minhas_missoes");
+  if (error) throw new Error("Não deu para ler as missões.");
+  return toMissions(data as MissionRow[]);
+}
+
+/** As missões que o gerente configurou para a loja (tela de Regras). */
+export async function loadMissionSettings(): Promise<MissionSettings> {
+  if (isDemoMode()) return DEMO_MISSION_SETTINGS;
+  const { data, error } = await (await createClient()).from("config_missoes").select("ligadas, itens").maybeSingle();
+  if (error) throw new Error("Não deu para ler as missões.");
+  return data ? parseMissionSettings(data.ligadas, data.itens) : MISSIONS_OFF;
+}
+
 export async function loadBox(me: Me): Promise<BoxData> {
   const sellerId = me.seller?.id ?? me.profileId;
   if (isDemoMode()) return demoBox(sellerId);
@@ -160,9 +180,7 @@ export async function loadBox(me: Me): Promise<BoxData> {
     salesFichas: sales,
     missionFichas: Math.max(0, total - sales - state.refunds - state.bonus + state.spent),
     bonusFichas: state.bonus,
-    missions: (missions.data as { tipo: string; alvo: number; progresso: number; semana: string }[])
-      .filter((row) => isMissionKind(row.tipo))
-      .map((row) => makeMission(`${row.semana}-${row.tipo}`, row.tipo as Mission["kind"], row.alvo, row.progresso)),
+    missions: toMissions(missions.data as MissionRow[]),
     gifts: (gifts.data as GiftRow[]).map((row) => {
       if (row.tipo === "podio") {
         const pack = podiumPack(row.ref, row.posicao ?? 3) ?? rarityPack(row.raridade);

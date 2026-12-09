@@ -10,6 +10,16 @@ A mais nova em cima. Formato: `### 2026-12-08 · Um pacote por raridade, sempre 
   - `lib/event-cars.ts`: campo `event` e `LATEST_EVENT` para o selo "Novo".
   - Textos: "Como ganhar fichas" mostra o preço dos pacotes; `/como-funciona` e README reescritos.
 
+### 2026-12-10 · Missões: o gerente escolhe desafios, meta e fichas
+- **Decisão:** em Regras, o gerente liga ou desliga as missões (sem configurar, ficam desligadas). Ligadas, ele marca quais dos 4 desafios valem (carros vendidos, carros com acessório, carros financiados na loja, R$ em acessórios) e, para cada um, a meta da semana (a mesma para a equipe toda) e as fichas que paga (1 a 200). Todas as marcadas valem, sem sorteio. Sem teto de fichas por semana: a tela mostra o total que cada vendedor pode ganhar. Mudança com a semana começada vale na segunda seguinte. Saiu a meta automática (1/4 da média de cada um) e as 20 fichas fixas.
+- **Motivo:** "deixar isso a controle do gerente da loja… tanto de peso de valor de fichas que vão dar, quais os desafios"; "se ele não colocar nada, é porque tá desativado".
+- **O que mudou:** `lib/economy.ts` (`MissionSettings`, `MISSION_LABELS`, `MISSION_SUGGESTIONS`, `parseMissionSettings`, `fichas` na `Mission`); `lib/economy-server.ts` (`loadMissionSettings`, demo com 3 missões ligadas); `app/regras/_components/missions-form.tsx`; action `saveMissionSettings`; migration `20261210130000_missoes_do_gerente.sql` (tabela `config_missoes`, coluna `missoes.fichas`, `salvar_missoes`, `minhas_missoes` e `private.saldo` novos). Textos do Como funciona e do "Como ganhar fichas".
+
+### 2026-12-09 · Missões viram regra do gerente, desligadas por padrão, e saem da Box
+- **Decisão:** o gerente tem um interruptor em Regras para ligar ou desligar as missões. Sem configurar, ficam desligadas e não aparecem. Ligadas, ele escolhe os desafios, a meta e as fichas de cada um. As missões saem da Box. O app pode ser lançado sem missões. Ainda a pensar: missões no Início, talvez no lugar do ranking.
+- **Motivo:** "deixar isso a controle do gerente da loja… acho que é mais justo"; "se ele não colocar nada, é porque tá desativado"; "dá até pra gente lançar o aplicativo sem as missões no começo, pra ser simples".
+- **O que mudou:** ainda nada no código (tarefa 2 em `docs/tarefas.md`). Muda o princípio de rodar sozinho só para as missões: sem o gerente, não há missão.
+
 ### 2026-12-08 · Garagem mostra só o que saiu no pacote; pacote mostra a carta inteira
 - **Decisão:** a Garagem lista só os carros que o piloto tirou (mais o Hatch de largada): sem silhueta dos que faltam, sem "Em breve" e sem molduras avulsas. Tocar no carro abre a carta com o carro, e dali se ativa. Na abertura do pacote e no "O que veio no pacote", a carta aparece inteira (fundo, faixas e números), não só a borda.
 - **Motivo:** "só o que o cara tirou ali no pacote… num fluxo mais simples"; "tem que ter o design completo ali na demonstração, mesmo que seja uma carta comum ou rara".

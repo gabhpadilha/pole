@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
-import { ProfileView } from "@/components/profile/profile-view";
+import { StatsView } from "@/components/stats/stats-view";
 import { getSeller, loadStore } from "@/lib/store";
 
 export default function SellerPage({ params }: PageProps<"/vendedores/[id]">) {
@@ -13,7 +13,7 @@ export default function SellerPage({ params }: PageProps<"/vendedores/[id]">) {
   );
 }
 
-/** O perfil de um colega: abre ao tocar no nome dele na corrida. */
+/** Estatísticas de um piloto: abre pelo atalho do Início e ao tocar no nome dele na corrida. */
 async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await loadStore();
@@ -26,7 +26,7 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
         <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
         Corrida
       </Link>
-      <ProfileView seller={seller} />
+      <StatsView seller={seller} />
     </div>
   );
 }
