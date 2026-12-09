@@ -46,22 +46,13 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - **Enquadramento:** o "modelo C" foi medido para a carta do Cancha. A carta do Pole tem outro formato, então os números do enquadramento precisam de ajuste e de uma prévia.
   - **remove.bg:** desde 1º/12/2026 a remoção passaria para a Leonardo.Ai. Falta conferir se o plano grátis continua.
 
-### 7. Repaginar o Eu e separar em páginas
-- **Pedido (2026-12-09):** o Eu de hoje mistura tudo e "está muito feio". Cada parte vira uma página própria, para caprichar em cada uma:
-  - **Estatísticas:** a vitrine do piloto. A carta bonita, com a foto, os números e o carro dele, e as estatísticas detalhadas (tarefa 5).
-  - **Sala de troféus:** a galeria (tarefa 4).
-  - **Garagem:** os carros (já existe em `/garagem`).
-  - **Eu:** só configuração. Trocar foto, trocar senha e o que mais for de conta.
-- **Junta com:** tarefas 4, 5 e 6 (a foto fica no Eu).
-- **Setor:** Interface.
-- **Decidido (2026-12-09): igual ao Cancha Club.**
-  - No Início, um card **"Minha carta"** mostra a carta atual do piloto como está, com os números principais.
-  - Dentro desse card ficam os atalhos **Estatísticas** e **Troféus**. No Cancha são os botões "Desempenho" e "Coleção N", do `MyCardSummary` (`peladApp`, só leitura).
-  - A barra de baixo continua com 5 abas (Início, Corrida, Box, Garagem, Eu), sem aba nova.
-  - **Colegas:** pela classificação, dá para abrir as estatísticas e os troféus de qualquer colega.
+### 8. Algo específico para o gerente
+- **Pedido (2026-12-10):** depois de terminar as tarefas desta lista, criar uma experiência própria para o gerente (hoje ele vê o mesmo Eu, sem a foto).
+- **Em aberto:** tudo; conversar com o dono antes.
 
 ## Feito
 
+- **2026-12-10 · Eu só com configuração (tarefa 7).** Topo com foto ou iniciais, "Sua foto", "Conta" (senha e sair) e "Atalhos" (Minhas estatísticas, Como funciona, Gestão). A carta e os números ficam em Estatísticas; o atalho no Início é o card "Minha carta". Saiu o `ProfileView`.
 - **2026-12-10 · Estatísticas do piloto (tarefa 5).** `/vendedores/[id]` virou a página de Estatísticas (`components/stats/stats-view.tsx`, `lib/seller-stats.ts`): carta grande, GP de agora com cada estatística contra meta e recorde, gráfico da nota GP a GP, comparação com a loja, carreira, "Como sai a nota" e GP a GP. "Cartas de cada GP" saiu daqui (proposta: Sala de troféus). **Depois:** detalhes por venda (modelo, 0 km ou seminovo, tempo em estoque), que pedem uma consulta nova no banco.
 - **2026-12-10 · Missões nas mãos do gerente (tarefa 2).** Interruptor em Regras (desligadas por padrão); ele escolhe os desafios, a meta da semana e as fichas de cada um. Migration `20261210130000_missoes_do_gerente.sql` aplicada no Supabase em 2026-12-10, com o ok do dono.
 - **2026-12-10 · Início no formato do Cancha (tarefa 1).** Status da corrida, card "Minha carta" com atalhos e missões, slider de novidades e "Na frente". As missões saíram do Box. **Pendente:** arte nova da campanha com os carros lendários (a de hoje é provisória); os atalhos Estatísticas e Troféus apontam para o perfil até as tarefas 4 e 5.

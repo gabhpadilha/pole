@@ -11,11 +11,10 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - **Início** (formato do Cancha Club desde 2026-12-10): "Fala, <nome>" (ou "Bem-vindo"), modal de conquista de carro novo, sua posição (P, nota do mês, distância para quem está perto), **Minha carta** (`app/_components/my-card-summary.tsx`: a carta com carro e skin ativos, nota geral, tier, Vitórias/Pódios/Carros, atalhos Estatísticas e Troféus, que por enquanto abrem o perfil, e **Missões da semana** no pé, `mission-list.tsx`, abre e fecha), **slider de novidades** (`news-slider.tsx` + `news-carousel.tsx`: campanha do mês, pódio do último GP, recorde da loja) e "Na frente" (3 primeiros + sua linha). Sem cookie: card "Quem é você?". O botão de pôr foto fica só no Eu.
 - **Corrida**: tabuleiro, classificação, destaques, GPs anteriores (ver `setor-corrida`).
 - **Garagem**: carro na pista, carros por tier (tem / faltam, objetivo e progresso); toque escolhe o carro. Sem cookie: pede "Quem é você?".
-- **Eu**: `ProfileView` + foto + rodapé (Como funciona, Gestão no celular, trocar de piloto).
+- **Eu** (só configuração, desde 2026-12-10): topo com foto ou iniciais, "Sua foto" (`PhotoPicker`), "Conta" (`AccountActions`; demo: trocar de piloto) e "Atalhos" (Minhas estatísticas, Como funciona, Gestão no celular).
 
-## Perfil (`components/profile/profile-view.tsx`)
-- No Eu (até a tarefa 7). Em `/vendedores/[id]` fica a página de **Estatísticas** (`components/stats/stats-view.tsx`, desde 2026-12-10): carta grande, GP de agora contra meta e recorde, gráfico da nota GP a GP, média da loja, carreira, "Como sai a nota" e GP a GP. Uma coluna, sem abas.
-- Ordem: carta (nota geral), Vitórias / Pódios / Carros (x/9), "Demonstrativo do cálculo da nota", foto (só no Eu), resumo de estatísticas, histórico GP a GP, Cartas de cada GP; depois o rodapé.
+## Estatísticas do piloto (`components/stats/stats-view.tsx`)
+- Em `/vendedores/[id]` fica a página de **Estatísticas** (`components/stats/stats-view.tsx`, desde 2026-12-10): carta grande, GP de agora contra meta e recorde, gráfico da nota GP a GP, média da loja, carreira, "Como sai a nota" e GP a GP. Uma coluna, sem abas.
 - No PC: 2 colunas (carta fixa 5/12, resto 7/12).
 
 ## Como funciona (`/como-funciona`)

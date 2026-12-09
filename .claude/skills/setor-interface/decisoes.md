@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Eu só com configuração
+- **Decisão:** o Eu tem topo (foto ou iniciais, nome, número), "Sua foto", "Conta" (você entra como…, trocar senha, sair; no modo demonstração, trocar de piloto) e "Atalhos" (Minhas estatísticas, Como funciona, Gestão no celular). Sem carta nem números. O gerente que não corre vê o mesmo, sem a foto; uma experiência própria para ele vem depois das tarefas da lista.
+- **Motivo:** "a parte do eu vai ficar só para a parte de gerenciamento… é mais de configuração"; aprovou a prévia: "Aprovo, pro gerente vamos criar alguma coisa específica após terminarmos essas features".
+- **O que mudou:** `app/eu/page.tsx`; apagado `components/profile/profile-view.tsx`.
+
 ### 2026-12-10 · Página de Estatísticas do piloto
 - **Decisão:** `/vendedores/[id]` vira Estatísticas: carta grande (foto, skin, carro), nome, número, tier e nota geral/vitórias/pódios/carros; o GP de agora (posição, nota do mês, cada estatística numa barra até o recorde com risco na meta, frase do que falta e o peso); gráfico de barras da nota do mês GP a GP com a linha da meta; comparação com a média da loja; carreira (carros, R$ em acessórios, % financiados, % com acessório, melhores meses, retorno do F&I); "Como sai a nota" e GP a GP. "Cartas de cada GP" saiu (proposta: ir para a Sala de troféus).
 - **Motivo:** "tela de estatísticas bem gerencial mesmo, detalhada… pro gerente ver como que tá o desempenho de cada vendedor"; aprovou a prévia: "Aprovado".
