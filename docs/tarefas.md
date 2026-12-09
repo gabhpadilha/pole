@@ -73,6 +73,18 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - **Enquadramento:** o "modelo C" foi medido para a carta do Cancha. A carta do Pole tem outro formato, então os números do enquadramento precisam de ajuste e de uma prévia.
   - **remove.bg:** desde 1º/12/2026 a remoção passaria para a Leonardo.Ai. Falta conferir se o plano grátis continua.
 
+### 7. Repaginar o Eu e separar em páginas
+- **Pedido (2026-12-09):** o Eu de hoje mistura tudo e "está muito feio". Cada parte vira uma página própria, para caprichar em cada uma:
+  - **Estatísticas:** a vitrine do piloto. A carta bonita, com a foto, os números e o carro dele, e as estatísticas detalhadas (tarefa 5).
+  - **Sala de troféus:** a galeria (tarefa 4).
+  - **Garagem:** os carros (já existe em `/garagem`).
+  - **Eu:** só configuração. Trocar foto, trocar senha e o que mais for de conta.
+- **Junta com:** tarefas 4, 5 e 6 (a foto fica no Eu).
+- **Setor:** Interface.
+- **Em aberto:**
+  - **Barra de navegação:** hoje tem 5 abas (Início, Corrida, Box, Garagem, Eu). Com Estatísticas e Troféus ficam 7, o que não cabe bem no celular. Opções: Troféus e Garagem dentro de Estatísticas como atalhos grandes; ou o Eu sai da barra e vira o ícone da foto no topo.
+  - Ver as estatísticas e os troféus de um colega continua possível pela classificação?
+
 ## Feito
 
 - **2026-12-09 · Conquistas apagadas.** Saíram as conquistas de bronze, prata e ouro (`lib/badges.ts`, `badge-room`, `badge-emblem`) e a seção "Troféus" do perfil, que só mostrava elas. O dono não tinha pedido. A meta de 12 carros foi para `lib/default-settings.ts`.
