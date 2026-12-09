@@ -6,7 +6,7 @@ import { ChevronRight } from "lucide-react";
 import { FichasPill } from "@/components/fichas-pill";
 import { PackOpener } from "@/components/pack-opener";
 import type { CardOwner } from "@/components/pack-stage";
-import type { EconomyState, Pack, RevealItem } from "@/lib/economy";
+import type { EconomyState, Pack, RevealItem, SalesFichasRule } from "@/lib/economy";
 import { type OpenRequest, openPack, refreshBox } from "../_actions/economy";
 import { FichasRules } from "./fichas-rules";
 import { MyPacks, type SealedPack } from "./my-packs";
@@ -24,6 +24,8 @@ type BoxViewProps = {
   /** Só do chefe de equipe: as fichas vêm da equipe, sem vendas nem missões. */
   teamFichas?: number;
   giftPacks: SealedPack[];
+  /** As fichas de cada venda no GP atual (regra do gerente). */
+  salesRule: SalesFichasRule;
 };
 
 /** Um item da fila de abertura: o pacote (para a cena) e o pedido ao banco. */
@@ -32,7 +34,7 @@ type QueueItem = { pack: Pack; request: OpenRequest };
 /** Pacotes da fila de abertura e o carro que saiu do pacote da vez. */
 type Session = { queue: QueueItem[]; index: number; reveal: RevealItem };
 
-export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, teamFichas, giftPacks }: BoxViewProps) {
+export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, teamFichas, giftPacks, salesRule }: BoxViewProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -101,7 +103,7 @@ export function BoxView({ owner, state, balance, salesFichas, missionFichas, bon
         onBuy={(pack) => openAt([{ pack, request: { kind: "shop", rarity: pack.rarity } }], 0)}
       />
 
-      <FichasRules isChief={teamFichas !== undefined} />
+      <FichasRules isChief={teamFichas !== undefined} sales={salesRule} />
 
       {session && (
         <PackOpener

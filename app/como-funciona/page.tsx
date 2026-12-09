@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { TierBadge } from "@/components/tier-badge";
 import { getDefaultSettings } from "@/lib/card-data";
-import { loadStore } from "@/lib/store";
-import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
+import { economyRulesFor, getCurrentMonth, loadStore } from "@/lib/store";
+import { type GpPrize, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
 import { RARITY_ORDER } from "@/lib/skins";
 import { MANAGER_FICHAS } from "@/lib/team-fichas";
 import { TIERS } from "@/lib/garage";
@@ -64,7 +64,9 @@ export default function HowItWorksPage() {
 
       <Rule title="Fichas e pacotes">
         <ul className="flex list-disc flex-col gap-1 pl-5">
-          <li>Cada carro vendido rende {FICHAS.car} fichas. Com acessório, +{FICHAS.withAccessory}. Financiado pela loja, +{FICHAS.financed}.</li>
+          <Suspense fallback={<li className="h-6 animate-pulse rounded-sm bg-surface-2" />}>
+            <StoreSalesFichas />
+          </Suspense>
           <li>Se o gerente ligar as missões da semana, elas aparecem no Início toda segunda. O gerente escolhe os desafios, a meta e quantas fichas cada um paga.</li>
           <li>Fichas não vencem: as de um GP passam para o próximo.</li>
           <li>
@@ -74,10 +76,9 @@ export default function HowItWorksPage() {
           <li>Com todos os carros de uma raridade na garagem, o pacote dela fica completo.</li>
           <li>Todo mês um evento põe carros novos nos pacotes, e os antigos continuam lá.</li>
           <li>Pacote de boas-vindas: 1 carro raro de presente.</li>
-          <li>
-            Prêmio do pódio: o 1º lugar ganha um Pacote Épico; o 2º e o 3º, um Pacote Raro. Se você já tiver todos daquela
-            raridade, o prêmio vira metade do preço do pacote em fichas.
-          </li>
+          <Suspense fallback={<li className="h-6 animate-pulse rounded-sm bg-surface-2" />}>
+            <StorePrizes />
+          </Suspense>
         </ul>
         <p className="text-muted">Em breve: carro encalhado vendido rende +10 fichas.</p>
       </Rule>
@@ -117,6 +118,34 @@ function Rule({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /** Os pesos que valem hoje na loja. */
+/** As fichas de cada venda que valem na loja (o gerente muda em Regras). */
+async function StoreSalesFichas() {
+  await loadStore();
+  const { sales } = economyRulesFor(getCurrentMonth());
+  return (
+    <li>
+      Cada carro vendido rende {sales.car} fichas. Com acessório, +{sales.withAccessory}. Financiado pela loja, +{sales.financed}.
+    </li>
+  );
+}
+
+const prizeText = (prize: GpPrize) => (prize === "nenhum" ? "nada" : `um Pacote ${PACK_NAMES[prize]}`);
+
+/** Os prêmios do GP que valem na loja (o gerente muda em Regras). */
+async function StorePrizes() {
+  await loadStore();
+  const { prizes } = economyRulesFor(getCurrentMonth());
+  return (
+    <li>
+      Prêmios do GP: o 1º lugar ganha {prizeText(prizes.first)}; o 2º e o 3º, {prizeText(prizes.podium)}; do 4º até a metade
+      da classificação, {prizeText(prizes.upper)}; e da metade para baixo, {prizeText(prizes.lower)}.
+      {prizes.minCars > 0 &&
+        ` Para ganhar, precisa ter vendido pelo menos ${prizes.minCars} ${prizes.minCars === 1 ? "carro" : "carros"} no GP.`}{" "}
+      Se você já tiver todos daquela raridade, o prêmio vira metade do preço do pacote em fichas. O gerente define os prêmios.
+    </li>
+  );
+}
+
 async function StoreWeights() {
   await loadStore();
   return <PillarWeights defaults={getDefaultSettings()} />;

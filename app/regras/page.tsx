@@ -4,8 +4,10 @@ import { ChevronLeft } from "lucide-react";
 import { getDefaultSettings } from "@/lib/card-data";
 import { requireManager } from "@/lib/current-seller";
 import { baseSettings } from "@/lib/default-settings";
-import { getCurrentMonth, savedRulesFor } from "@/lib/store";
+import { economyRulesFor, getCurrentMonth, getSellers, savedRulesFor } from "@/lib/store";
+import { DEFAULT_ECONOMY_RULES } from "@/lib/economy";
 import { loadMissionSettings } from "@/lib/economy-server";
+import { EconomyForm } from "./_components/economy-form";
 import { MissionsForm } from "./_components/missions-form";
 import { RulesForm } from "./_components/rules-form";
 
@@ -42,6 +44,12 @@ async function Rules() {
         defaults={getDefaultSettings()}
         base={baseSettings()}
         isCustom={savedRulesFor(getCurrentMonth()) !== undefined}
+      />
+      <EconomyForm
+        initial={economyRulesFor(getCurrentMonth())}
+        base={DEFAULT_ECONOMY_RULES}
+        isCustom={JSON.stringify(economyRulesFor(getCurrentMonth())) !== JSON.stringify(DEFAULT_ECONOMY_RULES)}
+        sellers={getSellers().length}
       />
       <MissionsForm initial={missions} />
     </>

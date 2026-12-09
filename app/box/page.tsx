@@ -4,6 +4,7 @@ import { ChevronRight, UserRound } from "lucide-react";
 import { getDefaultSettings } from "@/lib/card-data";
 import { getCardOwner, getViewer } from "@/lib/current-seller";
 import { loadBox } from "@/lib/economy-server";
+import { economyRulesFor, getCurrentMonth } from "@/lib/store";
 import { BoxView } from "./_components/box-view";
 
 export const metadata = { title: "Box · Pole" };
@@ -46,6 +47,7 @@ async function MyBox() {
       bonusFichas={box.bonusFichas ?? 0}
       teamFichas={box.teamFichas}
       giftPacks={box.gifts}
+      salesRule={economyRulesFor(getCurrentMonth()).sales}
     />
   );
 }

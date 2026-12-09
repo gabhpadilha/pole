@@ -2,14 +2,15 @@
 
 import { useRef } from "react";
 import { ChevronRight, Coins } from "lucide-react";
-import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
+import { PACK_NAMES, PACK_PRICES, type SalesFichasRule } from "@/lib/economy";
 import { RARITY_ORDER } from "@/lib/skins";
 import { MANAGER_FICHAS } from "@/lib/team-fichas";
 
-const EARN: { label: string; value: string }[] = [
-  { label: "Carro vendido", value: `+${FICHAS.car}` },
-  { label: "Com acessório", value: `+${FICHAS.withAccessory}` },
-  { label: "Financiado na loja", value: `+${FICHAS.financed}` },
+/** As fichas das vendas seguem a regra que o gerente salvou em Regras. */
+const earnFor = (sales: SalesFichasRule): { label: string; value: string }[] => [
+  { label: "Carro vendido", value: `+${sales.car}` },
+  { label: "Com acessório", value: `+${sales.withAccessory}` },
+  { label: "Financiado na loja", value: `+${sales.financed}` },
   { label: "Missão cumprida", value: "o gerente define" },
 ];
 
@@ -25,8 +26,8 @@ const CHIEF_EARN: { label: string; value: string }[] = [
  * "Como ganhar fichas": uma linha que abre a tabela num painel de baixo (copiado do `coin-rules.tsx` do Cancha Club).
  * Fica fechada para não tomar a tela.
  */
-export function FichasRules({ isChief = false }: { isChief?: boolean }) {
-  const earn = isChief ? CHIEF_EARN : EARN;
+export function FichasRules({ isChief = false, sales }: { isChief?: boolean; sales: SalesFichasRule }) {
+  const earn = isChief ? CHIEF_EARN : earnFor(sales);
   const dialogRef = useRef<HTMLDialogElement>(null);
   return (
     <>

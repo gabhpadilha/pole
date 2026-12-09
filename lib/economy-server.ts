@@ -13,14 +13,14 @@ import {
   makeMission,
   parseMissionSettings,
   pick,
-  podiumPack,
-  rarityPack,
+  gpPrize,
+  gpPrizePack,
   salesFichas,
 } from "./economy";
 import { monthName, isoDay } from "./format";
 import { getFrame } from "./skins";
 import { eventCarForFrame, eventCarFrame } from "./event-cars";
-import { type Me, getMonths, getResults, getToday, isDemoMode } from "./store";
+import { type Me, economyRulesFor, getMonths, getResults, getSellers, getToday, isDemoMode } from "./store";
 import { managerEarnedFichas } from "./team";
 import { createClient } from "./supabase/server";
 import type { Rarity } from "./skins";
@@ -41,9 +41,9 @@ export type BoxData = {
   gifts: Gift[];
 };
 
-/** Fichas das vendas de todos os GPs (fichas não vencem). */
+/** Fichas das vendas de todos os GPs (fichas não vencem), cada GP com a regra que valia nele. */
 function totalSalesFichas(sellerId: string): number {
-  return getMonths().reduce((sum, month) => sum + salesFichas(getResults(month).get(sellerId)), 0);
+  return getMonths().reduce((sum, month) => sum + salesFichas(getResults(month).get(sellerId), economyRulesFor(month).sales), 0);
 }
 
 /** Segunda-feira da semana de "hoje". */
@@ -88,7 +88,10 @@ function demoBox(sellerId: string): BoxData {
   const sales = totalSalesFichas(sellerId);
   const missionFichas = missions.filter((mission) => mission.done).reduce((sum, mission) => sum + mission.fichas, 0);
   const cardMonth = getCardMonth();
-  const podium = cardMonth ? podiumPack(cardMonth, getCardPosition(sellerId, cardMonth)) : undefined;
+  const position = cardMonth ? getCardPosition(sellerId, cardMonth) : 0;
+  const cars = cardMonth ? (getResults(cardMonth).get(sellerId)?.cars ?? 0) : 0;
+  const rarity = cardMonth ? gpPrize(position, getSellers().length, cars, economyRulesFor(cardMonth).prizes) : undefined;
+  const podium = cardMonth && rarity ? gpPrizePack(cardMonth, position, rarity) : undefined;
   return {
     state: EMPTY_ECONOMY,
     balance: sales + missionFichas,
@@ -188,8 +191,8 @@ export async function loadBox(me: Me): Promise<BoxData> {
     missions: toMissions(missions.data as MissionRow[]),
     gifts: (gifts.data as GiftRow[]).map((row) => {
       if (row.tipo === "podio") {
-        const pack = podiumPack(row.ref, row.posicao ?? 3) ?? rarityPack(row.raridade);
-        return { id: row.id, pack: { ...pack, price: 0 }, origin: `${pack.description} · ${shortMonth(row.ref)}` };
+        const pack = gpPrizePack(row.ref, row.posicao ?? 0, row.raridade);
+        return { id: row.id, pack, origin: `${pack.description} · ${shortMonth(row.ref)}` };
       }
       return { id: row.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" };
     }),
