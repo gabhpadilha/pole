@@ -163,6 +163,7 @@ export function PackStage({ pack, item, owner, reduced, onReady }: PackStageProp
                   carName={car?.name ?? frame.name}
                   car={car}
                   hideCar
+                  designOnly
                 />
               </div>
             </div>

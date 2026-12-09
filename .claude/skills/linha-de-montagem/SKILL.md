@@ -11,6 +11,7 @@ O Pole tem **um evento por mês**, como o Cancha, mas com menos skins. Cada even
 
 - **Par a par, carro e carta juntos.** Cada par é feito inteiro antes do próximo, na mesma conversa do Gemini: primeiro a 3/4 do carro e, logo em seguida, a carta com essa imagem anexada, para a carta sair das mesmas cores, grafismos e material. Nunca todos os carros primeiro e as cartas depois (decisão do dono em 2026-12-08: "criar o carro e a carta junto, pra ficar padrão").
 - **Plotagem é o que diferencia o evento.** Pintura e grafismo (faixas, formas, patrocínios inventados sem letras, painel de número vazio) com acabamento premium de miniatura de colecionador: verniz, metálico, perolado, cromo. Não há mais cor do piloto: cada carro tem uma plotagem só.
+- **Vidro com insulfilm bem escuro, sempre.** Todo prompt de carro (3/4, lado e cima) pede `very dark limo-tinted windows: almost black glass with soft studio reflections, the interior not visible through them`, e as vistas de lado e de cima repetem `the same very dark tinted windows`. Vidro transparente deixa o cinza do fundo no recorte, e simular transparência no código fica ruim (decisão do dono em 2026-12-09).
 - **Carro e carta combinam.** Mesma paleta (2 cores + 1 acento), mesmo grafismo e mesmo material. Confira lado a lado antes de mostrar ao dono.
 - **Quem faz o quê:**
 

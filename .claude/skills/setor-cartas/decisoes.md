@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Épica sem vídeo; o Stock 90 entra no app
+A mais nova em cima. Formato: `### 2026-12-09 · Na abertura do pacote, só o design da carta
+- **Decisão:** a carta que gira na abertura do pacote mostra só a moldura e o fundo, sem nota, stats, foto e nome, como no Cancha. Na garagem e no perfil, a carta continua completa.
+- **Motivo:** "só aparecendo a borda e o fundo ali fica mais interessante na revelação… se a pessoa não tem a foto dela ali, fica aquele personagem pretinho ali, mó feio".
+- **O que mudou:** a `CarCard` ganhou `designOnly`, usado em `components/pack-stage.tsx`. A regra do insulfilm ficou nas "Regras que não mudam" da `linha-de-montagem`.
+
+### 2026-12-09 · Épica sem vídeo; o Stock 90 entra no app
 - **Decisão:** a épica usa a animação básica do pacote (o carro surge parado, num clarão). O vídeo do carro chegando fica só para a lendária. O Stock 90 (primeira épica) foi aprovado com o vidro escuro.
 - **Motivo:** "as épicas vão fazer com a animação básica. Só nas lendárias que vão fazer o vídeo dela entrando".
 - **O que mudou:** nada no código (carro de evento já surge parado). Documentação: `linha-de-montagem`, `conhecimento.md`, `docs/prompts-carros.md` e os roteiros 07 a 09. A carta do Stock 90 está em `lib/card-art.ts` (`t90-stock-90`), montada com `scripts/cartas/montar-carta.py ... 77` (o 4º argumento é a espessura da borda).

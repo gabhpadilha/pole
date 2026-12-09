@@ -25,6 +25,8 @@ type CarCardProps = {
   car?: EventCar;
   /** Só a carta, sem o carro estacionado na frente (a abertura do pacote traz o carro à parte). */
   hideCar?: boolean;
+  /** Só o design da carta (moldura e fundo), sem nota, stats, foto e nome: a revelação do pacote. */
+  designOnly?: boolean;
 };
 
 /** As artes de 3/4 saem viradas para a esquerda, menos a rara: espelha para todas olharem igual. */
@@ -116,7 +118,7 @@ function RarityPieces({ frame, art = false }: { frame: Frame; art?: boolean }) {
  * o carro estaciona embaixo e sai pela borda da carta; a raridade ganha peças por fora.
  * Prévia do Estúdio: as molduras ainda são de código, até chegarem as artes.
  */
-export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCar = false }: CarCardProps) {
+export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCar = false, designOnly = false }: CarCardProps) {
   const { settings } = useScoreSettings(defaults);
   const photo = useLocalValue(photoKey(seller.id));
   const { overall, stats } = averageScore(numbers, settings);
@@ -133,7 +135,11 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
   // As artes dos carros de evento já saem viradas para a esquerda.
   const carFlip = !car && FACES_RIGHT.has(frame.rarity) ? "scaleX(-1)" : undefined;
 
-  const content = (
+  const label = designOnly
+    ? `Carta do carro ${carName} (${RARITIES[frame.rarity].label})`
+    : `Carta de ${seller.name} com o carro ${carName} (${RARITIES[frame.rarity].label}): nota geral ${score}`;
+
+  const content = designOnly ? null : (
     <>
       {/* Número grande atrás do piloto, bem apagado */}
       <span aria-hidden className="race absolute top-[14%] -left-[6%] -z-10 text-[78cqw] leading-[0.8] text-white/[0.08]">
@@ -202,7 +208,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
           </div>
           {/* O conteúdo fica no miolo, livre da moldura */}
           <article
-            aria-label={`Carta de ${seller.name} com o carro ${carName} (${RARITIES[frame.rarity].label}): nota geral ${score}`}
+            aria-label={label}
             className="@container absolute isolate overflow-hidden"
             style={{ top: `${art.hole.top}%`, right: `${art.hole.right}%`, bottom: `${art.hole.bottom}%`, left: `${art.hole.left}%` }}
           >
@@ -239,7 +245,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
       <RarityPieces frame={frame} />
       <CardFrame frame={frame}>
         <article
-          aria-label={`Carta de ${seller.name} com o carro ${carName} (${RARITIES[frame.rarity].label}): nota geral ${score}`}
+          aria-label={label}
           className="@container relative isolate aspect-[5/8.3] w-full overflow-hidden rounded-[26px] bg-night"
         >
           {/* Fundo: faixas de pintura de corrida nas cores da edição */}
