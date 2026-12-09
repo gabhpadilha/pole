@@ -1,6 +1,12 @@
 # Decisões · Economia do jogo
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-10 · Fichas das vendas só quando o GP é encerrado
+- **Decisão:** as fichas das vendas (e as 2 por carro do chefe de equipe) entram no saldo só quando o gerente encerra o GP. Até lá, o Box mostra "+X a receber quando o GP for encerrado". As fichas de curto prazo vêm das missões da semana, que continuam entrando na hora.
+- **Motivo:** "às vezes lançam a venda errada e daí o vendedor usa as fichas… é melhor só quando fechar o GP, que tiver tudo conferido já"; "pra ter uma fonte de fichas mais de curto prazo, pode ser a questão das missões semanais".
+- **O que mudou:** `private.saldo` conta só as vendas de GPs encerrados (migration `20261212120000_fichas_no_fim_do_gp.sql`); `lib/economy-server.ts` (`pendingSalesFichas`, `pendingFichas` no Box), `lib/team.ts` (`managerEarnedFichas` só GPs encerrados, `managerPendingFichas`), textos do Box, de Como funciona, do card da equipe e das estatísticas do chefe.
+- **Cuidado que fica:** a missão também conta as vendas lançadas; se uma venda errada completar uma missão e depois for apagada, a missão volta a ficar incompleta e as fichas dela saem do saldo.
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-09 · Capa dos pacotes com a marca nova
 - **Decisão:** a capa do pacote (`components/pack-cover.tsx`) deixa a fita VHS e segue a marca "Grade de largada": papel preto metalizado, tampa quadriculada, emenda na cor da raridade, o logo POLE no alto, o P gigante na cor da raridade saindo pela direita, o nome da raridade em Archivo larga e o pé com a faixa e a escada quadriculada. O lendário tem o P mais aceso. A abertura usa a mesma capa.

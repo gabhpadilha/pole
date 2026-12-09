@@ -17,12 +17,14 @@ type BoxViewProps = {
   owner: CardOwner;
   state: EconomyState;
   balance: number;
-  /** Fichas das vendas de todos os GPs (não vencem). */
+  /** Fichas das vendas dos GPs encerrados (não vencem). */
   salesFichas: number;
   missionFichas: number;
   bonusFichas: number;
   /** Só do chefe de equipe: as fichas vêm da equipe, sem vendas nem missões. */
   teamFichas?: number;
+  /** As fichas do GP aberto: entram quando o gerente encerrar o GP. */
+  pendingFichas: number;
   giftPacks: SealedPack[];
   /** As fichas de cada venda no GP atual (regra do gerente). */
   salesRule: SalesFichasRule;
@@ -34,7 +36,7 @@ type QueueItem = { pack: Pack; request: OpenRequest };
 /** Pacotes da fila de abertura e o carro que saiu do pacote da vez. */
 type Session = { queue: QueueItem[]; index: number; reveal: RevealItem };
 
-export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, teamFichas, giftPacks, salesRule }: BoxViewProps) {
+export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, teamFichas, pendingFichas, giftPacks, salesRule }: BoxViewProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -84,6 +86,11 @@ export function BoxView({ owner, state, balance, salesFichas, missionFichas, bon
           {bonusFichas > 0 && <> · Bônus {bonusFichas}</>}
           {state.spent > 0 && <> · Gastas −{state.spent}</>}
         </p>
+        {pendingFichas > 0 && (
+          <p className="text-sm text-muted tabular-nums">
+            <span className="font-semibold text-gold">+{pendingFichas}</span> a receber quando o GP for encerrado
+          </p>
+        )}
       </header>
 
       {error && (

@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import type { Seller } from "@/lib/types";
-import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
+import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
 import { tierForScore } from "@/lib/garage";
 import { TierBadge } from "./tier-badge";
 
@@ -43,10 +43,9 @@ function Rivet({ className }: { className: string }) {
 export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCardProps) {
   const settings = defaults;
   const photo = seller.photoUrl;
-  const { overall, stats } = averageScore(numbers, settings);
+  const { overall, pillars } = averageScore(numbers, settings);
   const score = previewScore ?? displayScore(overall);
   const tier = tierForScore(score);
-  const pillars = pillarScores(stats, settings.weights);
 
   const [firstName = "", ...rest] = seller.name.split(" ");
   const surname = rest.at(-1) ?? firstName;

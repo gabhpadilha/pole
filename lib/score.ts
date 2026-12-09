@@ -73,6 +73,11 @@ export type SellerNumbers = {
   carsFinanced: number;
   /** Carros dos últimos GPs encerrados, para a constância. */
   recentCars: number[];
+  /**
+   * As regras que valiam no GP destes números. GP encerrado fica com a regra dele: mudar a regra
+   * só mexe no GP aberto (decisão do dono em 2026-12-10). Sem isso, vale a regra passada à conta.
+   */
+  settings?: ScoreSettings;
 };
 
 export type StatValues = Record<StatKey, number>;
@@ -89,7 +94,7 @@ export function statValues(numbers: SellerNumbers, settings: ScoreSettings): Sta
   };
 }
 
-export type CardScore = { overall: number; stats: StatValues };
+export type CardScore = { overall: number; stats: StatValues; pillars: PillarScore[] };
 
 /** Soma dos pesos (o formulário exige 100; a conta divide pela soma para não quebrar). */
 export function totalWeight(weights: Record<StatKey, number>): number {
@@ -97,7 +102,8 @@ export function totalWeight(weights: Record<StatKey, number>): number {
 }
 
 /** Nota da carta = média das estatísticas, cada uma com o seu peso. Peso 0 fica só como estatística. */
-export function cardScore(numbers: SellerNumbers, settings: ScoreSettings): CardScore {
+export function cardScore(numbers: SellerNumbers, fallback: ScoreSettings): CardScore {
+  const settings = numbers.settings ?? fallback;
   const values = statValues(numbers, settings);
   const stats = Object.fromEntries(
     STATS.map(({ key }) => [key, ruleScore(values[key], settings[key])]),
@@ -106,20 +112,22 @@ export function cardScore(numbers: SellerNumbers, settings: ScoreSettings): Card
   const overall = total
     ? STATS.reduce((sum, { key }) => sum + stats[key] * Math.max(0, settings.weights[key] || 0), 0) / total
     : 0;
-  return { overall, stats };
+  return { overall, stats, pillars: pillarScores(stats, settings.weights) };
 }
 
 /**
- * Nota geral = média das notas do mês (uma por GP fechado). As estatísticas
- * também saem pela média, então os pilares da carta batem com a nota geral.
+ * Nota geral = média das notas do mês (uma por GP fechado), cada GP com a regra dele. Os 3 números
+ * da carta (CAR, ACE, F&I) também saem pela média dos GPs, então batem com a nota geral.
  */
 export function averageScore(months: SellerNumbers[], settings: ScoreSettings): CardScore {
   const scores = months.map((numbers) => cardScore(numbers, settings));
   const count = scores.length || 1;
-  const stats = Object.fromEntries(
-    STATS.map(({ key }) => [key, scores.reduce((sum, score) => sum + score.stats[key], 0) / count]),
-  ) as StatValues;
-  return { overall: scores.reduce((sum, score) => sum + score.overall, 0) / count, stats };
+  const average = (pick: (score: CardScore) => number) => scores.reduce((sum, score) => sum + pick(score), 0) / count;
+  const stats = Object.fromEntries(STATS.map(({ key }) => [key, average((score) => score.stats[key])])) as StatValues;
+  const pillars = scores.length
+    ? scores[0].pillars.map((pillar, index) => ({ ...pillar, score: average((score) => score.pillars[index].score) }))
+    : pillarScores(stats, settings.weights);
+  return { overall: average((score) => score.overall), stats, pillars };
 }
 
 /** A carta mostra números inteiros; 99,6 não vira 100, só o recorde tira 100. */

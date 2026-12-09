@@ -18,7 +18,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 
 ## Plano aprovado (`docs/plano-gamificacao.md`): o que ainda não está no código é encalhado, GP automático no dia 5, banco e edições especiais
 - Princípio: motor automático, conteúdo feito uma vez, gerente administra a loja e não o jogo, dono só entra no extra.
-- **Fichas por venda** (padrão; o gerente muda em Regras desde 2026-12-09): carro 10; com acessório +5; financiado (F&I) +5; encalhado (mais de 90 dias) +10. Missão cumprida: 20.
+- **Fichas por venda** (padrão; o gerente muda em Regras desde 2026-12-09): carro 10; com acessório +5; financiado (F&I) +5; encalhado (mais de 90 dias) +10. Missão cumprida: 20. **As fichas das vendas (e as 2 por carro do chefe) só entram quando o GP é encerrado** (desde 2026-12-10); até lá aparecem no Box como "a receber". As das missões entram na hora.
 - **Missões**: toda segunda, 3 por vendedor, sorteadas de uma lista de modelos, alvo ajustado à média do próprio vendedor.
 - **Pacotes** (mudou em 2026-12-08, ver `decisoes.md`): um por raridade, sem chances. Média de 12 carros/mês dá cerca de 180 fichas em vendas + 240 em missões, uns 420 por mês: a lendária (800) sai em uns 2 meses.
 - **Prêmios do GP** (desde 2026-12-09, o gerente muda em Regras): 1º Pacote Lendário; 2º e 3º Épico; do 4º até a metade Raro; da metade para baixo Comum; mínimo de 1 carro vendido.

@@ -20,8 +20,8 @@ import {
 import { monthName, isoDay } from "./format";
 import { getFrame } from "./skins";
 import { eventCarForFrame, eventCarFrame } from "./event-cars";
-import { type Me, economyRulesFor, getMonths, getResults, getSellers, getToday, isDemoMode } from "./store";
-import { managerEarnedFichas } from "./team";
+import { type Me, economyRulesFor, getMonths, getResults, getSellers, getToday, isDemoMode, isGpClosed } from "./store";
+import { managerEarnedFichas, managerPendingFichas } from "./team";
 import { createClient } from "./supabase/server";
 import type { Rarity } from "./skins";
 
@@ -37,13 +37,28 @@ export type BoxData = {
   bonusFichas?: number;
   /** Só do chefe de equipe: as fichas que a equipe rendeu (por carro e os bônus dos GPs). */
   teamFichas?: number;
+  /** As fichas do GP aberto: entram quando o gerente encerrar o GP. */
+  pendingFichas: number;
   missions: Mission[];
   gifts: Gift[];
 };
 
-/** Fichas das vendas de todos os GPs (fichas não vencem), cada GP com a regra que valia nele. */
+/** Fichas das vendas de um GP, com a regra que valia nele. */
+function monthSalesFichas(sellerId: string, month: string): number {
+  return salesFichas(getResults(month).get(sellerId), economyRulesFor(month).sales);
+}
+
+/**
+ * Fichas das vendas dos GPs encerrados (fichas não vencem). As do GP aberto só entram quando o
+ * gerente encerra, com as vendas conferidas (decisão do dono em 2026-12-10).
+ */
 function totalSalesFichas(sellerId: string): number {
-  return getMonths().reduce((sum, month) => sum + salesFichas(getResults(month).get(sellerId), economyRulesFor(month).sales), 0);
+  return getMonths().filter(isGpClosed).reduce((sum, month) => sum + monthSalesFichas(sellerId, month), 0);
+}
+
+/** As fichas das vendas do GP aberto, que entram quando ele for encerrado. */
+function pendingSalesFichas(sellerId: string): number {
+  return getMonths().filter((month) => !isGpClosed(month)).reduce((sum, month) => sum + monthSalesFichas(sellerId, month), 0);
 }
 
 /** Segunda-feira da semana de "hoje". */
@@ -97,6 +112,7 @@ function demoBox(sellerId: string): BoxData {
     balance: sales + missionFichas,
     salesFichas: sales,
     missionFichas,
+    pendingFichas: pendingSalesFichas(sellerId),
     missions,
     gifts: [
       { id: WELCOME_PACK.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" },
@@ -187,6 +203,7 @@ export async function loadBox(me: Me): Promise<BoxData> {
     balance: total,
     salesFichas: sales,
     missionFichas: Math.max(0, total - sales - state.refunds - state.bonus + state.spent),
+    pendingFichas: pendingSalesFichas(sellerId),
     bonusFichas: state.bonus,
     missions: toMissions(missions.data as MissionRow[]),
     gifts: (gifts.data as GiftRow[]).map((row) => {
@@ -209,6 +226,7 @@ async function loadChiefBox(me: Me): Promise<BoxData> {
       salesFichas: 0,
       missionFichas: 0,
       teamFichas: team,
+      pendingFichas: managerPendingFichas(),
       missions: [],
       gifts: [{ id: WELCOME_PACK.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" }],
     };
@@ -228,6 +246,7 @@ async function loadChiefBox(me: Me): Promise<BoxData> {
     missionFichas: 0,
     bonusFichas: state.bonus,
     teamFichas: Math.max(0, total - state.refunds - state.bonus + state.spent),
+    pendingFichas: managerPendingFichas(),
     missions: [],
     gifts: (gifts.data as GiftRow[]).map((row) => ({ id: row.id, pack: WELCOME_PACK, origin: "Presente de boas-vindas" })),
   };

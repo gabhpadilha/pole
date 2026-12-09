@@ -31,9 +31,9 @@ export function TeamRace({ gp, daysLeft }: { gp: TeamGp; daysLeft: number }) {
           <span className="text-sm text-muted">carros da loja</span>
         </div>
         <div className="flex flex-col items-end text-right">
-          <span className="text-sm font-medium text-muted">Fichas no GP</span>
+          <span className="text-sm font-medium text-muted">Fichas a receber</span>
           <span className="race text-4xl leading-none text-gold tabular-nums">{gp.carFichas + gp.bonusFichas}</span>
-          <span className="text-xs text-muted">{MANAGER_FICHAS.perCar} por carro + bônus</span>
+          <span className="text-xs text-muted">{MANAGER_FICHAS.perCar} por carro + bônus, no fim do GP</span>
         </div>
       </div>
 

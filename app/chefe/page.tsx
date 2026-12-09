@@ -150,16 +150,11 @@ function CurrentTeamGp({ point }: { point: TeamPoint }) {
             </dd>
           </div>
           <div className="rounded-lg bg-night/60 px-3 py-2">
-            <dt className="text-xs text-muted">Suas fichas no GP</dt>
-            <dd className="race text-2xl tabular-nums">
-              {point.carFichas}
-              {point.bonusFichas > 0 && <span className="text-base text-gain"> +{point.bonusFichas}</span>}
-            </dd>
+            <dt className="text-xs text-muted">Fichas a receber</dt>
+            <dd className="race text-2xl tabular-nums">{point.carFichas + point.bonusFichas}</dd>
           </div>
         </dl>
-        {point.bonusFichas > 0 && (
-          <p className="text-xs text-muted">O bônus em verde entra quando o GP for encerrado.</p>
-        )}
+        <p className="text-xs text-muted">As fichas do GP entram quando ele for encerrado, com as vendas conferidas.</p>
         {point.recordBroken && <p className="text-sm font-semibold text-gain">Recorde da loja quebrado neste GP</p>}
       </div>
     </section>
@@ -203,7 +198,7 @@ function TeamHistory({ points }: { points: TeamPoint[] }) {
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted">Carros em verde: meta da loja batida. No GP de agora, as fichas são só as dos carros.</p>
+      <p className="text-xs text-muted">Carros em verde: meta da loja batida. As fichas do GP de agora entram quando ele for encerrado.</p>
     </section>
   );
 }

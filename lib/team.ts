@@ -15,7 +15,7 @@ export type TeamGp = {
   onGoal: number;
   teamGoalHit: boolean;
   recordBroken: boolean;
-  /** Fichas por carro, que entram na hora. */
+  /** Fichas por carro: entram quando o GP é encerrado, junto com os bônus. */
   carFichas: number;
   /** Bônus do fim do GP (já garantidos pelo que foi vendido até agora). */
   bonusFichas: number;
@@ -71,14 +71,23 @@ export function teamGp(month: string = getCurrentMonth()): TeamGp {
   };
 }
 
-/** Fichas que o chefe de equipe já ganhou: os GPs encerrados inteiros e os carros do GP de agora. */
+/**
+ * Fichas que o chefe de equipe já ganhou: só as dos GPs encerrados, com as vendas conferidas
+ * (decisão do dono em 2026-12-10).
+ */
 export function managerEarnedFichas(): number {
-  const closed = getClosedMonths().reduce((sum, month) => {
+  return getClosedMonths().reduce((sum, month) => {
     const gp = teamGp(month);
     return sum + gp.carFichas + gp.bonusFichas;
   }, 0);
+}
+
+/** As fichas do GP aberto (carros e bônus já garantidos): entram quando ele for encerrado. */
+export function managerPendingFichas(): number {
   const current = getCurrentMonth();
-  return closed + (isGpClosed(current) ? 0 : teamGp(current).carFichas);
+  if (isGpClosed(current)) return 0;
+  const gp = teamGp(current);
+  return gp.carFichas + gp.bonusFichas;
 }
 
 /** Os números de todos os vendedores em todos os GPs: a carta do chefe de equipe é a média da equipe. */
@@ -98,7 +107,7 @@ export function teamSeries(): TeamPoint[] {
     const gp = teamGp(month);
     const isCurrent = month === current && !gp.closed;
     const score = Math.round((rows.reduce((sum, row) => sum + row.value, 0) / rows.length) * 10) / 10;
-    return [{ ...gp, score, fichas: gp.carFichas + (isCurrent ? 0 : gp.bonusFichas), isCurrent }];
+    return [{ ...gp, score, fichas: gp.carFichas + gp.bonusFichas, isCurrent }];
   });
 }
 

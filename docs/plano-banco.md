@@ -35,7 +35,7 @@ Todas decididas em 2026-12-09:
 | `regras_economia` | loja_id, vale_desde, settings (fichas das vendas e prêmios do GP) | pk(loja_id, vale_desde). Salva por `salvar_economia`; cada mês usa a última até ele |
 
 **O que é calculado e onde:**
-- **Views:** `resultados_mes` (substitui `getResults`), `progresso_missoes` (missão contra as vendas reais da semana), `saldo_fichas` (fichas das vendas + 20 por missão + `fichas_movimentos`).
+- **Views:** `resultados_mes` (substitui `getResults`), `progresso_missoes` (missão contra as vendas reais da semana), `saldo_fichas` (fichas das vendas dos GPs encerrados + 20 por missão + `fichas_movimentos`).
 - **No app:** nota do mês, nota geral, classificação, desempate, tiers e insígnias, com `lib/score.ts` e `lib/standings.ts`. A conta fica num lugar só.
 - **No encerramento:** as notas são gravadas em `gp_resultados` e o passado não é recalculado.
 - **Missões:** `missoes_da_semana()` cria as 3 na primeira abertura da semana, sem agendador.

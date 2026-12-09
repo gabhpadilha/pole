@@ -46,6 +46,7 @@ async function MyBox() {
       missionFichas={box.missionFichas}
       bonusFichas={box.bonusFichas ?? 0}
       teamFichas={box.teamFichas}
+      pendingFichas={box.pendingFichas}
       giftPacks={box.gifts}
       salesRule={economyRulesFor(getCurrentMonth()).sales}
     />

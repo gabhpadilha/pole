@@ -68,6 +68,7 @@ export default function HowItWorksPage() {
             <StoreSalesFichas />
           </Suspense>
           <li>Se o gerente ligar as missões da semana, elas aparecem no Início toda segunda. O gerente escolhe os desafios, a meta e quantas fichas cada um paga.</li>
+          <li>As fichas das vendas entram quando o gerente encerra o GP, com as vendas conferidas. As das missões entram na hora.</li>
           <li>Fichas não vencem: as de um GP passam para o próximo.</li>
           <li>
             Tem um pacote para cada raridade: {RARITY_ORDER.map((rarity) => `${PACK_NAMES[rarity]} ${PACK_PRICES[rarity]}`).join(", ")} fichas.
@@ -89,7 +90,7 @@ export default function HowItWorksPage() {
           dele é a média da equipe.
         </p>
         <ul className="flex list-disc flex-col gap-1 pl-5">
-          <li>Cada carro que a loja vende rende {MANAGER_FICHAS.perCar} fichas para ele.</li>
+          <li>Cada carro que a loja vende rende {MANAGER_FICHAS.perCar} fichas para ele, que entram quando o GP encerra.</li>
           <li>
             Quando o GP encerra: +{MANAGER_FICHAS.perSellerOnGoal} por vendedor que bateu a meta de carros, +
             {MANAGER_FICHAS.teamGoal} se a loja somou a meta de todos e +{MANAGER_FICHAS.storeRecord} se alguém quebrou um

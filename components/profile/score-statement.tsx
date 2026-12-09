@@ -12,7 +12,6 @@ import {
   type StatKey,
   cardScore,
   displayScore,
-  pillarScores,
   statValues,
   totalWeight,
 } from "@/lib/score";
@@ -165,11 +164,12 @@ function Scale() {
 }
 
 /** A composição de uma nota do mês: pilares com cada estatística e a conta final. */
-function MonthDetail({ month, settings }: { month: StatementMonth; settings: ScoreSettings }) {
+function MonthDetail({ month, settings: fallback }: { month: StatementMonth; settings: ScoreSettings }) {
   const { numbers } = month;
+  // Cada GP com a regra que valia nele.
+  const settings = numbers.settings ?? fallback;
   const values = statValues(numbers, settings);
-  const { overall, stats } = cardScore(numbers, settings);
-  const pillars = pillarScores(stats, settings.weights);
+  const { overall, stats, pillars } = cardScore(numbers, settings);
   const total = totalWeight(settings.weights) || 1;
   const score = displayScore(overall);
 
