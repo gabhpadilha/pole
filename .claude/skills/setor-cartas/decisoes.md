@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Turismo Verde entra: as 3 épicas da Temporada 90 estão prontas
+A mais nova em cima. Formato: `### 2026-12-09 · GT Flecha aprovado: a 1ª lendária, com vídeo de chegada e anel
+- **Decisão:** o GT Flecha entra como a primeira lendária da Temporada 90. Na abertura do pacote, o vídeo do Gemini do carro chegando; atrás da carta, o anel do Gemini girando devagar, com brilho dourado e faíscas; brasão dourado no topo da moldura.
+- **Motivo:** "ficou ótimo, aprovado".
+- **O que mudou:** `EventCar.arrival` (vídeo por carro, `eventCarArrival`) usado no `DrivingCar`; `CardArt.ring` desenhado em `RarityPieces` da `car-card.tsx`; anel recortado por `scripts/cartas/peca.py`; vídeo por `scripts/carros/video.py ... --inicio 0.95` (1.625 ms, quadro 960×348). Carta `t90-gt-flecha` com borda de 89 px. Catálogo do banco: migração `20261210120000_lendaria_gt_flecha.sql`, aplicada depois do deploy.
+
+### 2026-12-09 · Turismo Verde entra: as 3 épicas da Temporada 90 estão prontas
 - **Decisão:** o Turismo Verde (3ª e última épica) entra como veio do Gemini. Com Stock 90 e Preto e Ouro, o pacote Épico tem as 3 do evento.
 - **Motivo:** "vamos pro turismo verde, né? a última épica".
 - **O que mudou:** carta `t90-turismo-verde` em `lib/card-art.ts` (borda de 78 px), carro em `lib/event-cars.ts`, artes em `docs/cartas/t90/turismo-verde/`.
