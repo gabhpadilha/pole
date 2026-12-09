@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Login por usuário e senha criados pelo gerente; plano do banco aprovado
+- **Decisão:** sem código por e-mail. O gerente cria a conta do vendedor e o app gera uma senha aleatória, mostrada uma vez para ele copiar e mandar (como no Cancha Club). O vendedor pode trocar a senha em Eu; se esquecer, o gerente gera outra. Também aprovados: regra nova vale para o GP aberto e os próximos; venda corrigida ou apagada ajusta as fichas sozinha. Se um dia houver várias lojas ou dado sensível, volta o código por e-mail.
+- **Motivo:** "dá pro próprio gerente criar igual é no Cancha… gera uma senha automática que ele copia e cola e manda pro vendedor"; "as outras recomendações pode seguir".
+- **O que mudou:** `docs/plano-banco.md`, seção 3 e decisões. Nada de SMTP.
+
 ### 2026-12-09 · O banco começa do zero e só com serviços grátis
 - **Decisão:** nada do que está no app hoje vai para o banco. Nomes, vendas, GPs e acessos são exemplo visual. O banco nasce com a loja e a conta do gerente, o amigo do dono, que cadastra os próprios vendedores. Só serviços grátis: Supabase Free, Vercel Hobby, um e-mail grátis para o código de login e a cota grátis do remove.bg. Login por e-mail com código, sem SMS.
 - **Motivo:** "tudo que tem ali é só exemplo visual… a gente vai começar do zero"; "os serviços que a gente for utilizar vai ser tudo de graça por enquanto, porque isso não tem fundo para fins de lucro… só tô ajudando ele".

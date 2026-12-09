@@ -1,23 +1,22 @@
 # Plano do banco do Pole no Supabase
 
-**Situação:** proposta de 2026-12-09, esperando a aprovação do dono. Nada foi criado no banco.
+**Situação:** aprovado pelo dono em 2026-12-09. Nada foi criado no banco ainda.
 Projeto `vrcrpqmepavxjmdgyafn` na organização **poleapp**, região **sa-east-1** (São Paulo), plano grátis. Visto pelo conector em 2026-12-09.
 
 **Começa do zero (dono, 2026-12-09):** tudo o que está no app hoje (nomes, vendas, GPs, acessos) é exemplo visual. O banco nasce vazio, só com a loja e a conta do gerente (o amigo do dono). Ele cadastra os vendedores dele.
 **Só serviços grátis:** o Pole não tem fins lucrativos; o dono ajuda o amigo sem receber.
 
 ## Resumo para o dono
-- Cada loja fica separada no banco. O gerente lança vendas, muda as regras, cadastra vendedores e encerra o GP. O vendedor entra pelo celular com um código que chega no e-mail dele.
+- Cada loja fica separada no banco. O gerente lança vendas, muda as regras, cadastra vendedores e encerra o GP. O vendedor entra pelo celular com o usuário e a senha que o gerente criou para ele.
 - As fichas são contadas no servidor e o celular só mostra o saldo. Pacote só abre no servidor, então ninguém inventa fichas nem carros.
 - A migração vai em 8 passos pequenos, e o app continua funcionando depois de cada um. Os dados de exemplo não vão para o banco.
 
 ## Decisões do dono
-- **Decidido:** login por e-mail com código (o SMS é pago) e só planos grátis.
-
-**Ainda abertas (com recomendação):**
-1. **De onde sai o e-mail do código?** O envio que vem no Supabase só manda para a equipe do projeto. Recomendo um Gmail criado para o Pole (grátis, cerca de 500 por dia). A outra opção é o Resend grátis, que pede um domínio próprio.
-2. **Regra nova vale para quê?** Recomendo: para o GP aberto e os próximos. GP encerrado fica como estava.
-3. **Venda corrigida ou apagada pelo gerente mexe nas fichas?** Recomendo que sim, porque as fichas saem das vendas. O saldo pode ficar negativo até a próxima venda; o Box mostra 0.
+Todas decididas em 2026-12-09:
+- **Login:** usuário e senha criados pelo gerente (seção 3). Sem e-mail e sem SMS.
+- **Só planos grátis.**
+- **Regra nova** vale para o GP aberto e os próximos; GP encerrado fica como estava.
+- **Venda corrigida ou apagada** ajusta as fichas sozinha. O saldo pode ficar negativo até a próxima venda; o Box mostra 0.
 
 ## 1. Tabelas (técnico)
 | Tabela | Colunas principais | Chaves e observações |
@@ -47,14 +46,16 @@ Projeto `vrcrpqmepavxjmdgyafn` na organização **poleapp**, região **sa-east-1
 - **`colecao`, `fichas_movimentos`, `missoes`, `presentes`:** SELECT do próprio vendedor ou do gerente da loja. Sem INSERT/UPDATE para `authenticated`: só as funções escrevem.
 - **Fichas que não podem ser forjadas:** `abrir_pacote(raridade)` (`security definer`) trava o perfil com `for update`, confere o saldo, sorteia um carro que o piloto não tem, grava em `colecao` e `fichas_movimentos` e devolve o carro. `abrir_presente(id)` faz o mesmo; a repetida vira `+preço/2`. Os preços na função são iguais a `PACK_PRICES`. O `lib/economy.ts` passa a servir só para mostrar.
 
-## 3. Login (recomendação)
-**E-mail com código de 6 dígitos (OTP) e convite do gerente. Sem senha e sem cadastro aberto.**
-- O gerente cadastra o vendedor em `/equipe` (nome, número, e-mail). A server action cria o usuário com a chave secreta (`auth.admin.createUser`) e grava `perfis.user_id`.
-- O vendedor abre `/entrar`, digita o e-mail e recebe o código (`signInWithOtp` com `shouldCreateUser: false`). A sessão dura bastante.
-- Código é melhor que link mágico no celular: o link costuma abrir em outro navegador.
-- Desligar "allow new users to sign up".
-- **E-mail:** o envio que vem pronto no Supabase só manda para a equipe do projeto; ligar um SMTP grátis (decisão aberta 1).
-- **Telefone:** SMS/WhatsApp exige provedor pago. Fica para depois.
+## 3. Login (decidido em 2026-12-09)
+**Usuário e senha criados pelo gerente, como no Cancha Club. Sem e-mail de código e sem cadastro aberto.**
+- O gerente cadastra o vendedor em `/equipe` (nome, número e um usuário, por exemplo `ana`). A server action cria a conta com a chave secreta (`auth.admin.createUser`, e-mail interno `<usuario>@<loja>.pole.app` já confirmado, nunca usado para enviar nada) e grava `perfis.user_id`.
+- O app gera uma senha aleatória de 10 caracteres, sem letras que confundem (0/O, 1/l), e mostra **uma vez só**, com o botão "Copiar". O gerente manda para o vendedor.
+- O vendedor entra em `/entrar` com usuário e senha (`signInWithPassword`). A sessão dura bastante.
+- Em **Eu**, o vendedor pode trocar a senha. Se esquecer, o gerente gera uma nova na tela da equipe (não há recuperação por e-mail).
+- O gerente pode desativar um vendedor que saiu: a conta é bloqueada (`ban_duration`) e o histórico fica.
+- Desligar "allow new users to sign up" e a confirmação de e-mail no Supabase. Supabase já limita tentativas de login.
+- A conta do gerente (o amigo) é criada por nós no lançamento, do mesmo jeito.
+- **Por que é seguro o bastante agora:** a loja é uma só, quem usa é a equipe e o dado é de vendas, não de pagamento. O ponto fraco é a senha passar pelo WhatsApp; por isso ela é aleatória, aparece uma vez e o vendedor pode trocar. Se um dia tiver várias lojas ou dados sensíveis, volta o código por e-mail.
 
 ## 4. Fotos (Storage) e remove.bg
 - Bucket privado `fotos`, caminho `<loja_id>/<vendedor_id>.png`. Leitura pela loja; gravação só do próprio arquivo ou do gerente.
@@ -74,7 +75,6 @@ Projeto `vrcrpqmepavxjmdgyafn` na organização **poleapp**, região **sa-east-1
 ## 6. Cotas grátis (conferir na página de cada serviço)
 - **Supabase Free:** 500 MB de banco e 1 GB de arquivos. Pausa depois de 7 dias sem uso, o que não deve acontecer com a loja usando todo dia. Não tem backup automático: exportar o banco de vez em quando.
 - **Vercel Hobby:** serve para projeto sem fins lucrativos. A tarefa agendada roda no máximo uma vez por dia, o que basta para o encerramento do GP.
-- **E-mail do código:** Gmail (cerca de 500 por dia) ou Resend grátis (cerca de 3 mil por mês).
 - **remove.bg:** só a cota grátis do mês. Quando acaba, a foto entra sem recorte.
 
 ## Antes de implementar

@@ -41,5 +41,5 @@ Setor(es): Engenharia (banco, o próximo); Estúdio de cartas (épicas e lendár
 - **Plano do banco escrito** (subagente em `opus`): `docs/plano-banco.md`, com 4 decisões para o dono no topo.
 
 ## Esperando o dono
-- Aprovar o plano do banco (`docs/plano-banco.md`) e responder às 3 decisões abertas.
+- Nada do banco: plano aprovado (login por usuário e senha do gerente). Próximo passo: passo 1 da migração (`lib/repo/`).
 - Mandar as artes do GT Flecha.
