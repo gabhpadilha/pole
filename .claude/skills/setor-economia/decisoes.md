@@ -1,6 +1,12 @@
 # Decisões · Economia do jogo
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-10 · Fichas das vendas só quando o GP é encerrado
+- **Decisão:** as fichas das vendas (e as 2 por carro do chefe de equipe) entram no saldo só quando o gerente encerra o GP. Até lá, o Box mostra "+X a receber quando o GP for encerrado". As fichas de curto prazo vêm das missões da semana, que continuam entrando na hora.
+- **Motivo:** "às vezes lançam a venda errada e daí o vendedor usa as fichas… é melhor só quando fechar o GP, que tiver tudo conferido já"; "pra ter uma fonte de fichas mais de curto prazo, pode ser a questão das missões semanais".
+- **O que mudou:** `private.saldo` conta só as vendas de GPs encerrados (migration `20261212120000_fichas_no_fim_do_gp.sql`); `lib/economy-server.ts` (`pendingSalesFichas`, `pendingFichas` no Box), `lib/team.ts` (`managerEarnedFichas` só GPs encerrados, `managerPendingFichas`), textos do Box, de Como funciona, do card da equipe e das estatísticas do chefe.
+- **Cuidado que fica:** a missão também conta as vendas lançadas; se uma venda errada completar uma missão e depois for apagada, a missão volta a ficar incompleta e as fichas dela saem do saldo.
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-09 · Fichas das vendas e prêmios do GP nas mãos do gerente
 - **Decisão:** em Regras, o gerente define as fichas de cada venda (carro, + acessório, + financiado na loja; de 0 a 50 cada; padrão 10, 5, 5) e o pacote de cada faixa da classificação no fim do GP (1º Lendário, 2º e 3º Épico, do 4º até a metade Raro, da metade para baixo Comum; cada faixa pode ser "Nada"). Para ganhar prêmio, o piloto precisa ter vendido um mínimo de carros no GP (padrão 1, de 0 a 20). A regra vale do GP em que foi salva em diante: vendas de GPs passados mantêm o valor da época (senão o saldo de quem já gastou podia ficar negativo); o GP encerrado usa a regra que valia nele. Repetida continua virando metade do preço em fichas. As fichas do chefe de equipe ficam fixas (ele não define o próprio pagamento). Os pesos da nota já eram do gerente.

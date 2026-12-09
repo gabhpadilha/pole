@@ -17,7 +17,7 @@ O Pole precisa continuar vivo mesmo se ninguém mexer nele por um ano. Então:
 
 | Peça | Como funciona sozinha |
 |---|---|
-| **Fichas** | Cada venda lançada dá fichas na hora. |
+| **Fichas** | Cada venda dá fichas, que entram quando o GP é encerrado (com as vendas conferidas). As missões da semana dão fichas na hora. |
 | **Missões da semana** | Toda segunda, cada vendedor recebe 3 missões sorteadas de uma lista de modelos. O alvo se ajusta à média do próprio vendedor, então ninguém recebe missão impossível ou fácil demais. |
 | **Pacotes** | Comprados com fichas. Sempre têm o que sortear (ver camada 2). |
 | **GP** | Abre sozinho no dia 1º. Se o gerente não encerrar até o dia 5, encerra sozinho e o pódio sai. |

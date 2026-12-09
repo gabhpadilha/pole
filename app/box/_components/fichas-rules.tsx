@@ -54,8 +54,8 @@ export function FichasRules({ isChief = false, sales }: { isChief?: boolean; sal
             </h2>
             <p className="text-sm text-muted">
               {isChief
-                ? "Chefe de equipe: as fichas vêm do desempenho da equipe. Os bônus caem quando o GP encerra. Fichas não vencem."
-                : "Vale para as vendas e as missões da semana. Fichas não vencem."}
+                ? "Chefe de equipe: as fichas vêm do desempenho da equipe e entram quando o GP é encerrado. Fichas não vencem."
+                : "As fichas das vendas entram quando o gerente encerra o GP, com tudo conferido. As das missões entram na hora. Fichas não vencem."}
             </p>
           </div>
           <ul className="flex flex-col divide-y divide-line">
