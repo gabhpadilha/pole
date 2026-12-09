@@ -15,7 +15,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 
 ## Perfil (`components/profile/profile-view.tsx`)
 - Mesmo componente no Eu e em `/vendedores/[id]` (colega; link "Corrida" no topo). Uma coluna, sem abas.
-- Ordem: carta (nota geral), Vitórias / Pódios / Carros (x/9), "Demonstrativo do cálculo da nota", foto (só no Eu), resumo de estatísticas, Troféus, histórico GP a GP, Cartas de cada GP; depois o rodapé.
+- Ordem: carta (nota geral), Vitórias / Pódios / Carros (x/9), "Demonstrativo do cálculo da nota", foto (só no Eu), resumo de estatísticas, histórico GP a GP, Cartas de cada GP; depois o rodapé.
 - No PC: 2 colunas (carta fixa 5/12, resto 7/12).
 
 ## Como funciona (`/como-funciona`)

@@ -55,6 +55,24 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - Quais números entram além das 6: evolução mês a mês, comparação com a média da loja, o quanto falta para a meta e para o recorde?
   - O gerente vê uma tela com todos os vendedores lado a lado, ou abre um por um?
 
+### 6. Foto do piloto: tirar o fundo igual ao Cancha Club
+- **Pedido (2026-12-09):** o recorte da foto fica exatamente no padrão do Cancha, que o dono considera perfeito.
+- **Hoje no Pole:** só o remove.bg (`app/api/remove-bg/route.ts`, `components/profile/photo-picker.tsx`). Tem a opção "Tirar o fundo da foto"; se falhar, salva a foto com fundo.
+- **Como é no Cancha** (só leitura, `peladApp`; regras em `setor-engenharia/conhecimento-recorte-push-pwa.md` e `setor-interface/conhecimento-foto.md` de lá):
+  1. **Servidor, em cascata, tudo grátis:**
+     - BiRefNet num Space do Hugging Face com GPU grátis, que também melhora a foto (rosto com GFPGAN, resto com Real-ESRGAN, mistura leve);
+     - se falhar, remove.bg no plano grátis (50 por mês);
+     - se falhar, MODNet local (`onnxruntime-node`, modelo de 6,6 MB).
+  2. **Se a rede falhar,** recorta no próprio celular com o MediaPipe.
+  3. **Enquadramento "modelo C":** do peito para cima, ombros na largura toda da carta, borda suavizada (`lib/photo-cutout.ts`).
+  4. **Prévia já dentro da carta,** só com a foto sem fundo → "Usar foto". Não existe opção de usar a original. Se tudo falhar: "Não deu para tirar o fundo agora. Confira a conexão e tente de novo."
+- **Arquivos para copiar e adaptar:** `lib/photo-cutout.ts`, `lib/hf-matte.ts`, `lib/remove-bg-matte.ts`, `lib/person-matte.ts`, `models/modnet-portrait-q.onnx`, a action `segment-photo.ts`, o `player-photo-uploader.tsx`, `public/mediapipe/`, o `.npmrc` e os ajustes do `next.config.ts`.
+- **Setores:** Engenharia (servidor e serviços) e Interface (tela da foto).
+- **Em aberto:**
+  - **Space do Hugging Face:** usar o mesmo do Cancha ou criar um só do Pole? O mesmo é mais rápido de ligar, mas divide a cota grátis de GPU por dia (5 min).
+  - **Enquadramento:** o "modelo C" foi medido para a carta do Cancha. A carta do Pole tem outro formato, então os números do enquadramento precisam de ajuste e de uma prévia.
+  - **remove.bg:** desde 1º/12/2026 a remoção passaria para a Leonardo.Ai. Falta conferir se o plano grátis continua.
+
 ## Feito
 
 - **2026-12-09 · Conquistas apagadas.** Saíram as conquistas de bronze, prata e ouro (`lib/badges.ts`, `badge-room`, `badge-emblem`) e a seção "Troféus" do perfil, que só mostrava elas. O dono não tinha pedido. A meta de 12 carros foi para `lib/default-settings.ts`.
