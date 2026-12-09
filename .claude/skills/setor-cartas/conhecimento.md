@@ -5,7 +5,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 ## Carta do vendedor (já no código)
 - `components/seller-card.tsx`: carta grande, proporção 5/8.3. Mostra a nota **geral** (média das notas do mês de todos os GPs fechados, "Média de N GPs"), o tier, 3 pilares (Carros, Acessórios, F&I), foto, número de corrida fantasma e nome (nome em script dourado, sobrenome grande).
 - `components/mini-card.tsx`: carta pequena, proporção 5/7, para grid de pilotos e galeria de GPs (rótulo e sublabel opcionais, link opcional).
-- Sem foto: silhueta SVG. Foto fica no aparelho (`photoKey` em `lib/storage-keys.ts`); recorte via `app/api/remove-bg/route.ts` (remove.bg, variável `REMOVE_BG_API_KEY`; sem ela a foto entra sem recorte).
+- Sem foto: silhueta SVG. Foto fica no aparelho (`photoKey` em `lib/storage-keys.ts`); recorte igual ao Cancha (`app/eu/_actions/segment-photo.ts`, detalhes em `setor-engenharia`); a foto entra sempre sem fundo.
 - `components/tier-badge.tsx`: plaquinha com nome do tier na cor do tier e a nota ao lado (tamanhos sm e md).
 
 ## Tiers e acabamento

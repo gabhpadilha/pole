@@ -35,7 +35,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Toque afunda (`scale 0.97`); respeita `prefers-reduced-motion`; `themeColor` #0c0d10.
 
 ## Foto da carta (`components/profile/photo-picker.tsx`)
-- Escolhe a imagem, opção "Tirar o fundo da foto" (ligada) envia à rota `/api/remove-bg` (remove.bg, chave `REMOVE_BG_API_KEY` só no servidor, máx. 10 MB). Sem chave ou erro: salva sem recorte e avisa.
+- Igual ao Cancha (desde 2026-12-10): escolhe a imagem, o fundo sai sozinho (recorte em `setor-engenharia`) e a prévia aparece já dentro da carta, com "Cancelar" e "Usar foto". Não existe opção de usar a original. Se tudo falhar: "Não deu para tirar o fundo agora. Confira a conexão e tente de novo." Enquadramento para a carta do Pole (rosto no centro, do peito para cima) em `lib/photo/cutout.ts`.
 - Guarda WebP/PNG (ou JPEG) de até 900 px de altura; envia até 1200 px. Botão da lixeira ("Tirar a foto") remove.
 
 ## Quem é você e o que fica no aparelho

@@ -61,7 +61,7 @@ Todas decididas em 2026-12-09:
 ## 4. Fotos (Storage) e remove.bg
 - Bucket privado `fotos`, caminho `<loja_id>/<vendedor_id>.png`. Leitura pela loja; gravação só do próprio arquivo ou do gerente.
 - URLs assinadas geradas em lote no servidor (1 h), no lugar do `useLocalValue(photoKey(...))`.
-- `app/api/remove-bg/route.ts`: exige sessão, recorta, sobe no Storage e grava `perfis.foto_path`. Usa só a cota grátis do remove.bg; sem chave ou sem crédito, sobe a foto sem recorte. Limite de 3 trocas por dia.
+- Recorte: `app/eu/_actions/segment-photo.ts` (igual ao Cancha desde 2026-12-10); `savePhoto` sobe no Storage e grava `perfis.foto_path`.
 
 ## 5. Ordem da migração (cada passo deixa o app no ar)
 1. **Camada de dados sem banco:** `lib/repo/` com funções assíncronas que ainda leem `lib/data.ts`; os ~35 arquivos passam a usá-la. Nada muda na tela.

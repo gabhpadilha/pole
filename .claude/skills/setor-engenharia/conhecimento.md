@@ -32,8 +32,10 @@ O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em
 - `lib/economy-server.ts`: Box e Garagem. `lib/economy.ts`: só funções puras.
 - Ações: `app/gestao/_actions/manager.ts` (equipe, vendas, importação, regras, GP), `app/box/_actions/economy.ts`, `app/eu/_actions/photo.ts`, `app/entrar/_actions/auth.ts`.
 
-## Rota `app/api/remove-bg/route.ts`
-- POST multipart, máx. 10 MB, exige sessão (fora do modo demonstração). Usa `REMOVE_BG_API_KEY`; sem ela, 503 e a foto vai sem recorte.
+## Recorte da foto (igual ao Cancha, desde 2026-12-10)
+- Server Action `app/eu/_actions/segment-photo.ts` (exige login fora do modo demonstração; JPG, PNG ou WebP de até 3 MB) devolve a máscara; o aparelho enquadra (`lib/photo/cutout.ts`) e o `savePhoto` grava. Ordem, tudo grátis: Space do Hugging Face (`lib/photo/hf-matte.ts`, `HF_SPACE_URL` + `HF_TOKEN`; hoje o mesmo Space do Cancha, divide os 5 min de GPU por dia; para trocar, só a variável), remove.bg grátis (`REMOVE_BG_API_KEY`, 50 por mês) e MODNet local (`lib/photo/person-matte.ts`). Sem rede, MediaPipe no aparelho (`public/mediapipe/`, o WASM é copiado no `postinstall`).
+- `.npmrc` pula o CUDA do `onnxruntime-node`; o `next.config.ts` inclui o modelo e a `libonnxruntime.so.1` só na rota `/eu` e corta binários de macOS, Windows e ARM (função com ~85 MB; limite 250 MB). Atualizou o pacote: confira o `.nft.json` de `/eu`.
+- Falta conferir se o plano grátis do remove.bg continua depois da mudança para a Leonardo.Ai (1º/12/2026).
 
 ## Comandos
 - `npm run dev`, `npm run build`, `npm run lint`, `npm run type-check`. Produção local: `npm run build` e `npx next start -p 3100`.

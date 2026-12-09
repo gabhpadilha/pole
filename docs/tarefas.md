@@ -29,29 +29,13 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 - **Feito (2026-12-10):** a sala, com emblemas provisórios (veja "Feito").
 - **Falta:** a arte de cada troféu no Gemini, com a campanha do mês (entra no `TrophyEmblem`). Fica para o fim, junto com o Blender.
 
-### 6. Foto do piloto: tirar o fundo igual ao Cancha Club
-- **Pedido (2026-12-09):** o recorte da foto fica exatamente no padrão do Cancha, que o dono considera perfeito.
-- **Hoje no Pole:** só o remove.bg (`app/api/remove-bg/route.ts`, `components/profile/photo-picker.tsx`). Tem a opção "Tirar o fundo da foto"; se falhar, salva a foto com fundo.
-- **Como é no Cancha** (só leitura, `peladApp`; regras em `setor-engenharia/conhecimento-recorte-push-pwa.md` e `setor-interface/conhecimento-foto.md` de lá):
-  1. **Servidor, em cascata, tudo grátis:**
-     - BiRefNet num Space do Hugging Face com GPU grátis, que também melhora a foto (rosto com GFPGAN, resto com Real-ESRGAN, mistura leve);
-     - se falhar, remove.bg no plano grátis (50 por mês);
-     - se falhar, MODNet local (`onnxruntime-node`, modelo de 6,6 MB).
-  2. **Se a rede falhar,** recorta no próprio celular com o MediaPipe.
-  3. **Enquadramento "modelo C":** do peito para cima, ombros na largura toda da carta, borda suavizada (`lib/photo-cutout.ts`).
-  4. **Prévia já dentro da carta,** só com a foto sem fundo → "Usar foto". Não existe opção de usar a original. Se tudo falhar: "Não deu para tirar o fundo agora. Confira a conexão e tente de novo."
-- **Arquivos para copiar e adaptar:** `lib/photo-cutout.ts`, `lib/hf-matte.ts`, `lib/remove-bg-matte.ts`, `lib/person-matte.ts`, `models/modnet-portrait-q.onnx`, a action `segment-photo.ts`, o `player-photo-uploader.tsx`, `public/mediapipe/`, o `.npmrc` e os ajustes do `next.config.ts`.
-- **Setores:** Engenharia (servidor e serviços) e Interface (tela da foto).
-- **Em aberto:**
-  - **Space do Hugging Face:** usar o mesmo do Cancha ou criar um só do Pole? O mesmo é mais rápido de ligar, mas divide a cota grátis de GPU por dia (5 min).
-  - **Enquadramento:** o "modelo C" foi medido para a carta do Cancha. A carta do Pole tem outro formato, então os números do enquadramento precisam de ajuste e de uma prévia.
-  - **remove.bg:** desde 1º/12/2026 a remoção passaria para a Leonardo.Ai. Falta conferir se o plano grátis continua.
-
 ### 8. Algo específico para o gerente
 - **Pedido (2026-12-10):** depois de terminar as tarefas desta lista, criar uma experiência própria para o gerente (hoje ele vê o mesmo Eu, sem a foto).
 - **Em aberto:** tudo; conversar com o dono antes.
 
 ## Feito
+
+- **2026-12-10 · Foto do piloto igual ao Cancha (tarefa 6).** Recorte em cascata e grátis (Space do HF do Cancha → remove.bg → MODNet local; MediaPipe no aparelho sem rede), prévia dentro da carta e "Usar foto", enquadramento para a carta do Pole. **Falta:** pôr `HF_SPACE_URL` e `HF_TOKEN` na Vercel do Pole (o dono), conferir com fotos reais de vendedores e ver se o plano grátis do remove.bg continua. Mais tarde: um Space só do Pole.
 
 - **2026-12-10 · Sala de troféus (tarefa 4, sem a arte).** `/vendedores/[id]/trofeus`, no formato da Coleção do Cancha: abas Estatísticas | Troféus, resumo por tipo, último troféu em destaque, galeria com filtros e GPs que abrem e fecham, painel ao tocar. Os 6 troféus de estatística entraram, com o CON. O atalho Troféus do Início abre a sala.
 

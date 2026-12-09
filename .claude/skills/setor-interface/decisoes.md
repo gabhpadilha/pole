@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Foto do piloto igual ao Cancha
+- **Decisão:** em Eu → "Sua foto", o fundo sai sempre, a prévia é a carta de verdade e o botão é "Usar foto"; saiu a opção "Tirar o fundo da foto" e salvar com fundo. Enquadramento ajustado para a carta do Pole.
+- **Motivo:** o recorte do Cancha é o padrão que o dono quer; aprovou a prévia: "Pode sim".
+- **O que mudou:** `components/profile/photo-picker.tsx`, `app/eu/page.tsx`, `lib/photo/cutout.ts`.
+
 ### 2026-12-10 · Sala de troféus no formato da Coleção do Cancha
 - **Decisão:** `/vendedores/[id]/trofeus` com abas Estatísticas | Troféus (as duas páginas), resumo com o total e a contagem por tipo (só os tipos ganhos), último troféu em destaque, galeria com filtros que quebram linha, troféus por GP (os 2 mais novos abertos), 3 por linha e painel de detalhes ao tocar. Sem pôr na carta, sem compartilhar. Emblemas em SVG até a arte do Gemini.
 - **Motivo:** "Se inspire na galeria de insígnias do cancha para fazer a sala de troféus"; aprovou a prévia: "Aprovado, pode juntar na main com o CON".
