@@ -21,6 +21,12 @@ export type EventCar = {
   pinstripe?: string;
   /** O evento em que o carro entrou nos pacotes (depois ele fica neles para sempre). */
   event: string;
+  /**
+   * Só na lendária: o vídeo do carro chegando (`chegada.mp4` e `chegada.webp` em
+   * `public/carros/<id>/`, de `scripts/carros/video.py`). Largura ÷ altura de um quadro e
+   * duração em ms, que o script mostra.
+   */
+  arrival?: { aspect: number; ms: number };
 };
 
 /** O evento mais novo: os carros dele ganham o selo "Novo" no Box. */
@@ -43,10 +49,18 @@ export const EVENT_CARS: EventCar[] = [
   { id: "stock-90", name: "Stock 90", rarity: "epica", body: "#f4f5f7", stripes: ["#d9262c", "#f4f5f7"], event: LATEST_EVENT },
   { id: "preto-e-ouro", name: "Preto e Ouro", rarity: "epica", body: "#111111", stripes: ["#c9a24a", "#111111"], event: LATEST_EVENT },
   { id: "turismo-verde", name: "Turismo Verde", rarity: "epica", body: "#1d4fb8", stripes: ["#2fae5a", "#1d4fb8"], event: LATEST_EVENT },
+  { id: "gt-flecha", name: "GT Flecha", rarity: "lendaria", body: "#d4202a", stripes: ["#f4f5f7", "#d4202a"], event: LATEST_EVENT, arrival: { aspect: 960 / 348, ms: 1625 } },
 ];
 
 export function eventCarImage(car: EventCar, view: CarView): string {
   return `/carros/${car.id}/${view}.webp`;
+}
+
+/** O vídeo de chegada do carro (só lendária), pronto para a abertura do pacote. */
+export function eventCarArrival(car: EventCar): { src: string; poster: string; aspect: number; ms: number } | undefined {
+  if (!car.arrival) return undefined;
+  const base = `/carros/${car.id}/chegada`;
+  return { src: `${base}.mp4`, poster: `${base}.webp`, ...car.arrival };
 }
 
 /** A moldura da carta de código do carro: lisa na comum, com o fio por dentro na rara. */

@@ -42,10 +42,32 @@ function Silhouette() {
 }
 
 /** Peças fora da carta que marcam a raridade (comum não tem). */
-function RarityPieces({ frame, art = false }: { frame: Frame; art?: boolean }) {
+function RarityPieces({ frame, art = false, ring }: { frame: Frame; art?: boolean; ring?: string }) {
   const [main, accent] = frame.colors;
   // Com arte do Gemini, a épica já tem o neon da moldura: o anel de código sai.
   if (art && frame.rarity === "epica") return null;
+  // Lendária com arte: o anel do Gemini gira devagar atrás da carta, com o brilho e as faíscas.
+  if (art && frame.rarity === "lendaria" && ring) {
+    return (
+      <div aria-hidden className="pointer-events-none absolute inset-x-[-13%] top-[5%] -z-10 aspect-square">
+        <div className="absolute inset-[18%] rounded-full blur-2xl" style={{ background: "rgba(255,160,30,0.3)" }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={ring} alt="" className="carcard-spin-slow absolute inset-0 size-full" />
+        {[
+          [6, 24],
+          [92, 18],
+          [4, 72],
+          [94, 66],
+        ].map(([x, y], index) => (
+          <span
+            key={index}
+            className="carcard-spark absolute size-1.5 rotate-45 bg-[#ffe08a] shadow-[0_0_8px_#ffb020]"
+            style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${index * 0.6}s` }}
+          />
+        ))}
+      </div>
+    );
+  }
   if (frame.rarity === "rara") {
     return (
       <div aria-hidden className="pointer-events-none absolute inset-y-[14%] -inset-x-[12%] -z-10">
@@ -191,7 +213,7 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
   if (art) {
     return (
       <div className={`relative isolate ${hideCar ? "" : "pb-[30%]"}`} style={style}>
-        <RarityPieces frame={frame} art />
+        <RarityPieces frame={frame} art ring={art.ring} />
         <div className="relative w-full" style={{ aspectRatio: art.aspect }}>
           {/* Fundo do Gemini, recolhido até o meio da faixa da moldura (que é sólida), para não vazar no canto */}
           <div
