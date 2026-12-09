@@ -29,7 +29,7 @@ function PasswordCard({ name, username, password, onDone }: { name: string; user
   const text = `Pole: entre com o usuário ${username} e a senha ${password}`;
   return (
     <section role="status" className="chamfer relative flex flex-col gap-3 overflow-hidden bg-surface-1 p-4">
-      <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+      <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
       <h2 className="race pt-1 text-xl">Acesso de {name.split(" ")[0]}</h2>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-base">
         <dt className="text-muted">Usuário</dt>

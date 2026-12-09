@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Anybody, Barlow, Yellowtail } from "next/font/google";
+import { Anybody, Archivo, Yellowtail } from "next/font/google";
 import { AppHeader } from "@/components/app-header";
 import { BottomNav, SideNav } from "@/components/bottom-nav";
 import { getStoreName, isDemoMode, getMe, loadStore } from "@/lib/store";
@@ -13,10 +13,11 @@ const anybody = Anybody({
   axes: ["wdth"],
 });
 
-const barlow = Barlow({
-  variable: "--font-barlow",
+/** A fonte da marca: larga (125%) nos títulos e normal no texto. */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  axes: ["wdth"],
 });
 
 /** A assinatura do primeiro nome na carta. */
@@ -32,14 +33,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0d10",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${anybody.variable} ${barlow.variable} ${yellowtail.variable} antialiased`}
+      className={`${anybody.variable} ${archivo.variable} ${yellowtail.variable} antialiased`}
     >
       <body className="floodlight min-h-dvh text-ink">
         <div className="mx-auto flex min-h-dvh max-w-md flex-col lg:max-w-none lg:flex-row">

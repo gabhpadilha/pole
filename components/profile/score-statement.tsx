@@ -71,7 +71,7 @@ export function ScoreStatement({ firstName, months, defaults }: ScoreStatementPr
         className="m-auto w-[min(94vw,26rem)] bg-transparent p-0 text-ink backdrop:bg-night/80 backdrop:backdrop-blur-sm"
       >
         <div className="chamfer relative flex max-h-[88dvh] flex-col gap-4 overflow-y-auto bg-surface-1 p-5">
-          <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+          <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-bold tracking-wider text-muted uppercase">Demonstrativo</p>

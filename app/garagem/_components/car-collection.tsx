@@ -61,7 +61,7 @@ export function CarCollection({ seller, state, numbers, defaults }: Props) {
       </header>
 
       <section aria-labelledby="on-track-title" className="chamfer relative flex flex-col gap-2 overflow-hidden bg-surface-1 p-4">
-        <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+        <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
         <h2 id="on-track-title" className="flex flex-col pt-1">
           <span className="text-sm font-medium text-muted">Na pista</span>
           <span className="race text-2xl leading-tight">{active?.name ?? BASE_NAME}</span>

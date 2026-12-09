@@ -69,7 +69,7 @@ async function History() {
 
       {(records.cars?.value ?? 0) > 0 && (
       <section className="relative overflow-hidden rounded-lg bg-surface-1 p-4 pt-5 shadow-panel">
-        <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+        <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <Crown className="size-5 text-gold" strokeWidth={1.5} aria-hidden />
           Recordes da loja

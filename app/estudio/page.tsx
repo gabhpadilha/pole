@@ -16,7 +16,7 @@ export default function StudioPage() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-1">
-        <h1 className="race text-3xl leading-tight">Estúdio</h1>
+        <h1 className="race-retro text-3xl leading-tight">Estúdio</h1>
         <p className="text-sm text-muted">Prévia das cartas com carro. Ainda não está no app.</p>
       </div>
       <Suspense fallback={<div className="chamfer h-96 animate-pulse bg-surface-1" />}>
@@ -39,7 +39,7 @@ async function Studio() {
         <figcaption className="text-center text-sm text-muted">Padrão · Largada</figcaption>
       </figure>
       <section className="flex flex-col gap-4">
-        <h2 className="race text-xl">Temporada 90 · comuns e raras</h2>
+        <h2 className="race-retro text-xl">Temporada 90 · comuns e raras</h2>
         <div className="grid grid-cols-2 gap-x-3 gap-y-6">
           {EVENT_CARS.map((car) => (
             <figure key={car.id} className="flex flex-col gap-2">

@@ -20,7 +20,7 @@ O **Pole** transforma as vendas de uma concessionária numa corrida. Cada mês �
 
 **Foco agora (combinado em 2026-12-07):**
 - Visual e gamificação primeiro, depois banco e login.
-- Tema escolhido: **Stock Car retrô anos 90 / VHS**.
+- Marca: **Grade de largada** (preto, branco e um vermelho; manual em `docs/marca/manual-de-marca.html`). O retrô anos 90 / VHS ficou como tema do evento Temporada 90.
 - Plano de gamificação "que roda sozinha" (fichas, missões, pacotes, skins, calendário de edições): `docs/plano-gamificacao.md`.
 
 ## 🧭 Setores (como o trabalho é organizado, desde 2026-12-08)

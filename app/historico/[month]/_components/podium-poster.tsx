@@ -1,5 +1,6 @@
 "use client";
 
+import { PoleWordmark } from "@/components/brand/pole-logo";
 import type { CSSProperties } from "react";
 import { CarArt } from "@/components/car-art";
 import { TierBadge } from "@/components/tier-badge";
@@ -39,9 +40,7 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, storeName, ci
       <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(90%_60%_at_50%_10%,var(--color-surface-2),transparent)]" />
 
       <div className="absolute top-[4%] right-[5%] left-[5%] flex items-center justify-between">
-        <span className="race text-lg leading-none text-white">
-          Pole<span className="text-kerb-red">.</span>
-        </span>
+        <PoleWordmark className="h-4 w-auto text-white" />
         <svg viewBox={circuitViewBox} className="h-10 w-8" aria-hidden>
           <path d={circuit} fill="none" stroke="white" strokeWidth={22} strokeLinecap="round" />
         </svg>

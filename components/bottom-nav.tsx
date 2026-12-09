@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PoleWordmark } from "@/components/brand/pole-logo";
 import { usePathname } from "next/navigation";
 import { CarFront, Flag, House, Package, Settings2, UserRound, type LucideIcon } from "lucide-react";
 
@@ -75,8 +76,8 @@ export function SideNav({ storeName, showManagement }: { storeName: string; show
   return (
     <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-line/70 lg:bg-surface-1/75 lg:p-5">
       <div className="flex flex-col gap-2 pb-6">
-        <Link href="/" className="race text-3xl leading-none text-ink">
-          Pole<span className="text-kerb-red">.</span>
+        <Link href="/" aria-label="Pole, Início" className="flex h-11 items-center text-ink">
+          <PoleWordmark className="h-6 w-auto" />
         </Link>
         <span className="w-fit rounded-full border border-line bg-night/70 px-3 py-1 text-xs font-medium text-muted">
           {storeName}

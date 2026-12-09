@@ -39,7 +39,7 @@ export function EventBanner() {
           <span aria-hidden className="size-2 animate-pulse rounded-full bg-kerb-red motion-reduce:animate-none" />
           Evento do mês
         </span>
-        <h2 className="race flex flex-col leading-none">
+        <h2 className="race-retro flex flex-col leading-none">
           <span className="text-[1.75rem] tracking-wide">{word}</span>
           <span className="relative -mt-1 text-[6.5rem] leading-[0.85] tabular-nums">
             <span aria-hidden className="absolute top-0 left-[-3px] text-kerb-red/70 mix-blend-screen">

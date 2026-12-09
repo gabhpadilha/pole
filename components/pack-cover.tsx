@@ -4,7 +4,7 @@ import { RARITY_RGB, type Rarity } from "@/lib/skins";
 
 /**
  * Capa do pacote, feita em código (ideia do `pack-cover.tsx` do Cancha Club): uma arte só, usada na vitrine, em "Meus pacotes"
- * e na abertura. Fita VHS dos anos 90: tampa com zebra, linhas de varredura e o nome em `race`. Escala pela largura da capa
+ * e na abertura. Fita VHS dos anos 90: tampa com zebra, linhas de varredura e o nome em `race-retro`. Escala pela largura da capa
  * (unidades `cqw`), então serve de 30 a 260 px. O que muda por pacote é a cor, o nome e o selo.
  */
 
@@ -117,12 +117,12 @@ function PackCoverBase({ art, className, part }: { art: PackArt; className: stri
       {/* Moldura fina da parte de baixo. */}
       <div className="absolute rounded-[2cqw]" style={{ inset, border: `0.7cqw solid rgba(${rgb},.5)` }} />
       <div className="absolute flex flex-col items-center justify-center text-center" style={{ inset, gap: "3.4cqw" }}>
-        <span className="race leading-none" style={{ fontSize: "17cqw", color: `rgb(${rgb})`, letterSpacing: "0.02em" }}>
+        <span className="race-retro leading-none" style={{ fontSize: "17cqw", color: `rgb(${rgb})`, letterSpacing: "0.02em" }}>
           POLE<span className="text-white">.</span>
         </span>
         <div className="flex flex-col items-center @max-[90px]:hidden" style={{ gap: "3cqw" }}>
           <span
-            className="race leading-none whitespace-nowrap text-white uppercase"
+            className="race-retro leading-none whitespace-nowrap text-white uppercase"
             style={{ fontSize: art.name.length > 9 ? "11cqw" : art.name.length > 6 ? "14cqw" : "17cqw" }}
           >
             {art.name}

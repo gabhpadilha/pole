@@ -29,9 +29,10 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Next 16 com `cacheComponents` e `partialPrefetching`; telas que leem cookie usam `Suspense` com esqueleto.
 
 ## Design tokens e fontes
-- Tema F1 Refinado em `app/globals.css` (`@theme`): `night` #07080b, `surface-1` #12141a, `surface-2` #1b1e27, `line` #2c3140, `ink` #f7f8fa, `muted` #98a0b0, `kerb-red` #e8202a, `gold`, `silver`, `bronze`, `gain` #3dd68c, `danger` #ff8a80. Raios 8 e 20 px; cantos `chamfer` (20) e `chamfer-sm` (14).
-- Utilitários: `race` (número de corrida), `zebra` (só líder, TV e recorde), `card-face` por tier, `floodlight` (fundo).
-- Fontes (`next/font/google`): Anybody (`race`, itálica larga), Barlow (texto, 400-700), Yellowtail (assinatura da carta). Tema: Stock Car retrô anos 90 / VHS (`CLAUDE.md`).
+- Marca "Grade de largada" (2026-12-09) em `app/globals.css` (`@theme`): `night` #000000, `surface-1` #121214, `surface-2` #1c1c1e, `line` #2c2c30, `ink` #ffffff, `muted` #8e8e93, `kerb-red` #e10600, `gold`, `silver`, `bronze`, `gain` #34c759, `danger` #ff8a80. Raios 8 e 16 px; cantos `chamfer` (16) e `chamfer-sm` (10).
+- Utilitários: `race` (Archivo larga), `race-retro` (Anybody itálica, só Temporada 90), `checker` (faixa quadriculada dos destaques), `zebra` (só peças retrô), `card-face` por tier, `floodlight` (fundo preto com luz fraca no topo).
+- Fontes (`next/font/google`): Archivo (marca: `race` e texto, eixo de largura), Anybody (`race-retro`), Yellowtail (assinatura da carta).
+- Logo: `components/brand/pole-logo.tsx`; ícones em `app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico`. Manual: `docs/marca/manual-de-marca.html`.
 - Toque afunda (`scale 0.97`); respeita `prefers-reduced-motion`; `themeColor` #0c0d10.
 
 ## Foto da carta (`components/profile/photo-picker.tsx`)

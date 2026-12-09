@@ -4,16 +4,18 @@ Decisões visuais que valem para toda tela. Os tokens ficam no bloco `@theme` de
 
 ## Direção visual
 
-- **Só tema escuro.** Fundo grafite quase preto (`night`, `surface-1`, `surface-2`) e acento vermelho de zebra de pista (`kerb-red`).
-- **A zebra** (`zebra`: vermelho e branco em diagonal) é o motivo do Pole. Use só em destaques: o card do GP no Início, o carro na pista e os avisos de conquista.
+- **Marca "Grade de largada"** (aprovada em 2026-12-09). Manual com logo, cores, tipografia e usos: `docs/marca/manual-de-marca.html`. O logo é o componente `components/brand/pole-logo.tsx` (`PoleWordmark`, `PoleSymbol`); nunca escreva "Pole." em texto no lugar dele.
+- **Só tema escuro.** Fundo preto puro (`night`), painéis `surface-1` e `surface-2`, texto de apoio `muted`. Um vermelho só (`kerb-red`, `#E10600`), raro de propósito: líder, botão principal e o que está ao vivo.
+- **O quadriculado** (`checker`) é o grafismo da marca. Use só em destaques: a faixa no topo dos cartões do GP, a bandeira e os avisos de conquista.
+- **Temas de evento** ficam por cima da marca e não mexem nela: a Temporada 90 usa `race-retro` (Anybody itálica) e a `zebra` só nas peças do evento (carta retrô, pacote, banner).
 - **Ouro, prata e bronze só no pódio.** Verde (`gain`) para quem subiu e rosa-claro (`danger`) para erro ou queda.
 - **Sem cor do piloto** (removida em 2026-12-08). O piloto é reconhecido pela foto, pelo número e pelo nome. A carta usa a cor do tier (`--livery`), os carros ficam na pintura original das artes e as placas de número são brancas com número preto.
-- **Tema futuro:** Stock Car retrô anos 90 / VHS (`setor-cartas/decisoes.md`). Quando for aplicado, a paleta e as fontes mudam aqui.
 
 ## Tipografia
 
-- **`race`:** Anybody itálica, larga e pesada. Títulos e números grandes.
-- **Corpo:** Barlow.
+- **`race`:** Archivo larga (125%), reta e pesada (800). Títulos e números grandes.
+- **Corpo:** Archivo.
+- **`race-retro`:** Anybody itálica, só nas peças do tema Temporada 90.
 - **`font-script`:** Yellowtail. Só a assinatura do primeiro nome na carta.
 - **Piso de 12 px** em texto que o usuário precisa ler. Números em `tabular-nums`.
 

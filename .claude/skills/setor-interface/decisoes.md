@@ -13,6 +13,12 @@ A mais nova em cima. Formato: `### 2026-12-10 · Estatísticas do chefe de equip
 
 ### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Rebranding da interface para a marca "Grade de largada"
+- **Decisão:** a interface segue a direção A do manual de marca: fundo preto puro, painéis `#121214`/`#1C1C1E`, texto de apoio `#8E8E93`, vermelho `#E10600`; títulos e números em Archivo larga e reta (`race`), corpo em Archivo; o quadriculado (`checker`) substitui a zebra no topo dos cartões de destaque; cantos um pouco mais retos (16 e 10 px). Logo POLE em SVG no topo, na barra lateral, no pôster do pódio e na tela de entrar. Ícone do app, favicon e ícone da Apple novos.
+- **O que fica como estava:** o que é do evento Temporada 90 usa `race-retro` (Anybody itálica) e a `zebra`: carta retrô, pacote, verso da carta, banner do evento e o Estúdio.
+- **Motivo:** escolheu a direção A no manual ("A.").
+- **O que mudou:** `app/globals.css`, `app/layout.tsx`, `components/brand/pole-logo.tsx`, `components/app-header.tsx`, `components/bottom-nav.tsx`, `app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico` e as telas com faixa no topo.
+
 ### 2026-12-10 · Banner do evento no slider do Início com arte do Gemini
 - **Decisão:** o 1º slide das novidades é o banner do evento: a arte do Gemini das 3 lendárias numa maquete de pista molhada à noite ocupa o slide inteiro; por cima, "Evento do mês", o título "Temporada 90" com o "90" cromado e o borrão vermelho e azul de VHS, uma frase curta e o botão vermelho "Abrir pacotes no Box". Substitui a arte provisória da campanha (3 carros sobre asfalto).
 - **Motivo:** o slide antigo "não está bom". Recusadas no caminho: carros recortados sobre a foto de pista ("uma coisa não tá condizendo com a outra") e numa vitrine desenhada em CSS ("parece só uma colagem de imagens"). O dono sugeriu gerar no Gemini; aprovou: "aprovado, joga na main".

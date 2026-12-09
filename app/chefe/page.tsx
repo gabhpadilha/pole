@@ -117,7 +117,7 @@ function CurrentTeamGp({ point }: { point: TeamPoint }) {
     <section aria-labelledby="team-current-title" className="flex flex-col gap-3">
       <SectionTitle id="team-current-title" title={gpName(point.month)} detail="em andamento" />
       <div className="chamfer relative flex flex-col gap-4 overflow-hidden bg-surface-1 p-4">
-        <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+        <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
         <div className="flex items-end justify-between gap-3 pt-1">
           <div className="flex flex-col">
             <span className="text-sm text-muted">Carros da equipe</span>

@@ -44,7 +44,7 @@ export function CardBack({ rarity, size = 200 }: { rarity: Rarity; size?: number
           backgroundSize: `${size * 0.07}px ${size * 0.07}px`,
         }}
       />
-      <span className="race absolute inset-x-0 top-1/2 -translate-y-1/2 text-center leading-none" style={{ fontSize: size * 0.21, color: look.text }}>
+      <span className="race-retro absolute inset-x-0 top-1/2 -translate-y-1/2 text-center leading-none" style={{ fontSize: size * 0.21, color: look.text }}>
         POLE<span style={{ color: `rgb(${look.rgb})` }}>.</span>
       </span>
       <span className="zebra absolute inset-x-0 bottom-0 h-[4.5%] opacity-90" />

@@ -20,7 +20,7 @@ export function TeamRace({ gp, daysLeft }: { gp: TeamGp; daysLeft: number }) {
 
   return (
     <Link href="/gp" className="chamfer relative flex flex-col gap-4 overflow-hidden bg-surface-1 p-4">
-      <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+      <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
       <div className="flex items-start justify-between gap-3 pt-1">
         <div className="flex flex-col">
           <span className="text-sm font-medium text-muted">Sua equipe no {gpName(gp.month)}</span>

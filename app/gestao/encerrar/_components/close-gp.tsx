@@ -69,7 +69,7 @@ export function CloseGp({
       </header>
 
       <section className="chamfer relative flex flex-col gap-3 overflow-hidden bg-surface-1 p-4">
-        <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+        <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
         <div className="flex items-center justify-between gap-2">
           <h2 className="race text-2xl leading-tight">{gp}</h2>
           <span
@@ -207,7 +207,7 @@ function Reveal({ gp, ranking, defaults, step, onNext, onClose }: RevealProps) {
       aria-label={`Pódio do ${gp}`}
       className="fixed inset-0 z-50 flex flex-col bg-night"
     >
-      <span aria-hidden className="zebra h-1.5 shrink-0" />
+      <span aria-hidden className="checker h-2 shrink-0" />
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 overflow-y-auto p-5">
         <div className="flex items-start justify-between gap-3">
           <div>

@@ -77,7 +77,7 @@ async function MyAccount() {
   );
 }
 
-/** A foto recortada num quadro com a zebra; sem foto, as iniciais. */
+/** A foto recortada num quadro com o quadriculado; sem foto, as iniciais. */
 function Avatar({ seller, name }: { seller: Seller | null; name: string }) {
   const initials = name
     .split(" ")
@@ -87,7 +87,7 @@ function Avatar({ seller, name }: { seller: Seller | null; name: string }) {
     .join("");
   return (
     <div className="chamfer-sm relative size-20 shrink-0 overflow-hidden bg-surface-2">
-      <span aria-hidden className="zebra absolute inset-x-0 bottom-0 h-1.5" />
+      <span aria-hidden className="checker absolute inset-x-0 bottom-0 h-2" />
       {seller?.photoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={seller.photoUrl} alt="" className="size-full object-cover object-top" />

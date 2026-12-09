@@ -19,7 +19,7 @@ type RaceBoardProps = {
   /** Casas que dão insígnia, com o metal de cada uma. */
   milestones: { square: number; tier: "bronze" | "silver" | "gold"; label: string }[];
   caption: string;
-  /** Quem está usando o aparelho: o balão dele ganha a zebra e o "VOCÊ". */
+  /** Quem está usando o aparelho: o balão dele ganha o destaque e o "VOCÊ". */
   meId?: string;
 };
 

@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Marca do Pole: direção A, "Grade de largada"
+- **Decisão:** a marca é a direção A do manual (`docs/marca/manual-de-marca.html`): o P com a base da haste virando bandeira quadriculada, um quadrado vermelho só; preto, branco e o vermelho largada `#E10600`; Archivo larga (125%) nos títulos e Archivo no texto. A Temporada 90 (direção C) segue só como tema do evento.
+- **Motivo:** pediu um manual de identidade "de nível de grandes empresas" a partir das referências (25 quadriculado, GT, Sunday Money); entre A, B e C, respondeu "A." (achou a melhor identidade).
+- **O que mudou:** veja `setor-interface/decisoes.md` (2026-12-09 · Rebranding).
+
 ### 2026-12-08 · Sem gasto nenhum: as artes continuam no app do Gemini, à mão
 - **Decisão:** a API do Gemini, que é paga por imagem, não entra. O dono gera no app do Gemini e manda as imagens, e a Direção recorta e monta.
 - **Motivo:** "eu não quero gastar nada com esse projeto".

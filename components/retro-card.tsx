@@ -80,13 +80,13 @@ export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCard
 
         <span
           aria-hidden
-          className="race absolute top-[5%] left-[5%] z-40 flex h-[17cqw] min-w-[27cqw] -rotate-6 items-center justify-center rounded-[3cqw] bg-white px-[2.5cqw] text-[15cqw] leading-none text-night tabular-nums shadow-[0_0_0_0.8cqw_var(--livery),0_6px_14px_rgb(0_0_0/0.5)]"
+          className="race-retro absolute top-[5%] left-[5%] z-40 flex h-[17cqw] min-w-[27cqw] -rotate-6 items-center justify-center rounded-[3cqw] bg-white px-[2.5cqw] text-[15cqw] leading-none text-night tabular-nums shadow-[0_0_0_0.8cqw_var(--livery),0_6px_14px_rgb(0_0_0/0.5)]"
         >
           {seller.raceNumber}
         </span>
 
         <div className="absolute top-[2.5%] right-[5%] z-40 flex flex-col items-end">
-          <span className="race retro-rgb block text-[25cqw] leading-[0.9] text-white tabular-nums">{score}</span>
+          <span className="race-retro retro-rgb block text-[25cqw] leading-[0.9] text-white tabular-nums">{score}</span>
           <TierBadge tier={tier} size="sm" />
         </div>
 
@@ -98,7 +98,7 @@ export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCard
               className="flex -skew-x-10 flex-col items-center rounded-[1.4cqw] border-2 border-white bg-night/90 py-[1cqw] shadow-[0_3px_8px_rgb(0_0_0/0.45)]"
             >
               <dt className="text-xs leading-none font-bold tracking-wide text-white/80 uppercase">{short}</dt>
-              <dd className="race text-[7.5cqw] leading-tight text-white tabular-nums">{displayScore(pillarScore)}</dd>
+              <dd className="race-retro text-[7.5cqw] leading-tight text-white tabular-nums">{displayScore(pillarScore)}</dd>
             </div>
           ))}
         </dl>
@@ -117,7 +117,7 @@ export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCard
           <span className="relative z-10 block translate-y-[3cqw] pl-[7%] -rotate-6 font-script text-[12cqw] leading-none text-gold [text-shadow:0_2px_8px_rgb(0_0_0/0.6)]">
             {firstName}
           </span>
-          <span className="retro-banner race block py-[1.5cqw] text-center leading-[0.95] uppercase">{surname}</span>
+          <span className="retro-banner race-retro block py-[1.5cqw] text-center leading-[0.95] uppercase">{surname}</span>
         </h2>
 
         <p className="retro-osd absolute inset-x-[5%] bottom-[2.2%] z-40 flex items-center justify-between font-mono text-xs leading-none text-white uppercase">

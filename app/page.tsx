@@ -110,7 +110,7 @@ function MyRace({ me, race }: { me: Seller; race: StandingRow[] }) {
 
   return (
     <Link href="/gp" className="chamfer group relative flex flex-col gap-4 overflow-hidden bg-surface-1 p-4">
-      <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+      <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
       <div className="flex items-start justify-between gap-3 pt-1">
         <div className="flex flex-col">
           <span className="text-sm font-medium text-muted">Você no {gpName(getCurrentMonth())}</span>
@@ -144,7 +144,7 @@ function MyRace({ me, race }: { me: Seller; race: StandingRow[] }) {
 function ManagerShortcut({ empty }: { empty: boolean }) {
   return (
     <Link href={empty ? "/equipe" : "/gestao"} className="chamfer relative flex items-center gap-3 overflow-hidden bg-surface-1 p-4">
-      <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+      <span aria-hidden className="checker absolute inset-x-0 top-0 h-2" />
       <Settings2 className="size-6 shrink-0 text-kerb-red" strokeWidth={1.5} aria-hidden />
       <span className="flex flex-1 flex-col pt-1">
         <span className="font-semibold">{empty ? "Cadastre a sua equipe" : "Gestão"}</span>
