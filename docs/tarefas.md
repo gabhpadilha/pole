@@ -4,20 +4,13 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## A fazer (pedido de 2026-12-09)
 
-### 4. Sala de troféus (galeria)
-- **Decidido (2026-12-09):**
-  - Página própria, em formato de galeria. Na tela Eu fica só um atalho.
-  - **Só aparece o que o piloto ganhou.** Nada apagado nem bloqueado: sem troféu, não aparece nada.
-  - Funciona como as **insígnias do Cancha Club**: cada prêmio guardado com o mês em que foi ganho, agrupado por GP. A diferença: **não vai em cima da carta**, fica só na sala de troféus.
-  - **Arte de cada troféu feita no Gemini**, personalizada com a campanha ou o evento do mês.
-  - **Um troféu para quem for o melhor em cada estatística** no GP. São 6: VOL (carros), ACE (R$ em acessórios), FIN (% financiado), PEN (% com acessório), APC (R$ de acessório por carro) e CON (constância).
-  - **Continuam** os troféus de vitória, pódio e recorde da loja (`lib/trophies.ts`), junto com os 6 novos.
-  - **Empate numa estatística: todos os empatados ganham.**
-- **Setores:** Corrida (quem ganha), Estúdio de cartas (arte do troféu) e Interface (galeria).
-- **Feito (2026-12-10):** a sala, com emblemas provisórios (veja "Feito").
-- **Feito (2026-12-10):** as artes da Temporada 90 (5 troféus do Gemini). Próximos eventos: um roteiro novo no tema de cada um.
+Nada no momento. Pendências que dependem do dono estão no fim de cada item de "Feito".
 
 ## Feito
+
+- **2026-12-10 · Estatísticas do chefe.** `/chefe` com o GP de agora da equipe, a nota da equipe GP a GP, a tabela GP a GP e os totais da loja.
+
+- **2026-12-10 · Troféus da Temporada 90 (fim da tarefa 4).** 5 artes do Gemini na sala de troféus. Próximos eventos: um roteiro novo no tema de cada um.
 
 - **2026-12-10 · Pista animada (tarefa 3, no código em vez do Blender).** Tabuleiro em movimento em `app/gp/_components/race-board.tsx`: grama, brita e barreira de pneus nas curvas, arquibancada com flashes, refletores; faixa do meio, riscos de velocidade e zebras correm; carros tremem e deixam rastro; cada piloto aparece com a skin ativa (o hatch sem skin). Movimento reduzido deixa a pista parada.
 
