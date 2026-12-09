@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Package, Settings2 } from "lucide-react";
+import { IdCard, Package, Settings2 } from "lucide-react";
 import { SEASON_CARS } from "@/lib/event-cars";
 import { FramedCard } from "@/components/profile/framed-card";
 import { SellerCard } from "@/components/seller-card";
@@ -28,11 +28,11 @@ export function TeamCardSummary({ manager, numbers, defaults, sellers, fichas }:
   return (
     <section aria-labelledby="team-card-title" className="chamfer flex flex-col gap-4 bg-surface-1 p-4">
       <div className="grid grid-cols-2 items-center gap-4">
-        <div className="mx-auto w-full max-w-52">
+        <Link href="/chefe" aria-label="Ver a minha carta" className="mx-auto block w-full max-w-52">
           <FramedCard seller={manager} numbers={numbers} defaults={defaults}>
             <SellerCard seller={manager} numbers={numbers} defaults={defaults} />
           </FramedCard>
-        </div>
+        </Link>
         <div className="flex min-w-0 flex-col items-center gap-3 text-center">
           <div className="flex min-w-0 flex-col items-center gap-1">
             <p className="text-sm text-muted">Chefe de equipe</p>
@@ -57,7 +57,11 @@ export function TeamCardSummary({ manager, numbers, defaults, sellers, fichas }:
         ))}
       </dl>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-3 gap-2">
+        <Link href="/chefe" className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold">
+          <IdCard className="size-4" strokeWidth={1.75} aria-hidden />
+          Carta
+        </Link>
         <Link href="/box" className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold">
           <Package className="size-4" strokeWidth={1.75} aria-hidden />
           Box

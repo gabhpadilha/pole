@@ -1,6 +1,11 @@
 # Decisões · Interface
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-09 · "Minha carta" do chefe de equipe
+- **Decisão:** o gerente que não corre ganha a página `/chefe`: a carta grande com o carro na pista (segue a Garagem), nome, "Chefe de equipe" com o tier, o carro na pista, as caixas Nota (média da equipe), Pilotos, Fichas e Carros, e os botões "Trocar de carro" (Garagem) e "Abrir pacotes" (Box). Abre tocando na carta do card do Início ou no botão novo "Carta" (ao lado de Box e Gestão). Quem não é chefe volta para o Início.
+- **Motivo:** "uma visualização da carta dele, do carro tbm, já que ele pode comprar skin na box". Aprovou a prévia: "Aprovado".
+- **O que mudou:** `app/chefe/page.tsx`; `app/_components/team-card-summary.tsx` (carta vira link e botão "Carta").
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-10 · Banner do evento no slider do Início com arte do Gemini
 - **Decisão:** o 1º slide das novidades é o banner do evento: a arte do Gemini das 3 lendárias numa maquete de pista molhada à noite ocupa o slide inteiro; por cima, "Evento do mês", o título "Temporada 90" com o "90" cromado e o borrão vermelho e azul de VHS, uma frase curta e o botão vermelho "Abrir pacotes no Box". Substitui a arte provisória da campanha (3 carros sobre asfalto).
