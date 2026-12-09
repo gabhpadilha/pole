@@ -3,7 +3,7 @@
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-10 · Migration das missões do gerente aplicada
-- **Decisão:** aplicada no Supabase a `20261210120000_missoes_do_gerente.sql` (tabela `config_missoes` com RLS de leitura da própria loja, coluna `missoes.fichas` com padrão 20, `salvar_missoes` só do gerente, `minhas_missoes` com `fichas` e só com as missões ligadas, `private.saldo` somando as fichas de cada missão).
+- **Decisão:** aplicada no Supabase a `20261210130000_missoes_do_gerente.sql` (tabela `config_missoes` com RLS de leitura da própria loja, coluna `missoes.fichas` com padrão 20, `salvar_missoes` só do gerente, `minhas_missoes` com `fichas` e só com as missões ligadas, `private.saldo` somando as fichas de cada missão).
 - **Motivo:** o dono aprovou a tela e os números ("Ficou perfeito") e liberou: "Pode aplicar".
 - **Conferência:** antes, todas as migrations rodaram num Postgres de teste (PGlite) com vendedor barrado, números errados recusados, saldo e desligar conferidos. Depois, as funções novas só executam para `authenticated`; as 3 missões antigas ficaram com 20 fichas; os avisos do Supabase são os mesmos de antes (funções `security definer` chamáveis por quem está logado, que conferem o gerente por dentro).
 
