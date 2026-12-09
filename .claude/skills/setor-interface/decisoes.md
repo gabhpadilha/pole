@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Banner do evento no slider do Início com arte do Gemini
+- **Decisão:** o 1º slide das novidades é o banner do evento: a arte do Gemini das 3 lendárias numa maquete de pista molhada à noite ocupa o slide inteiro; por cima, "Evento do mês", o título "Temporada 90" com o "90" cromado e o borrão vermelho e azul de VHS, uma frase curta e o botão vermelho "Abrir pacotes no Box". Substitui a arte provisória da campanha (3 carros sobre asfalto).
+- **Motivo:** o slide antigo "não está bom". Recusadas no caminho: carros recortados sobre a foto de pista ("uma coisa não tá condizendo com a outra") e numa vitrine desenhada em CSS ("parece só uma colagem de imagens"). O dono sugeriu gerar no Gemini; aprovou: "aprovado, joga na main".
+- **O que mudou:** novo `app/_components/event-banner.tsx`; `news-slider.tsx` perdeu o `SeasonStage`; arte em `public/eventos/t90/banner-lendarias.webp` (original em `docs/eventos/t90/`). Para o próximo evento: gerar a cena inteira com os carros no Gemini, nunca colar carros recortados sobre fundo.
+
 ### 2026-12-10 · Foto do piloto igual ao Cancha
 - **Decisão:** em Eu → "Sua foto", o fundo sai sempre, a prévia é a carta de verdade e o botão é "Usar foto"; saiu a opção "Tirar o fundo da foto" e salvar com fundo. Enquadramento ajustado para a carta do Pole.
 - **Motivo:** o recorte do Cancha é o padrão que o dono quer; aprovou a prévia: "Pode sim".
