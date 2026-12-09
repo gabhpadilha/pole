@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Anel da lendária centrado na carta e carta menor no perfil e na Garagem
+A mais nova em cima. Formato: `### 2026-12-09 · GT Sol aprovado: a 2ª lendária
+- **Decisão:** o GT Sol (amarelo e branco, sol no capô e na lateral, brasão de sol no topo da moldura) entra como a segunda lendária da Temporada 90, com vídeo de chegada e anel, igual ao GT Flecha. Aceito mesmo parecido com um GT real e com o sol lembrando um emblema de combustível.
+- **Motivo:** "aprovado, pode jogar na main".
+- **O que mudou:** carta `t90-gt-sol` em `lib/card-art.ts` (borda de 68 px, com o `hole` medido à mão porque o vão escuro se juntava ao buraco), carro com vídeo de 2.458 ms (quadro 960×334) em `lib/event-cars.ts`, artes em `docs/cartas/t90/gt-sol/`. Catálogo do banco: migração `20261210180000_lendaria_gt_sol.sql`, aplicada depois do deploy.
+
+### 2026-12-09 · Anel da lendária centrado na carta e carta menor no perfil e na Garagem
 - **Decisão:** em toda tela, o anel fica no centro da carta, atrás dela, e nada passa da largura da tela. No perfil e na Garagem a carta fica menor para caber com o carro.
 - **Motivo:** "a carta tá ocupando mais que o tamanho da tela… o círculo ficar perfeitamente centralizado ao meio da carta… na garagem… ficou maior que o normal e sem mostrar o círculo".
 - **O que mudou:** o anel fica dentro da caixa da carta (sem o carro), centrado, com 116% da largura e recortado num círculo para a rotação não criar rolagem lateral. Perfil: carta com até 18rem (era 20rem). Garagem: janela com `min(78vw, 18rem)` (era `min(92vw, 22rem)`) e `overflow-visible`, porque a janela cortava o anel.
