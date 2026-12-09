@@ -71,7 +71,7 @@ async function ChiefCard() {
           <Tile label="Fichas" value={box.balance} />
           <Tile label="Carros" value={`${seller.collectionCount}/${SEASON_CARS}`} />
         </dl>
-        <p className="text-center text-sm text-muted">A nota da sua carta é a média da equipe.</p>
+        <p className="text-center text-sm text-muted">A sua nota é a da loja: os carros e acessórios de todos contra a soma das metas.</p>
         <div className="grid w-full grid-cols-2 gap-2">
           <Link href="/garagem" className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold">
             <CarFront className="size-4" strokeWidth={1.75} aria-hidden />

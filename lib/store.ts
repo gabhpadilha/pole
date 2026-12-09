@@ -25,7 +25,7 @@ export type Me = {
   username: string;
   /** O piloto, se corre: todo vendedor e o gerente marcado com `corre` no banco. */
   seller: Seller | null;
-  /** A carta do chefe de equipe: o gerente que não corre (nota = média da equipe). */
+  /** A carta do chefe de equipe: o gerente que não corre (nota = a loja contra a meta da loja). */
   chief: Seller | null;
   seenCars: string[];
 };

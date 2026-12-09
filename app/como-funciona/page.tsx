@@ -87,7 +87,8 @@ export default function HowItWorksPage() {
       <Rule title="Chefe de equipe">
         <p>
           O gerente não corre: ele é o chefe de equipe. Tem carta, carro, Box e Garagem como os pilotos, e a nota da carta
-          dele é a média da equipe.
+          dele é a da loja: o total de carros e de acessórios contra a soma das metas dos vendedores, e o recorde é o
+          melhor mês da loja. Os percentuais (F&I e acessório) usam a meta de sempre.
         </p>
         <ul className="flex list-disc flex-col gap-1 pl-5">
           <li>Cada carro que a loja vende rende {MANAGER_FICHAS.perCar} fichas para ele, que entram quando o GP encerra.</li>

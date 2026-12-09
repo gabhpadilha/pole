@@ -16,7 +16,7 @@ type TeamCardSummaryProps = {
   fichas: number;
 };
 
-/** A carta do chefe de equipe: a nota é a média da equipe; atalhos para o Box e a Gestão. */
+/** A carta do chefe de equipe: a nota é a da loja contra a meta da loja; atalhos para o Box e a Gestão. */
 export function TeamCardSummary({ manager, numbers, defaults, sellers, fichas }: TeamCardSummaryProps) {
   const score = displayScore(averageScore(numbers, defaults).overall);
   const stats = [
