@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Eu separado em páginas; atalhos no card "Minha carta" do Início
+- **Decisão:** o Eu vira só configuração (foto, senha, conta). Estatísticas (a carta com foto, números e carro, mais o detalhe) e Sala de troféus viram páginas próprias. Para não crescer a barra de baixo, o Início ganha o card "Minha carta", como o `MyCardSummary` do Cancha, com os atalhos Estatísticas e Troféus. A barra segue com 5 abas.
+- **Motivo:** "tá tudo misturado ali, tá muito feio"; "pra gente dar um capricho a mais em cada parte"; "a gente poderia usar essa mesma solução, porque daí economizaria espaço ali na navbar".
+- **O que mudou:** ainda nada no código (tarefa 7 em `docs/tarefas.md`).
+
 ### 2026-12-08 · O carro é a estrela, evento mensal, garagem com modal e galeria de troféus
 - **Padrão base aprovado:** a carta "Largada" com o hatch ("gostei do padrão").
 - **O carro é o principal:** cada evento traz carros com uma plotagem nova e acabamento premium. A carta é bem acabada, mas nasce do carro e tem que combinar com ele.

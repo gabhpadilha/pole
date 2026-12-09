@@ -81,9 +81,11 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - **Eu:** só configuração. Trocar foto, trocar senha e o que mais for de conta.
 - **Junta com:** tarefas 4, 5 e 6 (a foto fica no Eu).
 - **Setor:** Interface.
-- **Em aberto:**
-  - **Barra de navegação:** hoje tem 5 abas (Início, Corrida, Box, Garagem, Eu). Com Estatísticas e Troféus ficam 7, o que não cabe bem no celular. Opções: Troféus e Garagem dentro de Estatísticas como atalhos grandes; ou o Eu sai da barra e vira o ícone da foto no topo.
-  - Ver as estatísticas e os troféus de um colega continua possível pela classificação?
+- **Decidido (2026-12-09): igual ao Cancha Club.**
+  - No Início, um card **"Minha carta"** mostra a carta atual do piloto como está, com os números principais.
+  - Dentro desse card ficam os atalhos **Estatísticas** e **Troféus**. No Cancha são os botões "Desempenho" e "Coleção N", do `MyCardSummary` (`peladApp`, só leitura).
+  - A barra de baixo continua com 5 abas (Início, Corrida, Box, Garagem, Eu), sem aba nova.
+- **Em aberto:** ver as estatísticas e os troféus de um colega continua possível pela classificação?
 
 ## Feito
 
