@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { requireManager } from "@/lib/current-seller";
 import { ChevronRight, CirclePlus, Flag, SlidersHorizontal, Upload, Users, type LucideIcon } from "lucide-react";
 
 export const metadata = { title: "Gestão · Pole" };
@@ -8,7 +10,7 @@ const ITEMS: { href: string; title: string; text: string; icon: LucideIcon }[] =
   { href: "/nova-venda", title: "Nova venda", text: "Lance cada venda: carro, estoque, acessórios, F&I e troca.", icon: CirclePlus },
   { href: "/importar", title: "Importar planilha", text: "Para quem preferir: suba a planilha do sistema da loja.", icon: Upload },
   { href: "/regras", title: "Regras da nota", text: "Metas, recordes e pesos de cada estatística da nota.", icon: SlidersHorizontal },
-  { href: "/equipe", title: "Equipe", text: "Vendedores, números de corrida e cores dos carros.", icon: Users },
+  { href: "/equipe", title: "Equipe", text: "Cadastre vendedores, gere senhas e desligue quem saiu.", icon: Users },
 ];
 
 /** Tudo o que é só do gerente, num lugar. */
@@ -19,6 +21,9 @@ export default function ManagementPage() {
         <p className="text-sm font-medium text-muted">Só para o gerente</p>
         <h1 className="race text-3xl leading-tight">Gestão</h1>
       </header>
+      <Suspense>
+        <ManagerOnly />
+      </Suspense>
       <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
         {ITEMS.map(({ href, title, text, icon: Icon }) => (
           <li key={href}>
@@ -35,4 +40,10 @@ export default function ManagementPage() {
       </ul>
     </div>
   );
+}
+
+/** Quem não é gerente volta para o Início. */
+async function ManagerOnly() {
+  await requireManager();
+  return null;
 }

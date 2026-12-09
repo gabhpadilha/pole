@@ -1,52 +1,45 @@
 # Conhecimento · Engenharia
 
-O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em `decisoes.md`.
+O que vale hoje, conferido no código em 2026-12-09. Decisões com data ficam em `decisoes.md`.
 
 ## Stack (`package.json`)
-- Next.js 16.4.6 (App Router, Turbopack), React 19.3.0, TypeScript ^5 com `strict` (`tsconfig.json`), Tailwind CSS 4.3.3, Lucide ^1.87.0.
-- Dev: `@tailwindcss/turbopack` 4.3.3, ESLint ^9 com `eslint-config-next` 16.4.6.
-- Sem banco, sem login, sem shadcn. Nenhuma dependência de Supabase ou Vercel no `package.json`.
-- Alias `@/*` aponta para a raiz. Tokens de design no bloco `@theme` de `app/globals.css`; não existe `tailwind.config.ts`.
+- Next.js 16.4.6 (App Router, Turbopack), React 19.3.0, TypeScript ^5 com `strict`, Tailwind CSS 4.3.3, Lucide.
+- `@supabase/supabase-js`, `@supabase/ssr` e `server-only`. Sem shadcn.
+- Alias `@/*` aponta para a raiz. Tokens no `@theme` de `app/globals.css`.
 - `AGENTS.md`: a doc do Next instalado está em `node_modules/next/dist/docs/`; ler antes de escrever código Next.
 
 ## Next 16 em uso
-- `next.config.ts`: `cacheComponents: true` e `partialPrefetching: true`.
-- Quem lê `cookies()` ou `params` precisa de `<Suspense>` acima (usado em `app/page.tsx`, `app/eu/page.tsx`, `app/garagem/page.tsx`, `app/vendedores/[id]/page.tsx`, `app/historico/[month]/page.tsx`).
-- Tipo global `PageProps` vem do typegen. Em clone limpo ou sem `.next`, rode `npx next typegen` antes do `tsc`.
-- Tailwind sem PostCSS: `turbopack.rules["*.css"]` com o loader `@tailwindcss/turbopack`. Não há `postcss.config`. Não adicionar PostCSS nem usar `--webpack`.
-- Redirects temporários (`permanent: false`) em `next.config.ts`: `/pilotos` para `/gp`, `/objetivos` para `/garagem`, `/vendedores/:id/garagem` para `/vendedores/:id`.
+- `next.config.ts`: `cacheComponents`, `partialPrefetching`, `experimental.serverActions.bodySizeLimit: "3mb"` (foto).
+- Tudo que lê a loja (cookies) fica dentro de `<Suspense>`; o layout põe Suspense na barra lateral, no cabeçalho e na barra de baixo. Sem `generateStaticParams`.
+- `proxy.ts` (o antigo middleware) renova a sessão e manda para `/entrar` quem não entrou. Públicas: `/entrar` e `/como-funciona`.
+- Server Actions chamam `refresh()` de `next/cache` depois de gravar.
+- `PageProps` vem do typegen: em clone limpo rode `npx next typegen` antes do `tsc`.
+- Tailwind sem PostCSS (loader `@tailwindcss/turbopack`). Não usar `--webpack`.
 
-## Estrutura
-- `app/`: rotas `/`, `gp`, `historico`, `garagem`, `eu`, `vendedores/[id]`, `gestao`, `nova-venda`, `importar`, `regras`, `equipe`, `como-funciona`, `api/remove-bg`. Cada rota com `page.tsx` e, se preciso, `_components/` e `_actions/`.
-- `components/` (usados em mais de uma rota), `lib/` (nota, tiers, garagem, classificação, CSV), `hooks/` (o que é salvo no aparelho).
-- Server Components por padrão; `'use client'` só nas folhas. Telas: `README.md`.
+## Banco (Supabase)
+- Projeto `vrcrpqmepavxjmdgyafn`, organização poleapp, `sa-east-1`, plano grátis. Schema em `supabase/migrations/20261209120000_schema.sql`.
+- Tabelas: `lojas`, `perfis` (gerente e vendedores, `user_id` → `auth.users`), `vendas`, `gps` (linha só quando o GP é encerrado), `regras` (`vale_desde`), `catalogo_cartas`, `colecao`, `fichas_movimentos`, `missoes`, `presentes`. Bucket privado `fotos`.
+- RLS: cada um só vê a própria loja; o vendedor vê só as próprias vendas e a própria economia; ninguém escreve direto na economia. Escrita por RPCs: equipe (`criar_vendedor`, `editar_vendedor`, `redefinir_senha`, `desligar_vendedor`, `religar_vendedor`), `salvar_regras`, `encerrar_gp`, economia (`abrir_pacote`, `abrir_presente`, `equipar`, `escolher_carro`, `definir_foto`, `marcar_carros_vistos`).
+- Triggers de venda: sem data futura, só o mês atual ou o anterior, e só GP aberto. "Hoje" é o de São Paulo (`private.hoje()`).
+- Loja nova e conta do gerente: `select private.criar_loja(nome, nome_gerente, usuario, senha)` pelo SQL (só nós).
+- **Sem chave secreta** em lugar nenhum do app. Variáveis (públicas, também na Vercel): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Local: `.env.local` (ignorado pelo git).
+- Sem as variáveis: **modo demonstração** com `lib/data.ts` (hoje fixo em 18/12/2026, nada salvo, cookie `pole_eu` escolhe o piloto).
 
-## Origem dos dados hoje
-- `lib/data.ts`: dados fictícios. `DEALERSHIP_NAME = "Concessionária Exemplo"`, 8 vendedores em `sellers`, `months` de 2026-06 a 2026-12, `CURRENT_MONTH` é o último.
-- `DEMO_TODAY = new Date(2026, 11, 18)`: o "hoje" é fixo em 18/12/2026.
-- Constantes do circuito: `LAP_SQUARES = 20`, `ACCESSORIES_PER_SQUARE = 1000`.
-
-## O que fica no aparelho
-- localStorage via `lib/storage-keys.ts` (prefixo `pole:`): `pole:regras`, `pole:foto:<id>`, `pole:carro:<id>`, `pole:vistos:<id>`, `pole:gp-encerrado:<mês>`, `pole:cor:<id>`.
-- `hooks/use-local-value.ts`: `useLocalValue` (useSyncExternalStore; no servidor e no 1º desenho devolve `null`) e `writeLocalValue`. Outros hooks: `use-score-settings`, `use-garage`.
-- Cookie `pole_eu` (`lib/me.ts`): quem é você. Gravado por `app/eu/_actions/choose-driver.ts` (`httpOnly`, `sameSite: lax`, 1 ano), apagado por `forgetDriver`. Lido em `lib/current-seller.ts` (`getMe`).
-- Nada disso vale entre aparelhos nem para o gerente ver o time: é só protótipo.
+## Camada de dados
+- `lib/store.ts` (`server-only`): `await loadStore()` uma vez por pedido (React `cache`), depois acessores síncronos (`getSellers`, `getMonths`, `getResults`, `getMe`…). `lib/current-seller.ts`: `getMe`, `getViewer`, `requireManager`.
+- `lib/economy-server.ts`: Box e Garagem. `lib/economy.ts`: só funções puras.
+- Ações: `app/gestao/_actions/manager.ts` (equipe, vendas, importação, regras, GP), `app/box/_actions/economy.ts`, `app/eu/_actions/photo.ts`, `app/entrar/_actions/auth.ts`.
 
 ## Rota `app/api/remove-bg/route.ts`
-- POST multipart (campo `image`), máx. 10 MB, só `image/*`; chama a API do remove.bg e devolve PNG.
-- Usa a variável `REMOVE_BG_API_KEY` (só no servidor). Sem ela, responde 503 `MISSING_KEY`. Não há arquivo `.env*` no repositório.
-- Fallback: `components/profile/photo-picker.tsx` salva a foto sem recorte e avisa o motivo. 402 vira "acabaram os créditos"; 403, chave inválida.
+- POST multipart, máx. 10 MB, exige sessão (fora do modo demonstração). Usa `REMOVE_BG_API_KEY`; sem ela, 503 e a foto vai sem recorte.
 
 ## Comandos
-- `npm run dev` (porta 3000), `npm run build`, `npm run lint`, `npm run type-check` (`tsc --noEmit`). Produção local: `npm run build` e `npx next start -p 3100`.
-- Stop hook (`.claude/settings.json` chama `.claude/hooks/check.sh`, timeout 180 s): no fim do turno roda type-check e lint se houve mudança em `app`, `components`, `lib`, `hooks` ou arquivos ts/tsx/css/mjs. Falha devolve exit 2. Roda `npx next typegen` se faltar `.next/types`. Sai sem fazer nada se `stop_hook_active` ou sem `node_modules`.
-
-## Planejado, não construído
-- Supabase (banco), login, deploy na Vercel; fichas, missões da semana, pacotes e calendário de edições (`docs/plano-gamificacao.md`; nada disso existe em `app/`, `lib/` ou `components/`).
-- Tarefas agendadas no servidor: missões toda segunda e encerramento automático do GP no dia 5.
+- `npm run dev`, `npm run build`, `npm run lint`, `npm run type-check`. Produção local: `npm run build` e `npx next start -p 3100`.
+- Na nuvem do Claude, o Node só alcança o Supabase com `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`.
+- Stop hook `.claude/hooks/check.sh`: type-check e lint no fim do turno.
 
 ## Pendências
-- Hoje o encerramento do GP é manual e fica no aparelho (`pole:gp-encerrado:`); o plano manda encerrar sozinho no dia 5, e exigirá banco e agendador.
-- `CLAUDE.md` diz que Supabase e Vercel estão conectados à sessão, mas o app não usa nenhum; definir esquema, auth e RLS antes de migrar.
-- Definir de onde vêm os dados reais (lançamento manual e/ou importação de planilha) e o que acontece com os dados salvos no aparelho.
-- Sem testes automatizados; só type-check, lint e build.
+- No painel do Supabase (o conector não alcança): desligar "Allow new users to sign up" e ligar a proteção contra senha vazada.
+- Apagar a loja de teste e criar a loja e o gerente de verdade.
+- Encerramento automático do GP no dia 5 e missões de segunda: hoje as missões são calculadas na hora; o GP é encerrado pelo gerente.
+- Sem testes automatizados; só type-check, lint, build e o percurso com Playwright.

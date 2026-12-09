@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import { BadgeRoom } from "@/components/badge-room";
-import { CollectionCount } from "@/components/profile/collection-count";
 import { FramedCard } from "@/components/profile/framed-card";
 import { MiniCard } from "@/components/mini-card";
 import { SellerCard } from "@/components/seller-card";
 import { getBadges } from "@/lib/badges";
-import { CARD_MONTH, getAllMonthsNumbers, getCardHistory, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
-import { type Seller, sellers } from "@/lib/data";
+import { getAllMonthsNumbers, getCardHistory, getCardMonth, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
+import { getClosedMonths, getSellers } from "@/lib/store";
+import type { Seller } from "@/lib/types";
 import { gpName, monthName } from "@/lib/format";
-import { closedMonths, getCareer } from "@/lib/trophies";
+import { getCareer } from "@/lib/trophies";
 import { SEASON_CARS } from "@/lib/event-cars";
 import { HistoryTable } from "./history-table";
 import { ScoreStatement } from "./score-statement";
@@ -46,11 +46,11 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
         <dl className="grid grid-cols-3 gap-2">
           <CareerNumber label="Vitórias" value={career.wins} />
           <CareerNumber label="Pódios" value={career.podiums} />
-          <CareerNumber label="Carros" value={<CollectionCount sellerId={seller.id} total={SEASON_CARS} />} />
+          <CareerNumber label="Carros" value={`${seller.collectionCount}/${SEASON_CARS}`} />
         </dl>
         <ScoreStatement
           firstName={seller.name.split(" ")[0]}
-          months={closedMonths.map((month, index) => ({ month, label: `${gpName(month)} de ${month.slice(0, 4)}`, numbers: numbers[index] }))}
+          months={getClosedMonths().map((month, index) => ({ month, label: `${gpName(month)} de ${month.slice(0, 4)}`, numbers: numbers[index] }))}
           defaults={defaults}
         />
         {cardActions}
@@ -60,7 +60,7 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
         <div className="flex flex-col gap-6">
           <StatsSummary
             history={history}
-            storeNumbers={sellers.map((item) => getSellerNumbers(item.id, CARD_MONTH))}
+            storeNumbers={getSellers().map((item) => getSellerNumbers(item.id, getCardMonth()))}
             defaults={defaults}
           />
         </div>

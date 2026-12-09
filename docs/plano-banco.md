@@ -81,3 +81,11 @@ Todas decididas em 2026-12-09:
 ## Antes de implementar
 - Conferir na doc local do Next 16 (`node_modules/next/dist/docs/`): `proxy.ts`, `updateTag` e `"use cache"` sem cookies.
 - A ordem do projeto continua "visual antes do banco" (decisão de 2026-12-07). Este plano fica pronto para quando o dono aprovar.
+
+## Como ficou (2026-12-09)
+
+Feito e testado contra o banco. Desvios do plano:
+- **Sem chave secreta.** As contas são criadas por SQL dentro de funções `SECURITY DEFINER` que conferem se quem chama é o gerente. Nada de segredo no servidor.
+- **Vendedor desligado** some da corrida e do histórico; os dados dele ficam no banco.
+- **Missões** são calculadas na hora a partir das vendas da semana, sem tarefa agendada.
+- Detalhes: `.claude/skills/setor-engenharia/conhecimento.md`.

@@ -1,13 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { CheckCircle2, Flag, X } from "lucide-react";
 import { MiniCard } from "@/components/mini-card";
-import { useLocalValue, writeLocalValue } from "@/hooks/use-local-value";
-import type { Seller } from "@/lib/data";
+import { closeGp } from "@/app/gestao/_actions/manager";
+import type { Seller } from "@/lib/types";
 import { formatScore, gpName, monthName, pluralize } from "@/lib/format";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
-import { closedGpKey } from "@/lib/storage-keys";
 
 type PodiumRow = {
   position: number;
@@ -21,6 +20,8 @@ type CloseGpProps = {
   month: string;
   /** O GP que já está correndo. */
   nextMonth: string;
+  /** O gerente já encerrou (o banco guarda). */
+  isClosed: boolean;
   carsSold: number;
   /** A classificação inteira do GP, do P1 ao último. */
   ranking: PodiumRow[];
@@ -35,20 +36,29 @@ const FULL_STEP = STEPS.length;
 export function CloseGp({
   month,
   nextMonth,
+  isClosed,
   carsSold,
   ranking,
   defaults,
 }: CloseGpProps) {
-  const isClosed = useLocalValue(closedGpKey(month)) !== null;
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState("");
   const confirmRef = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState<number | null>(null);
   const gp = gpName(month);
   const monthLower = monthName(month).toLowerCase();
 
   function handleClose() {
-    writeLocalValue(closedGpKey(month), new Date().toISOString());
-    confirmRef.current?.close();
-    setStep(0);
+    startTransition(async () => {
+      const result = await closeGp(month, ranking.slice(0, 3).map((row) => row.seller.id));
+      confirmRef.current?.close();
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setError("");
+      setStep(0);
+    });
   }
 
   return (
@@ -113,6 +123,12 @@ export function CloseGp({
         )}
       </section>
 
+      {error && (
+        <p role="alert" className="chamfer-sm bg-surface-2 p-3 text-sm font-semibold text-danger">
+          {error}
+        </p>
+      )}
+
       <p className="text-sm text-muted">
         O {gpName(nextMonth)} já está correndo: começou sozinho no dia 1º e
         termina no último dia do mês.
@@ -133,8 +149,9 @@ export function CloseGp({
           </p>
           <button
             type="button"
+            disabled={isPending}
             onClick={handleClose}
-            className="chamfer-sm h-12 bg-kerb-red font-semibold text-on-red"
+            className="chamfer-sm h-12 bg-kerb-red font-semibold text-on-red disabled:opacity-60"
           >
             Encerrar e revelar o pódio
           </button>

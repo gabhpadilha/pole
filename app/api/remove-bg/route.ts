@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { isDemo } from "@/lib/supabase/env";
+import { createClient } from "@/lib/supabase/server";
 
 const REMOVE_BG_URL = "https://api.remove.bg/v1.0/removebg";
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -8,10 +10,17 @@ const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
  * A chave fica só no servidor (`REMOVE_BG_API_KEY`) e nunca vai para o navegador.
  */
 export async function POST(request: Request) {
+  // Só quem entrou no app gasta a cota do remove.bg.
+  if (!isDemo) {
+    const supabase = await createClient();
+    const { data } = await supabase.auth.getClaims();
+    if (!data?.claims.sub) return NextResponse.json({ error: "Entre de novo para trocar a foto." }, { status: 401 });
+  }
+
   const apiKey = process.env.REMOVE_BG_API_KEY?.trim();
   if (!apiKey) {
     return NextResponse.json(
-      { code: "MISSING_KEY", error: "Chave REMOVE_BG_API_KEY não configurada no servidor." },
+      { code: "MISSING_KEY", error: "o recorte automático ainda não está ligado." },
       { status: 503 },
     );
   }

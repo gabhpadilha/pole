@@ -3,15 +3,12 @@
 import type { CSSProperties } from "react";
 import { CardFrame } from "@/components/card-frame";
 import { RARITY_STYLE } from "@/components/rarity-tag";
-import { useLocalValue } from "@/hooks/use-local-value";
-import { useScoreSettings } from "@/hooks/use-score-settings";
 import { carImage } from "@/lib/car-art";
 import { artForFrame } from "@/lib/card-art";
 import { type EventCar, eventCarImage } from "@/lib/event-cars";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
 import { type Frame, RARITIES } from "@/lib/skins";
-import { photoKey } from "@/lib/storage-keys";
 
 type CarCardProps = {
   seller: Seller;
@@ -117,8 +114,8 @@ function RarityPieces({ frame, art = false }: { frame: Frame; art?: boolean }) {
  * Prévia do Estúdio: as molduras ainda são de código, até chegarem as artes.
  */
 export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCar = false }: CarCardProps) {
-  const { settings } = useScoreSettings(defaults);
-  const photo = useLocalValue(photoKey(seller.id));
+  const settings = defaults;
+  const photo = seller.photoUrl;
   const { overall, stats } = averageScore(numbers, settings);
   const pillars = pillarScores(stats, settings.weights);
   const score = displayScore(overall);

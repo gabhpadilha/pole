@@ -1,13 +1,7 @@
-import {
-  ACCESSORIES_PER_SQUARE,
-  type MonthResult,
-  type Seller,
-  getResults,
-  getYesterdayResults,
-  sellers,
-} from "./data";
-
-import { getDefaultSettings } from "./default-settings";
+import { ACCESSORIES_PER_SQUARE } from "./constants";
+import { getSettingsFor } from "./default-settings";
+import { getResults, getSellers, getYesterdayResults } from "./store";
+import type { MonthResult, Seller } from "./types";
 import { RECORD_SCORE, cardScore, displayScore } from "./score";
 
 /** "score" é a corrida principal (nota do mês); carros e acessórios ficam como classificações à parte. */
@@ -25,10 +19,10 @@ export type StandingRow = {
   squares: number;
 };
 
-/** Nota do mês com as regras padrão (no servidor não dá para ler as regras salvas no aparelho). */
+/** Nota do mês, com as regras que valiam naquele GP. */
 export function monthScore(result: MonthResult): number {
   const numbers = { ...result, recentCars: [] };
-  return displayScore(cardScore(numbers, getDefaultSettings()).overall);
+  return displayScore(cardScore(numbers, getSettingsFor(result.month)).overall);
 }
 
 /**
@@ -36,7 +30,7 @@ export function monthScore(result: MonthResult): number {
  * então 79,4 fica na frente de 79,1. Só o recorde em tudo dá 100.
  */
 export function exactMonthScore(result: MonthResult): number {
-  const overall = cardScore({ ...result, recentCars: [] }, getDefaultSettings()).overall;
+  const overall = cardScore({ ...result, recentCars: [] }, getSettingsFor(result.month)).overall;
   if (overall >= RECORD_SCORE) return RECORD_SCORE;
   return Math.min(99.9, Math.round(overall * 10) / 10);
 }
@@ -50,7 +44,7 @@ function valueOf(result: MonthResult | undefined, race: Race): number {
 /** Desempate (nota igual até a casa decimal): na nota e na de acessórios, quem vendeu mais carros; na de carros, mais acessórios. */
 function rank(results: Map<string, MonthResult>, race: Race): Seller[] {
   const other: Race = race === "cars" ? "accessories" : "cars";
-  return [...sellers].sort((a, b) => {
+  return [...getSellers()].sort((a, b) => {
     const diff =
       valueOf(results.get(b.id), race) - valueOf(results.get(a.id), race);
     if (diff !== 0) return diff;

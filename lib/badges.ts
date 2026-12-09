@@ -1,4 +1,4 @@
-import { CURRENT_MONTH, getResults, months } from "./data";
+import { getCurrentMonth, getMonths, getResults } from "./store";
 import { getStandings } from "./standings";
 
 /**
@@ -54,13 +54,14 @@ function monthlyValue(badge: BadgeDefinition, cars: number, accessories: number)
 }
 
 export function getBadges(sellerId: string): BadgeStatus[] {
-  const closed = months.filter((month) => month !== CURRENT_MONTH);
+  const months = getMonths();
+  const closed = months.filter((month) => month !== getCurrentMonth());
   const results = months.map((month) => ({ month, result: getResults(month).get(sellerId) }));
   const best = (month: string) => getStandings(month, "score").find((row) => row.seller.id === sellerId)?.position ?? 99;
 
   let totalCars = 0;
   for (const { result } of results) totalCars += result?.cars ?? 0;
-  const current = getResults(CURRENT_MONTH).get(sellerId);
+  const current = getResults(getCurrentMonth()).get(sellerId);
 
   let streak = 0;
   let bestStreak = 0;

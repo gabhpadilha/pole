@@ -3,28 +3,26 @@
 import type { CSSProperties } from "react";
 import { CarArt } from "@/components/car-art";
 import { TierBadge } from "@/components/tier-badge";
-import { useLocalValue } from "@/hooks/use-local-value";
-import { useScoreSettings } from "@/hooks/use-score-settings";
-import { type Seller, DEALERSHIP_NAME } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { STARTER_CAR, getCarById, tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, cardScore, displayScore } from "@/lib/score";
-import { carKey, photoKey } from "@/lib/storage-keys";
 
 type PodiumPosterProps = {
   seller: Seller;
   numbers: SellerNumbers;
   defaults: ScoreSettings;
   gpLabel: string;
+  storeName: string;
   /** Desenho do circuito (caminho SVG da pista do Pole). */
   circuit: string;
   circuitViewBox: string;
 };
 
 /** O pôster do vencedor, para postar no story ou mandar no grupo. */
-export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circuitViewBox }: PodiumPosterProps) {
-  const { settings } = useScoreSettings(defaults);
-  const photo = useLocalValue(photoKey(seller.id));
-  const savedCar = getCarById(useLocalValue(carKey(seller.id)));
+export function PodiumPoster({ seller, numbers, defaults, gpLabel, storeName, circuit, circuitViewBox }: PodiumPosterProps) {
+  const settings = defaults;
+  const photo = seller.photoUrl;
+  const savedCar = getCarById(seller.chosenCar);
   const score = displayScore(cardScore(numbers, settings).overall);
   const car = savedCar ?? STARTER_CAR;
   const [firstName = "", ...rest] = seller.name.split(" ");
@@ -86,7 +84,7 @@ export function PodiumPoster({ seller, numbers, defaults, gpLabel, circuit, circ
           <TierBadge tier={tierForScore(score)} score={score} size="sm" />
         </span>
         <span className="text-right text-xs font-bold tracking-wide uppercase">
-          {DEALERSHIP_NAME}
+          {storeName}
         </span>
       </div>
     </article>

@@ -3,8 +3,7 @@
 import type { ReactNode } from "react";
 import { CardFrame } from "@/components/card-frame";
 import { CarCard } from "@/components/car-card";
-import { useEconomy } from "@/hooks/use-economy";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { eventCarForFrame, eventCarFrame } from "@/lib/event-cars";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
 import { BASE_FRAME, getFrame } from "@/lib/skins";
@@ -23,9 +22,8 @@ type FramedCardProps = {
  * (épica e lendária provisórias): a carta antiga com a moldura.
  */
 export function FramedCard({ seller, numbers, defaults, children }: FramedCardProps) {
-  const { state } = useEconomy(seller.id);
-  const car = eventCarForFrame(state.equipped);
-  const loose = !car && state.equipped ? getFrame(state.equipped) : undefined;
+  const car = eventCarForFrame(seller.equipped);
+  const loose = !car && seller.equipped ? getFrame(seller.equipped) : undefined;
 
   if (loose) {
     // A moldura invade 6 px para fora, para a carta manter a largura de sempre.

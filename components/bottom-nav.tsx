@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CarFront, Flag, House, Package, Settings2, UserRound, type LucideIcon } from "lucide-react";
-import { DEALERSHIP_NAME } from "@/lib/data";
 
 type NavItem = { href: string; label: string; icon: LucideIcon; matches: string[] };
 
@@ -35,6 +34,7 @@ function isActive(pathname: string, item: NavItem) {
 /** Barra de baixo do celular: 5 abas, sempre com o nome escrito. */
 export function BottomNav() {
   const pathname = usePathname();
+  if (pathname === "/entrar") return null;
 
   return (
     <nav
@@ -67,9 +67,10 @@ export function BottomNav() {
 }
 
 /** Barra lateral do PC: as mesmas 5 abas e, separada no pé, a Gestão. */
-export function SideNav() {
+export function SideNav({ storeName, showManagement }: { storeName: string; showManagement: boolean }) {
   const pathname = usePathname();
   const isManagement = startsWithAny(pathname, MANAGEMENT_PATHS);
+  if (pathname === "/entrar") return null;
 
   return (
     <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-line/70 lg:bg-surface-1/75 lg:p-5">
@@ -78,7 +79,7 @@ export function SideNav() {
           Pole<span className="text-kerb-red">.</span>
         </Link>
         <span className="w-fit rounded-full border border-line bg-night/70 px-3 py-1 text-xs font-medium text-muted">
-          {DEALERSHIP_NAME}
+          {storeName}
         </span>
       </div>
 
@@ -94,7 +95,7 @@ export function SideNav() {
             );
           })}
         </ul>
-        <SideLink href="/gestao" label="Gestão" icon={Settings2} active={isManagement} />
+        {showManagement && <SideLink href="/gestao" label="Gestão" icon={Settings2} active={isManagement} />}
       </nav>
     </aside>
   );

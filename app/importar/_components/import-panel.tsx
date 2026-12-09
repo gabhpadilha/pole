@@ -1,15 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { CircleAlert, FileSpreadsheet, Flag } from "lucide-react";
 import { type ImportSummary, parseSalesCsv } from "@/lib/csv";
 import { formatMoney, pluralize } from "@/lib/format";
+import type { Seller } from "@/lib/types";
+import { importSales } from "@/app/gestao/_actions/manager";
 
 type Status = "idle" | "preview" | "done";
 
-type ImportPanelProps = { gpLabel: string };
+type ImportPanelProps = { sellers: Seller[]; isDemo: boolean };
 
-export function ImportPanel({ gpLabel }: ImportPanelProps) {
+export function ImportPanel({ sellers, isDemo }: ImportPanelProps) {
+  const [isPending, startTransition] = useTransition();
+  const [savedCount, setSavedCount] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [fileName, setFileName] = useState("");
@@ -17,7 +21,7 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
   const [error, setError] = useState("");
 
   function showPreview(text: string, name: string) {
-    const parsed = parseSalesCsv(text);
+    const parsed = parseSalesCsv(text, sellers);
     if (parsed.sales.length === 0) {
       setError("A planilha está vazia. Confira se exportou as vendas do mês.");
       return;
@@ -47,11 +51,34 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
 
   function handleReset() {
     setStatus("idle");
+    setError("");
     setSummary(null);
     setFileName("");
   }
 
   const validCount = summary ? summary.sales.length - summary.problems.length : 0;
+
+  function handleConfirm() {
+    if (!summary) return;
+    const rows = summary.sales.flatMap((sale) =>
+      sale.seller && sale.kind ? [{ sellerId: sale.seller.id, date: sale.date, kind: sale.kind, value: sale.value }] : [],
+    );
+    if (isDemo) {
+      setSavedCount(rows.length);
+      setStatus("done");
+      return;
+    }
+    startTransition(async () => {
+      const result = await importSales(rows);
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setError("");
+      setSavedCount(result.count ?? rows.length);
+      setStatus("done");
+    });
+  }
 
   if (status === "done" && summary) {
     return (
@@ -59,12 +86,10 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
         <Flag className="size-6 text-gain" strokeWidth={1.5} aria-hidden />
         <h2 className="race text-xl">Vendas lançadas</h2>
         <p className="text-base">
-          {pluralize(validCount, "venda entrou", "vendas entraram")} no {gpLabel}. Os carros
+          {pluralize(savedCount, "venda entrou", "vendas entraram")} no GP. Os carros
           já andaram no circuito.
         </p>
-        <p className="text-sm text-muted">
-          Protótipo: nada foi salvo de verdade. No app, a corrida se atualiza na hora.
-        </p>
+        {isDemo && <p className="text-sm text-muted">Demonstração: nada foi salvo de verdade.</p>}
         <button
           type="button"
           onClick={handleReset}
@@ -98,14 +123,16 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
         >
           <span className="inline-block skew-x-10">Escolher planilha</span>
         </button>
-        <button
-          type="button"
-          onClick={handleExample}
-          className="h-11 text-sm font-medium text-muted underline underline-offset-4"
-        >
-          Testar com a planilha de exemplo
-        </button>
-        {error && (
+        {isDemo && (
+          <button
+            type="button"
+            onClick={handleExample}
+            className="h-11 text-sm font-medium text-muted underline underline-offset-4"
+          >
+            Testar com a planilha de exemplo
+          </button>
+        )}
+        {error && status === "idle" && (
           <p role="alert" className="text-sm font-medium text-danger">
             {error}
           </p>
@@ -162,6 +189,11 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
             </div>
           )}
 
+          {error && (
+            <p role="alert" className="text-sm font-semibold text-danger">
+              {error}
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -172,8 +204,8 @@ export function ImportPanel({ gpLabel }: ImportPanelProps) {
             </button>
             <button
               type="button"
-              onClick={() => setStatus("done")}
-              disabled={validCount === 0}
+              onClick={handleConfirm}
+              disabled={validCount === 0 || isPending}
               className="h-11 -skew-x-10 rounded-sm bg-kerb-red text-base font-semibold text-on-red disabled:opacity-50"
             >
               <span className="inline-block skew-x-10">

@@ -1,6 +1,5 @@
 "use client";
 
-import { useScoreSettings } from "@/hooks/use-score-settings";
 import type { CardMonth } from "@/lib/card-data";
 import { gpName } from "@/lib/format";
 import { TIERS, tierForScore } from "@/lib/garage";
@@ -20,7 +19,7 @@ function average(values: number[]) {
 
 /** Resumo das estatísticas: próximo tier e as estatísticas do último GP contra a média da loja. */
 export function StatsSummary({ history, storeNumbers, defaults }: StatsSummaryProps) {
-  const { settings } = useScoreSettings(defaults);
+  const settings = defaults;
   const latest = history[0];
   if (!latest) return <p className="text-sm text-muted">A carta ganha números quando fechar o primeiro GP.</p>;
 

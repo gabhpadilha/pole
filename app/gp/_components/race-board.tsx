@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LAP_SQUARES } from "@/lib/data";
+import { LAP_SQUARES } from "@/lib/constants";
 import type { StandingRow } from "@/lib/standings";
 import {
   TRACK,
@@ -11,10 +11,8 @@ import {
   trackPath,
   trackPoint,
 } from "@/lib/track";
-import { useLocalValue } from "@/hooks/use-local-value";
 import { carImage } from "@/lib/car-art";
 import type { Rarity } from "@/lib/skins";
-import { photoKey } from "@/lib/storage-keys";
 
 type RaceBoardProps = {
   rows: StandingRow[];
@@ -272,7 +270,7 @@ function CheckeredLabel({ t, label }: { t: number; label: string }) {
 }
 
 export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
-  const myPhoto = useLocalValue(photoKey(meId ?? ""));
+  const myPhoto = rows.find((row) => row.seller.id === meId)?.seller.photoUrl ?? null;
   // Começa com todo mundo na largada; o efeito leva cada carro até a casa dele.
   const [progress, setProgress] = useState(0);
 

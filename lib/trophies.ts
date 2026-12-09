@@ -1,4 +1,5 @@
-import { CURRENT_MONTH, type Seller, getResults, months, sellers } from "./data";
+import { getClosedMonths, getCurrentMonth, getMonths, getResults } from "./store";
+import type { Seller } from "./types";
 import { type Race, type StandingRow, getStandings, monthScore } from "./standings";
 
 export type TrophyKind = "win" | "podium" | "store-record";
@@ -11,16 +12,13 @@ export type Trophy = {
   value: number;
 };
 
-/** GPs já encerrados, do mais novo ao mais antigo. */
-export const closedMonths = months.filter((month) => month !== CURRENT_MONTH).reverse();
-
 export type GpSummary = {
   month: string;
   podium: Record<Race, StandingRow[]>;
 };
 
 export function getGpHistory(): GpSummary[] {
-  return closedMonths.map((month) => ({
+  return getClosedMonths().map((month) => ({
     month,
     podium: {
       score: getStandings(month, "score").slice(0, 3),
@@ -37,7 +35,7 @@ type VolumeRace = Exclude<Race, "score">;
 /** O maior mês da loja em carros e em acessórios (só GPs encerrados). */
 export function getStoreRecords(): Record<VolumeRace, StoreRecord | undefined> {
   const best: Record<VolumeRace, StoreRecord | undefined> = { cars: undefined, accessories: undefined };
-  for (const month of closedMonths) {
+  for (const month of getClosedMonths()) {
     for (const race of ["cars", "accessories"] as const) {
       const leader = getStandings(month, race)[0];
       if (!leader) continue;
@@ -80,10 +78,10 @@ export function getCareer(sellerId: string): Career {
   let bestCars: Career["bestCars"];
   let bestAccessories: Career["bestAccessories"];
 
-  for (const month of [...months].reverse()) {
+  for (const month of [...getMonths()].reverse()) {
     const result = getResults(month).get(sellerId);
     if (!result) continue;
-    const isCurrent = month === CURRENT_MONTH;
+    const isCurrent = month === getCurrentMonth();
     const positions = { score: 0, cars: 0, accessories: 0 };
 
     for (const race of ["score", "cars", "accessories"] as const) {
@@ -134,6 +132,3 @@ export function getCareer(sellerId: string): Career {
   };
 }
 
-export function getSellerIds(): string[] {
-  return sellers.map((seller) => seller.id);
-}

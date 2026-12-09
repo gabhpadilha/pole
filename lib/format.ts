@@ -57,3 +57,8 @@ export function formatScore(value: number): string {
 export function shortDate(date: Date): string {
   return `${date.getDate()} de ${MONTH_NAMES[date.getMonth()].slice(0, 3).toLowerCase()}`;
 }
+
+/** Data em "AAAA-MM-DD", no fuso de quem chamou. */
+export function isoDay(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}

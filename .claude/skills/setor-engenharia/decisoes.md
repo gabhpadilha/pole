@@ -2,6 +2,16 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Banco ligado no app (Supabase), sem chave secreta
+- **Decisão:** o dono mandou fazer tudo sem pedir de novo ("pode já botando tudo no app"). O app passou a ler e gravar no Supabase.
+- **Como ficou, e onde desvia do plano:**
+  - **Sem chave secreta** no app nem na Vercel: tudo passa por RLS e por funções `SECURITY DEFINER` que conferem `auth.uid()`. As contas são criadas por SQL (`private.criar_conta`, bcrypt) dentro de `criar_vendedor`, chamada pelo gerente logado.
+  - Login com e-mail interno `<usuario>@usuarios.pole.app`, que ninguém vê. Desligar = `banned_until` em 2999.
+  - Vendedor desligado some da corrida e do histórico (só os ativos entram na carga da loja).
+  - Sem as variáveis do Supabase o app abre em **modo demonstração** (dados de `lib/data.ts`, nada salvo).
+- **Motivo:** não temos a chave secreta (é do sócio, e não passa pelo chat); assim nenhum segredo fica no servidor.
+- **O que mudou:** `supabase/migrations/`, `lib/store.ts`, `lib/supabase/`, `proxy.ts`, `/entrar`, ações em `app/*/_actions/`. Saíram os hooks de `localStorage`. Variáveis públicas na Vercel.
+
 ### 2026-12-09 · Login por usuário e senha criados pelo gerente; plano do banco aprovado
 - **Decisão:** sem código por e-mail. O gerente cria a conta do vendedor e o app gera uma senha aleatória, mostrada uma vez para ele copiar e mandar (como no Cancha Club). O vendedor pode trocar a senha em Eu; se esquecer, o gerente gera outra. Também aprovados: regra nova vale para o GP aberto e os próximos; venda corrigida ou apagada ajusta as fichas sozinha. Se um dia houver várias lojas ou dado sensível, volta o código por e-mail.
 - **Motivo:** "dá pro próprio gerente criar igual é no Cancha… gera uma senha automática que ele copia e cola e manda pro vendedor"; "as outras recomendações pode seguir".

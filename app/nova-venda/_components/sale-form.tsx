@@ -1,27 +1,28 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useState, useTransition } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { useLocalValue } from "@/hooks/use-local-value";
 import { formatMoney, gpName } from "@/lib/format";
-import { closedGpKey } from "@/lib/storage-keys";
+import { addSale } from "@/app/gestao/_actions/manager";
 
 type SellerOption = { id: string; name: string };
 
 /** Carro parado no estoque há mais que isso conta como encalhado (o gerente ajusta nas regras, no app de verdade). */
 const STALE_DAYS = 90;
-const TODAY = "2026-12-18";
-const THIS_MONTH = TODAY.slice(0, 7);
-/** O mês que passou: até o gerente encerrar o GP, ainda aceita venda. */
-const LAST_MONTH = "2026-11";
 
-/** Em qual GP a venda entra, ou por que não entra. */
-function gpForDate(date: string, isLastClosed: boolean): { gp?: string; error?: string } {
+/** O mês anterior a "AAAA-MM". */
+function previousMonth(month: string): string {
+  const [year, number] = month.split("-").map(Number);
+  return number === 1 ? `${year - 1}-12` : `${year}-${String(number - 1).padStart(2, "0")}`;
+}
+
+/** Em qual GP a venda entra, ou por que não entra. O mês que passou aceita venda até o gerente encerrar o GP. */
+function gpForDate(date: string, today: string, isLastClosed: boolean): { gp?: string; error?: string } {
   if (!date) return {};
-  if (date > TODAY) return { error: "A data não pode ser depois de hoje." };
+  if (date > today) return { error: "A data não pode ser depois de hoje." };
   const month = date.slice(0, 7);
-  if (month === THIS_MONTH) return { gp: gpName(month) };
-  if (month === LAST_MONTH && !isLastClosed) return { gp: `${gpName(month)}, que o gerente ainda não encerrou` };
+  if (month === today.slice(0, 7)) return { gp: gpName(month) };
+  if (month === previousMonth(today.slice(0, 7)) && !isLastClosed) return { gp: `${gpName(month)}, que o gerente ainda não encerrou` };
   return { error: `O ${gpName(month)} já foi encerrado: venda com essa data não entra mais.` };
 }
 
@@ -42,7 +43,7 @@ type Draft = {
 
 const EMPTY: Draft = {
   sellerId: "",
-  date: TODAY,
+  date: "",
   model: "",
   kind: "0km",
   stockSince: "",
@@ -113,8 +114,20 @@ function Toggle({ label, value, onChange }: { label: string; value: boolean; onC
 }
 
 /** Formulário da venda, em 4 blocos: quem e o quê, estoque, acessórios e F&I, troca. */
-export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
-  const [draft, setDraft] = useState<Draft>(EMPTY);
+export function SaleForm({
+  sellers,
+  today,
+  isLastClosed,
+  isDemo,
+}: {
+  sellers: SellerOption[];
+  today: string;
+  isLastClosed: boolean;
+  isDemo: boolean;
+}) {
+  const [draft, setDraft] = useState<Draft>({ ...EMPTY, date: today });
+  const [isPending, startTransition] = useTransition();
+  const [saveError, setSaveError] = useState("");
   const [isSent, setIsSent] = useState(false);
   const [hasTriedSend, setHasTriedSend] = useState(false);
 
@@ -128,8 +141,7 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
   const accessories = Number(draft.accessories) || 0;
   const score = draft.hasTradeIn ? tradeScore(Number(draft.appraisal), Number(draft.paid)) : null;
   const seller = sellers.find((item) => item.id === draft.sellerId);
-  const isLastClosed = useLocalValue(closedGpKey(LAST_MONTH)) !== null;
-  const dateCheck = gpForDate(draft.date, isLastClosed);
+  const dateCheck = gpForDate(draft.date, today, isLastClosed);
 
   const missing = [
     !draft.sellerId && "o vendedor",
@@ -142,7 +154,32 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setHasTriedSend(true);
-    if (missing.length === 0) setIsSent(true);
+    if (missing.length > 0) return;
+    if (isDemo) {
+      setIsSent(true);
+      return;
+    }
+    startTransition(async () => {
+      const result = await addSale({
+        sellerId: draft.sellerId,
+        date: draft.date,
+        model: draft.model.trim(),
+        kind: draft.kind,
+        stockSince: draft.stockSince,
+        accessories,
+        isFinanced: draft.isFinanced,
+        financeReturn: Number(draft.financeReturn) || 0,
+        tradeIn: draft.hasTradeIn
+          ? { model: draft.tradeModel.trim(), appraisal: Number(draft.appraisal), paid: Number(draft.paid) }
+          : null,
+      });
+      if (!result.ok) {
+        setSaveError(result.message);
+        return;
+      }
+      setSaveError("");
+      setIsSent(true);
+    });
   }
 
   const summary = [
@@ -292,12 +329,17 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
           Falta preencher {missing.join(", ")}.
         </p>
       )}
+      {saveError && (
+        <p role="alert" className="text-sm font-semibold text-danger">
+          {saveError}
+        </p>
+      )}
 
       {isSent && seller ? (
         <section aria-live="polite" className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
           <p className="flex items-center gap-2 font-semibold">
             <CheckCircle2 className="size-5 text-gain" strokeWidth={1.5} aria-hidden />
-            Venda conferida: {draft.model} para {seller.name}
+            Venda lançada: {draft.model} para {seller.name}
           </p>
           <dl className="flex flex-col gap-1.5 text-sm">
             {summary.map((item) => (
@@ -307,7 +349,7 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
               </div>
             ))}
           </dl>
-          <p className="text-xs text-muted">No protótipo a venda não é salva. No app de verdade, ela já entra no GP.</p>
+          {isDemo && <p className="text-xs text-muted">Demonstração: a venda não foi salva.</p>}
           <button
             type="button"
             onClick={() => {
@@ -322,8 +364,12 @@ export function SaleForm({ sellers }: { sellers: SellerOption[] }) {
         </section>
       ) : (
         <div className="sticky bottom-20 bg-night/90 py-2 backdrop-blur">
-          <button type="submit" className="h-11 w-full -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red">
-            <span className="inline-block skew-x-10">Lançar venda</span>
+          <button
+            type="submit"
+            disabled={isPending}
+            className="h-11 w-full -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red disabled:opacity-60"
+          >
+            <span className="inline-block skew-x-10">{isPending ? "Lançando…" : "Lançar venda"}</span>
           </button>
         </div>
       )}

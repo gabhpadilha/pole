@@ -40,6 +40,13 @@ Setor(es): Engenharia (banco, o próximo); Estúdio de cartas (épicas e lendár
 - **Dono decidiu:** banco do zero (tudo no app é exemplo; o amigo, como gerente, cadastra os vendedores) e só serviços grátis. Em `setor-engenharia/decisoes.md`.
 - **Plano do banco escrito** (subagente em `opus`): `docs/plano-banco.md`, com 4 decisões para o dono no topo.
 
+## Atualização 2026-12-09 (banco ligado) · branch `claude/lucid-wozniak-wm9ybj`
+- Schema aplicado no Supabase; o app inteiro lê e grava no banco (login, Equipe, Nova venda, Importar, Regras, Encerrar GP, Box, Garagem, foto). Sem chave secreta. Detalhes em `setor-engenharia/conhecimento.md`.
+- Conferido: type-check, lint, build e o percurso no celular com o gerente e a vendedora de teste (Playwright, sem erros).
+- Variáveis públicas do Supabase já estão na Vercel. A `main` ainda não tem esse código.
+
 ## Esperando o dono
-- Nada do banco: plano aprovado (login por usuário e senha do gerente). Próximo passo: passo 1 da migração (`lib/repo/`).
+- Ok para juntar `claude/lucid-wozniak-wm9ybj` na `main`.
+- Nome da loja, nome e usuário do gerente (o amigo), para criar a conta de verdade e apagar a loja de teste.
+- No painel do Supabase: desligar o cadastro aberto e ligar a proteção contra senha vazada.
 - Mandar as artes do GT Flecha.

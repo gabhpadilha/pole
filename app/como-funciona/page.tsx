@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { TierBadge } from "@/components/tier-badge";
 import { getDefaultSettings } from "@/lib/card-data";
+import { loadStore } from "@/lib/store";
 import { FICHAS, PACK_NAMES, PACK_PRICES } from "@/lib/economy";
 import { RARITY_ORDER } from "@/lib/skins";
 import { TIERS } from "@/lib/garage";
@@ -32,7 +33,9 @@ export default function HowItWorksPage() {
       <Rule title="A nota do mês">
         <p>Cada venda conta. Bater a meta da loja vale 70; chegar no recorde da loja vale 100.</p>
         <p>A nota junta três coisas, cada uma com o seu peso:</p>
-        <PillarWeights defaults={getDefaultSettings()} />
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-sm bg-surface-2" />}>
+          <StoreWeights />
+        </Suspense>
         <p className="text-muted">
           Acessórios somam o valor vendido, quantos carros saíram com acessório e o valor por carro. F&I é quantos carros
           saíram financiados pela loja.
@@ -95,4 +98,10 @@ function Rule({ title, children }: { title: string; children: ReactNode }) {
       {children}
     </section>
   );
+}
+
+/** Os pesos que valem hoje na loja. */
+async function StoreWeights() {
+  await loadStore();
+  return <PillarWeights defaults={getDefaultSettings()} />;
 }

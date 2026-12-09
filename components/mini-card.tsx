@@ -2,12 +2,9 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { useLocalValue } from "@/hooks/use-local-value";
-import { useScoreSettings } from "@/hooks/use-score-settings";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { tierForScore } from "@/lib/garage";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore } from "@/lib/score";
-import { photoKey } from "@/lib/storage-keys";
 import { TierBadge } from "./tier-badge";
 
 type MiniCardProps = {
@@ -24,8 +21,8 @@ type MiniCardProps = {
 
 /** A carta pequena: para o grid de pilotos e a galeria de cada vendedor. */
 export function MiniCard({ seller, numbers, defaults, label, sublabel, href }: MiniCardProps) {
-  const { settings } = useScoreSettings(defaults);
-  const photo = useLocalValue(photoKey(seller.id));
+  const settings = defaults;
+  const photo = seller.photoUrl;
   const score = displayScore(averageScore(numbers, settings).overall);
   const tier = tierForScore(score);
   const surname = seller.name.split(" ").at(-1) ?? seller.name;

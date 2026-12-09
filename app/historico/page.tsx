@@ -3,6 +3,8 @@ import { ChevronLeft, Crown } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
 import { formatScore, gpName, monthName } from "@/lib/format";
 import type { StandingRow } from "@/lib/standings";
+import { Suspense } from "react";
+import { loadStore } from "@/lib/store";
 import { getGpHistory, getStoreRecords } from "@/lib/trophies";
 
 function Podium({
@@ -37,6 +39,15 @@ function Podium({
 }
 
 export default function HistoryPage() {
+  return (
+    <Suspense fallback={<div className="chamfer h-96 animate-pulse bg-surface-1" />}>
+      <History />
+    </Suspense>
+  );
+}
+
+async function History() {
+  await loadStore();
   const history = getGpHistory();
   const records = getStoreRecords();
 
@@ -50,6 +61,13 @@ export default function HistoryPage() {
         <h1 className="race text-4xl leading-tight">GPs anteriores</h1>
       </div>
 
+      {history.length === 0 && (
+        <p className="chamfer-sm bg-surface-1 p-4 text-sm text-muted">
+          Nenhum GP terminou ainda. O primeiro pódio aparece aqui no começo do mês que vem.
+        </p>
+      )}
+
+      {(records.cars?.value ?? 0) > 0 && (
       <section className="relative overflow-hidden rounded-lg bg-surface-1 p-4 pt-5 shadow-panel">
         <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
         <h2 className="flex items-center gap-2 text-sm font-semibold">
@@ -80,6 +98,7 @@ export default function HistoryPage() {
           )}
         </dl>
       </section>
+      )}
 
       <ol className="flex flex-col gap-4">
         {history.map((gp) => (
