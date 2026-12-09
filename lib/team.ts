@@ -1,7 +1,9 @@
 import { getAllMonthsNumbers } from "./card-data";
 import { getSettingsFor } from "./default-settings";
 import type { SellerNumbers } from "./score";
-import { getClosedMonths, getCurrentMonth, getResults, getSellers, isGpClosed } from "./store";
+import { type CareerTotals, careerTotals } from "./seller-stats";
+import { getStandings } from "./standings";
+import { getClosedMonths, getCurrentMonth, getMonths, getResults, getSellers, isGpClosed } from "./store";
 import { MANAGER_FICHAS } from "./team-fichas";
 
 export type TeamGp = {
@@ -82,4 +84,41 @@ export function managerEarnedFichas(): number {
 /** Os números de todos os vendedores em todos os GPs: a carta do chefe de equipe é a média da equipe. */
 export function teamNumbers(): SellerNumbers[] {
   return getSellers().flatMap((seller) => getAllMonthsNumbers(seller.id));
+}
+
+/** Um GP da equipe: a média da nota do mês, os carros contra a meta e as fichas do chefe. */
+export type TeamPoint = TeamGp & { score: number; fichas: number; isCurrent: boolean };
+
+/** A equipe GP a GP, do mais antigo ao mais novo (o de agora vem marcado). */
+export function teamSeries(): TeamPoint[] {
+  const current = getCurrentMonth();
+  return [...getMonths()].sort().flatMap((month) => {
+    const rows = getStandings(month, "score");
+    if (rows.length === 0) return [];
+    const gp = teamGp(month);
+    const isCurrent = month === current && !gp.closed;
+    const score = Math.round((rows.reduce((sum, row) => sum + row.value, 0) / rows.length) * 10) / 10;
+    return [{ ...gp, score, fichas: gp.carFichas + (isCurrent ? 0 : gp.bonusFichas), isCurrent }];
+  });
+}
+
+/** Os totais da loja em todos os GPs: a soma dos vendedores de hoje. */
+export function teamTotals(): CareerTotals {
+  const all = getSellers().map((seller) => careerTotals(seller.id));
+  const months = getMonths().length;
+  const sum = (pick: (totals: CareerTotals) => number) => all.reduce((total, item) => total + pick(item), 0);
+  const cars = sum((item) => item.cars);
+  const accessories = sum((item) => item.accessories);
+  const financed = sum((item) => (item.financePercent / 100) * item.cars);
+  const withAccessories = sum((item) => (item.penetrationPercent / 100) * item.cars);
+  return {
+    months,
+    cars,
+    accessories,
+    financePercent: cars ? (financed / cars) * 100 : 0,
+    penetrationPercent: cars ? (withAccessories / cars) * 100 : 0,
+    ticket: cars ? accessories / cars : 0,
+    financeReturn: sum((item) => item.financeReturn),
+    averageCars: months ? cars / months : 0,
+  };
 }
