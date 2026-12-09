@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · GT Marinho aprovado: as 3 lendárias da Temporada 90 estão prontas
+A mais nova em cima. Formato: `### 2026-12-09 · Foto na largura toda da carta, até o pé, por baixo do nome
+- **Decisão:** na carta com o carro (`CarCard`), a foto ocupa a largura inteira do miolo e desce até o pé da carta, passando por baixo do nome; sai o esmaecido de 28% no pé da foto (fica o degradê escuro do rodapé, que segura a leitura do nome). A faixa de notas continua por cima da foto. A área ficou com 0,69 de proporção, a mesma do recorte (0,70): as fotos já salvas não precisam ser refeitas.
+- **Motivo:** "quero que a foto ocupe a largura completa da carta, e vá até o final na parte de baixo, surgindo por baixo das letras do nome" (print da carta do Paulo Henrique no celular).
+- **O que mudou:** `components/car-card.tsx` (caixa da foto `inset-x-0 top-[13%] bottom-0`, sem `card-photo-mask`); comentário de `CARD_PHOTO_RATIO` em `lib/photo/cutout.ts`.
+
+### 2026-12-09 · GT Marinho aprovado: as 3 lendárias da Temporada 90 estão prontas
 - **Decisão:** o GT Marinho (azul-marinho com blocos amarelo e branco, rodas douradas, rosa dos ventos dourada no topo da moldura, fundo de pista molhada à noite) entra como a terceira lendária, com vídeo de chegada e anel. Aceito mesmo lembrando um GT alemão real.
 - **Motivo:** "aprovado, joga na main".
 - **O que mudou:** a moldura do Gemini veio baixa (altura/largura 1,46): o meio das laterais foi alongado (cantos e brasão intactos) e o fundo cortado nas laterais, sem esticar, para ficar no formato das outras (1190 / 1966). `pintar.py --fechar` tapa os buracos que o recorte abre em partes brancas dentro do carro. Vídeo de 1.625 ms (quadro 960×280). Catálogo do banco: migração `20261210200000_lendaria_gt_marinho.sql`, aplicada depois do deploy.
