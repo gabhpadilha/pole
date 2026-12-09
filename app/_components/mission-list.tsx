@@ -1,5 +1,5 @@
 import { Check, ChevronDown, Flag } from "lucide-react";
-import { FICHAS, type Mission } from "@/lib/economy";
+import type { Mission } from "@/lib/economy";
 import { formatMoney } from "@/lib/format";
 
 /**
@@ -9,7 +9,9 @@ import { formatMoney } from "@/lib/format";
  */
 export function MissionList({ missions }: { missions: Mission[] }) {
   const done = missions.filter((mission) => mission.done).length;
-  const summary = done === missions.length ? "Todas cumpridas. Novas na segunda." : `${done} de ${missions.length} cumpridas · +${FICHAS.mission} fichas cada`;
+  const total = missions.reduce((sum, mission) => sum + mission.fichas, 0);
+  const summary =
+    done === missions.length ? "Todas cumpridas. Novas na segunda." : `${done} de ${missions.length} cumpridas · valem até ${total} fichas`;
   return (
     <details className="group chamfer-sm bg-night/60 shadow-[inset_0_0_0_1px_var(--color-line)]">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-3 [&::-webkit-details-marker]:hidden">
@@ -60,7 +62,7 @@ function MissionRow({ mission }: { mission: Mission }) {
             mission.done ? "bg-gain/20 text-gain" : "bg-surface-2 text-ink"
           }`}
         >
-          +{FICHAS.mission}
+          +{mission.fichas}
         </span>
       </div>
       <div className="flex items-center gap-2">
