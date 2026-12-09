@@ -31,6 +31,15 @@ const CARD_ART: Record<string, CardArt> = {
     hole: { top: 3.79, right: 6.45, bottom: 3.79, left: 6.45 },
     radius: { x: 5.4, y: 3.2 },
   },
+  // Temporada 90 · Preto e Ouro (épica). Arte: docs/cartas/t90/preto-e-ouro/.
+  "t90-preto-e-ouro": {
+    background: "/cartas/t90/preto-e-ouro-fundo.webp",
+    frame: "/cartas/t90/preto-e-ouro-moldura.webp",
+    aspect: 1218 / 1963,
+    frameBox: { left: -13.71, top: -15.64, width: 127.42, height: 131.23 },
+    hole: { top: 4.38, right: 7.06, bottom: 4.38, left: 7.06 },
+    radius: { x: 5.4, y: 3.2 },
+  },
 };
 
 export function cardArt(editionId: string | undefined, rarity: Rarity): CardArt | undefined {
