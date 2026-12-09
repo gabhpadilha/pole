@@ -50,7 +50,7 @@ export function CloseGp({
 
   function handleClose() {
     startTransition(async () => {
-      const result = await closeGp(month, ranking.slice(0, 3).map((row) => row.seller.id));
+      const result = await closeGp(month, ranking.map((row) => row.seller.id));
       confirmRef.current?.close();
       if (!result.ok) {
         setError(result.message);

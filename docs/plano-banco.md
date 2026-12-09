@@ -31,7 +31,8 @@ Todas decididas em 2026-12-09:
 | `colecao` | vendedor_id, carta_id, quantidade, primeira_em | pk(vendedor_id, carta_id) |
 | `fichas_movimentos` | id, vendedor_id, loja_id, delta, motivo (pacote/repetida/ajuste), ref, criado_em | Só o que não sai das vendas |
 | `missoes` | vendedor_id, semana, tipo, alvo | unique(vendedor_id, semana, tipo) |
-| `presentes` | id, vendedor_id, tipo (boas-vindas/podio), raridade, ref, aberto_em | Criados no encerramento |
+| `presentes` | id, vendedor_id, tipo (boas-vindas/podio), raridade, ref, aberto_em | Criados no encerramento, pela faixa da posição (`regras_economia`) |
+| `regras_economia` | loja_id, vale_desde, settings (fichas das vendas e prêmios do GP) | pk(loja_id, vale_desde). Salva por `salvar_economia`; cada mês usa a última até ele |
 
 **O que é calculado e onde:**
 - **Views:** `resultados_mes` (substitui `getResults`), `progresso_missoes` (missão contra as vendas reais da semana), `saldo_fichas` (fichas das vendas + 20 por missão + `fichas_movimentos`).

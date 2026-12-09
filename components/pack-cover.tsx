@@ -41,7 +41,7 @@ export function packArt(pack: Pack): PackArt {
     ...RARITY_BG[rarity],
     name: PACK_NAMES[rarity],
     caption: "1 carro com a carta",
-    label: pack.id.startsWith("podio-") ? "Prêmio do pódio" : gift ? "Boas-vindas" : "Pacote",
+    label: pack.id.startsWith("podio-") ? "Prêmio do GP" : gift ? "Boas-vindas" : "Pacote",
     title: pack.name,
   };
 }

@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import * as demo from "./data";
 import { ME_COOKIE } from "./me";
+import { type EconomyRules, parseEconomyRules } from "./economy";
 import { type ScoreSettings, parseSettings } from "./score";
 import { createClient } from "./supabase/server";
 import { isDemo } from "./supabase/env";
@@ -41,6 +42,8 @@ type Store = {
   closedGps: Set<string>;
   /** Regras salvas, da mais antiga à mais nova. */
   rules: { from: string; settings: unknown }[];
+  /** Regras da economia salvas (fichas das vendas e prêmios do GP), da mais antiga à mais nova. */
+  economy: { from: string; settings: unknown }[];
   me: Me | null;
 };
 
@@ -103,6 +106,11 @@ export function savedRulesFor(month: string): unknown {
   return store().rules.filter((rule) => rule.from <= month).at(-1)?.settings;
 }
 
+/** As regras da economia que valiam no mês (fichas das vendas e prêmios do GP). */
+export function economyRulesFor(month: string): EconomyRules {
+  return parseEconomyRules(store().economy.filter((rule) => rule.from <= month).at(-1)?.settings);
+}
+
 export function parseSavedRules(saved: unknown, defaults: ScoreSettings): ScoreSettings {
   return saved === undefined ? defaults : parseSettings(JSON.stringify(saved), defaults);
 }
@@ -133,6 +141,7 @@ async function loadDemo(): Promise<Store> {
     yesterday: demo.getYesterdayResults(),
     closedGps: new Set(),
     rules: [],
+    economy: [],
     me: seller
       ? { profileId: seller.id, role: "vendedor", name: seller.name, username: seller.id, seller, chief: null, seenCars: [] }
       : chief
@@ -178,6 +187,7 @@ function emptyStore(today: Date): Store {
     yesterday: new Map(),
     closedGps: new Set(),
     rules: [],
+    economy: [],
     me: null,
   };
 }
@@ -190,7 +200,7 @@ async function loadFromDb(): Promise<Store> {
   const userId = auth?.claims.sub;
   if (!userId) return emptyStore(today);
 
-  const [profiles, shop, days, gps, rules, collection] = await Promise.all([
+  const [profiles, shop, days, gps, rules, collection, economy] = await Promise.all([
     supabase
       .from("perfis")
       .select("id, user_id, usuario, nome, numero, papel, ativo, foto_path, carro_escolhido, par_equipado, carros_vistos, corre")
@@ -200,8 +210,9 @@ async function loadFromDb(): Promise<Store> {
     supabase.from("gps").select("mes"),
     supabase.from("regras").select("vale_desde, settings").order("vale_desde"),
     supabase.rpc("colecao_da_loja"),
+    supabase.from("regras_economia").select("vale_desde, settings").order("vale_desde"),
   ]);
-  for (const result of [profiles, shop, days, gps, rules, collection]) {
+  for (const result of [profiles, shop, days, gps, rules, collection, economy]) {
     if (result.error) throw new Error(`Não deu para ler a loja: ${result.error.message}`);
   }
 
@@ -264,6 +275,10 @@ async function loadFromDb(): Promise<Store> {
     yesterday,
     closedGps: new Set(((gps.data ?? []) as { mes: string }[]).map((row) => row.mes.slice(0, 7))),
     rules: ((rules.data ?? []) as { vale_desde: string; settings: unknown }[]).map((row) => ({
+      from: row.vale_desde.slice(0, 7),
+      settings: row.settings,
+    })),
+    economy: ((economy.data ?? []) as { vale_desde: string; settings: unknown }[]).map((row) => ({
       from: row.vale_desde.slice(0, 7),
       settings: row.settings,
     })),

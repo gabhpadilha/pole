@@ -4,7 +4,7 @@ import { randomInt } from "node:crypto";
 import { refresh } from "next/cache";
 import { USERNAME_PATTERN, isDemo } from "@/lib/supabase/env";
 import { createClient, friendlyError } from "@/lib/supabase/server";
-import { parseMissionSettings } from "@/lib/economy";
+import { type EconomyRules, isValidEconomyRules, parseMissionSettings } from "@/lib/economy";
 
 /** Tudo o que só o gerente faz. O banco confere de novo se quem pede é o gerente da loja. */
 
@@ -188,12 +188,36 @@ export async function saveMissionSettings(input: unknown): Promise<ActionResult>
   return { ok: true };
 }
 
-/** Encerra o GP (AAAA-MM) e entrega os pacotes do pódio, na ordem P1, P2, P3. */
-export async function closeGp(month: string, podium: string[]): Promise<ActionResult> {
+/** Guarda as fichas das vendas e os prêmios do GP. Valem do GP atual em diante. */
+export async function saveEconomyRules(input: unknown): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (!isValidEconomyRules(input)) return { ok: false, message: "Confira os valores: fichas de 0 a 50 e mínimo de 0 a 20 carros." };
+  const rules: EconomyRules = {
+    sales: { car: input.sales.car, withAccessory: input.sales.withAccessory, financed: input.sales.financed },
+    prizes: {
+      first: input.prizes.first,
+      podium: input.prizes.podium,
+      upper: input.prizes.upper,
+      lower: input.prizes.lower,
+      minCars: input.prizes.minCars,
+    },
+  };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("salvar_economia", { p_settings: rules });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}
+
+/** Encerra o GP (AAAA-MM) e entrega os prêmios. `ranking`: a classificação inteira, do P1 ao último. */
+export async function closeGp(month: string, ranking: string[]): Promise<ActionResult> {
   if (isDemo) return DEMO;
   if (!/^\d{4}-\d{2}$/.test(month)) return { ok: false, message: "GP inválido." };
+  if (!Array.isArray(ranking) || ranking.length > 200 || ranking.some((id) => typeof id !== "string")) {
+    return { ok: false, message: "Confira a classificação." };
+  }
   const supabase = await createClient();
-  const { error } = await supabase.rpc("encerrar_gp", { p_mes: `${month}-01`, p_podio: podium.slice(0, 3) });
+  const { error } = await supabase.rpc("encerrar_gp", { p_mes: `${month}-01`, p_podio: ranking });
   if (error) return { ok: false, message: friendlyError(error, "Não deu para encerrar o GP. Tente de novo.") };
   refresh();
   return { ok: true };

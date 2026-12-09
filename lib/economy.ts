@@ -17,14 +17,87 @@ export const FICHAS = {
   mission: 20,
 } as const;
 
-/** Fichas que as vendas de um mês renderam. */
-export function salesFichas(result: MonthResult | undefined): number {
-  if (!result) return 0;
+// ---------- Regras da economia (nas mãos do gerente, 2026-12-09) ----------
+
+/** Fichas que cada venda rende para o vendedor. */
+export type SalesFichasRule = { car: number; withAccessory: number; financed: number };
+/** O pacote de uma faixa da classificação, ou nada. */
+export type GpPrize = Rarity | "nenhum";
+/** Prêmios do GP por faixa: 1º; 2º e 3º; do 4º até a metade; da metade para baixo. */
+export type GpPrizes = { first: GpPrize; podium: GpPrize; upper: GpPrize; lower: GpPrize; minCars: number };
+export type EconomyRules = { sales: SalesFichasRule; prizes: GpPrizes };
+
+export const SALES_FICHAS_MAX = 50;
+export const MIN_CARS_MAX = 20;
+export const GP_PRIZE_OPTIONS: GpPrize[] = ["lendaria", "epica", "rara", "comum", "nenhum"];
+
+export const DEFAULT_ECONOMY_RULES: EconomyRules = {
+  sales: { car: FICHAS.car, withAccessory: FICHAS.withAccessory, financed: FICHAS.financed },
+  prizes: { first: "lendaria", podium: "epica", upper: "rara", lower: "comum", minCars: 1 },
+};
+
+function isWhole(value: unknown, max: number): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= max;
+}
+
+function isGpPrize(value: unknown): value is GpPrize {
+  return typeof value === "string" && (GP_PRIZE_OPTIONS as string[]).includes(value);
+}
+
+/** Lê as regras salvas, item por item; o que faltar ou estiver errado fica no padrão. */
+export function parseEconomyRules(raw: unknown): EconomyRules {
+  const base = DEFAULT_ECONOMY_RULES;
+  const value = typeof raw === "object" && raw !== null ? (raw as Record<string, unknown>) : {};
+  const sales = typeof value.sales === "object" && value.sales !== null ? (value.sales as Record<string, unknown>) : {};
+  const prizes = typeof value.prizes === "object" && value.prizes !== null ? (value.prizes as Record<string, unknown>) : {};
+  const fichas = (key: keyof SalesFichasRule) => (isWhole(sales[key], SALES_FICHAS_MAX) ? sales[key] : base.sales[key]);
+  const prize = (key: Exclude<keyof GpPrizes, "minCars">) => (isGpPrize(prizes[key]) ? prizes[key] : base.prizes[key]);
+  return {
+    sales: { car: fichas("car"), withAccessory: fichas("withAccessory"), financed: fichas("financed") },
+    prizes: {
+      first: prize("first"),
+      podium: prize("podium"),
+      upper: prize("upper"),
+      lower: prize("lower"),
+      minCars: isWhole(prizes.minCars, MIN_CARS_MAX) ? prizes.minCars : base.prizes.minCars,
+    },
+  };
+}
+
+/** Confere as regras que o gerente mandou salvar (sem completar com o padrão). */
+export function isValidEconomyRules(raw: unknown): raw is EconomyRules {
+  if (typeof raw !== "object" || raw === null) return false;
+  const { sales, prizes } = raw as Record<string, unknown>;
+  if (typeof sales !== "object" || sales === null || typeof prizes !== "object" || prizes === null) return false;
+  const s = sales as Record<string, unknown>;
+  const p = prizes as Record<string, unknown>;
   return (
-    result.cars * FICHAS.car +
-    result.carsWithAccessories * FICHAS.withAccessory +
-    result.carsFinanced * FICHAS.financed
+    (["car", "withAccessory", "financed"] as const).every((key) => isWhole(s[key], SALES_FICHAS_MAX)) &&
+    (["first", "podium", "upper", "lower"] as const).every((key) => isGpPrize(p[key])) &&
+    isWhole(p.minCars, MIN_CARS_MAX)
   );
+}
+
+/** Fichas que as vendas de um mês renderam, com a regra que valia naquele GP. */
+export function salesFichas(result: MonthResult | undefined, rule: SalesFichasRule = DEFAULT_ECONOMY_RULES.sales): number {
+  if (!result) return 0;
+  return result.cars * rule.car + result.carsWithAccessories * rule.withAccessory + result.carsFinanced * rule.financed;
+}
+
+/** A última posição da faixa "do 4º até a metade": a metade da classificação, arredondada para cima. */
+export function upperBandEnd(total: number): number {
+  return Math.ceil(total / 2);
+}
+
+/**
+ * O pacote que a posição ganha no fim do GP, ou undefined. `total` é o tamanho da
+ * classificação e `cars`, os carros que o piloto vendeu no GP. Igual a `encerrar_gp` no banco.
+ */
+export function gpPrize(position: number, total: number, cars: number, prizes: GpPrizes): Rarity | undefined {
+  if (position < 1 || position > total || cars < prizes.minCars) return undefined;
+  const band =
+    position === 1 ? prizes.first : position <= 3 ? prizes.podium : position <= upperBandEnd(total) ? prizes.upper : prizes.lower;
+  return band === "nenhum" ? undefined : band;
 }
 
 // ---------- Missões da semana ----------
@@ -164,13 +237,11 @@ export const WELCOME_PACK: Pack = {
   rarity: "rara",
 };
 
-/** Prêmio do pódio de um GP fechado: P1 ganha um pacote Épico, P2 e P3 um Raro. */
-export function podiumPack(month: string, position: number): Pack | undefined {
-  if (position < 1 || position > 3) return undefined;
-  const rarity: Rarity = position === 1 ? "epica" : "rara";
+/** O pacote que um piloto ganhou no fim de um GP (a raridade vem da faixa da posição dele). */
+export function gpPrizePack(month: string, position: number, rarity: Rarity): Pack {
   return {
     id: `podio-${month}`,
-    name: `Prêmio do pódio · P${position}`,
+    name: `Prêmio do GP · P${position}`,
     description: `Pacote ${PACK_NAMES[rarity]}`,
     price: 0,
     rarity,
