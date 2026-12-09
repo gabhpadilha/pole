@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Os 6 troféus de estatística, com o CON
+- **Decisão:** no fim de cada GP, quem tem o maior valor em cada estatística (VOL, ACE, FIN, PEN, APC, CON) ganha o troféu dela; empate dá a todos; valor zero não dá. O CON fica, mesmo que repita com o mesmo piloto em vários GPs.
+- **Motivo:** "Aprovado, pode juntar na main com o CON".
+- **O que mudou:** `lib/trophies.ts` (`kind: "stat"`, `statLeaders`, com as regras que valiam em cada GP). Não contam em vitórias nem pódios.
+
 ### 2026-12-09 · Conquistas apagadas; troféus atuais ficam; empate dá troféu a todos
 - **Decisão:** saem as conquistas (bronze, prata e ouro com progresso). Vitória, pódio e recorde da loja continuam como troféus, junto com os 6 de estatística. Empate numa estatística: todos ganham.
 - **Motivo:** "O de conquista pode apagar. Esse aí eu nem tinha pedido"; "se empatar pode dar o troféu pros dois".

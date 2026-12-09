@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Sala de troféus no formato da Coleção do Cancha
+- **Decisão:** `/vendedores/[id]/trofeus` com abas Estatísticas | Troféus (as duas páginas), resumo com o total e a contagem por tipo (só os tipos ganhos), último troféu em destaque, galeria com filtros que quebram linha, troféus por GP (os 2 mais novos abertos), 3 por linha e painel de detalhes ao tocar. Sem pôr na carta, sem compartilhar. Emblemas em SVG até a arte do Gemini.
+- **Motivo:** "Se inspire na galeria de insígnias do cancha para fazer a sala de troféus"; aprovou a prévia: "Aprovado, pode juntar na main com o CON".
+- **O que mudou:** `app/vendedores/[id]/trofeus/`, `components/stats/profile-tabs.tsx`, `lib/trophy-labels.ts`; o atalho Troféus do Início abre a sala.
+
 ### 2026-12-10 · Eu só com configuração
 - **Decisão:** o Eu tem topo (foto ou iniciais, nome, número), "Sua foto", "Conta" (você entra como…, trocar senha, sair; no modo demonstração, trocar de piloto) e "Atalhos" (Minhas estatísticas, Como funciona, Gestão no celular). Sem carta nem números. O gerente que não corre vê o mesmo, sem a foto; uma experiência própria para ele vem depois das tarefas da lista.
 - **Motivo:** "a parte do eu vai ficar só para a parte de gerenciamento… é mais de configuração"; aprovou a prévia: "Aprovo, pro gerente vamos criar alguma coisa específica após terminarmos essas features".
