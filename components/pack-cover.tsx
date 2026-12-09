@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import { PACK_NAMES, type Pack } from "@/lib/economy";
 import { RARITY_RGB, type Rarity } from "@/lib/skins";
+import { PoleSymbol, PoleWordmark } from "@/components/brand/pole-logo";
 
 /**
  * Capa do pacote, feita em código (ideia do `pack-cover.tsx` do Cancha Club): uma arte só, usada na vitrine, em "Meus pacotes"
- * e na abertura. Fita VHS dos anos 90: tampa com zebra, linhas de varredura e o nome em `race-retro`. Escala pela largura da capa
- * (unidades `cqw`), então serve de 30 a 260 px. O que muda por pacote é a cor, o nome e o selo.
+ * e na abertura. Marca "Grade de largada": papel preto metalizado, tampa quadriculada, o logo POLE no alto e o P gigante
+ * na cor da raridade saindo pela direita. Escala pela largura da capa (unidades `cqw`), então serve de 30 a 260 px.
+ * O que muda por pacote é a cor da raridade, o nome e o selo.
  */
 
 /** Altura da tampa (a parte que voa na abertura), em % da capa. */
@@ -22,14 +24,16 @@ type PackArt = {
   label: string;
   /** Nome do pacote nas listas. */
   title: string;
+  /** O lendário ganha o P mais aceso. */
+  legendary: boolean;
 };
 
 /** Fundo de cada raridade: a cor dela escurecida. */
 const RARITY_BG: Record<Rarity, { from: string; to: string }> = {
-  comum: { from: "#2a3038", to: "#0f1215" },
-  rara: { from: "#0f2552", to: "#060c1c" },
-  epica: { from: "#2e1250", to: "#10061c" },
-  lendaria: { from: "#4a2a06", to: "#180d02" },
+  comum: { from: "#1c1c1e", to: "#121214" },
+  rara: { from: "#0c1a38", to: "#05090f" },
+  epica: { from: "#1f0c36", to: "#08040e" },
+  lendaria: { from: "#3a2205", to: "#100a02" },
 };
 
 /** Os dados visuais de qualquer pacote do Box: a cor é a da raridade do carro que vem. */
@@ -43,6 +47,7 @@ export function packArt(pack: Pack): PackArt {
     caption: "1 carro com a carta",
     label: pack.id.startsWith("podio-") ? "Prêmio do GP" : gift ? "Boas-vindas" : "Pacote",
     title: pack.name,
+    legendary: rarity === "lendaria",
   };
 }
 
@@ -64,23 +69,12 @@ const CLIP_ALL = `polygon(${CRIMP},100% 100%,0% 100%)`;
 const CLIP_CAP = `polygon(${CRIMP},${[...tearEdge()].reverse().join(",")})`;
 const CLIP_BODY = `polygon(${tearEdge().join(",")},100% 100%,0% 100%)`;
 
-/** Linhas de varredura de fita VHS, em SVG (caixa 21 x 32, a proporção da capa). */
-function Scanlines() {
-  const lines: string[] = [];
-  for (let y = 0.4; y < 32; y += 0.7) lines.push(`M0 ${y.toFixed(1)}H21`);
-  return (
-    <svg aria-hidden viewBox="0 0 21 32" preserveAspectRatio="none" className="absolute inset-0 size-full">
-      <path d={lines.join("")} fill="none" stroke="rgba(0,0,0,.28)" strokeWidth="0.22" />
-    </svg>
-  );
-}
-
 /** Brilho de papel metalizado na diagonal. */
 function Sheen() {
   return (
     <div
       aria-hidden
-      className="absolute inset-0 bg-[linear-gradient(118deg,transparent_30%,rgba(255,255,255,0.12)_42%,transparent_54%,transparent_66%,rgba(255,255,255,0.07)_72%,transparent_80%)]"
+      className="absolute inset-0 bg-[linear-gradient(118deg,transparent_30%,rgba(255,255,255,0.1)_42%,transparent_54%,transparent_66%,rgba(255,255,255,0.06)_72%,transparent_80%)]"
     />
   );
 }
@@ -100,51 +94,65 @@ export function PackCover({ pack, className = "", part = "all" }: PackCoverProps
 
 function PackCoverBase({ art, className, part }: { art: PackArt; className: string; part: "all" | "cap" | "body" }) {
   const { rgb } = art;
-  const inset = `${PACK_CAP_PERCENT + 3.5}% 5.5% 4.5% 5.5%`;
   const clip = part === "cap" ? CLIP_CAP : part === "body" ? CLIP_BODY : CLIP_ALL;
   const body: ReactNode = (
     <>
-      {/* Tampa: faixa escura com a zebra no pé e a emenda embaixo. */}
+      {/* Tampa: a bandeira quadriculada, escurecendo para baixo, e a emenda na cor da raridade. */}
+      <div className="checker absolute inset-x-0 top-0" style={{ height: `${PACK_CAP_PERCENT}%`, backgroundSize: "7cqw 7cqw" }} />
       <div
         className="absolute inset-x-0 top-0"
-        style={{ height: `${PACK_CAP_PERCENT}%`, background: "linear-gradient(180deg, rgba(255,255,255,.1), rgba(0,0,0,.28))" }}
+        style={{ height: `${PACK_CAP_PERCENT}%`, background: "linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.75))" }}
       />
+      <div className="absolute inset-x-0" style={{ top: `${PACK_CAP_PERCENT}%`, height: "0.9cqw", background: `rgb(${rgb})` }} />
+
+      {/* O P gigante saindo pela direita, com a luz da raridade por trás. */}
       <div
-        className="zebra absolute inset-x-0 opacity-90"
-        style={{ top: `${PACK_CAP_PERCENT - 4.2}%`, height: "2.6cqw" }}
+        className="absolute inset-0"
+        style={{ background: `radial-gradient(70% 45% at 78% 52%, rgba(${rgb},.28), transparent 70%)` }}
       />
-      <div className="absolute inset-x-0" style={{ top: `${PACK_CAP_PERCENT}%`, height: "0.7cqw", background: `rgba(${rgb},.55)` }} />
-      {/* Moldura fina da parte de baixo. */}
-      <div className="absolute rounded-[2cqw]" style={{ inset, border: `0.7cqw solid rgba(${rgb},.5)` }} />
-      <div className="absolute flex flex-col items-center justify-center text-center" style={{ inset, gap: "3.4cqw" }}>
-        <span className="race-retro leading-none" style={{ fontSize: "17cqw", color: `rgb(${rgb})`, letterSpacing: "0.02em" }}>
-          POLE<span className="text-white">.</span>
-        </span>
-        <div className="flex flex-col items-center @max-[90px]:hidden" style={{ gap: "3cqw" }}>
-          <span
-            className="race-retro leading-none whitespace-nowrap text-white uppercase"
-            style={{ fontSize: art.name.length > 9 ? "11cqw" : art.name.length > 6 ? "14cqw" : "17cqw" }}
-          >
-            {art.name}
-          </span>
-          <span className="leading-none font-medium tracking-wide text-white/75 uppercase" style={{ fontSize: "5.2cqw" }}>
-            {art.caption}
-          </span>
-          <span
-            className="rounded-full leading-none font-semibold tracking-wider uppercase"
-            style={{
-              fontSize: "4.6cqw",
-              padding: "1.6cqw 3.6cqw",
-              color: `rgb(${rgb})`,
-              background: `rgba(${rgb},.12)`,
-              border: `0.5cqw solid rgba(${rgb},.45)`,
-            }}
-          >
-            {art.label}
-          </span>
-        </div>
+      <div className="absolute" style={{ top: "24%", right: "-22%", height: "64%", aspectRatio: "34 / 40", color: `rgba(${rgb},${art.legendary ? ".34" : ".22"})` }}>
+        <PoleSymbol flag={false} className="size-full" title="" />
       </div>
-      <Scanlines />
+
+      {/* Marca no alto, nome e selo embaixo, tudo alinhado à esquerda. */}
+      <div className="absolute text-white" style={{ top: `${PACK_CAP_PERCENT + 6}%`, left: "9%", width: "46%" }}>
+        <PoleWordmark className="h-auto w-full" title="" />
+      </div>
+      <div className="absolute flex flex-col items-start @max-[90px]:hidden" style={{ left: "9%", right: "9%", bottom: "11%", gap: "2.6cqw" }}>
+        <span className="leading-none font-semibold text-white/70" style={{ fontSize: "5.4cqw" }}>
+          {art.label}
+        </span>
+        <span
+          className="race leading-[0.9] whitespace-nowrap"
+          style={{ fontSize: art.name.length > 6 ? "15cqw" : "18cqw", color: `rgb(${rgb})` }}
+        >
+          {art.name}
+        </span>
+        <span className="leading-none font-medium text-white/80" style={{ fontSize: "5.4cqw" }}>
+          {art.caption}
+        </span>
+      </div>
+
+      {/* Pé: a faixa da raridade com a escada quadriculada, como a base do P. */}
+      <div className="absolute inset-x-0 bottom-0" style={{ height: "4cqw", background: `rgb(${rgb})` }} />
+      {[0, 1].map((row) =>
+        [0, 1, 2, 3, 4, 5, 6, 7].map((col) =>
+          (col + row) % 2 === 0 ? null : (
+            <span
+              key={`${row}-${col}`}
+              className="absolute"
+              style={{
+                width: "3cqw",
+                height: "3cqw",
+                left: `${col * 3}cqw`,
+                bottom: `${4 + row * 3}cqw`,
+                background: `rgb(${rgb})`,
+                opacity: 1 - col * 0.12 - row * 0.2,
+              }}
+            />
+          ),
+        ),
+      )}
       <Sheen />
     </>
   );
@@ -152,7 +160,7 @@ function PackCoverBase({ art, className, part }: { art: PackArt; className: stri
     <div aria-hidden className={`@container relative aspect-[21/32] shrink-0 ${className}`}>
       <div
         className="absolute inset-0"
-        style={{ clipPath: clip, background: `linear-gradient(165deg, ${art.from} 0%, ${art.to} 62%, ${art.from} 100%)` }}
+        style={{ clipPath: clip, background: `linear-gradient(165deg, ${art.from} 0%, #000 58%, ${art.to} 100%)` }}
       >
         {body}
       </div>

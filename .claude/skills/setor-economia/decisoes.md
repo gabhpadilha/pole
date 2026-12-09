@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Capa dos pacotes com a marca nova
+- **Decisão:** a capa do pacote (`components/pack-cover.tsx`) deixa a fita VHS e segue a marca "Grade de largada": papel preto metalizado, tampa quadriculada, emenda na cor da raridade, o logo POLE no alto, o P gigante na cor da raridade saindo pela direita, o nome da raridade em Archivo larga e o pé com a faixa e a escada quadriculada. O lendário tem o P mais aceso. A abertura usa a mesma capa.
+- **Motivo:** "usando essa nova identidade visual nossa, pode fazer a capinha para os pacotinhos… usando a logo e tal".
+- **O que mudou:** só `components/pack-cover.tsx` (saíram as linhas de varredura e a zebra).
+
 ### 2026-12-09 · Fichas das vendas e prêmios do GP nas mãos do gerente
 - **Decisão:** em Regras, o gerente define as fichas de cada venda (carro, + acessório, + financiado na loja; de 0 a 50 cada; padrão 10, 5, 5) e o pacote de cada faixa da classificação no fim do GP (1º Lendário, 2º e 3º Épico, do 4º até a metade Raro, da metade para baixo Comum; cada faixa pode ser "Nada"). Para ganhar prêmio, o piloto precisa ter vendido um mínimo de carros no GP (padrão 1, de 0 a 20). A regra vale do GP em que foi salva em diante: vendas de GPs passados mantêm o valor da época (senão o saldo de quem já gastou podia ficar negativo); o GP encerrado usa a regra que valia nele. Repetida continua virando metade do preço em fichas. As fichas do chefe de equipe ficam fixas (ele não define o próprio pagamento). Os pesos da nota já eram do gerente.
 - **Motivo:** "quero deixar o mais customizável possível essa questão das regras, economia, na mão do gestor"; "acho melhor pacote (vencedor pacote lendário, pódio épico, uma parte do ranking raro, outra parte comum)". Aprovou a proposta e a prévia com "Ok".
