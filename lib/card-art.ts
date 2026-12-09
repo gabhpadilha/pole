@@ -72,6 +72,15 @@ const CARD_ART: Record<string, CardArt> = {
     radius: { x: 5.4, y: 3.2 },
     ring: "/cartas/t90/gt-sol-anel.webp",
   },
+  "t90-gt-marinho": {
+    background: "/cartas/t90/gt-marinho-fundo.webp",
+    frame: "/cartas/t90/gt-marinho-moldura.webp",
+    aspect: 1190 / 1966,
+    frameBox: { left: -15.21, top: -21.52, width: 130.42, height: 142.73 },
+    hole: { top: 4.58, right: 7.56, bottom: 4.58, left: 7.56 },
+    radius: { x: 5.4, y: 3.2 },
+    ring: "/cartas/t90/gt-marinho-anel.webp",
+  },
 };
 
 export function cardArt(editionId: string | undefined, rarity: Rarity): CardArt | undefined {

@@ -51,6 +51,7 @@ export const EVENT_CARS: EventCar[] = [
   { id: "turismo-verde", name: "Turismo Verde", rarity: "epica", body: "#1d4fb8", stripes: ["#2fae5a", "#1d4fb8"], event: LATEST_EVENT },
   { id: "gt-flecha", name: "GT Flecha", rarity: "lendaria", body: "#d4202a", stripes: ["#f4f5f7", "#d4202a"], event: LATEST_EVENT, arrival: { aspect: 960 / 348, ms: 1625 } },
   { id: "gt-sol", name: "GT Sol", rarity: "lendaria", body: "#f2b705", stripes: ["#f4f5f7", "#d4202a"], event: LATEST_EVENT, arrival: { aspect: 960 / 334, ms: 2458 } },
+  { id: "gt-marinho", name: "GT Marinho", rarity: "lendaria", body: "#1d2f5c", stripes: ["#f2b705", "#f4f5f7"], event: LATEST_EVENT, arrival: { aspect: 960 / 280, ms: 1625 } },
 ];
 
 export function eventCarImage(car: EventCar, view: CarView): string {

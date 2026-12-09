@@ -55,6 +55,15 @@ def cut_with_model(img: Image.Image) -> np.ndarray | None:
     return np.asarray(cut.getchannel("A"), dtype=np.float32) / 255
 
 
+def fill_holes(alpha: np.ndarray, level: float = 0.15) -> np.ndarray:
+    """Deixa opaco tudo o que fica por dentro do contorno do carro."""
+    from scipy.ndimage import binary_erosion, binary_fill_holes, gaussian_filter
+
+    inside = binary_erosion(binary_fill_holes(alpha > level), iterations=3)
+    solid = gaussian_filter(inside.astype(np.float32), 1.0)
+    return np.maximum(alpha, solid)
+
+
 def hsv(rgb: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     mx, mn = rgb.max(axis=2), rgb.min(axis=2)
     v = mx
@@ -127,6 +136,11 @@ def main() -> None:
     parser.add_argument("--largura", type=int, default=900)
     parser.add_argument("--mascara", action="store_true", help="Salva também a máscara da pintura, para conferir.")
     parser.add_argument(
+        "--fechar",
+        action="store_true",
+        help="Tapa os buracos que o recorte abre em partes brancas por dentro do carro (placas de número, faixas).",
+    )
+    parser.add_argument(
         "--rodas",
         default="",
         help='Vista de lado: aros que giram, "x,y,r;x,y,r" em pixels da imagem original (centro e raio do aro).',
@@ -142,6 +156,8 @@ def main() -> None:
     alpha = cut_with_model(img)
     if alpha is None:
         alpha = cut_background(rgb)
+    if args.fechar:
+        alpha = fill_holes(alpha)
     # Corta rente ao carro, com uma margem pequena.
     ys, xs = np.nonzero(alpha > 0.05)
     pad = 8
