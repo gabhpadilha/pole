@@ -196,11 +196,17 @@ export function CarCard({ seller, numbers, defaults, frame, carName, car, hideCa
       <div className={`relative isolate ${hideCar ? "" : "pb-[30%]"}`} style={style}>
         <RarityPieces frame={frame} art />
         <div className="relative w-full" style={{ aspectRatio: art.aspect }}>
-          {/* Fundo do Gemini, cortado no canto de fora da moldura */}
+          {/* Fundo do Gemini, recolhido até o meio da faixa da moldura (que é sólida), para não vazar no canto */}
           <div
             aria-hidden
-            className="absolute inset-0 overflow-hidden bg-night"
-            style={{ borderRadius: `${art.radius.x}% / ${art.radius.y}%` }}
+            className="absolute overflow-hidden bg-night"
+            style={{
+              top: `${art.hole.top / 2}%`,
+              right: `${art.hole.right / 2}%`,
+              bottom: `${art.hole.bottom / 2}%`,
+              left: `${art.hole.left / 2}%`,
+              borderRadius: `${art.radius.x}% / ${art.radius.y}%`,
+            }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={art.background} alt="" className="size-full object-cover" />

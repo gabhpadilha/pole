@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Na abertura do pacote, só o design da carta
+A mais nova em cima. Formato: `### 2026-12-09 · Fundo da carta de arte não passa da moldura; Preto e Ouro entra
+- **Decisão:** o fundo das cartas de arte (épica e lendária) fica dentro da moldura e não vaza nos cantos. O Preto e Ouro (2ª épica) foi aceito como está, mesmo parecido com um sedã alemão real de 1990.
+- **Motivo:** "o fundo parece estar vazando a carta. Ajusta o fundo para ele ficar dentro da borda". Sobre o carro: "não tem problema, pode seguir assim. Por enquanto não tem nada oficial".
+- **O que mudou:** em `components/car-card.tsx` o fundo vai só até o meio da faixa da moldura (metade do `hole` de cada lado), que é sólida e cobre o resto. Vale para todas as cartas de arte, sem medir de novo. Carta do Preto e Ouro: `t90-preto-e-ouro`, montada com a borda de 86 px.
+
+### 2026-12-09 · Na abertura do pacote, só o design da carta
 - **Decisão:** a carta que gira na abertura do pacote mostra só a moldura e o fundo, sem nota, stats, foto e nome, como no Cancha. Na garagem e no perfil, a carta continua completa.
 - **Motivo:** "só aparecendo a borda e o fundo ali fica mais interessante na revelação… se a pessoa não tem a foto dela ali, fica aquele personagem pretinho ali, mó feio".
 - **O que mudou:** a `CarCard` ganhou `designOnly`, usado em `components/pack-stage.tsx`. A regra do insulfilm ficou nas "Regras que não mudam" da `linha-de-montagem`.
