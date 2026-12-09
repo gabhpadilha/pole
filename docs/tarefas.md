@@ -15,7 +15,7 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - **Empate numa estatística: todos os empatados ganham.**
 - **Setores:** Corrida (quem ganha), Estúdio de cartas (arte do troféu) e Interface (galeria).
 - **Feito (2026-12-10):** a sala, com emblemas provisórios (veja "Feito").
-- **Falta:** a arte de cada troféu no Gemini, com a campanha do mês (entra no `TrophyEmblem`). Fica para o fim.
+- **Feito (2026-12-10):** as artes da Temporada 90 (5 troféus do Gemini). Próximos eventos: um roteiro novo no tema de cada um.
 
 ## Feito
 

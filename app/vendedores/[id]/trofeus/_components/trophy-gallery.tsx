@@ -114,7 +114,7 @@ export function TrophyGallery({ trophies }: { trophies: Trophy[] }) {
                         className="flex w-full flex-col items-center gap-1.5 transition-transform active:scale-[0.96]"
                       >
                         <span className="chamfer-sm flex aspect-square w-full items-center justify-center bg-night">
-                          <TrophyEmblem category={trophyCategory(trophy)} position={trophy.position} className="size-16" />
+                          <TrophyEmblem category={trophyCategory(trophy)} position={trophy.position} month={trophy.month} art className="size-[86%]" />
                         </span>
                         <span className="w-full truncate text-center text-xs text-muted">{trophyName(trophy)}</span>
                       </button>
@@ -154,7 +154,7 @@ function TrophyDetails({ trophy, onClose }: { trophy: Trophy; onClose: () => voi
       >
         <X className="size-5" strokeWidth={1.5} aria-hidden />
       </button>
-      <TrophyEmblem category={trophyCategory(trophy)} position={trophy.position} className="-mt-6 size-36" />
+      <TrophyEmblem category={trophyCategory(trophy)} position={trophy.position} month={trophy.month} art className="-mt-6 h-52 w-40" />
       <div className="flex flex-col gap-1">
         <h3 className="race text-2xl leading-tight">{trophyName(trophy)}</h3>
         <p className="text-sm text-muted">{gpName(trophy.month)}</p>
