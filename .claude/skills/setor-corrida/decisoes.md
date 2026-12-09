@@ -1,6 +1,11 @@
 # Decisões · Corrida
 
-A mais nova em cima. Formato: `### 2026-12-10 · GP encerrado fica com a regra que valia nele
+A mais nova em cima. Formato: `### 2026-12-10 · Metas e recordes são do gerente; F&I fica com o percentual real
+- **Decisão:** o app não calcula meta nem recorde pela loja (nada de meta de acessórios automática nem teto no recorde): o gerente ajusta em Regras conforme a loja vende. O percentual de F&I (e o de acessório) fica com o valor real, mesmo com poucos carros: quem financiou todos os carros que vendeu tira 100 nessa estatística.
+- **Motivo:** "valor de meta e quantidade de carros… ele mesmo vai ajustar… não cabe a nós calcularmos"; "se o vendedor vender 2 carros e os 2 tiverem financiamento, é porque ele está fazendo o trabalho dele 100% correto… o que pesa mesmo é a quantidade de carros". Conferido com a loja de meta 5: quem vende 2 e financia os 2 tira 43,2; quem bate a meta sem financiar nenhum tira 55,5.
+- **O que mudou:** nada no código.
+
+### 2026-12-10 · GP encerrado fica com a regra que valia nele
 - **Decisão:** mudar as regras da nota só vale para o GP aberto. Os GPs encerrados ficam com a regra do mês deles, inclusive na carta e na nota geral (que é a média das notas do mês). Os 3 números da carta (CAR, ACE, F&I) são a média de cada GP, cada um com os pesos do seu mês.
 - **Motivo:** "se mudar a regra, só muda a regra pro GP que tá aberto. Os GP que estão fechados não muda nada, daí fica fechado na regra que tava naquele mês."
 - **O que mudou:** `SellerNumbers.settings` (preenchido em `getSellerNumbers` com `getSettingsFor(month)`); `cardScore` usa a regra dos números, e `averageScore` devolve os pilares pela média dos GPs; a regra padrão usa o recorde de antes do GP (`getStoreRecords(before)`, `baseSettings(month)`), então um recorde novo não mexe em GP passado. No banco nada muda: a regra salva já valia do mês em diante.
