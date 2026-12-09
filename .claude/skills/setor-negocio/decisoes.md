@@ -2,6 +2,10 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · Guia de identidade visual em PDF
+- **Decisão:** além do manual com as três direções (`docs/marca/manual-de-marca.html`), existe um guia só da marca aprovada (direção A) em `docs/marca/guia-de-identidade-visual.pdf`: logo e versões, construção, usos incorretos, cores (com tokens e raridades), tipografia, grafismos, ícone, a marca no app, pacotes e verso da carta, material da loja, temas de evento, voz e checklist.
+- **Motivo:** depois dos tutoriais, o dono pediu "faz a guia da identidade visual tbm".
+
 ### 2026-12-09 · Material de treinamento: guia em PDF e vídeo para gerente e vendedor
 - **Decisão:** o treinamento da loja é feito com dois PDFs (gerente, mais detalhado; vendedor) e dois vídeos legendados, em `docs/tutorial/`, com os geradores em `docs/tutorial/fonte/` para refazer quando o app mudar.
 - **Motivo:** o dono pediu "um vídeo e um material em PDF, do passo a passo de cada funcionalidade [...] principalmente para o gerente, que ele vai mexer com essas regras de nota, de premiação".
