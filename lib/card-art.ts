@@ -61,6 +61,17 @@ const CARD_ART: Record<string, CardArt> = {
     radius: { x: 5.4, y: 3.2 },
     ring: "/cartas/t90/gt-flecha-anel.webp",
   },
+  // Temporada 90 · GT Sol (lendária). Arte: docs/cartas/t90/gt-sol/. Borda de 68 px; o miolo
+  // vai até a borda de dentro do filete dourado (o script juntava o vão escuro ao miolo).
+  "t90-gt-sol": {
+    background: "/cartas/t90/gt-sol-fundo.webp",
+    frame: "/cartas/t90/gt-sol-moldura.webp",
+    aspect: 1258 / 2046,
+    frameBox: { left: -11.69, top: -13.15, width: 123.37, height: 125.9 },
+    hole: { top: 4.15, right: 6.76, bottom: 4.15, left: 6.76 },
+    radius: { x: 5.4, y: 3.2 },
+    ring: "/cartas/t90/gt-sol-anel.webp",
+  },
 };
 
 export function cardArt(editionId: string | undefined, rarity: Rarity): CardArt | undefined {
