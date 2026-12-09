@@ -5,6 +5,7 @@ A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o 
 ### 2026-12-09 · Material de treinamento: guia em PDF e vídeo para gerente e vendedor
 - **Decisão:** o treinamento da loja é feito com dois PDFs (gerente, mais detalhado; vendedor) e dois vídeos legendados, em `docs/tutorial/`, com os geradores em `docs/tutorial/fonte/` para refazer quando o app mudar.
 - **Motivo:** o dono pediu "um vídeo e um material em PDF, do passo a passo de cada funcionalidade [...] principalmente para o gerente, que ele vai mexer com essas regras de nota, de premiação".
+- **Ajuste no mesmo dia:** o dono pediu vídeo "realmente detalhado, explicando todas as premissas" e "em formato de tela de celular" (só vertical). Os vídeos viraram 21 min (gerente) e 10min30 (vendedor), em 1080×1920.
 - **Pendente:** os vídeos não têm narração (sem serviço de voz liberado e sem gasto); o dono pode gravar a voz por cima.
 
 ### 2026-12-09 · Marca do Pole: direção A, "Grade de largada"
