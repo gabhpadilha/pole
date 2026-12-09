@@ -1,11 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useLocalValue } from "@/hooks/use-local-value";
-import { useScoreSettings } from "@/hooks/use-score-settings";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
-import { photoKey } from "@/lib/storage-keys";
 import { tierForScore } from "@/lib/garage";
 import { TierBadge } from "./tier-badge";
 
@@ -44,8 +41,8 @@ function Rivet({ className }: { className: string }) {
  * - Por cima, a textura de fita: linhas de varredura e o texto da tela do videocassete.
  */
 export function RetroCard({ seller, numbers, defaults, previewScore }: RetroCardProps) {
-  const { settings } = useScoreSettings(defaults);
-  const photo = useLocalValue(photoKey(seller.id));
+  const settings = defaults;
+  const photo = seller.photoUrl;
   const { overall, stats } = averageScore(numbers, settings);
   const score = previewScore ?? displayScore(overall);
   const tier = tierForScore(score);

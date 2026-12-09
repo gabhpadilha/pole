@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { writeLocalValue } from "@/hooks/use-local-value";
-import { useScoreSettings } from "@/hooks/use-score-settings";
+import { useState, useTransition } from "react";
+import { saveRules } from "@/app/gestao/_actions/manager";
 import { formatMoney } from "@/lib/format";
 import { GOAL_SCORE, RECORD_SCORE, STATS, type ScoreSettings, type StatKey, totalWeight } from "@/lib/score";
-import { SETTINGS_KEY } from "@/lib/storage-keys";
 
 /** Como cada estatística é medida, para explicar quanto vale cada pedaço. */
 const UNITS: Record<StatKey, { step: number; each: string; show: (value: number) => string }> = {
@@ -19,8 +17,9 @@ const UNITS: Record<StatKey, { step: number; each: string; show: (value: number)
 
 const points = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
-export function RulesForm({ defaults }: { defaults: ScoreSettings }) {
-  const { settings, isCustom } = useScoreSettings(defaults);
+/** `defaults`: as regras de hoje (as salvas ou as padrão); `base`: as padrão, para o "voltar". */
+export function RulesForm({ defaults, base, isCustom }: { defaults: ScoreSettings; base: ScoreSettings; isCustom: boolean }) {
+  const settings = defaults;
   // Fica aqui em cima porque o formulário é recriado quando as regras salvas mudam.
   const [isSaved, setIsSaved] = useState(false);
   return (
@@ -28,6 +27,7 @@ export function RulesForm({ defaults }: { defaults: ScoreSettings }) {
       key={JSON.stringify(settings)}
       initial={settings}
       isCustom={isCustom}
+      base={base}
       isSaved={isSaved}
       setIsSaved={setIsSaved}
     />
@@ -37,11 +37,14 @@ export function RulesForm({ defaults }: { defaults: ScoreSettings }) {
 type FormProps = {
   initial: ScoreSettings;
   isCustom: boolean;
+  base: ScoreSettings;
   isSaved: boolean;
   setIsSaved: (isSaved: boolean) => void;
 };
 
-function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
+function Form({ initial, isCustom, base, isSaved, setIsSaved }: FormProps) {
+  const [isPending, startTransition] = useTransition();
+  const [error, setError] = useState("");
   const [draft, setDraft] = useState(initial);
 
   const invalid = STATS.filter(({ key }) => !(draft[key].goal > 0) || !(draft[key].record > draft[key].goal));
@@ -61,10 +64,18 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
     setDraft((current) => ({ ...current, [key]: { ...current[key], [field]: Number(value) } }));
   }
 
+  function save(next: ScoreSettings) {
+    startTransition(async () => {
+      const result = await saveRules(next);
+      setError(result.ok ? "" : result.message);
+      setIsSaved(result.ok);
+    });
+  }
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (!canSave) return;
-    setIsSaved(writeLocalValue(SETTINGS_KEY, JSON.stringify(draft)));
+    save(draft);
   }
 
   return (
@@ -153,19 +164,22 @@ function Form({ initial, isCustom, isSaved, setIsSaved }: FormProps) {
       <div className="sticky bottom-20 bg-night/90 py-2 backdrop-blur">
         <button
           type="submit"
-          disabled={!canSave}
+          disabled={!canSave || isPending}
           className="h-11 w-full -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red disabled:opacity-40"
         >
           <span className="inline-block skew-x-10">{isSaved ? "Regras salvas" : "Salvar regras"}</span>
         </button>
       </div>
+      {error && (
+        <p role="alert" className="text-sm font-semibold text-danger">
+          {error}
+        </p>
+      )}
       {isCustom && (
         <button
           type="button"
-          onClick={() => {
-            setIsSaved(false);
-            writeLocalValue(SETTINGS_KEY, null);
-          }}
+          disabled={isPending}
+          onClick={() => save(base)}
           className="h-11 text-sm font-semibold text-muted underline underline-offset-4"
         >
           Voltar às regras padrão

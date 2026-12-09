@@ -7,13 +7,9 @@ import { getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
 import { formatMoney, formatScore, gpName, pluralize } from "@/lib/format";
 import { type Race, getStandings } from "@/lib/standings";
 import { TRACK, trackPath } from "@/lib/track";
-import { closedMonths } from "@/lib/trophies";
+import { getClosedMonths, getStoreName, loadStore } from "@/lib/store";
 import { PodiumPoster } from "./_components/podium-poster";
 import { ShareButton } from "./_components/share-button";
-
-export function generateStaticParams() {
-  return closedMonths.map((month) => ({ month }));
-}
 
 export default function GpPage({ params }: PageProps<"/historico/[month]">) {
   return (
@@ -31,7 +27,8 @@ const RACES: { race: Race; title: string; format: (value: number) => string }[] 
 
 async function GpResult({ params }: { params: Promise<{ month: string }> }) {
   const { month } = await params;
-  if (!closedMonths.some((closed) => closed === month)) notFound();
+  await loadStore();
+  if (!getClosedMonths().some((closed) => closed === month)) notFound();
 
   const label = gpName(month);
   const winner = getStandings(month, "score")[0];
@@ -51,6 +48,7 @@ async function GpResult({ params }: { params: Promise<{ month: string }> }) {
           numbers={getSellerNumbers(winner.seller.id, month)}
           defaults={getDefaultSettings()}
           gpLabel={label}
+          storeName={getStoreName()}
           circuit={trackPath()}
           circuitViewBox={`0 0 ${TRACK.width} ${TRACK.height}`}
         />

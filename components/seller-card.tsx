@@ -1,11 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useLocalValue } from "@/hooks/use-local-value";
-import { useScoreSettings } from "@/hooks/use-score-settings";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { type ScoreSettings, type SellerNumbers, averageScore, displayScore, pillarScores } from "@/lib/score";
-import { photoKey } from "@/lib/storage-keys";
 import { tierForScore } from "@/lib/garage";
 import { TierBadge } from "./tier-badge";
 
@@ -32,8 +29,8 @@ function Silhouette() {
 
 /** A carta do vendedor: acabamento do tier com borda fina e detalhes na cor do tier. */
 export function SellerCard({ seller, numbers, defaults }: SellerCardProps) {
-  const { settings } = useScoreSettings(defaults);
-  const photo = useLocalValue(photoKey(seller.id));
+  const settings = defaults;
+  const photo = seller.photoUrl;
   const { overall, stats } = averageScore(numbers, settings);
   const score = displayScore(overall);
   const tier = tierForScore(score);

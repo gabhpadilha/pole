@@ -2,10 +2,10 @@
 
 import { useRef, useState } from "react";
 import { Camera, Loader2, Sparkles, Trash2 } from "lucide-react";
-import { useLocalValue, writeLocalValue } from "@/hooks/use-local-value";
-import { photoKey } from "@/lib/storage-keys";
+import { savePhoto } from "@/app/eu/_actions/photo";
+import type { Seller } from "@/lib/types";
 
-/** Altura máxima da foto guardada: o bastante para a carta, leve para o aparelho. */
+/** Altura máxima da foto guardada: o bastante para a carta, leve para subir pelo celular. */
 const MAX_HEIGHT = 900;
 /** Altura máxima enviada para o remove.bg, para o upload no celular ser rápido. */
 const MAX_UPLOAD_HEIGHT = 1200;
@@ -34,7 +34,7 @@ async function resizeToDataUrl(blob: Blob, transparent: boolean): Promise<string
   canvas.height = Math.round(image.height * scale);
   canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
   if (!transparent) return canvas.toDataURL("image/jpeg", 0.85);
-  // WebP mantém transparência com arquivo bem menor que PNG para caber no localStorage.
+  // WebP mantém transparência com arquivo bem menor que PNG.
   const webp = canvas.toDataURL("image/webp", 0.9);
   return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/png");
 }
@@ -67,9 +67,9 @@ async function requestCutout(blob: Blob): Promise<RemoveBgResult> {
 }
 
 /** Trocar a foto da carta com recorte automático de fundo via remove.bg. */
-export function PhotoPicker({ sellerId }: { sellerId: string }) {
+export function PhotoPicker({ seller }: { seller: Seller }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const photo = useLocalValue(photoKey(sellerId));
+  const photo = seller.photoUrl;
   const [autoCutout, setAutoCutout] = useState(true);
   const [isWorking, setIsWorking] = useState(false);
   const [notice, setNotice] = useState<{ kind: "error" | "info"; text: string } | null>(null);
@@ -87,24 +87,23 @@ export function PhotoPicker({ sellerId }: { sellerId: string }) {
         const prepared = await resizeForUpload(file);
         const cutout = await requestCutout(prepared);
         if (cutout.ok) {
-          const dataUrl = await resizeToDataUrl(cutout.blob, true);
-          const saved = writeLocalValue(photoKey(sellerId), dataUrl);
-          if (!saved) setNotice({ kind: "error", text: "Não deu para salvar a foto no aparelho." });
+          const saved = await savePhoto(await resizeToDataUrl(cutout.blob, true));
+          if (!saved.ok) setNotice({ kind: "error", text: saved.message });
           return;
         }
         // Fallback: salva a foto original redimensionada e avisa o motivo do recorte não ter rodado.
         const fallbackUrl = await resizeToDataUrl(file, file.type === "image/png" || file.type === "image/webp");
-        const saved = writeLocalValue(photoKey(sellerId), fallbackUrl);
+        const saved = await savePhoto(fallbackUrl);
         setNotice({
-          kind: saved ? "info" : "error",
-          text: saved ? `Foto salva sem recorte: ${cutout.message}` : "Não deu para salvar essa foto.",
+          kind: saved.ok ? "info" : "error",
+          text: saved.ok ? `Foto salva sem recorte: ${cutout.message}` : saved.message,
         });
         return;
       }
 
       const keepAlpha = file.type === "image/png" || file.type === "image/webp";
-      const saved = writeLocalValue(photoKey(sellerId), await resizeToDataUrl(file, keepAlpha));
-      if (!saved) setNotice({ kind: "error", text: "Não deu para salvar essa foto." });
+      const saved = await savePhoto(await resizeToDataUrl(file, keepAlpha));
+      if (!saved.ok) setNotice({ kind: "error", text: saved.message });
     } catch (error) {
       console.error(error);
       setNotice({
@@ -141,9 +140,11 @@ export function PhotoPicker({ sellerId }: { sellerId: string }) {
           <button
             type="button"
             disabled={isWorking}
-            onClick={() => {
-              writeLocalValue(photoKey(sellerId), null);
-              setNotice(null);
+            onClick={async () => {
+              setIsWorking(true);
+              const saved = await savePhoto(null);
+              setIsWorking(false);
+              setNotice(saved.ok ? null : { kind: "error", text: saved.message });
             }}
             aria-label="Tirar a foto"
             className="flex size-11 items-center justify-center rounded-full border border-white/12 bg-surface-1 text-muted hover:text-ink disabled:opacity-50"

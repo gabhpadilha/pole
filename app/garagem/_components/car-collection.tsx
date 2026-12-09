@@ -1,18 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { CarCard } from "@/components/car-card";
 import { RarityTag } from "@/components/rarity-tag";
-import { useEconomy } from "@/hooks/use-economy";
+import { equipCar } from "@/app/box/_actions/economy";
+import type { EconomyState } from "@/lib/economy";
 import { carImage } from "@/lib/car-art";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { EVENT_CARS, type EventCar, eventCarForFrame, eventCarFrame, eventCarImage } from "@/lib/event-cars";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";
 import { BASE_FRAME, type Rarity } from "@/lib/skins";
 
-type Props = { seller: Seller; numbers: SellerNumbers[]; defaults: ScoreSettings };
+type Props = { seller: Seller; state: EconomyState; numbers: SellerNumbers[]; defaults: ScoreSettings };
 
 const BASE_NAME = "Hatch de largada";
 
@@ -20,10 +21,10 @@ const BASE_NAME = "Hatch de largada";
  * A garagem é a coleção: só os pares carro + carta que o piloto tirou nos pacotes. Tocar num carro abre a carta dele;
  * ativar o carro troca a carta junto. O par padrão vem com a conta.
  */
-export function CarCollection({ seller, numbers, defaults }: Props) {
-  const { state, save } = useEconomy(seller.id);
+export function CarCollection({ seller, state, numbers, defaults }: Props) {
   const [open, setOpen] = useState<EventCar | "base" | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [isPending, startTransition] = useTransition();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const owns = (car: EventCar) => (state.collection[eventCarFrame(car).id] ?? 0) > 0;
@@ -41,9 +42,11 @@ export function CarCollection({ seller, numbers, defaults }: Props) {
   }
 
   function activate(item: EventCar | "base") {
-    const ok = save({ ...state, equipped: item === "base" ? null : eventCarFrame(item).id });
-    setError(!ok);
-    if (ok) close();
+    startTransition(async () => {
+      const result = await equipCar(item === "base" ? null : eventCarFrame(item).id);
+      setError(result.ok ? "" : (result.message ?? "Não deu para trocar o carro."));
+      if (result.ok) close();
+    });
   }
 
   const openIsActive = open === "base" ? !active : open !== null && active?.id === open.id;
@@ -73,7 +76,7 @@ export function CarCollection({ seller, numbers, defaults }: Props) {
 
       {error && (
         <p role="alert" className="chamfer-sm bg-surface-2 p-3 text-sm font-semibold text-danger">
-          Não deu para salvar no aparelho. Tente de novo.
+          {error}
         </p>
       )}
 
@@ -141,8 +144,9 @@ export function CarCollection({ seller, numbers, defaults }: Props) {
                 <button
                   type="button"
                   autoFocus
+                  disabled={isPending}
                   onClick={() => activate(open)}
-                  className="h-11 flex-1 -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red"
+                  className="h-11 flex-1 -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red disabled:opacity-60"
                 >
                   <span className="inline-block skew-x-10">Ativar</span>
                 </button>

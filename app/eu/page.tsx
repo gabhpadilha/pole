@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ChevronRight, CircleHelp, Settings2 } from "lucide-react";
 import { PhotoPicker } from "@/components/profile/photo-picker";
 import { ProfileView } from "@/components/profile/profile-view";
-import { getMe } from "@/lib/current-seller";
-import { sellers } from "@/lib/data";
+import { getViewer } from "@/lib/current-seller";
+import { getSellers, isDemoMode } from "@/lib/store";
+import { AccountActions } from "./_components/account";
 import { DriverPicker, SwitchDriver } from "./_components/driver-picker";
 
 export const metadata = { title: "Eu · Pole" };
@@ -17,29 +18,39 @@ export default function MePage() {
   );
 }
 
-/** Eu: o seu perfil (o mesmo que os colegas veem), a foto da carta e a conta. */
+/** Eu: o seu perfil (o mesmo que os colegas veem), a foto da carta e a conta. O gerente que não corre vê só a conta. */
 async function MyDriver() {
-  const me = await getMe();
-  if (!me) return <DriverPicker sellers={sellers} />;
+  const viewer = await getViewer();
+  const demo = isDemoMode();
+  if (!viewer) return demo ? <DriverPicker sellers={getSellers()} /> : null;
 
-  return (
-    <ProfileView
-      seller={me}
-      cardActions={<PhotoPicker sellerId={me.id} />}
-      footer={
-        <nav aria-label="Mais" className="flex flex-col gap-2">
-          <FooterLink href="/como-funciona" icon={<CircleHelp className="size-5 text-muted" strokeWidth={1.5} aria-hidden />}>
-            Como funciona o Pole
-          </FooterLink>
-          {/* No app de verdade, só o gerente vê este item. */}
-          <FooterLink href="/gestao" mobileOnly icon={<Settings2 className="size-5 text-muted" strokeWidth={1.5} aria-hidden />}>
-            Gestão
-          </FooterLink>
-          <SwitchDriver />
-        </nav>
-      }
-    />
+  const footer = (
+    <nav aria-label="Mais" className="flex flex-col gap-2">
+      <FooterLink href="/como-funciona" icon={<CircleHelp className="size-5 text-muted" strokeWidth={1.5} aria-hidden />}>
+        Como funciona o Pole
+      </FooterLink>
+      {(demo || viewer.role === "gerente") && (
+        <FooterLink href="/gestao" mobileOnly icon={<Settings2 className="size-5 text-muted" strokeWidth={1.5} aria-hidden />}>
+          Gestão
+        </FooterLink>
+      )}
+      {demo ? <SwitchDriver /> : <AccountActions username={viewer.username} />}
+    </nav>
   );
+
+  if (!viewer.seller) {
+    return (
+      <div className="flex flex-col gap-4 lg:max-w-xl">
+        <header className="flex flex-col gap-1">
+          <p className="text-sm font-medium text-muted">Gerente da loja</p>
+          <h1 className="race text-3xl leading-tight">{viewer.name}</h1>
+        </header>
+        {footer}
+      </div>
+    );
+  }
+
+  return <ProfileView seller={viewer.seller} cardActions={<PhotoPicker seller={viewer.seller} />} footer={footer} />;
 }
 
 type FooterLinkProps = { href: string; icon: ReactNode; children: ReactNode; mobileOnly?: boolean };

@@ -2,6 +2,32 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · O gerente também pode correr (acesso de teste do dono)
+- **Decisão:** o acesso `master` do dono é gerente e piloto ao mesmo tempo: carro na corrida (nº 1), vendas, Box, Garagem e carta, além da Gestão. Ganhou o pacote de boas-vindas e 3.000 fichas de bônus para testar.
+- **Motivo:** "libera tudo no meu acesso, box, tudo. Como se eu fosse piloto… eu quero testar tudo".
+- **O que mudou:** coluna `perfis.corre` (só muda pelo SQL; ninguém consegue se marcar pelo app), migração `20261209200000_gerente_corre.sql`. Fichas dadas à mão usam o motivo `ajuste` e aparecem como "Bônus" no Box.
+
+### 2026-12-09 · Banco ligado no app (Supabase), sem chave secreta
+- **Decisão:** o dono mandou fazer tudo sem pedir de novo ("pode já botando tudo no app"). O app passou a ler e gravar no Supabase.
+- **Como ficou, e onde desvia do plano:**
+  - **Sem chave secreta** no app nem na Vercel: tudo passa por RLS e por funções `SECURITY DEFINER` que conferem `auth.uid()`. As contas são criadas por SQL (`private.criar_conta`, bcrypt) dentro de `criar_vendedor`, chamada pelo gerente logado.
+  - Login com e-mail interno `<usuario>@usuarios.pole.app`, que ninguém vê. Desligar = `banned_until` em 2999.
+  - Vendedor desligado some da corrida e do histórico (só os ativos entram na carga da loja).
+  - Sem as variáveis do Supabase o app abre em **modo demonstração** (dados de `lib/data.ts`, nada salvo).
+- **Motivo:** não temos a chave secreta (é do sócio, e não passa pelo chat); assim nenhum segredo fica no servidor.
+- **O que mudou:** `supabase/migrations/`, `lib/store.ts`, `lib/supabase/`, `proxy.ts`, `/entrar`, ações em `app/*/_actions/`. Saíram os hooks de `localStorage`. Variáveis públicas na Vercel.
+
+### 2026-12-09 · Login por usuário e senha criados pelo gerente; plano do banco aprovado
+- **Decisão:** sem código por e-mail. O gerente cria a conta do vendedor e o app gera uma senha aleatória, mostrada uma vez para ele copiar e mandar (como no Cancha Club). O vendedor pode trocar a senha em Eu; se esquecer, o gerente gera outra. Também aprovados: regra nova vale para o GP aberto e os próximos; venda corrigida ou apagada ajusta as fichas sozinha. Se um dia houver várias lojas ou dado sensível, volta o código por e-mail.
+- **Motivo:** "dá pro próprio gerente criar igual é no Cancha… gera uma senha automática que ele copia e cola e manda pro vendedor"; "as outras recomendações pode seguir".
+- **Reforço do dono:** todo o controle fica com o gerente: ele cria e desliga os vendedores. E-mail no login só se a loja quiser no futuro, e por conta dela (domínio e e-mail profissional); o dono não usa o e-mail pessoal para o app. Motivo: "por e-mail… a gente teria que ter um e-mail do app também. É um rolo danado".
+- **O que mudou:** `docs/plano-banco.md`, seção 3 e decisões. Nada de SMTP.
+
+### 2026-12-09 · O banco começa do zero e só com serviços grátis
+- **Decisão:** nada do que está no app hoje vai para o banco. Nomes, vendas, GPs e acessos são exemplo visual. O banco nasce com a loja e a conta do gerente, o amigo do dono, que cadastra os próprios vendedores. Só serviços grátis: Supabase Free, Vercel Hobby, um e-mail grátis para o código de login e a cota grátis do remove.bg. Login por e-mail com código, sem SMS.
+- **Motivo:** "tudo que tem ali é só exemplo visual… a gente vai começar do zero"; "os serviços que a gente for utilizar vai ser tudo de graça por enquanto, porque isso não tem fundo para fins de lucro… só tô ajudando ele".
+- **O que mudou:** `docs/plano-banco.md` (sem a Loja Demo, sem trazer dados do aparelho, cotas grátis). O projeto do Supabase foi achado pelo conector: `vrcrpqmepavxjmdgyafn`, organização poleapp, `sa-east-1`.
+
 ### 2026-12-09 · O Supabase do Pole fica na organização do sócio, em São Paulo
 - **Decisão:** o banco do Pole é um projeto na organização **pole-app** do Supabase, que é do amigo do dono. O dono entrou nela como membro. A região é **São Paulo** (`sa-east-1`), porque os vendedores estão no Brasil.
 - **Motivo:** "é outro acesso do Supabase, que é o do projeto do meu amigo… o meu acesso eu já usei todos os bancos".

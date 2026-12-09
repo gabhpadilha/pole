@@ -1,11 +1,10 @@
 "use client";
 
-import { useScoreSettings } from "@/hooks/use-score-settings";
 import { PILLARS, type ScoreSettings } from "@/lib/score";
 
 /** Quanto cada pilar pesa na nota, com as regras que o gerente salvou. */
 export function PillarWeights({ defaults }: { defaults: ScoreSettings }) {
-  const { settings } = useScoreSettings(defaults);
+  const settings = defaults;
   return (
     <ul className="grid grid-cols-3 gap-2">
       {PILLARS.map((pillar) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import { chooseDriver, forgetDriver } from "../_actions/choose-driver";
 
 /** "Quem é você?": aparece no primeiro acesso ao Eu. */
@@ -13,7 +13,7 @@ export function DriverPicker({ sellers }: { sellers: Seller[] }) {
       <header className="flex flex-col gap-1">
         <h1 className="race text-3xl leading-tight">Quem é você?</h1>
         <p className="text-base text-muted">
-          Escolha o seu nome para ver a sua carta e a sua garagem. No app de verdade, isso vem do login.
+          Modo demonstração: escolha um piloto de exemplo para ver a carta e a garagem.
         </p>
       </header>
       <ul className="flex flex-col gap-1.5" aria-busy={isPending}>

@@ -1,14 +1,17 @@
-import { getResults } from "./data";
 import { CONSTANCY_MONTHS, type SellerNumbers } from "./score";
 import { getStandings } from "./standings";
-import { closedMonths } from "./trophies";
+import { getClosedMonths, getResults } from "./store";
 
-/** A carta mostra o último GP encerrado: o do mês em andamento ainda está pela metade. */
-export const CARD_MONTH = closedMonths[0];
+/** A carta mostra o último GP que terminou: o do mês em andamento ainda está pela metade. Loja nova: nenhum. */
+export function getCardMonth(): string | undefined {
+  return getClosedMonths()[0];
+}
 
 export { getDefaultSettings } from "./default-settings";
 
-export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): SellerNumbers {
+export function getSellerNumbers(sellerId: string, month: string | undefined = getCardMonth()): SellerNumbers {
+  if (!month) return { cars: 0, accessories: 0, carsWithAccessories: 0, carsFinanced: 0, recentCars: [] };
+  const closedMonths = getClosedMonths();
   const result = getResults(month).get(sellerId);
   const from = Math.max(0, closedMonths.findIndex((closed) => closed === month));
   const recentCars = closedMonths
@@ -25,11 +28,12 @@ export function getSellerNumbers(sellerId: string, month: string = CARD_MONTH): 
 
 /** Os números de todos os GPs fechados, do mais novo ao mais antigo: a nota geral sai da média deles. */
 export function getAllMonthsNumbers(sellerId: string): SellerNumbers[] {
-  return closedMonths.map((month) => getSellerNumbers(sellerId, month));
+  return getClosedMonths().map((month) => getSellerNumbers(sellerId, month));
 }
 
 /** Posição na corrida (nota do mês) de um GP. */
-export function getCardPosition(sellerId: string, month: string = CARD_MONTH): number {
+export function getCardPosition(sellerId: string, month: string | undefined = getCardMonth()): number {
+  if (!month) return 0;
   return getStandings(month, "score").find((row) => row.seller.id === sellerId)?.position ?? 0;
 }
 
@@ -43,7 +47,7 @@ export type CardMonth = {
 
 /** O maior mês da loja antes de cada GP: é o que precisa ser batido para quebrar o recorde. */
 function recordsBefore(month: string) {
-  const earlier = closedMonths.filter((closed) => closed < month);
+  const earlier = getClosedMonths().filter((closed) => closed < month);
   let cars = 0;
   let accessories = 0;
   for (const closed of earlier) {
@@ -57,7 +61,7 @@ function recordsBefore(month: string) {
 
 /** Uma carta por GP encerrado, do mais novo ao mais antigo: a galeria do vendedor. */
 export function getCardHistory(sellerId: string): CardMonth[] {
-  return closedMonths.map((month) => {
+  return getClosedMonths().map((month) => {
     const numbers = getSellerNumbers(sellerId, month);
     const before = recordsBefore(month);
     return {

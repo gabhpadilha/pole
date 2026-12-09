@@ -1,11 +1,14 @@
+import { Suspense } from "react";
 import Link from "next/link";
-import { ChevronLeft, Plus } from "lucide-react";
-import { sellers } from "@/lib/data";
-import { TeamList } from "./_components/team-list";
+import { ChevronLeft } from "lucide-react";
+import { requireManager } from "@/lib/current-seller";
+import { getSellers, isDemoMode } from "@/lib/store";
+import { createClient } from "@/lib/supabase/server";
+import { type TeamMember, TeamManager } from "./_components/team-manager";
 
 export const metadata = { title: "Equipe · Pole" };
 
-/** Equipe: o gestor vê os vendedores no grid. */
+/** Equipe: o gerente cadastra os vendedores, gera senhas e desliga quem saiu. */
 export default function TeamPage() {
   return (
     <div className="flex flex-col gap-4 lg:max-w-3xl">
@@ -13,28 +16,33 @@ export default function TeamPage() {
         <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
         Voltar à gestão
       </Link>
-      <header className="-mt-3 flex flex-col gap-1">
-        <h1 className="race text-3xl leading-tight">Equipe</h1>
-        <p className="text-base text-muted">
-          {sellers.length} vendedores no grid.
-        </p>
-      </header>
-
-      <button
-        type="button"
-        disabled
-        className="flex h-11 -skew-x-10 items-center justify-center rounded-sm bg-kerb-red font-semibold text-on-red disabled:opacity-50"
-      >
-        <span className="flex skew-x-10 items-center gap-2">
-          <Plus className="size-5" strokeWidth={1.5} aria-hidden />
-          Cadastrar vendedor
-        </span>
-      </button>
-      <p className="-mt-2 text-sm text-muted">
-        O cadastro de vendedor entra com o banco de dados.
-      </p>
-
-      <TeamList sellers={sellers} />
+      <Suspense fallback={<div className="chamfer h-64 animate-pulse bg-surface-1" />}>
+        <Team />
+      </Suspense>
     </div>
   );
+}
+
+async function Team() {
+  await requireManager();
+  let members: TeamMember[];
+  if (isDemoMode()) {
+    members = getSellers().map((seller) => ({ id: seller.id, name: seller.name, number: seller.raceNumber, username: seller.id, active: true }));
+  } else {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("perfis")
+      .select("id, nome, numero, usuario, ativo")
+      .eq("papel", "vendedor")
+      .order("numero");
+    if (error) throw new Error("Não deu para ler a equipe.");
+    members = (data as { id: string; nome: string; numero: number | null; usuario: string; ativo: boolean }[]).map((row) => ({
+      id: row.id,
+      name: row.nome,
+      number: row.numero ?? 0,
+      username: row.usuario,
+      active: row.ativo,
+    }));
+  }
+  return <TeamManager members={members} />;
 }

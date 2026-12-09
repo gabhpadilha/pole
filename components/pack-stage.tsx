@@ -6,7 +6,7 @@ import { DrivingCar } from "@/components/driving-car";
 import { CarCard } from "@/components/car-card";
 import { PackCover } from "@/components/pack-cover";
 import { RARITY_STYLE } from "@/components/rarity-tag";
-import type { Seller } from "@/lib/data";
+import type { Seller } from "@/lib/types";
 import type { Pack, RevealItem } from "@/lib/economy";
 import { eventCarForFrame, eventCarImage } from "@/lib/event-cars";
 import type { ScoreSettings, SellerNumbers } from "@/lib/score";

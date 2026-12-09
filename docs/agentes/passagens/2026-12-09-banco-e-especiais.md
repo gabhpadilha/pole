@@ -35,7 +35,19 @@ Setor(es): Engenharia (banco, o próximo); Estúdio de cartas (épicas e lendár
 - **Conector do Supabase nesta sessão:** ao reconectar, a sessão perde o acesso ("MCP server not allowed"). Mudança no conector só vale em sessão nova.
 - **`api.supabase.com` pelo proxy:** mostra outra conta (só o peladApp). Não usar para o Pole.
 
+## Atualização 2026-12-09 (sessão seguinte)
+- **Supabase conferido:** o conector apareceu no meio da sessão e mostra o projeto `vrcrpqmepavxjmdgyafn` na organização poleapp, em `sa-east-1`. (`api.supabase.com` pelo proxy continua no peladApp: não usar.)
+- **Dono decidiu:** banco do zero (tudo no app é exemplo; o amigo, como gerente, cadastra os vendedores) e só serviços grátis. Em `setor-engenharia/decisoes.md`.
+- **Plano do banco escrito** (subagente em `opus`): `docs/plano-banco.md`, com 4 decisões para o dono no topo.
+
+## Atualização 2026-12-09 (banco ligado) · branch `claude/lucid-wozniak-wm9ybj`
+- Schema aplicado no Supabase; o app inteiro lê e grava no banco (login, Equipe, Nova venda, Importar, Regras, Encerrar GP, Box, Garagem, foto). Sem chave secreta. Detalhes em `setor-engenharia/conhecimento.md`.
+- Conferido: type-check, lint, build e o percurso no celular com o gerente e a vendedora de teste (Playwright, sem erros).
+- Variáveis públicas do Supabase já estão na Vercel. A `main` ainda não tem esse código.
+
+- Com o ok do dono, foi para a `main`. Banco limpo; criada a "Loja Teste" com o gerente `master` (acesso de teste do dono, para testar em produção). A senha foi passada ao dono no chat e não fica no repositório.
+
 ## Esperando o dono
-- Confirmar que o projeto de São Paulo aparece na sessão nova.
-- Aprovar o plano do banco.
+- Nome da loja, nome e usuário do gerente (o amigo), quando terminarem os testes: criar com `private.criar_loja` e decidir se a "Loja Teste" é apagada.
+- No painel do Supabase: desligar o cadastro aberto e ligar a proteção contra senha vazada.
 - Mandar as artes do GT Flecha.

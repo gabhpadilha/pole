@@ -1,12 +1,13 @@
 import { MONTHLY_GOAL_CARS } from "./badges";
 import { CONSTANCY_MONTHS, type ScoreSettings } from "./score";
+import { getCurrentMonth, parseSavedRules, savedRulesFor } from "./store";
 import { getStoreRecords } from "./trophies";
 
 /**
  * Regras padrão, até o gerente mudar: as metas da loja e os recordes da
  * história. No app de verdade, o recorde novo só passa a valer na virada do ano.
  */
-export function getDefaultSettings(): ScoreSettings {
+export function baseSettings(): ScoreSettings {
   const records = getStoreRecords();
   return {
     volume: { goal: MONTHLY_GOAL_CARS, record: records.cars?.value ?? MONTHLY_GOAL_CARS * 2 },
@@ -18,4 +19,14 @@ export function getDefaultSettings(): ScoreSettings {
     // Pilares: Carros 65% (quantidade 65), Acessórios 20% (R$ 10 + % com acessório 5 + R$ por carro 5), F&I 15%. CON fica só como estatística.
     weights: { volume: 65, accessories: 10, finance: 15, penetration: 5, ticket: 5, constancy: 0 },
   };
+}
+
+/** As regras que valiam num GP: a última que o gerente salvou até aquele mês, ou a padrão. */
+export function getSettingsFor(month: string): ScoreSettings {
+  return parseSavedRules(savedRulesFor(month), baseSettings());
+}
+
+/** As regras de hoje (as do GP atual): é o que as telas usam. */
+export function getDefaultSettings(): ScoreSettings {
+  return getSettingsFor(getCurrentMonth());
 }

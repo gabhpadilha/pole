@@ -3,12 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 import { ProfileView } from "@/components/profile/profile-view";
-import { getSeller } from "@/lib/data";
-import { getSellerIds } from "@/lib/trophies";
-
-export function generateStaticParams() {
-  return getSellerIds().map((id) => ({ id }));
-}
+import { getSeller, loadStore } from "@/lib/store";
 
 export default function SellerPage({ params }: PageProps<"/vendedores/[id]">) {
   return (
@@ -21,6 +16,7 @@ export default function SellerPage({ params }: PageProps<"/vendedores/[id]">) {
 /** O perfil de um colega: abre ao tocar no nome dele na corrida. */
 async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  await loadStore();
   const seller = getSeller(id);
   if (!seller) notFound();
 

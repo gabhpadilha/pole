@@ -1,4 +1,4 @@
-import { type Seller, sellers } from "./data";
+import type { Seller } from "./types";
 
 /**
  * Leitura da planilha de vendas exportada do sistema da concessionária.
@@ -53,7 +53,7 @@ function parseKind(text: string): SaleKind | undefined {
   return undefined;
 }
 
-function findSeller(name: string): Seller | undefined {
+function findSeller(sellers: Seller[], name: string): Seller | undefined {
   const target = normalize(name);
   return sellers.find((seller) => normalize(seller.name) === target);
 }
@@ -74,7 +74,7 @@ function splitLine(line: string, separator: string): string[] {
   return cells.map((value) => value.trim());
 }
 
-export function parseSalesCsv(text: string): ImportSummary {
+export function parseSalesCsv(text: string, sellers: Seller[]): ImportSummary {
   const lines = text.split(/\r?\n/).filter((line) => line.trim() !== "");
   const header = lines[0] ?? "";
   const separator = header.includes(";") ? ";" : ",";
@@ -87,7 +87,7 @@ export function parseSalesCsv(text: string): ImportSummary {
       line: index + (hasHeader ? 2 : 1),
       date,
       sellerName,
-      seller: findSeller(sellerName),
+      seller: findSeller(sellers, sellerName),
       kind: parseKind(kind),
       value: parseMoney(value),
     };

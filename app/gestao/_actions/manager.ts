@@ -1,0 +1,182 @@
+"use server";
+
+import { randomInt } from "node:crypto";
+import { refresh } from "next/cache";
+import { USERNAME_PATTERN, isDemo } from "@/lib/supabase/env";
+import { createClient, friendlyError } from "@/lib/supabase/server";
+
+/** Tudo o que só o gerente faz. O banco confere de novo se quem pede é o gerente da loja. */
+
+export type ActionResult = { ok: true; password?: string } | { ok: false; message: string };
+
+const DEMO: ActionResult = { ok: false, message: "No modo demonstração nada é salvo." };
+
+/** Senha de 10 caracteres sem letras que confundem (0/O, 1/l/I). */
+function newPassword(): string {
+  const alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  return Array.from({ length: 10 }, () => alphabet[randomInt(alphabet.length)]).join("");
+}
+
+async function myStoreId(): Promise<string | null> {
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  const { data } = await supabase.from("perfis").select("loja_id").eq("user_id", auth?.claims.sub ?? "").maybeSingle();
+  return (data?.loja_id as string | undefined) ?? null;
+}
+
+// ---------- Equipe ----------
+
+export async function createSeller(input: { name: string; number: number; username: string }): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  const name = input.name.trim();
+  const username = input.username.trim().toLowerCase();
+  if (!name) return { ok: false, message: "Escreva o nome do vendedor." };
+  if (!Number.isInteger(input.number) || input.number < 0 || input.number > 999) {
+    return { ok: false, message: "O número de corrida vai de 0 a 999." };
+  }
+  if (!USERNAME_PATTERN.test(username)) {
+    return { ok: false, message: "O usuário usa só letras minúsculas, números, ponto ou hífen (de 2 a 30)." };
+  }
+  const password = newPassword();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("criar_vendedor", {
+    p_nome: name,
+    p_numero: input.number,
+    p_usuario: username,
+    p_senha: password,
+  });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para cadastrar. Tente de novo.") };
+  refresh();
+  return { ok: true, password };
+}
+
+export async function editSeller(input: { id: string; name: string; number: number }): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (!input.name.trim()) return { ok: false, message: "Escreva o nome do vendedor." };
+  if (!Number.isInteger(input.number) || input.number < 0 || input.number > 999) {
+    return { ok: false, message: "O número de corrida vai de 0 a 999." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("editar_vendedor", { p_perfil: input.id, p_nome: input.name, p_numero: input.number });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}
+
+export async function resetPassword(id: string): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  const password = newPassword();
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("redefinir_senha", { p_perfil: id, p_senha: password });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para gerar a senha. Tente de novo.") };
+  return { ok: true, password };
+}
+
+export async function setSellerActive(id: string, active: boolean): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  const supabase = await createClient();
+  const { error } = await supabase.rpc(active ? "religar_vendedor" : "desligar_vendedor", { p_perfil: id });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}
+
+// ---------- Vendas ----------
+
+export type SaleInput = {
+  sellerId: string;
+  date: string;
+  model: string;
+  kind: "0km" | "seminovo";
+  stockSince: string;
+  accessories: number;
+  isFinanced: boolean;
+  financeReturn: number;
+  tradeIn: { model: string; appraisal: number; paid: number } | null;
+};
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+export async function addSale(sale: SaleInput): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (!DATE.test(sale.date) || (sale.stockSince && !DATE.test(sale.stockSince))) return { ok: false, message: "Confira as datas." };
+  const storeId = await myStoreId();
+  if (!storeId) return { ok: false, message: "Entre de novo para lançar a venda." };
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  const { data: me } = await supabase.from("perfis").select("id").eq("user_id", auth?.claims.sub ?? "").maybeSingle();
+  const { error } = await supabase.from("vendas").insert({
+    loja_id: storeId,
+    vendedor_id: sale.sellerId,
+    data: sale.date,
+    modelo: sale.model.trim().slice(0, 80) || null,
+    tipo: sale.kind,
+    estoque_desde: sale.stockSince || null,
+    acessorios: Math.max(0, sale.accessories || 0),
+    financiado: sale.isFinanced,
+    retorno: sale.isFinanced ? Math.max(0, sale.financeReturn || 0) : 0,
+    troca: sale.tradeIn,
+    origem: "manual",
+    criado_por: me?.id ?? null,
+  });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para lançar a venda. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}
+
+export type ImportedSale = { sellerId: string; date: string; kind: "car" | "accessory"; value: number };
+
+/** "03/12/2026" ou "2026-12-03" → "2026-12-03". */
+function isoDate(text: string): string | null {
+  const br = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text.trim());
+  if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+  return DATE.test(text.trim()) ? text.trim() : null;
+}
+
+/** Lança as linhas da planilha: carro vira venda; acessório avulso vira linha só de acessório. */
+export async function importSales(rows: ImportedSale[]): Promise<ActionResult & { count?: number }> {
+  if (isDemo) return DEMO;
+  if (rows.length === 0 || rows.length > 2000) return { ok: false, message: "A planilha precisa ter de 1 a 2.000 vendas." };
+  const storeId = await myStoreId();
+  if (!storeId) return { ok: false, message: "Entre de novo para importar." };
+  const records = [];
+  for (const row of rows) {
+    const date = isoDate(row.date);
+    if (!date) return { ok: false, message: `Data que não deu para ler: "${row.date}". Use dia/mês/ano.` };
+    records.push({
+      loja_id: storeId,
+      vendedor_id: row.sellerId,
+      data: date,
+      e_veiculo: row.kind === "car",
+      acessorios: row.kind === "accessory" ? Math.max(0, row.value) : 0,
+      origem: "planilha",
+    });
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.from("vendas").insert(records);
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para importar. Nada foi lançado; tente de novo.") };
+  refresh();
+  return { ok: true, count: records.length };
+}
+
+// ---------- Regras e GP ----------
+
+export async function saveRules(settings: unknown): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("salvar_regras", { p_settings: settings });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar as regras. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}
+
+/** Encerra o GP (AAAA-MM) e entrega os pacotes do pódio, na ordem P1, P2, P3. */
+export async function closeGp(month: string, podium: string[]): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (!/^\d{4}-\d{2}$/.test(month)) return { ok: false, message: "GP inválido." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("encerrar_gp", { p_mes: `${month}-01`, p_podio: podium.slice(0, 3) });
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para encerrar o GP. Tente de novo.") };
+  refresh();
+  return { ok: true };
+}

@@ -1,54 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { FichasPill } from "@/components/fichas-pill";
 import { PackOpener } from "@/components/pack-opener";
 import type { CardOwner } from "@/components/pack-stage";
-import { useEconomy } from "@/hooks/use-economy";
-import { FICHAS, type Mission, type Pack, type RevealItem, applyPack, rollPack } from "@/lib/economy";
+import type { EconomyState, Mission, Pack, RevealItem } from "@/lib/economy";
+import { type OpenRequest, openPack, refreshBox } from "../_actions/economy";
 import { FichasRules } from "./fichas-rules";
 import { MissionList } from "./mission-list";
 import { MyPacks, type SealedPack } from "./my-packs";
 import { ShopPacks } from "./shop-packs";
 
 type BoxViewProps = {
-  sellerId: string;
   /** Para a carta aparecer inteira na abertura do pacote. */
   owner: CardOwner;
+  state: EconomyState;
+  balance: number;
   /** Fichas das vendas de todos os GPs (não vencem). */
   salesFichas: number;
+  missionFichas: number;
+  bonusFichas: number;
   missions: Mission[];
   giftPacks: SealedPack[];
 };
 
+/** Um item da fila de abertura: o pacote (para a cena) e o pedido ao banco. */
+type QueueItem = { pack: Pack; request: OpenRequest };
+
 /** Pacotes da fila de abertura e o carro que saiu do pacote da vez. */
-type Session = { queue: Pack[]; index: number; reveal: RevealItem };
+type Session = { queue: QueueItem[]; index: number; reveal: RevealItem };
 
-export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks }: BoxViewProps) {
-  const { state, save } = useEconomy(sellerId);
+export function BoxView({ owner, state, balance, salesFichas, missionFichas, bonusFichas, missions, giftPacks }: BoxViewProps) {
   const [session, setSession] = useState<Session | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [isPending, startTransition] = useTransition();
 
-  const missionFichas = missions.filter((mission) => mission.done).length * FICHAS.mission;
-  const balance = salesFichas + missionFichas + state.refunds - state.spent;
-  const sealed = giftPacks.filter(({ pack }) => !state.opened.includes(pack.id));
+  /** Abre no banco o pacote `index` da fila e mostra a cena. Erro encerra a fila. */
+  function openAt(queue: QueueItem[], index: number) {
+    const item = queue[index];
+    if (!item || isPending) return;
+    startTransition(async () => {
+      const result = await openPack(item.request);
+      if (!result.ok) {
+        setError(result.message);
+        setSession(null);
+        await refreshBox();
+        return;
+      }
+      setError("");
+      setSession({ queue, index, reveal: result.reveal });
+    });
+  }
 
-  /** Sorteia, aplica e salva o pacote `index` da fila; mostra a cena. Falha ao salvar encerra a fila. */
-  function openAt(queue: Pack[], index: number) {
-    const pack = queue[index];
-    if (pack.price > balance) return;
-    const frame = rollPack(pack, state);
-    if (!frame) return;
-    const result = applyPack(state, pack, frame);
-    if (!save(result.state)) {
-      setError(true);
-      setSession(null);
-      return;
-    }
-    setError(false);
-    setSession({ queue, index, reveal: result.reveal });
+  function close() {
+    setSession(null);
+    startTransition(() => refreshBox());
   }
 
   return (
@@ -64,19 +72,27 @@ export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks }: B
         </Link>
         <p className="text-sm text-muted tabular-nums">
           Vendas {salesFichas} · Missões {missionFichas} · Repetidas {state.refunds}
+          {bonusFichas > 0 && <> · Bônus {bonusFichas}</>}
           {state.spent > 0 && <> · Gastas −{state.spent}</>}
         </p>
       </header>
 
       {error && (
         <p role="alert" className="chamfer-sm bg-surface-2 p-3 text-sm font-semibold text-danger">
-          Não deu para salvar no aparelho. Tente de novo.
+          {error}
         </p>
       )}
 
-      <MyPacks sealed={sealed} onOpen={(packs) => openAt(packs, 0)} />
+      <MyPacks
+        sealed={giftPacks}
+        onOpen={(items) => openAt(items.map(({ pack, id }) => ({ pack, request: { kind: "gift", id } })), 0)}
+      />
 
-      <ShopPacks state={state} balance={balance} onBuy={(pack) => openAt([pack], 0)} />
+      <ShopPacks
+        state={state}
+        balance={balance}
+        onBuy={(pack) => openAt([{ pack, request: { kind: "shop", rarity: pack.rarity } }], 0)}
+      />
 
       <MissionList missions={missions} />
 
@@ -84,12 +100,12 @@ export function BoxView({ sellerId, owner, salesFichas, missions, giftPacks }: B
 
       {session && (
         <PackOpener
-          pack={session.queue[session.index]}
+          pack={session.queue[session.index].pack}
           reveal={session.reveal}
           owner={owner}
           remaining={session.queue.length - session.index - 1}
           onNext={() => openAt(session.queue, session.index + 1)}
-          onClose={() => setSession(null)}
+          onClose={close}
         />
       )}
     </div>

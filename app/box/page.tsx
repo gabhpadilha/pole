@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, UserRound } from "lucide-react";
-import { CARD_MONTH, getAllMonthsNumbers, getCardPosition, getDefaultSettings } from "@/lib/card-data";
-import { getMe } from "@/lib/current-seller";
-import { WELCOME_PACK, podiumPack, totalSalesFichas, weeklyMissions } from "@/lib/economy";
-import { monthName } from "@/lib/format";
+import { getAllMonthsNumbers, getDefaultSettings } from "@/lib/card-data";
+import { getMe, getViewer } from "@/lib/current-seller";
+import { loadBox } from "@/lib/economy-server";
 import { BoxView } from "./_components/box-view";
 
 export const metadata = { title: "Box · Pole" };
@@ -26,8 +25,8 @@ async function MyBox() {
         <Link href="/eu" className="chamfer flex items-center gap-3 bg-surface-1 p-4">
           <UserRound className="size-6 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
           <span className="flex flex-1 flex-col">
-            <span className="font-semibold">Quem é você?</span>
-            <span className="text-sm text-muted">Escolha o seu nome para ver as suas fichas e abrir pacotes.</span>
+            <span className="font-semibold">O Box é dos pilotos</span>
+            <span className="text-sm text-muted">Fichas e pacotes são de cada vendedor. No modo demonstração, escolha um piloto no Eu.</span>
           </span>
           <ChevronRight className="size-5 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
         </Link>
@@ -35,17 +34,18 @@ async function MyBox() {
     );
   }
 
-  const podium = podiumPack(CARD_MONTH, getCardPosition(me.id, CARD_MONTH));
+  const viewer = await getViewer();
+  const box = await loadBox(viewer!);
   return (
     <BoxView
-      sellerId={me.id}
       owner={{ seller: me, numbers: getAllMonthsNumbers(me.id), defaults: getDefaultSettings() }}
-      salesFichas={totalSalesFichas(me.id)}
-      missions={weeklyMissions(me.id)}
-      giftPacks={[
-        { pack: WELCOME_PACK, origin: "Presente de boas-vindas" },
-        ...(podium ? [{ pack: podium, origin: `${podium.description} · ${monthName(CARD_MONTH).slice(0, 3).toLowerCase()}` }] : []),
-      ]}
+      state={box.state}
+      balance={box.balance}
+      salesFichas={box.salesFichas}
+      missionFichas={box.missionFichas}
+      bonusFichas={box.bonusFichas ?? 0}
+      missions={box.missions}
+      giftPacks={box.gifts}
     />
   );
 }

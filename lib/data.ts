@@ -1,47 +1,31 @@
 /**
- * Dados fictícios do protótipo. Nada aqui é da concessionária: servem só
+ * Dados fictícios do modo demonstração (sem Supabase configurado). Nada aqui é da concessionária: servem só
  * para o gestor ver como a corrida, o perfil e o histórico ficam cheios.
  */
 
-export type Seller = {
-  id: string;
-  name: string;
-  raceNumber: number;
-};
+import type { MonthResult, Seller } from "./types";
 
-export type MonthResult = {
-  /** Mês no formato AAAA-MM. */
-  month: string;
-  cars: number;
-  /** Acessórios vendidos no mês, em reais. */
-  accessories: number;
-  /** Quantos desses carros saíram com pelo menos um acessório. */
-  carsWithAccessories: number;
-  /** Quantos carros saíram financiados pela loja (F&I). */
-  carsFinanced: number;
-  /** Retorno do banco nos financiamentos, em reais. */
-  financeReturn: number;
-};
+export type { MonthResult, Seller };
 
 export const DEALERSHIP_NAME = "Concessionária Exemplo";
 
 /** "Hoje" do protótipo: o GP de dezembro está no meio. */
 export const DEMO_TODAY = new Date(2026, 11, 18);
 
-/** Meta do circuito: 20 casas por volta. */
-export const LAP_SQUARES = 20;
-/** Na corrida de acessórios, cada casa vale R$ 1.000. */
-export const ACCESSORIES_PER_SQUARE = 1000;
+
+function demo(id: string, name: string, raceNumber: number): Seller {
+  return { id, name, raceNumber, photoUrl: null, chosenCar: null, equipped: null, collectionCount: 0 };
+}
 
 export const sellers: Seller[] = [
-  { id: "marcos", name: "Marcos Ramos", raceNumber: 7 },
-  { id: "ana", name: "Ana Paula", raceNumber: 11 },
-  { id: "rafael", name: "Rafael Costa", raceNumber: 23 },
-  { id: "juliana", name: "Juliana Rocha", raceNumber: 5 },
-  { id: "diego", name: "Diego Martins", raceNumber: 44 },
-  { id: "camila", name: "Camila Souza", raceNumber: 16 },
-  { id: "bruno", name: "Bruno Lima", raceNumber: 3 },
-  { id: "fernanda", name: "Fernanda Alves", raceNumber: 88 },
+  demo("marcos", "Marcos Ramos", 7),
+  demo("ana", "Ana Paula", 11),
+  demo("rafael", "Rafael Costa", 23),
+  demo("juliana", "Juliana Rocha", 5),
+  demo("diego", "Diego Martins", 44),
+  demo("camila", "Camila Souza", 16),
+  demo("bruno", "Bruno Lima", 3),
+  demo("fernanda", "Fernanda Alves", 88),
 ];
 
 /** Meses na ordem, do mais antigo ao atual. O último está em andamento. */

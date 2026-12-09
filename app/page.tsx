@@ -1,10 +1,11 @@
 import { type ReactNode, Suspense } from "react";
 import Link from "next/link";
-import { CarFront, ChevronRight, Crown, Package, Trophy, UserRound } from "lucide-react";
+import { CarFront, ChevronRight, Crown, Package, Settings2, Trophy, UserRound } from "lucide-react";
 import { PositionChip } from "@/components/position-chip";
-import { CARD_MONTH } from "@/lib/card-data";
-import { getMe } from "@/lib/current-seller";
-import { CURRENT_MONTH, DEMO_TODAY, type Seller } from "@/lib/data";
+import { getCardMonth } from "@/lib/card-data";
+import { getViewer } from "@/lib/current-seller";
+import { getCurrentMonth, getToday, isDemoMode } from "@/lib/store";
+import type { Seller } from "@/lib/types";
 import { formatScore, gpName, monthName, pluralize, shortDate } from "@/lib/format";
 import { SEASON_CARS } from "@/lib/event-cars";
 import { editionEndsOn, editionFor } from "@/lib/skins";
@@ -27,17 +28,24 @@ export default function HomePage() {
 
 /** Início: como você está no GP agora, quem está na frente e o que há de novo. */
 async function HomeContent() {
-  const me = await getMe();
-  const race = getStandings(CURRENT_MONTH, "score");
+  const viewer = await getViewer();
+  const me = viewer?.seller ?? undefined;
+  const race = getStandings(getCurrentMonth(), "score");
 
   return (
     <div className="flex flex-col gap-6 pt-1">
-      <h1 className="race text-xl lg:text-3xl">{me ? `Fala, ${me.name.split(" ")[0]}` : "Bem-vindo ao Pole"}</h1>
+      <h1 className="race text-xl lg:text-3xl">{viewer ? `Fala, ${viewer.name.split(" ")[0]}` : "Bem-vindo ao Pole"}</h1>
 
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div className="flex flex-col gap-6 lg:col-span-7">
-          {me ? <MyRace me={me} race={race} /> : <ChooseDriver />}
+          {me ? (
+            <MyRace me={me} race={race} />
+          ) : viewer?.role === "gerente" ? (
+            <ManagerShortcut empty={race.length === 0} />
+          ) : isDemoMode() ? (
+            <ChooseDriver />
+          ) : null}
           <News />
         </div>
         <div className="lg:col-span-5">
@@ -51,7 +59,7 @@ async function HomeContent() {
 /** O destaque da Início: a sua posição no GP em andamento. */
 function MyRace({ me, race }: { me: Seller; race: StandingRow[] }) {
   const row = race.find((item) => item.seller.id === me.id);
-  const { day, lastDay, left } = daysLeft(DEMO_TODAY);
+  const { day, lastDay, left } = daysLeft(getToday());
   if (!row) return null;
 
   const ahead = race[row.position - 2];
@@ -70,7 +78,7 @@ function MyRace({ me, race }: { me: Seller; race: StandingRow[] }) {
       <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
       <div className="flex items-start justify-between gap-3 pt-1">
         <div className="flex flex-col">
-          <span className="text-sm font-medium text-muted">Você no {gpName(CURRENT_MONTH)}</span>
+          <span className="text-sm font-medium text-muted">Você no {gpName(getCurrentMonth())}</span>
           <span className="race text-6xl leading-none tabular-nums">P{row.position}</span>
         </div>
         <div className="flex flex-col items-end text-right">
@@ -97,6 +105,23 @@ function MyRace({ me, race }: { me: Seller; race: StandingRow[] }) {
   );
 }
 
+/** Gerente: atalho para a Gestão (ele não corre). Loja nova: o primeiro passo é cadastrar a equipe. */
+function ManagerShortcut({ empty }: { empty: boolean }) {
+  return (
+    <Link href={empty ? "/equipe" : "/gestao"} className="chamfer relative flex items-center gap-3 overflow-hidden bg-surface-1 p-4">
+      <span aria-hidden className="zebra absolute inset-x-0 top-0 h-1.5" />
+      <Settings2 className="size-6 shrink-0 text-kerb-red" strokeWidth={1.5} aria-hidden />
+      <span className="flex flex-1 flex-col pt-1">
+        <span className="font-semibold">{empty ? "Cadastre a sua equipe" : "Gestão"}</span>
+        <span className="text-sm text-muted">
+          {empty ? "Crie o login de cada vendedor para a corrida começar." : "Lance vendas, encerre o GP e cuide da equipe."}
+        </span>
+      </span>
+      <ChevronRight className="size-5 shrink-0 text-muted" strokeWidth={1.5} aria-hidden />
+    </Link>
+  );
+}
+
 function ChooseDriver() {
   return (
     <Link href="/eu" className="chamfer flex items-center gap-3 bg-surface-1 p-4">
@@ -118,6 +143,7 @@ function TopOfRace({ race, meId }: { race: StandingRow[]; meId?: string }) {
   const top = race.slice(0, TOP_ROWS);
   const mine = race.find((row) => row.seller.id === meId);
   const rows = mine && mine.position > TOP_ROWS ? [...top, mine] : top;
+  if (rows.length === 0) return null;
 
   return (
     <section aria-labelledby="top-title" className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
@@ -161,9 +187,11 @@ function TopOfRace({ race, meId }: { race: StandingRow[]; meId?: string }) {
 
 /** Novidades: o pódio que saiu, o lançamento de carros e o recorde da loja. */
 function News() {
-  const winner = getStandings(CARD_MONTH, "score")[0];
+  const cardMonth = getCardMonth();
+  const currentMonth = getCurrentMonth();
+  const winner = cardMonth ? getStandings(cardMonth, "score")[0] : undefined;
   const record = getStoreRecords().cars;
-  const { edition } = editionFor(CURRENT_MONTH);
+  const { edition } = editionFor(currentMonth);
 
   return (
     <section aria-labelledby="news-title" className="flex flex-col gap-2">
@@ -174,13 +202,13 @@ function News() {
         href="/box"
         icon={<Package className="size-5 text-kerb-red" strokeWidth={1.5} aria-hidden />}
         title={`Edição ${edition.name} no Box`}
-        text={`Molduras novas para a sua carta · até ${shortDate(editionEndsOn(CURRENT_MONTH))}`}
+        text={`Molduras novas para a sua carta · até ${shortDate(editionEndsOn(currentMonth))}`}
       />
-      {winner && (
+      {winner && cardMonth && (
         <NewsRow
-          href={`/historico/${CARD_MONTH}`}
+          href={`/historico/${cardMonth}`}
           icon={<Trophy className="size-5 text-gold" strokeWidth={1.5} aria-hidden />}
-          title={`${winner.seller.name} venceu o ${gpName(CARD_MONTH)}`}
+          title={`${winner.seller.name} venceu o ${gpName(cardMonth)}`}
           text={`Nota ${formatScore(winner.value)}. Veja o pódio.`}
         />
       )}
@@ -190,7 +218,7 @@ function News() {
         title={`Temporada 90: ${SEASON_CARS} carros para colecionar`}
         text="Cada carro sai no Box com a carta dele."
       />
-      {record && (
+      {record && record.value > 0 && (
         <NewsRow
           href="/historico"
           icon={<Crown className="size-5 text-gain" strokeWidth={1.5} aria-hidden />}

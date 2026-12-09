@@ -1,4 +1,3 @@
-import { CURRENT_MONTH } from "@/lib/data";
 import { formatMoneyShort, monthName } from "@/lib/format";
 import type { Career } from "@/lib/trophies";
 
@@ -23,7 +22,7 @@ export function HistoryTable({ career }: { career: Career }) {
             <tr key={line.month} className="border-b border-line">
               <td className="py-2.5 font-medium">
                 {monthName(line.month)}
-                {line.month === CURRENT_MONTH && <span className="text-muted"> (agora)</span>}
+                {line.isCurrent && <span className="text-muted"> (agora)</span>}
               </td>
               <td className="py-2.5 text-right">
                 <span className="font-semibold">{line.score}</span> <span className="text-muted">P{line.positions.score}</span>

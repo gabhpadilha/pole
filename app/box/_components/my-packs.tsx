@@ -6,13 +6,13 @@ import { PackCover, packArt } from "@/components/pack-cover";
 import { type Pack, packPool } from "@/lib/economy";
 
 /** Pacote lacrado, com a linha de baixo dizendo de onde veio. */
-export type SealedPack = { pack: Pack; origin: string };
+export type SealedPack = { id: string; pack: Pack; origin: string };
 
 /** Quantos pacotes aparecem antes do "Mostrar todos": a lista não toma a tela. */
 const VISIBLE_PACKS = 3;
 
 /** Pacotes guardados (ainda lacrados), em linhas compactas: abrir um ou todos em sequência. Some quando não há nenhum. */
-export function MyPacks({ sealed, onOpen }: { sealed: SealedPack[]; onOpen: (packs: Pack[]) => void }) {
+export function MyPacks({ sealed, onOpen }: { sealed: SealedPack[]; onOpen: (packs: SealedPack[]) => void }) {
   const [expanded, setExpanded] = useState(false);
   if (sealed.length === 0) return null;
   const shown = expanded ? sealed : sealed.slice(0, VISIBLE_PACKS);
@@ -29,7 +29,7 @@ export function MyPacks({ sealed, onOpen }: { sealed: SealedPack[]; onOpen: (pac
         {openable.length > 1 && (
           <button
             type="button"
-            onClick={() => onOpen(openable.map((item) => item.pack))}
+            onClick={() => onOpen(openable)}
             className="h-11 shrink-0 rounded-xl bg-kerb-red px-4 text-sm font-bold text-on-red"
           >
             Abrir todos
@@ -37,8 +37,10 @@ export function MyPacks({ sealed, onOpen }: { sealed: SealedPack[]; onOpen: (pac
         )}
       </div>
       <ul className="flex flex-col divide-y divide-line">
-        {shown.map(({ pack, origin }) => (
-          <li key={pack.id} className="flex items-center gap-3 py-2">
+        {shown.map((item) => {
+          const { pack, origin } = item;
+          return (
+          <li key={item.id} className="flex items-center gap-3 py-2">
             <PackCover pack={pack} className="h-14 shrink-0" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-base leading-tight font-bold">{packArt(pack).title}</span>
@@ -47,7 +49,7 @@ export function MyPacks({ sealed, onOpen }: { sealed: SealedPack[]; onOpen: (pac
             {packPool(pack.rarity).length > 0 ? (
               <button
                 type="button"
-                onClick={() => onOpen([pack])}
+                onClick={() => onOpen([item])}
                 className="h-11 shrink-0 rounded-xl bg-kerb-red px-5 text-sm font-bold text-on-red"
               >
                 Abrir
@@ -56,7 +58,8 @@ export function MyPacks({ sealed, onOpen }: { sealed: SealedPack[]; onOpen: (pac
               <span className="flex h-11 shrink-0 items-center px-2 text-sm font-semibold text-muted">Em breve</span>
             )}
           </li>
-        ))}
+          );
+        })}
       </ul>
       {sealed.length > VISIBLE_PACKS && (
         <button type="button" onClick={() => setExpanded((value) => !value)} className="h-11 w-full text-sm font-semibold text-muted">

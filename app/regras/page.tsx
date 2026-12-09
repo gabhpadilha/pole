@@ -1,6 +1,10 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { getDefaultSettings } from "@/lib/card-data";
+import { requireManager } from "@/lib/current-seller";
+import { baseSettings } from "@/lib/default-settings";
+import { getCurrentMonth, savedRulesFor } from "@/lib/store";
 import { RulesForm } from "./_components/rules-form";
 
 export const metadata = { title: "Regras da nota · Pole" };
@@ -17,10 +21,23 @@ export default function RulesPage() {
         <p className="text-base text-muted">
           É igual nota de escola: bateu a meta, tirou <b className="text-ink">70</b>. Chegou no recorde da loja, tirou{" "}
           <b className="text-ink">100</b>. A <b className="text-ink">nota do mês</b> é a média das estatísticas, cada uma com o seu peso, e decide a corrida do GP. A{" "}
-          <b className="text-ink">nota geral</b>, a da carta, é a média das notas do mês de todos os GPs.
+          <b className="text-ink">nota geral</b>, a da carta, é a média das notas do mês de todos os GPs. A regra nova vale para o GP de agora e os próximos; GP que já terminou fica como estava.
         </p>
       </header>
-      <RulesForm defaults={getDefaultSettings()} />
+      <Suspense fallback={<div className="chamfer h-96 animate-pulse bg-surface-1" />}>
+        <Rules />
+      </Suspense>
     </div>
+  );
+}
+
+async function Rules() {
+  await requireManager();
+  return (
+    <RulesForm
+      defaults={getDefaultSettings()}
+      base={baseSettings()}
+      isCustom={savedRulesFor(getCurrentMonth()) !== undefined}
+    />
   );
 }

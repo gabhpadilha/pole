@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { Calculator, ChevronDown, X } from "lucide-react";
-import { useScoreSettings } from "@/hooks/use-score-settings";
 import { formatMoneyShort } from "@/lib/format";
 import {
   GOAL_SCORE,
@@ -51,7 +50,7 @@ function ScoreBar({ score }: { score: number }) {
 /** Botão "Demonstrativo do cálculo da nota" e o modal: a nota geral (média dos meses) e a conta de cada nota do mês. */
 export function ScoreStatement({ firstName, months, defaults }: ScoreStatementProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const { settings } = useScoreSettings(defaults);
+  const settings = defaults;
   const general = displayScore(averageScore(months.map((item) => item.numbers), settings).overall);
   const monthScores = months.map((item) => ({ ...item, score: displayScore(cardScore(item.numbers, settings).overall) }));
 

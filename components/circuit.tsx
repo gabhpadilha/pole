@@ -1,4 +1,4 @@
-import { LAP_SQUARES } from "@/lib/data";
+import { LAP_SQUARES } from "@/lib/constants";
 import { CIRCUIT, outwardNormal, pointOnTrack, trackPath } from "@/lib/circuit";
 import type { StandingRow } from "@/lib/standings";
 

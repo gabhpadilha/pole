@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, Radio } from "lucide-react";
-import { CURRENT_MONTH, DEMO_TODAY, getResults, getYesterdayResults, sellers } from "@/lib/data";
+import { getCurrentMonth, getResults, getSellers, getToday, getYesterdayResults } from "@/lib/store";
 import { formatMoneyShort, gpName, pluralize } from "@/lib/format";
 import { getMe } from "@/lib/current-seller";
-import { getStandings, type StandingRow } from "@/lib/standings";
+import { getStandings } from "@/lib/standings";
 import { GpBoard } from "./_components/gp-board";
 
 export const metadata = { title: "Corrida · Pole" };
@@ -16,19 +16,13 @@ function daysLeft(today: Date) {
 
 const CAR_MARKS = [10, 15, 20];
 
-/** A pista sabe quem é você (cookie): o seu balão ganha destaque. */
-async function GpBoardForMe({ rows }: { rows: StandingRow[] }) {
-  const me = await getMe();
-  return <GpBoard rows={rows} meId={me?.id} />;
-}
-
 /** O "rádio da corrida": o que aconteceu desde ontem, em frases de narrador. */
 function getRadio(leaderName: string, secondName: string, leaderGained: boolean): string[] {
-  const today = getResults(CURRENT_MONTH);
+  const today = getResults(getCurrentMonth());
   const yesterday = getYesterdayResults();
   const lines: string[] = [];
   if (leaderGained) lines.push(`${leaderName} ultrapassa ${secondName} e assume a P1.`);
-  for (const seller of sellers) {
+  for (const seller of getSellers()) {
     const now = today.get(seller.id)?.cars ?? 0;
     const before = yesterday.get(seller.id)?.cars ?? 0;
     const mark = CAR_MARKS.find((value) => before < value && now >= value);
@@ -38,10 +32,21 @@ function getRadio(leaderName: string, secondName: string, leaderGained: boolean)
 }
 
 export default function GpPage() {
-  const { day, lastDay, left } = daysLeft(DEMO_TODAY);
-  const rows = getStandings(CURRENT_MONTH, "score", { withGains: true });
-  const mostCars = getStandings(CURRENT_MONTH, "cars")[0];
-  const mostAccessories = getStandings(CURRENT_MONTH, "accessories")[0];
+  return (
+    <Suspense fallback={<div className="chamfer h-96 animate-pulse bg-surface-1" />}>
+      <GpContent />
+    </Suspense>
+  );
+}
+
+/** A pista sabe quem é você: o seu balão ganha destaque. */
+async function GpContent() {
+  const me = await getMe();
+  const currentMonth = getCurrentMonth();
+  const { day, lastDay, left } = daysLeft(getToday());
+  const rows = getStandings(currentMonth, "score", { withGains: true });
+  const mostCars = getStandings(currentMonth, "cars")[0];
+  const mostAccessories = getStandings(currentMonth, "accessories")[0];
   const [leader, second] = rows;
   const radio = leader && second ? getRadio(leader.seller.name, second.seller.name, leader.gained > 0) : [];
 
@@ -53,7 +58,7 @@ export default function GpPage() {
             <p className="text-sm font-medium text-muted">
               Dia {day} de {lastDay}
             </p>
-            <h1 className="race text-3xl leading-none">{gpName(CURRENT_MONTH)}</h1>
+            <h1 className="race text-3xl leading-none">{gpName(currentMonth)}</h1>
           </div>
           <div className="text-right">
             <p className="race text-4xl leading-none text-kerb-red tabular-nums">{left}</p>
@@ -82,20 +87,24 @@ export default function GpPage() {
         </section>
       )}
 
-      <Suspense fallback={<GpBoard rows={rows} />}>
-        <GpBoardForMe rows={rows} />
-      </Suspense>
+      {rows.length > 0 ? (
+        <GpBoard rows={rows} meId={me?.id} />
+      ) : (
+        <p className="chamfer-sm bg-surface-1 p-4 text-sm text-muted">
+          O grid ainda está vazio. Quando o gerente cadastrar a equipe, os pilotos aparecem aqui.
+        </p>
+      )}
 
-      {(mostCars || mostAccessories) && (
+      {((mostCars?.value ?? 0) > 0 || (mostAccessories?.value ?? 0) > 0) && (
         <section aria-labelledby="highlights-title" className="flex flex-col gap-2">
           <h2 id="highlights-title" className="race text-lg">
             Destaques do mês
           </h2>
           <dl className="grid grid-cols-2 gap-2">
-            {mostCars && (
+            {mostCars && mostCars.value > 0 && (
               <Highlight label="Mais carros" name={mostCars.seller.name} value={pluralize(mostCars.value, "carro", "carros")} />
             )}
-            {mostAccessories && (
+            {mostAccessories && mostAccessories.value > 0 && (
               <Highlight label="Mais acessórios" name={mostAccessories.seller.name} value={formatMoneyShort(mostAccessories.value)} />
             )}
           </dl>

@@ -1,14 +1,13 @@
 /**
  * Economia do jogo (plano aprovado em `docs/plano-gamificacao.md`).
  *
- * Protótipo: as fichas ganhas saem das vendas fictícias de todos os GPs (fichas
- * não vencem) e das missões da semana; o que foi gasto, a coleção e os pacotes abertos ficam
- * no aparelho (`hooks/use-economy.ts`). No app de verdade, tudo vai pro banco.
+ * Só contas e regras: roda no servidor e no navegador. O saldo, as missões e a
+ * abertura dos pacotes valem no banco (`supabase/migrations`, funções `meu_saldo`,
+ * `minhas_missoes`, `abrir_pacote`); `lib/economy-server.ts` junta tudo para a tela.
  */
-import { CURRENT_MONTH, DEMO_TODAY, type MonthResult, getResults } from "./data";
 import { type Frame, RARITIES, type Rarity } from "./skins";
 import { eventFrames } from "./event-cars";
-import { closedMonths } from "./trophies";
+import type { MonthResult } from "./types";
 
 export const FICHAS = {
   car: 10,
@@ -27,14 +26,9 @@ export function salesFichas(result: MonthResult | undefined): number {
   );
 }
 
-/** Fichas das vendas de todos os GPs, fechados e o atual: fichas não vencem. */
-export function totalSalesFichas(sellerId: string): number {
-  return [...closedMonths, CURRENT_MONTH].reduce((sum, month) => sum + salesFichas(getResults(month).get(sellerId)), 0);
-}
-
 // ---------- Missões da semana ----------
 
-type MissionKind = "cars" | "withAccessory" | "financed" | "accessories";
+export type MissionKind = "cars" | "withAccessory" | "financed" | "accessories";
 
 export type Mission = {
   id: string;
@@ -52,82 +46,23 @@ const MISSION_TEXT: Record<MissionKind, (target: number) => string> = {
   accessories: (n) => `R$ ${n.toLocaleString("pt-BR")} em acessórios`,
 };
 
-const MISSION_KINDS: MissionKind[] = ["cars", "withAccessory", "financed", "accessories"];
-
-function pick(result: MonthResult, kind: MissionKind): number {
+export function pick(result: MonthResult, kind: MissionKind): number {
   if (kind === "cars") return result.cars;
   if (kind === "withAccessory") return result.carsWithAccessories;
   if (kind === "financed") return result.carsFinanced;
   return result.accessories;
 }
 
-function hash(text: string): number {
-  let value = 2166136261;
-  for (const char of text) {
-    value ^= char.charCodeAt(0);
-    value = Math.imul(value, 16777619);
-  }
-  return value >>> 0;
+export const MISSION_KINDS: MissionKind[] = ["cars", "withAccessory", "financed", "accessories"];
+
+export function isMissionKind(value: string): value is MissionKind {
+  return (MISSION_KINDS as string[]).includes(value);
 }
 
-/** Segunda-feira da semana de "hoje". */
-export function weekStart(today: Date = DEMO_TODAY): Date {
-  const monday = new Date(today);
-  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-  return monday;
-}
-
-/** Fim da semana (domingo), para o "renovam na segunda". */
-export function weekEnd(today: Date = DEMO_TODAY): Date {
-  const sunday = weekStart(today);
-  sunday.setDate(sunday.getDate() + 6);
-  return sunday;
-}
-
-/**
- * As 3 missões da semana de um vendedor. Sorteio fixo por vendedor e semana,
- * alvo de cerca de 1/4 da média mensal dele nos GPs fechados (mínimo 1).
- */
-export function weeklyMissions(sellerId: string, today: Date = DEMO_TODAY): Mission[] {
-  const monday = weekStart(today);
-  const weekId = `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, "0")}-${String(monday.getDate()).padStart(2, "0")}`;
-  const seed = hash(`${sellerId}:${weekId}`);
-
-  // Embaralha os modelos com a semente e fica com 3.
-  const kinds = [...MISSION_KINDS]
-    .map((kind, index) => ({ kind, order: hash(`${seed}:${index}`) }))
-    .sort((a, b) => a.order - b.order)
-    .slice(0, 3)
-    .map((item) => item.kind);
-
-  const history = closedMonths
-    .map((month) => getResults(month).get(sellerId))
-    .filter((result): result is MonthResult => Boolean(result));
-  const current = getResults(CURRENT_MONTH).get(sellerId);
-
-  // Protótipo: a semana é a parte do mês corrido que caiu de segunda até hoje.
-  const daysThisWeek = Math.min(today.getDate(), Math.round((today.getTime() - monday.getTime()) / 86_400_000) + 1);
-  const weekShare = daysThisWeek / today.getDate();
-
-  return kinds.map((kind) => {
-    const average = history.length
-      ? history.reduce((sum, result) => sum + pick(result, kind), 0) / history.length
-      : 0;
-    const target =
-      kind === "accessories"
-        ? Math.max(500, Math.round(average / 4 / 500) * 500)
-        : Math.max(1, Math.round(average / 4));
-    const monthValue = current ? pick(current, kind) : 0;
-    const progress = Math.min(target, Math.floor(monthValue * weekShare));
-    return {
-      id: `${weekId}-${kind}`,
-      kind,
-      title: MISSION_TEXT[kind](target),
-      target,
-      progress,
-      done: progress >= target,
-    };
-  });
+/** Uma missão pronta para a tela. */
+export function makeMission(id: string, kind: MissionKind, target: number, progress: number): Mission {
+  const clamped = Math.min(target, progress);
+  return { id, kind, title: MISSION_TEXT[kind](target), target, progress: clamped, done: clamped >= target };
 }
 
 // ---------- Pacotes ----------
@@ -204,7 +139,7 @@ export function rollPack(pack: Pack, state: EconomyState, random: () => number =
   return pool[Math.floor(random() * pool.length)];
 }
 
-// ---------- O que fica no aparelho ----------
+// ---------- Estado do piloto ----------
 
 export type EconomyState = {
   /** Fichas gastas em pacotes. */
