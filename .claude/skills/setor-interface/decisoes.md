@@ -1,6 +1,11 @@
 # Decisões · Interface
 
-A mais nova em cima. Formato: `### 2026-12-09 · "Minha carta" do chefe de equipe
+A mais nova em cima. Formato: `### 2026-12-10 · Estatísticas do chefe de equipe
+- **Decisão:** `/chefe` vira as estatísticas da equipe, no formato da página do vendedor: a carta e os números no topo; embaixo, o GP de agora da equipe (carros contra a meta da loja, nota da equipe, vendedores na meta, fichas do chefe com o bônus garantido), o gráfico da nota da equipe GP a GP, a tabela GP a GP (nota, carros/meta, na meta, fichas) e os totais da loja. No card do Início, o botão "Carta" vira "Estatísticas".
+- **Motivo:** escolheu "Estatísticas do chefe" (e não um painel comparando os vendedores); aprovou a prévia: "Aprovado, pode juntar na main".
+- **O que mudou:** `app/chefe/page.tsx`, `lib/team.ts` (`teamSeries`, `teamTotals`), peças comuns em `components/stats/stat-parts.tsx` (o `ScoreChart` aceita título e ponto sem posição), `app/_components/team-card-summary.tsx`.
+
+### 2026-12-09 · "Minha carta" do chefe de equipe
 - **Decisão:** o gerente que não corre ganha a página `/chefe`: a carta grande com o carro na pista (segue a Garagem), nome, "Chefe de equipe" com o tier, o carro na pista, as caixas Nota (média da equipe), Pilotos, Fichas e Carros, e os botões "Trocar de carro" (Garagem) e "Abrir pacotes" (Box). Abre tocando na carta do card do Início ou no botão novo "Carta" (ao lado de Box e Gestão). Quem não é chefe volta para o Início.
 - **Motivo:** "uma visualização da carta dele, do carro tbm, já que ele pode comprar skin na box". Aprovou a prévia: "Aprovado".
 - **O que mudou:** `app/chefe/page.tsx`; `app/_components/team-card-summary.tsx` (carta vira link e botão "Carta").
