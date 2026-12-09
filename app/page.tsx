@@ -41,8 +41,9 @@ async function HomeContent() {
   const race = getStandings(getCurrentMonth(), "score");
   const missions = me && viewer ? await loadMissions(viewer) : [];
   const career = me ? getCareer(me.id) : undefined;
-  // Chefe de equipe: o gerente que não corre. Loja sem vendedores ainda: o atalho para cadastrar.
-  const chief = !me && viewer?.chief && race.length > 0 ? viewer.chief : undefined;
+  // Chefe de equipe: o gerente que não corre. A carta dele aparece sempre; loja sem vendedores
+  // ainda mostra o atalho para cadastrar no lugar da corrida da equipe.
+  const chief = !me && viewer?.chief ? viewer.chief : undefined;
   const chiefFichas = chief && viewer ? (await loadBox(viewer)).balance : 0;
 
   return (
@@ -53,7 +54,7 @@ async function HomeContent() {
         <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
           {me ? (
             <MyRace me={me} race={race} />
-          ) : chief ? (
+          ) : chief && race.length > 0 ? (
             <TeamRace gp={teamGp()} daysLeft={daysLeft(getToday()).left} />
           ) : viewer?.role === "gerente" ? (
             <ManagerShortcut empty={race.length === 0} />

@@ -4,6 +4,7 @@ A mais nova em cima. Formato: `### 2026-12-09 · "Minha carta" do chefe de equip
 - **Decisão:** o gerente que não corre ganha a página `/chefe`: a carta grande com o carro na pista (segue a Garagem), nome, "Chefe de equipe" com o tier, o carro na pista, as caixas Nota (média da equipe), Pilotos, Fichas e Carros, e os botões "Trocar de carro" (Garagem) e "Abrir pacotes" (Box). Abre tocando na carta do card do Início ou no botão novo "Carta" (ao lado de Box e Gestão). Quem não é chefe volta para o Início.
 - **Motivo:** "uma visualização da carta dele, do carro tbm, já que ele pode comprar skin na box". Aprovou a prévia: "Aprovado".
 - **O que mudou:** `app/chefe/page.tsx`; `app/_components/team-card-summary.tsx` (carta vira link e botão "Carta").
+- **Correção no mesmo dia:** o card do chefe no Início só aparecia com vendedores cadastrados, e a loja do Paulo Henrique ainda não tem nenhum ("continua sem aparecer nada na home"). Agora aparece sempre; sem vendedores, o atalho "Cadastre a sua equipe" fica em cima dele no lugar da corrida da equipe (`app/page.tsx`).
 
 ### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
