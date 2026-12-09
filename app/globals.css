@@ -410,3 +410,36 @@ dialog[open]::backdrop {
 .carcard-streak { animation: carcard-streak 1.8s ease-in infinite; }
 .carcard-spark { animation: carcard-spark 2.4s ease-in-out infinite; }
 .carcard-car { animation: carcard-idle 3.2s ease-in-out infinite; }
+
+/* Pista do GP em movimento (2026-12-09): faixas e zebras correm para trás, os carros vibram. */
+@keyframes track-flow {
+  to {
+    stroke-dashoffset: var(--flow, 40);
+  }
+}
+@utility track-flow {
+  animation: track-flow var(--flow-time, 0.5s) linear infinite;
+}
+@keyframes car-rumble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(0.35px, -0.3px); }
+  50% { transform: translate(-0.3px, 0.25px); }
+  75% { transform: translate(0.25px, 0.35px); }
+}
+@utility car-rumble {
+  animation: car-rumble 0.18s linear infinite;
+}
+@keyframes car-trail {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.45; }
+}
+@utility car-trail {
+  animation: car-trail 0.24s ease-in-out infinite;
+}
+@keyframes crowd-flash {
+  0%, 92%, 100% { opacity: 0; }
+  94% { opacity: 1; }
+}
+@utility crowd-flash {
+  animation: crowd-flash 3.2s linear infinite;
+}

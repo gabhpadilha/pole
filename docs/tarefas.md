@@ -4,18 +4,6 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## A fazer (pedido de 2026-12-09)
 
-### 3. Corrida: pista animada no Blender
-- **O que é:** a pista fica sempre em movimento. Como a câmera é de cima, a **pista é que se move** e os carros ficam parados, o que dá a sensação de velocidade.
-- **Como:**
-  1. renderizar no Blender um trecho de pista que emenda sem corte (loop);
-  2. exportar leve para o celular (vídeo curto ou imagem que se repete);
-  3. a tela só faz o loop correr.
-- **Cuidado:** respeitar `prefers-reduced-motion` (pista parada).
-- **Setores:** Corrida (tabuleiro) e Estúdio de cartas (tema retrô).
-- **Em aberto:**
-  - A velocidade muda conforme a posição ou a nota do piloto?
-  - Os carros balançam um pouco ou ficam fixos?
-
 ### 4. Sala de troféus (galeria)
 - **Decidido (2026-12-09):**
   - Página própria, em formato de galeria. Na tela Eu fica só um atalho.
@@ -27,9 +15,11 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - **Empate numa estatística: todos os empatados ganham.**
 - **Setores:** Corrida (quem ganha), Estúdio de cartas (arte do troféu) e Interface (galeria).
 - **Feito (2026-12-10):** a sala, com emblemas provisórios (veja "Feito").
-- **Falta:** a arte de cada troféu no Gemini, com a campanha do mês (entra no `TrophyEmblem`). Fica para o fim, junto com o Blender.
+- **Falta:** a arte de cada troféu no Gemini, com a campanha do mês (entra no `TrophyEmblem`). Fica para o fim.
 
 ## Feito
+
+- **2026-12-10 · Pista animada (tarefa 3, no código em vez do Blender).** Tabuleiro em movimento em `app/gp/_components/race-board.tsx`: grama, brita e barreira de pneus nas curvas, arquibancada com flashes, refletores; faixa do meio, riscos de velocidade e zebras correm; carros tremem e deixam rastro; cada piloto aparece com a skin ativa (o hatch sem skin). Movimento reduzido deixa a pista parada.
 
 - **2026-12-10 · Chefe de equipe (tarefa 8).** O gerente tem carta (nota da equipe), carro, Box e Garagem; ganha fichas pela equipe (2 por carro; no fim do GP +20 por vendedor na meta, +100 pela meta da loja, +100 por recorde). Migration `20261210200000_chefe_de_equipe.sql`.
 

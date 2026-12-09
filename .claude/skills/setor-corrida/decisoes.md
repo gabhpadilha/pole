@@ -1,6 +1,11 @@
 # Decisões · Corrida
 
-A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
+A mais nova em cima. Formato: `### 2026-12-10 · Pista animada no código, com a skin ativa de cada piloto
+- **Decisão:** o tabuleiro sinuoso continua (largada até a bandeirada, marcos 70, 80 e 100) e ganha cenário e movimento feitos no código, não no Blender. Cada piloto aparece na pista com o carro que ativou na Garagem (o hatch, sem skin).
+- **Motivo:** "quero sempre a visualização da skin ativa na pista, e quero uma pista bem produzida e com a sensação de movimento"; escolheu "Tabuleiro em movimento" e "No código"; aprovou a prévia ("Ficou bom!").
+- **O que mudou:** `app/gp/_components/race-board.tsx` (grama, brita e barreira de pneus por fora das curvas, arquibancada com flashes, refletores, vinheta; faixa do meio, riscos de velocidade e zebras correm para a largada; carro com tremor e rastro; `trackCarImage(equipped)`) e animações `track-flow`, `car-rumble`, `car-trail`, `crowd-flash` em `app/globals.css`. Com movimento reduzido, tudo fica parado.
+
+### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
 ### 2026-12-10 · Os 6 troféus de estatística, com o CON
 - **Decisão:** no fim de cada GP, quem tem o maior valor em cada estatística (VOL, ACE, FIN, PEN, APC, CON) ganha o troféu dela; empate dá a todos; valor zero não dá. O CON fica, mesmo que repita com o mesmo piloto em vários GPs.

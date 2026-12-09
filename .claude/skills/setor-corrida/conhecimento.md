@@ -25,6 +25,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 ## Tabuleiro e classificação
 - Volta = `LAP_SQUARES = 20` casas; na nota, 1 casa = 5 de nota (`SCORE_PER_SQUARE`), nota 100 = volta completa. Cars: 1 casa por carro; acessórios: 1 casa por R$ 1.000 (só nas classificações à parte).
 - Marcos no tabuleiro (`app/gp/_components/gp-board.tsx`): casa 14 (nota 70), 16 (80), 20 (100).
+- Pista animada (`app/gp/_components/race-board.tsx`): cenário (grama, brita, arquibancada, refletores) e faixas e zebras correndo; cada carro na pista é a skin ativa do piloto (o hatch, sem skin), com tremor e rastro. Movimento reduzido: pista parada.
 - `/gp`: dia X de N, dias para a bandeirada, "rádio da corrida" (ultrapassagem na P1, 10/15/20 carros), tabuleiro, classificação, destaques (mais carros, mais acessórios), link para `/historico`.
 - Nota que ordena (`exactMonthScore`): uma casa decimal, máx. 99,9 (só o recorde em tudo dá 100). Desempate se igual na casa decimal: mais carros; na corrida de carros, mais acessórios.
 - Classificação e pódio usam as regras padrão, não as salvas no aparelho (`monthScore`, `exactMonthScore` leem `getDefaultSettings()`).

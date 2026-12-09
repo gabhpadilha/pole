@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { LAP_SQUARES } from "@/lib/constants";
 import type { StandingRow } from "@/lib/standings";
 import {
@@ -12,7 +12,7 @@ import {
   trackPoint,
 } from "@/lib/track";
 import { carImage } from "@/lib/car-art";
-import type { Rarity } from "@/lib/skins";
+import { eventCarForFrame, eventCarImage } from "@/lib/event-cars";
 
 type RaceBoardProps = {
   rows: StandingRow[];
@@ -23,15 +23,10 @@ type RaceBoardProps = {
   meId?: string;
 };
 
-/**
- * Carro de cada piloto na pista (provisório, até o carro sair do pacote e ir para a
- * garagem de cada um): o líder de lendária, o pódio de épica, até o 7º de rara.
- */
-function trackCar(position: number): Rarity {
-  if (position === 1) return "lendaria";
-  if (position <= 3) return "epica";
-  if (position <= 7) return "rara";
-  return "comum";
+/** O carro de cada piloto na pista: o par que ele ativou na Garagem; sem par, o hatch de largada. */
+function trackCarImage(equipped: string | null): string {
+  const car = eventCarForFrame(equipped);
+  return car ? eventCarImage(car, "cima") : carImage("comum", "cima");
 }
 
 /** O carro na pista (as artes de cima têm cerca de 1 de largura para 1,9 de altura). */
@@ -253,6 +248,64 @@ function Checkered({ t }: { t: number }) {
   );
 }
 
+/** Caixa de brita por fora da curva, com a barreira de pneus vermelha e branca. */
+function GravelTrap({ t, side }: { t: number; side: 1 | -1 }) {
+  const from = Math.max(0.005, t - 0.1);
+  const to = Math.min(0.995, t + 0.1);
+  const tires = Array.from({ length: 22 }, (_, index) => from + ((to - from) * index) / 21);
+  return (
+    <g>
+      <path d={trackPath(from, to, side * (HALF_ROAD + 20), 40)} fill="none" stroke="#3b342a" strokeWidth={26} strokeLinecap="round" />
+      <path d={trackPath(from, to, side * (HALF_ROAD + 20), 40)} fill="none" stroke="#3b342a" strokeWidth={26} strokeLinecap="round" filter="url(#grain)" />
+      {tires.map((tire, index) => {
+        const point = offsetPoint(tire, side * (HALF_ROAD + 37));
+        return <circle key={tire} cx={point.x} cy={point.y} r={3.2} fill={index % 2 ? "var(--color-kerb-white)" : "var(--color-kerb-red)"} stroke="var(--color-pit)" strokeWidth={1} />;
+      })}
+    </g>
+  );
+}
+
+/** Cores da torcida (fixas, para o servidor e o navegador desenharem igual). */
+const CROWD = ["#e8202a", "#f7f8fa", "#f5c542", "#3b82f6", "#98a0b0", "#3dd68c"];
+
+/** Arquibancada na reta final, com a torcida e os flashes das câmeras. */
+function Grandstand() {
+  const x = 14;
+  const y = 92;
+  const rows = 4;
+  const seats = 16;
+  return (
+    <g>
+      <rect x={x - 4} y={y - 6} width={seats * 7 + 8} height={rows * 8 + 12} rx={3} fill="#161922" stroke="var(--color-line)" />
+      {Array.from({ length: rows * seats }, (_, index) => {
+        const row = Math.floor(index / seats);
+        const seat = index % seats;
+        return (
+          <circle
+            key={index}
+            cx={x + seat * 7 + 3.5}
+            cy={y + row * 8 + 2}
+            r={2.2}
+            fill={CROWD[(index * 7 + row * 3) % CROWD.length]}
+            opacity={0.75}
+          />
+        );
+      })}
+      {[5, 22, 37, 51].map((index, order) => (
+        <circle
+          key={index}
+          cx={x + (index % seats) * 7 + 3.5}
+          cy={y + Math.floor(index / seats) * 8 + 2}
+          r={3.5}
+          fill="#ffffff"
+          className="crowd-flash"
+          style={{ animationDelay: `${order * 0.8}s` }}
+        />
+      ))}
+    </g>
+  );
+}
+
 function CheckeredLabel({ t, label }: { t: number; label: string }) {
   const center = trackPoint(t);
   return (
@@ -347,6 +400,22 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
             <filter id="car-shadow" x="-100%" y="-100%" width="300%" height="300%">
               <feGaussianBlur stdDeviation="2.5" />
             </filter>
+            <pattern id="grass" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+              <rect width="40" height="20" fill="#0c1610" />
+              <rect y="20" width="40" height="20" fill="#0f1c13" />
+            </pattern>
+            <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+              <stop offset="0.7" stopColor="#07080b" stopOpacity="0" />
+              <stop offset="1" stopColor="#07080b" stopOpacity="0.55" />
+            </radialGradient>
+            <radialGradient id="flood">
+              <stop offset="0" stopColor="#fff6dc" stopOpacity="0.14" />
+              <stop offset="1" stopColor="#fff6dc" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="trail" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
             <filter id="grain">
               <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" />
               <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0" />
@@ -354,12 +423,53 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
             </filter>
           </defs>
 
+          {/* Cenário: grama cortada em faixas, arquibancada e luz dos refletores */}
+          <rect width={TRACK.width} height={TRACK.height} fill="url(#grass)" />
+          <Grandstand />
+          {apexes().map(({ t, side }) => (
+            <GravelTrap key={t} t={t} side={side === 1 ? -1 : 1} />
+          ))}
+
           {/* Acostamento, asfalto e textura */}
           <path d={trackPath()} fill="none" stroke="var(--color-pit)" strokeWidth={TRACK.road + 14} strokeLinecap="round" />
           <path d={trackPath()} fill="none" stroke="var(--color-asphalt)" strokeWidth={TRACK.road} />
           <path d={trackPath()} fill="none" stroke="var(--color-asphalt)" strokeWidth={TRACK.road} filter="url(#grain)" />
+          {/* Marcas de pneu escuras nas curvas */}
+          {apexes().map(({ t, side }) => (
+            <path key={t} d={trackPath(Math.max(0, t - 0.06), Math.min(1, t + 0.06), side * 8, 30)} fill="none" stroke="#15171d" strokeWidth={14} strokeOpacity={0.6} />
+          ))}
           <path d={trackPath(0, 1, -HALF_ROAD + 3)} fill="none" stroke="var(--color-ink)" strokeOpacity={0.55} strokeWidth={1.5} />
           <path d={trackPath(0, 1, HALF_ROAD - 3)} fill="none" stroke="var(--color-ink)" strokeOpacity={0.55} strokeWidth={1.5} />
+
+          {/* Movimento: a faixa do meio e os riscos de velocidade correm para trás, em direção à largada */}
+          <path
+            d={trackPath()}
+            fill="none"
+            stroke="var(--color-ink)"
+            strokeOpacity={0.28}
+            strokeWidth={1.5}
+            strokeDasharray="12 12"
+            className="track-flow"
+            style={{ "--flow": 24, "--flow-time": "0.32s" } as CSSProperties}
+          />
+          {[-HALF_ROAD + 10, -6, 6, HALF_ROAD - 10].map((offset, index) => (
+            <path
+              key={offset}
+              d={trackPath(0, 1, offset)}
+              fill="none"
+              stroke="var(--color-ink)"
+              strokeOpacity={0.1}
+              strokeWidth={1}
+              strokeDasharray={`${8 + index * 3} ${52 + index * 9}`}
+              className="track-flow"
+              style={{ "--flow": 60 + index * 12, "--flow-time": `${0.42 + index * 0.05}s` } as CSSProperties}
+            />
+          ))}
+          {/* Luz dos refletores sobre o asfalto */}
+          {[0.12, 0.42, 0.72, 0.95].map((t) => {
+            const spot = trackPoint(t);
+            return <ellipse key={t} cx={spot.x} cy={spot.y} rx={90} ry={70} fill="url(#flood)" />;
+          })}
 
           {/* Zebra por fora de cada curva */}
           {apexes().map(({ t, side }) => {
@@ -369,7 +479,15 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
             return (
               <g key={t}>
                 <path d={trackPath(from, to, offset, 40)} fill="none" stroke="var(--color-kerb-white)" strokeWidth={7} />
-                <path d={trackPath(from, to, offset, 40)} fill="none" stroke="var(--color-kerb-red)" strokeWidth={7} strokeDasharray="7 7" />
+                <path
+                  d={trackPath(from, to, offset, 40)}
+                  fill="none"
+                  stroke="var(--color-kerb-red)"
+                  strokeWidth={7}
+                  strokeDasharray="7 7"
+                  className="track-flow"
+                  style={{ "--flow": 14, "--flow-time": "0.3s" } as CSSProperties}
+                />
               </g>
             );
           })}
@@ -451,15 +569,18 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
           {/* Carros: a arte de cima de cada um, com sombra no asfalto */}
           {cars.map(({ row, point, heading }) => (
             <g key={row.seller.id} transform={`translate(${point.x.toFixed(1)} ${point.y.toFixed(1)}) rotate(${heading.toFixed(1)})`}>
+              <rect x={-CAR_W / 2 + 3} y={CAR_H / 2 - 4} width={CAR_W - 6} height={26} rx={4} fill="url(#trail)" className="car-trail" />
+              <g className="car-rumble">
               <ellipse rx={CAR_W / 2 + 2} ry={CAR_H / 2 + 1} fill="var(--color-pit)" opacity={0.7} filter="url(#car-shadow)" />
               <image
-                href={carImage(trackCar(row.position), "cima")}
+                href={trackCarImage(row.seller.equipped)}
                 x={-CAR_W / 2}
                 y={-CAR_H / 2}
                 width={CAR_W}
                 height={CAR_H}
                 preserveAspectRatio="xMidYMid meet"
               />
+              </g>
             </g>
           ))}
 
@@ -479,6 +600,7 @@ export function RaceBoard({ rows, milestones, caption, meId }: RaceBoardProps) {
                 photo={row.seller.id === meId ? myPhoto : null}
               />
             ))}
+          <rect width={TRACK.width} height={TRACK.height} fill="url(#vignette)" pointerEvents="none" />
         </svg>
       </div>
       <figcaption className="sr-only">{caption}</figcaption>
