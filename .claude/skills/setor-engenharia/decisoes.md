@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-10 · Recorte da foto igual ao Cancha, com o Space do Cancha por enquanto
+- **Decisão:** a foto do piloto passa pelo mesmo recorte do Cancha (Space do HF → remove.bg grátis → MODNet local; MediaPipe no aparelho sem rede). O Space é o do Cancha por enquanto; o endereço fica só em `HF_SPACE_URL`, para trocar depois. Saiu a rota `app/api/remove-bg` e a opção de salvar a foto com fundo.
+- **Motivo:** o recorte do Cancha "é perfeito"; "Da pra usar mesma conta por enquanto e depois mudar?"; aprovou: "Pode sim".
+- **O que mudou:** `app/eu/_actions/segment-photo.ts`, `lib/photo/`, `models/`, `public/mediapipe/`, `scripts/copy-mediapipe-wasm.mjs`, `.npmrc`, `next.config.ts`, `package.json` (`onnxruntime-node`, `@mediapipe/tasks-vision`, `sharp`). Na Vercel do Pole faltam `HF_SPACE_URL` e `HF_TOKEN` (o dono põe).
+
 ### 2026-12-10 · Migration das missões do gerente aplicada
 - **Decisão:** aplicada no Supabase a `20261210130000_missoes_do_gerente.sql` (tabela `config_missoes` com RLS de leitura da própria loja, coluna `missoes.fichas` com padrão 20, `salvar_missoes` só do gerente, `minhas_missoes` com `fichas` e só com as missões ligadas, `private.saldo` somando as fichas de cada missão).
 - **Motivo:** o dono aprovou a tela e os números ("Ficou perfeito") e liberou: "Pode aplicar".

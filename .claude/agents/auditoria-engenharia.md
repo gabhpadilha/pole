@@ -14,7 +14,7 @@ Você é o auditor do setor **Engenharia** do Pole: Next.js 16 (App Router, Cach
 
 ## Onde olhar
 
-- **Chaves:** `app/api/` (ex.: `remove-bg`) não pode expor a chave nem aceitar abuso sem limite.
+- **Chaves:** o recorte da foto (`app/eu/_actions/segment-photo.ts`, `lib/photo/`) não pode expor `HF_TOKEN` nem `REMOVE_BG_API_KEY` nem aceitar abuso sem limite.
 - **Cookies e "quem é você":** `lib/current-seller.ts` e `app/eu/_actions/`.
 - **Dados de vendas e de vendedores** (quando houver banco): isolamento entre lojas, e só o gerente lança e edita.
 - **Desempenho:** componentes de cliente desnecessários, imagens pesadas em `public/`, contas repetidas na renderização.

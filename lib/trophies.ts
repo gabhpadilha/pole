@@ -1,8 +1,12 @@
+import { getSellerNumbers } from "./card-data";
+import { getSettingsFor } from "./default-settings";
+import { STATS, type StatKey, statValues } from "./score";
 import { getClosedMonths, getCurrentMonth, getMonths, getResults } from "./store";
 import type { Seller } from "./types";
 import { type Race, type StandingRow, getStandings, monthScore } from "./standings";
 
-export type TrophyKind = "win" | "podium" | "store-record";
+/** win/podium: pela nota do mês; store-record: maior mês da loja; stat: o melhor do GP numa das 6 estatísticas. */
+export type TrophyKind = "win" | "podium" | "store-record" | "stat";
 
 export type Trophy = {
   kind: TrophyKind;
@@ -10,7 +14,28 @@ export type Trophy = {
   month: string;
   position: number;
   value: number;
+  /** Só no troféu de estatística. */
+  stat?: StatKey;
 };
+
+/**
+ * Quem foi o melhor do GP em cada estatística (decisão do dono, 2026-12-09): empate dá o troféu
+ * a todos os empatados; estatística zerada não dá troféu.
+ */
+function statLeaders(month: string): Map<StatKey, { ids: Set<string>; value: number }> {
+  const settings = getSettingsFor(month);
+  const sellers = [...getResults(month).keys()];
+  const values = new Map(sellers.map((id) => [id, statValues(getSellerNumbers(id, month), settings)]));
+  const leaders = new Map<StatKey, { ids: Set<string>; value: number }>();
+  for (const { key } of STATS) {
+    let best = 0;
+    for (const stats of values.values()) best = Math.max(best, stats[key]);
+    if (best <= 0) continue;
+    const ids = new Set(sellers.filter((id) => values.get(id)?.[key] === best));
+    leaders.set(key, { ids, value: best });
+  }
+  return leaders;
+}
 
 export type GpSummary = {
   month: string;
@@ -71,6 +96,7 @@ export type Career = {
 
 export function getCareer(sellerId: string): Career {
   const records = getStoreRecords();
+  const closed = new Set(getClosedMonths());
   const trophies: Trophy[] = [];
   const lines: MonthLine[] = [];
   let totalCars = 0;
@@ -103,6 +129,12 @@ export function getCareer(sellerId: string): Career {
           position: row.position,
           value: row.value,
         });
+      }
+    }
+
+    if (!isCurrent && closed.has(month)) {
+      for (const [stat, leader] of statLeaders(month)) {
+        if (leader.ids.has(sellerId)) trophies.push({ kind: "stat", race: "score", stat, month, position: 1, value: leader.value });
       }
     }
 

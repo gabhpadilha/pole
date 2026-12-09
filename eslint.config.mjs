@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // WASM do MediaPipe copiado no postinstall.
+    "public/mediapipe/**",
   ]),
 ]);
 

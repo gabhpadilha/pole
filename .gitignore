@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 __pycache__/
+
+# WASM do MediaPipe, copiado no postinstall (scripts/copy-mediapipe-wasm.mjs)
+/public/mediapipe/wasm/

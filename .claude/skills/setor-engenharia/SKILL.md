@@ -1,6 +1,6 @@
 ---
 name: setor-engenharia
-description: Setor Engenharia do Pole. Use para Next.js 16 (Cache Components, rotas, redirects, tipos de rota), a troca dos dados fictícios por banco (Supabase), login, deploy na Vercel, tarefas agendadas (missões de segunda, encerramento do GP), segurança, desempenho, a rota do remove.bg e as cotas e custos dos serviços.
+description: Setor Engenharia do Pole. Use para Next.js 16 (Cache Components, rotas, redirects, tipos de rota), a troca dos dados fictícios por banco (Supabase), login, deploy na Vercel, tarefas agendadas (missões de segunda, encerramento do GP), segurança, desempenho, o recorte da foto e as cotas e custos dos serviços.
 ---
 
 # Setor: Engenharia
@@ -9,10 +9,10 @@ Como o app é construído, onde os dados moram e o que o mantém no ar.
 
 ## O que ler
 
-- `conhecimento.md`: stack, estrutura, o que fica salvo no aparelho, a rota do remove.bg e o que falta para sair do protótipo.
+- `conhecimento.md`: stack, estrutura, o que fica salvo no aparelho, o recorte da foto e o que falta para sair do protótipo.
 - `decisoes.md` e `recusados.md`.
 - `AGENTS.md` e a documentação do Next instalada em `node_modules/next/dist/docs/` antes de escrever código Next.
-- Código: `next.config.ts`, `lib/data.ts`, `lib/storage-keys.ts`, `hooks/use-local-value.ts`, `lib/current-seller.ts`, `app/api/remove-bg/route.ts`, `.claude/hooks/check.sh`.
+- Código: `next.config.ts`, `lib/data.ts`, `lib/storage-keys.ts`, `hooks/use-local-value.ts`, `lib/current-seller.ts`, `app/eu/_actions/segment-photo.ts`, `lib/photo/`, `.claude/hooks/check.sh`.
 
 ## Skills externas e subagentes deste setor
 

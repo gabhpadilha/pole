@@ -34,7 +34,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Marca salva só no aparelho (`closedGpKey`, `pole:gp-encerrado:<mês>`). No lançamento de venda, data de 2026-11 ainda "entra" no GP até o encerramento (`sale-form.tsx`).
 
 ## Troféus, insígnias e recordes
-- Troféus (`lib/trophies.ts`): `win` (P1), `podium` (P2/P3), `store-record`; vitória e pódio só pela nota do mês; GP atual não conta.
+- Troféus (`lib/trophies.ts`): `win` (P1), `podium` (P2/P3), `store-record` e `stat` (o melhor do GP em cada uma das 6 estatísticas; empate dá a todos; zero não dá; o CON entra); vitória e pódio só pela nota do mês; GP atual não conta. Ficam na Sala de troféus (`/vendedores/[id]/trofeus`), nunca na carta.
 - Recorde da loja = maior mês em carros e em acessórios entre GPs encerrados (`getStoreRecords`); mostrado em `/historico` e nas Novidades.
 
 ## Histórico

@@ -8,7 +8,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Gestão fora das abas: no celular abre pelo Eu (link `lg:hidden`); no PC fica no pé da barra lateral. Hoje qualquer um vê (no app, só o gerente).
 
 ## Telas das abas
-- **Início** (formato do Cancha Club desde 2026-12-10): "Fala, <nome>" (ou "Bem-vindo"), modal de conquista de carro novo, sua posição (P, nota do mês, distância para quem está perto), **Minha carta** (`app/_components/my-card-summary.tsx`: a carta com carro e skin ativos, nota geral, tier, Vitórias/Pódios/Carros, atalhos Estatísticas e Troféus, que por enquanto abrem o perfil, e **Missões da semana** no pé, `mission-list.tsx`, abre e fecha), **slider de novidades** (`news-slider.tsx` + `news-carousel.tsx`: campanha do mês, pódio do último GP, recorde da loja) e "Na frente" (3 primeiros + sua linha). Sem cookie: card "Quem é você?". O botão de pôr foto fica só no Eu.
+- **Início** (formato do Cancha Club desde 2026-12-10): "Fala, <nome>" (ou "Bem-vindo"), modal de conquista de carro novo, sua posição (P, nota do mês, distância para quem está perto), **Minha carta** (`app/_components/my-card-summary.tsx`: a carta com carro e skin ativos, nota geral, tier, Vitórias/Pódios/Carros, atalhos Estatísticas e Troféus (a Sala de troféus, `/vendedores/[id]/trofeus`), e **Missões da semana** no pé, `mission-list.tsx`, abre e fecha), **slider de novidades** (`news-slider.tsx` + `news-carousel.tsx`: campanha do mês, pódio do último GP, recorde da loja) e "Na frente" (3 primeiros + sua linha). Sem cookie: card "Quem é você?". O botão de pôr foto fica só no Eu.
 - **Corrida**: tabuleiro, classificação, destaques, GPs anteriores (ver `setor-corrida`).
 - **Garagem**: carro na pista, carros por tier (tem / faltam, objetivo e progresso); toque escolhe o carro. Sem cookie: pede "Quem é você?".
 - **Eu** (só configuração, desde 2026-12-10): topo com foto ou iniciais, "Sua foto" (`PhotoPicker`), "Conta" (`AccountActions`; demo: trocar de piloto) e "Atalhos" (Minhas estatísticas, Como funciona, Gestão no celular).
@@ -35,7 +35,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - Toque afunda (`scale 0.97`); respeita `prefers-reduced-motion`; `themeColor` #0c0d10.
 
 ## Foto da carta (`components/profile/photo-picker.tsx`)
-- Escolhe a imagem, opção "Tirar o fundo da foto" (ligada) envia à rota `/api/remove-bg` (remove.bg, chave `REMOVE_BG_API_KEY` só no servidor, máx. 10 MB). Sem chave ou erro: salva sem recorte e avisa.
+- Igual ao Cancha (desde 2026-12-10): escolhe a imagem, o fundo sai sozinho (recorte em `setor-engenharia`) e a prévia aparece já dentro da carta, com "Cancelar" e "Usar foto". Não existe opção de usar a original. Se tudo falhar: "Não deu para tirar o fundo agora. Confira a conexão e tente de novo." Enquadramento para a carta do Pole (rosto no centro, do peito para cima) em `lib/photo/cutout.ts`.
 - Guarda WebP/PNG (ou JPEG) de até 900 px de altura; envia até 1200 px. Botão da lixeira ("Tirar a foto") remove.
 
 ## Quem é você e o que fica no aparelho

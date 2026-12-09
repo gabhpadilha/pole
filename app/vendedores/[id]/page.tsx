@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { ProfileTabs } from "@/components/stats/profile-tabs";
 import { StatsView } from "@/components/stats/stats-view";
+import { getCareer } from "@/lib/trophies";
 import { getSeller, loadStore } from "@/lib/store";
 
 export default function SellerPage({ params }: PageProps<"/vendedores/[id]">) {
@@ -26,6 +28,7 @@ async function SellerProfile({ params }: { params: Promise<{ id: string }> }) {
         <ChevronLeft className="size-4" strokeWidth={1.5} aria-hidden />
         Corrida
       </Link>
+      <ProfileTabs sellerId={seller.id} trophyCount={getCareer(seller.id).trophies.length} active="stats" />
       <StatsView seller={seller} />
     </div>
   );

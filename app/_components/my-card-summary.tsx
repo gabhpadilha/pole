@@ -15,7 +15,7 @@ type MyCardSummaryProps = {
   defaults: ScoreSettings;
   wins: number;
   podiums: number;
-  /** Troféus da carreira (vitória, pódio e recorde da loja). */
+  /** Troféus da carreira (vitória, pódio, recorde da loja e melhor em cada estatística). */
   trophies: number;
   /** As missões da semana (`MissionList`), quando houver. */
   footer?: ReactNode;
@@ -77,7 +77,7 @@ export function MyCardSummary({ seller, numbers, defaults, wins, podiums, trophi
           Estatísticas
         </Link>
         <Link
-          href={profile}
+          href={`${profile}/trofeus`}
           aria-label={`Troféus: ${trophies}`}
           className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold"
         >
