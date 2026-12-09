@@ -11,7 +11,7 @@ Macro product photograph of a 1:64 scale die-cast collector toy car of an ORIGIN
 The car is an original mid-engine 1990s GT race prototype, very wide riveted fender flares, low roof, rear wing, deep-dish wheels with yellow sidewall lettering effect (no readable letters).
 Livery: glossy red and white livery with sharp arrow-shaped cuts, a cluster of invented shape-only sponsor decals, blank white number panel. Applied like real race-car vinyl decals on a premium collector model: deep glossy clear coat, crisp decal edges, metallic and pearl effects where the colors allow.
 Three-quarter front view from the left, camera slightly above the car's roof height, 100mm macro lens, the whole car visible and centered with empty margin around it.
-High detail like a premium collector model: sharp panel lines, door seams, tiny headlights and taillights with clear lenses, see-through windows showing a black interior with seats and a roll cage, real rubber tires.
+High detail like a premium collector model: sharp panel lines, door seams, tiny headlights and taillights with clear lenses, very dark limo-tinted windows: almost black glass with soft studio reflections, the interior not visible through them, real rubber tires.
 Lighting: soft studio softbox from above-left, crisp long reflections on the paint, soft contact shadow under the car.
 Background: plain seamless neutral light-gray studio backdrop, nothing else in the frame.
 Photorealistic, entire car in sharp focus, square 1:1.
@@ -22,13 +22,13 @@ Se o carro não ficou bom, peça a correção nesta mesma conversa ("same car, b
 **Mensagem 2 · carro de lado** ✅
 
 ```
-The exact same car as in the previous image, same design, livery, decals and wheels, now in a pure side profile view facing LEFT, camera at wheel height, the whole car centered with empty margin. Plain seamless neutral light-gray studio backdrop, soft shadow under the car. No text, no logos. 16:9.
+The exact same car as in the previous image, same design, livery, decals, wheels and the same very dark tinted windows, now in a pure side profile view facing LEFT, camera at wheel height, the whole car centered with empty margin. Plain seamless neutral light-gray studio backdrop, soft shadow under the car. No text, no logos. 16:9.
 ```
 
 **Mensagem 3 · carro de cima** ✅
 
 ```
-The exact same car as in the first image, same design, livery, decals and wheels, now seen from directly above: top-down orthographic view, nose pointing up, centered with empty margin. Plain seamless neutral light-gray backdrop, soft shadow. No text, no logos. Square 1:1.
+The exact same car as in the first image, same design, livery, decals, wheels and the same very dark tinted windows, now seen from directly above: top-down orthographic view, nose pointing up, centered with empty margin. Plain seamless neutral light-gray backdrop, soft shadow. No text, no logos. Square 1:1.
 ```
 
 ---

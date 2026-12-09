@@ -7,6 +7,7 @@ Carros no nível de miniatura de colecionador (referências do dono, 2026-12-08:
 - **Plotagem do evento** (desde 2026-12-08): cada carro tem uma pintura e uma plotagem só, que vem no prompt (`[PLOTAGEM]`). Não há mais troca de cor por script. A linguagem de plotagem do evento fica no kit dele (`docs/eventos/`).
 - **Patrocínios inventados e sem letras legíveis**: formas e barras. Placa de número branca **vazia**.
 - **Mesmo ângulo, mesma luz, mesmo fundo** em todos os carros (prompt-base abaixo). Só mudam o modelo e a plotagem.
+- **Vidro com insulfilm bem escuro** (decisão do dono em 2026-12-09): o vidro vem quase preto, sem mostrar o banco por dentro. Assim o recorte não deixa o cinza do fundo no vidro e não é preciso simular transparência.
 - **Três vistas por carro**, todas a partir da 3/4 aprovada:
   - 3/4 de frente: carta, garagem e abertura de pacote;
   - de lado, virado para a esquerda: chegada no pacote (e o vídeo, na épica e na lendária);
@@ -18,7 +19,7 @@ Macro product photograph of a 1:64 scale die-cast collector toy car of an ORIGIN
 The car is [MODELO].
 Livery: [PLOTAGEM]. Applied like real race-car vinyl decals on a premium collector model: deep glossy clear coat, crisp decal edges, metallic and pearl effects where the colors allow.
 Three-quarter front view from the left, camera slightly above the car's roof height, 100mm macro lens, the whole car visible and centered with empty margin around it.
-High detail like a premium collector model: sharp panel lines, door seams, tiny headlights and taillights with clear lenses, see-through windows showing a black interior with seats and a roll cage, real rubber tires.
+High detail like a premium collector model: sharp panel lines, door seams, tiny headlights and taillights with clear lenses, very dark limo-tinted windows: almost black glass with soft studio reflections, the interior not visible through them, real rubber tires.
 Lighting: soft studio softbox from above-left, crisp long reflections on the paint, soft contact shadow under the car.
 Background: plain seamless neutral light-gray studio backdrop, nothing else in the frame.
 Photorealistic, entire car in sharp focus, square 1:1.

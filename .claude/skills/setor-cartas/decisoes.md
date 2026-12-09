@@ -1,6 +1,11 @@
 # Decisões · Estúdio de cartas
 
-A mais nova em cima. Formato: `### 2026-12-09 · Vidros do Cupê Grupo A refeitos à mão (lado e 3/4)
+A mais nova em cima. Formato: `### 2026-12-09 · Carro vem do Gemini com insulfilm bem escuro
+- **Decisão:** o prompt do carro pede vidro com insulfilm bem escuro, quase preto, sem mostrar o banco por dentro. Nada de simular a transparência do vidro no código.
+- **Motivo:** "se ele vier com um isofilme bem escuro, não precisa recortar nada, daí fica certo… a gente quer ficar simulando essa transparência do vidro… isso vai ficar muito ruim".
+- **O que mudou:** `docs/prompts-carros.md`, os roteiros 07 a 10 (a 3/4 pede o vidro escuro; a de lado e a de cima repetem "the same very dark tinted windows") e a skill `linha-de-montagem`. O Stock 90 é refeito nas 3 vistas com o vidro escuro.
+
+### 2026-12-09 · Vidros do Cupê Grupo A refeitos à mão (lado e 3/4)
 - **Decisão:** o cinza do fundo do Gemini nos vidros vira vidro fumê escuro, com o contorno de cada vidro desenhado à mão e transição suave até a borracha. Vale para a vista de lado e a 3/4; a de cima fica como está.
 - **Motivo:** "nas bordas da janela, dá pra reparar a marca do corte ali que tá mal feito"; "do carro na transversal… nos vidros do lado direito, ainda dá pra ver a marca do cinza". A primeira versão (2026-12-08, automática e só na vista de lado) deixou borda dura e esqueceu a 3/4.
 - **O que mudou:** `public/carros/cupe-grupo-a/{lado,34}.webp` e o script `scripts/carros/vidro.py` (polígonos guardados no topo dele). Na linha de montagem: depois do recorte, conferir os vidros num fundo escuro e ampliado; se sobrou cinza, usar o `vidro.py` carro a carro (o modo automático vaza para lataria branca).
