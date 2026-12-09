@@ -49,6 +49,8 @@ Um troféu por evento, objeto 3D sobre preto puro, no tema e na paleta do evento
 
 ### 5. Ligar no app
 Par no catálogo (carro + moldura com o mesmo id), entra nos pacotes do evento, aparece na garagem quando sai no pacote. Na garagem, tocar no carro abre o modal com a carta e o carro; **ativar o carro troca a carta junto**.
+- **No código:** o carro em `lib/event-cars.ts` e, se a carta é de arte, em `lib/card-art.ts`.
+- **No banco (desde 2026-12-09):** o sorteio do pacote acontece no Supabase, na tabela `catalogo_cartas`. Crie uma migração em `supabase/migrations/` com o `insert` do id `t90-<carro>` e a raridade. Aplique **só depois** que o deploy com as artes estiver no ar, senão o pacote pode sortear um carro sem arte ("Avise o gerente").
 
 ### 6. Conferir e registrar
 - Prévia no celular (390 × 844) de cada par, carro e carta lado a lado, e do modal da garagem. Espere o ok do dono.
