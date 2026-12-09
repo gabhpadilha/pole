@@ -12,7 +12,7 @@ As regras do jogo de verdade: como a venda vira nota, a nota vira posição e a 
 - `conhecimento.md`: a conta da nota, os pesos, os tiers, o GP e o encerramento.
 - `decisoes.md` e `recusados.md`: a corrida por pontos e as três classificações já foram descartadas.
 - Detalhes da conversa com o sócio: `docs/criterios-novos.md`.
-- Código: `lib/score.ts`, `lib/default-settings.ts`, `lib/standings.ts`, `lib/trophies.ts`, `lib/badges.ts`, `lib/data.ts`, `app/gp/`, `app/historico/`, `app/gestao/`, `app/nova-venda/`, `app/importar/`, `app/regras/`.
+- Código: `lib/score.ts`, `lib/default-settings.ts`, `lib/standings.ts`, `lib/trophies.ts`, `lib/data.ts`, `app/gp/`, `app/historico/`, `app/gestao/`, `app/nova-venda/`, `app/importar/`, `app/regras/`.
 
 ## Skills externas e subagentes deste setor
 

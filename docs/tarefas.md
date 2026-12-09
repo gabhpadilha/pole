@@ -41,12 +41,10 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
   - Funciona como as **insígnias do Cancha Club**: cada prêmio guardado com o mês em que foi ganho, agrupado por GP. A diferença: **não vai em cima da carta**, fica só na sala de troféus.
   - **Arte de cada troféu feita no Gemini**, personalizada com a campanha ou o evento do mês.
   - **Um troféu para quem for o melhor em cada estatística** no GP. São 6: VOL (carros), ACE (R$ em acessórios), FIN (% financiado), PEN (% com acessório), APC (R$ de acessório por carro) e CON (constância).
-- **O que tem hoje no código:** `lib/trophies.ts` (vitória, pódio e recorde da loja) e `lib/badges.ts` (conquistas com bronze, prata e ouro e progresso, inclusive as ainda não ganhas). As conquistas bloqueadas vão contra a regra de não mostrar o que não tem.
+  - **Continuam** os troféus de vitória, pódio e recorde da loja (`lib/trophies.ts`), junto com os 6 novos.
+  - **Empate numa estatística: todos os empatados ganham.**
 - **Setores:** Corrida (quem ganha), Estúdio de cartas (arte do troféu) e Interface (galeria).
-- **Em aberto:**
-  - Empate numa estatística: todos ganham, como no Cancha?
-  - As conquistas de `lib/badges.ts` viram troféus ou saem?
-  - Os troféus de vitória, pódio e recorde da loja continuam junto dos 6 novos?
+- **Próximo passo:** prévia da galeria no tamanho do celular, para o dono aprovar.
 
 ### 5. Estatísticas do vendedor (tela gerencial)
 - **Decidido (2026-12-09):** tela bem detalhada e gerencial, útil também para o gerente acompanhar cada vendedor.
@@ -59,4 +57,4 @@ Pedidos do dono do app. A mais nova em cima dentro de cada status. Quando uma ta
 
 ## Feito
 
-(nada ainda)
+- **2026-12-09 · Conquistas apagadas.** Saíram as conquistas de bronze, prata e ouro (`lib/badges.ts`, `badge-room`, `badge-emblem`) e a seção "Troféus" do perfil, que só mostrava elas. O dono não tinha pedido. A meta de 12 carros foi para `lib/default-settings.ts`.

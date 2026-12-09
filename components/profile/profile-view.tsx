@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
-import { BadgeRoom } from "@/components/badge-room";
 import { FramedCard } from "@/components/profile/framed-card";
 import { MiniCard } from "@/components/mini-card";
 import { SellerCard } from "@/components/seller-card";
-import { getBadges } from "@/lib/badges";
 import { getAllMonthsNumbers, getCardHistory, getCardMonth, getDefaultSettings, getSellerNumbers } from "@/lib/card-data";
 import { getClosedMonths, getSellers } from "@/lib/store";
 import type { Seller } from "@/lib/types";
@@ -24,7 +22,7 @@ type ProfileViewProps = {
 
 /**
  * O perfil do piloto, igual para o Eu e para os colegas: a carta com os
- * números da carreira e, rolando, o último GP, os troféus, os GPs e as cartas.
+ * números da carreira e, rolando, o último GP, os GPs e as cartas.
  * Uma coluna só, do mais importante para o menos, sem abas.
  */
 export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
@@ -32,8 +30,6 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
   const history = getCardHistory(seller.id);
   const numbers = getAllMonthsNumbers(seller.id);
   const career = getCareer(seller.id);
-  const badges = getBadges(seller.id);
-  const earned = badges.filter((status) => status.times > 0).length;
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
@@ -65,17 +61,6 @@ export function ProfileView({ seller, cardActions, footer }: ProfileViewProps) {
           />
         </div>
 
-        <section aria-labelledby="trophies-title" className="flex flex-col gap-3">
-          <div className="flex items-baseline justify-between">
-            <h2 id="trophies-title" className="race text-lg uppercase">
-              Troféus
-            </h2>
-            <span className="text-sm text-muted tabular-nums">
-              {earned} de {badges.length}
-            </span>
-          </div>
-          <BadgeRoom badges={badges} />
-        </section>
 
         <HistoryTable career={career} />
 

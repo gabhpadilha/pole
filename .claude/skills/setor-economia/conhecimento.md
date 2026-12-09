@@ -12,7 +12,6 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 - **Carro de largada** `STARTER_CAR` (Kart de largada, Rua): todo vendedor tem, não conta entre os 9. Sem escolha salva, corre com o último carro conquistado (`hooks/use-garage.ts`).
 - **Objetivos como estão no código**: Rua: 10 carros num GP; meta de acessórios num GP; 50% dos carros com acessório. Pista: meta de carros em 2 GPs seguidos; pódio num GP; 70% com acessório. Elite: nota 80 em **2** GPs; vencer um GP (P1); quebrar recorde da loja. Metas vêm de `settings.volume.goal` e `settings.accessories.goal`.
 - **Telas**: Garagem (`app/garagem`, aba "Garagem") com objetivo e progresso; "Parabéns" em `components/profile/conquest-modal.tsx`.
-- **Insígnias** (`lib/badges.ts`, 12 definições, bronze/prata/ouro): do mês (repetem a cada GP): 10/15/20 carros ("Bandeirada"), R$ 10/15/20 mil em acessórios, Meta batida (12 carros, `MONTHLY_GOAL_CARS`), Vitória (P1 na nota), Pódio (top 3). De carreira (uma vez): Sequência (pódio em 3 GPs seguidos), 50 e 100 carros na carreira. Vitória e pódio só valem com o GP fechado. Aparecem no perfil (`components/profile/profile-view.tsx`). Não dão fichas nem itens.
 - **Nota**: nota do mês decide a corrida (pódio); nota geral é a da carta. Pesos Carros 65 / Acessórios 20 / F&I 15 (README e `docs/criterios-novos.md`).
 - Encerrar GP é manual pelo gestor (Gestão); venda lançada com data do mês anterior ainda entra no GP até ele encerrar.
 

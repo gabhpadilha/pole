@@ -12,7 +12,7 @@ Tudo o que se ganha, se gasta ou se coleciona. O visual das skins e das ediçõe
 - `conhecimento.md`: o que existe hoje (garagem, objetivos, carro de largada, insígnias) e o plano aprovado.
 - O plano inteiro, com os números: `docs/plano-gamificacao.md`.
 - `decisoes.md` e `recusados.md`.
-- Código: `lib/garage.ts`, `hooks/use-garage.ts`, `app/garagem/`, `lib/badges.ts`, `components/profile/conquest-modal.tsx`.
+- Código: `lib/garage.ts`, `hooks/use-garage.ts`, `app/garagem/`, `components/profile/conquest-modal.tsx`.
 
 ## Skills externas e subagentes deste setor
 
