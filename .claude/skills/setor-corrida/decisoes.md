@@ -1,6 +1,11 @@
 # Decisões · Corrida
 
-A mais nova em cima. Formato: `### 2026-12-10 · Metas e recordes são do gerente; F&I fica com o percentual real
+A mais nova em cima. Formato: `### 2026-12-10 · Nota do chefe de equipe: a loja contra a meta da loja
+- **Decisão:** a nota do chefe (carta, CAR/ACE/F&I e a nota da equipe em cada GP) deixa de ser a média das notas dos vendedores e passa a ser a loja inteira contra a meta da loja: carros e R$ em acessórios somados contra a soma das metas dos vendedores; recorde = o melhor mês da loja nos GPs encerrados antes (sem histórico, a soma dos recordes). % financiado, % com acessório e R$ por carro usam o percentual da loja e a meta do vendedor. Mesmos pesos e mesma regra da escola (meta 70, recorde 100); cada GP com a regra do mês dele.
+- **Motivo:** "queria que a meta dele fosse a meta de todos os vendedores somadas, que seria tipo a meta da loja"; escolheu a opção 1 para o recorde (o melhor mês da loja).
+- **O que mudou:** `lib/team.ts` (`teamSettings`, `teamMonthNumbers`, `teamNumbers` e `teamSeries` com a nota da loja); textos da página do chefe, do card do Início e de Como funciona.
+
+### 2026-12-10 · Metas e recordes são do gerente; F&I fica com o percentual real
 - **Decisão:** o app não calcula meta nem recorde pela loja (nada de meta de acessórios automática nem teto no recorde): o gerente ajusta em Regras conforme a loja vende. O percentual de F&I (e o de acessório) fica com o valor real, mesmo com poucos carros: quem financiou todos os carros que vendeu tira 100 nessa estatística.
 - **Motivo:** "valor de meta e quantidade de carros… ele mesmo vai ajustar… não cabe a nós calcularmos"; "se o vendedor vender 2 carros e os 2 tiverem financiamento, é porque ele está fazendo o trabalho dele 100% correto… o que pesa mesmo é a quantidade de carros". Conferido com a loja de meta 5: quem vende 2 e financia os 2 tira 43,2; quem bate a meta sem financiar nenhum tira 55,5.
 - **O que mudou:** nada no código.

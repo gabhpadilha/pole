@@ -1,8 +1,6 @@
-import { getAllMonthsNumbers } from "./card-data";
 import { getSettingsFor } from "./default-settings";
-import type { SellerNumbers } from "./score";
+import { CONSTANCY_MONTHS, type ScoreSettings, type SellerNumbers, cardScore } from "./score";
 import { type CareerTotals, careerTotals } from "./seller-stats";
-import { getStandings } from "./standings";
 import { getClosedMonths, getCurrentMonth, getMonths, getResults, getSellers, isGpClosed } from "./store";
 import { MANAGER_FICHAS } from "./team-fichas";
 
@@ -90,23 +88,77 @@ export function managerPendingFichas(): number {
   return gp.carFichas + gp.bonusFichas;
 }
 
-/** Os números de todos os vendedores em todos os GPs: a carta do chefe de equipe é a média da equipe. */
-export function teamNumbers(): SellerNumbers[] {
-  return getSellers().flatMap((seller) => getAllMonthsNumbers(seller.id));
+/** A loja inteira num GP: a soma dos vendedores. */
+function storeTotals(month: string) {
+  const totals = { cars: 0, accessories: 0, carsWithAccessories: 0, carsFinanced: 0 };
+  for (const result of getResults(month).values()) {
+    totals.cars += result.cars;
+    totals.accessories += result.accessories;
+    totals.carsWithAccessories += result.carsWithAccessories;
+    totals.carsFinanced += result.carsFinanced;
+  }
+  return totals;
 }
 
-/** Um GP da equipe: a média da nota do mês, os carros contra a meta e as fichas do chefe. */
+/**
+ * As regras do chefe de equipe num GP (decisão do dono em 2026-12-10): a meta é a soma das metas
+ * dos vendedores (carros e R$ em acessórios); o recorde é o melhor mês da loja nos GPs encerrados
+ * antes deste (sem histórico, a soma dos recordes). Os percentuais e o R$ por carro não se somam:
+ * ficam com a meta e o recorde do vendedor. Os pesos são os mesmos.
+ */
+function teamSettings(month: string): ScoreSettings {
+  const settings = getSettingsFor(month);
+  const sellers = getSellers().length || 1;
+  let bestCars = 0;
+  let bestAccessories = 0;
+  for (const closed of getClosedMonths()) {
+    if (closed >= month) continue;
+    const totals = storeTotals(closed);
+    bestCars = Math.max(bestCars, totals.cars);
+    bestAccessories = Math.max(bestAccessories, totals.accessories);
+  }
+  const scale = (rule: ScoreSettings["volume"], best: number) => {
+    const goal = rule.goal * sellers;
+    // O recorde precisa ficar acima da meta, senão a conta não tem faixa de 70 a 100.
+    const record = best > goal ? best : rule.record * sellers;
+    return { goal, record: Math.max(record, goal + 1) };
+  };
+  return {
+    ...settings,
+    volume: scale(settings.volume, bestCars),
+    accessories: scale(settings.accessories, bestAccessories),
+  };
+}
+
+/** Os números da loja num GP, com as regras do chefe: é o que a carta e a nota da equipe usam. */
+export function teamMonthNumbers(month: string): SellerNumbers {
+  const settings = teamSettings(month);
+  const closed = getClosedMonths();
+  const from = Math.max(0, closed.findIndex((item) => item === month));
+  return {
+    ...storeTotals(month),
+    recentCars: closed.slice(from, from + CONSTANCY_MONTHS).map((item) => storeTotals(item).cars),
+    settings,
+  };
+}
+
+/** A loja em cada GP encerrado, do mais novo ao mais antigo: a nota geral do chefe é a média deles. */
+export function teamNumbers(): SellerNumbers[] {
+  return getClosedMonths().map(teamMonthNumbers);
+}
+
+/** Um GP da equipe: a nota da loja contra a meta da loja, os carros e as fichas do chefe. */
 export type TeamPoint = TeamGp & { score: number; fichas: number; isCurrent: boolean };
 
 /** A equipe GP a GP, do mais antigo ao mais novo (o de agora vem marcado). */
 export function teamSeries(): TeamPoint[] {
   const current = getCurrentMonth();
   return [...getMonths()].sort().flatMap((month) => {
-    const rows = getStandings(month, "score");
-    if (rows.length === 0) return [];
+    if (getSellers().length === 0) return [];
     const gp = teamGp(month);
     const isCurrent = month === current && !gp.closed;
-    const score = Math.round((rows.reduce((sum, row) => sum + row.value, 0) / rows.length) * 10) / 10;
+    const numbers = teamMonthNumbers(month);
+    const score = Math.round(cardScore(numbers, numbers.settings ?? getSettingsFor(month)).overall * 10) / 10;
     return [{ ...gp, score, fichas: gp.carFichas + gp.bonusFichas, isCurrent }];
   });
 }

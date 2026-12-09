@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { formatMoney, formatScore, gpName, monthName } from "@/lib/format";
 import { GOAL_SCORE, RECORD_SCORE } from "@/lib/score";
 
-/** Um ponto do gráfico da nota: a do piloto (com a posição) ou a média da equipe. */
+/** Um ponto do gráfico da nota: a do piloto (com a posição) ou a da loja (chefe de equipe). */
 export type ChartPoint = { month: string; score: number; position?: number; isCurrent: boolean };
 
 export function SectionTitle({ id, title, detail }: { id: string; title: string; detail?: string }) {

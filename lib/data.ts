@@ -117,7 +117,7 @@ export function getYesterdayResults(): Map<string, MonthResult> {
   );
 }
 
-/** O gerente de exemplo: chefe de equipe (não corre; a carta é a média da equipe). */
+/** O gerente de exemplo: chefe de equipe (não corre; a carta é a loja contra a meta da loja). */
 export const DEMO_MANAGER: Seller = {
   id: "gerente",
   name: "Paulo Mendes",
