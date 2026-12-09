@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-09 · O Supabase do Pole fica na organização do sócio, em São Paulo
+- **Decisão:** o banco do Pole é um projeto na organização **pole-app** do Supabase, que é do amigo do dono. O dono entrou nela como membro. A região é **São Paulo** (`sa-east-1`), porque os vendedores estão no Brasil.
+- **Motivo:** "é outro acesso do Supabase, que é o do projeto do meu amigo… o meu acesso eu já usei todos os bancos".
+- **O que mudou:** nada no código ainda. O conector do Claude precisa ser autorizado para a organização pole-app, e a mudança só vale em sessão nova. Chave secreta nunca passa pelo chat: na Vercel, ela entra pela integração com o Supabase.
+
 ### 2026-12-08 · Organização por setores, subagentes e hook de conferência
 - **O que mudou:**
   - `CLAUDE.md` com o mapa dos setores;
