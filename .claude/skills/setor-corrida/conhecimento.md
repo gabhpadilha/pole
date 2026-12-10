@@ -44,6 +44,7 @@ O que vale hoje, conferido no código em 2026-12-08. Decisões com data ficam em
 ## Lançamento de vendas (Gestão)
 - `/nova-venda`: vendedor, data, carro, 0km/seminovo, entrada no estoque (mais de 90 dias = encalhado), acessórios, F&I, troca (nota da troca: avaliação = 70, 10% abaixo = 100, 20% acima = 0). Protótipo: nada é salvo.
 - `/importar`: CSV `data;vendedor;tipo;valor` (`;` ou `,`; tipo Veículo/Acessório; `lib/csv.ts`), com pré-visualização e linhas com problema. Nada é salvo.
+- `/vendas`: histórico do gerente por GP (filtros de vendedor, origem e busca; lotes de planilha com "Desfazer importação"). `/vendas/[id]` corrige ou apaga a venda; GP encerrado fica só leitura.
 
 ## Dados fictícios
 - 8 vendedores e 7 meses em `lib/data.ts`; "hoje" fixo em `DEMO_TODAY` = 18/12/2026; "ontem" fixo (`yesterdayCars`) alimenta as setas de posição.

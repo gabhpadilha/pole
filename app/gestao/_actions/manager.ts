@@ -125,6 +125,58 @@ export async function addSale(sale: SaleInput): Promise<ActionResult> {
   return { ok: true };
 }
 
+const ID = /^[0-9a-f-]{36}$/;
+
+/** Corrige uma venda. O banco recusa se o GP dela (o de antes ou o novo) já foi encerrado. */
+export async function updateSale(id: string, sale: SaleInput & { isCar: boolean }): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (!ID.test(id)) return { ok: false, message: "Venda inválida." };
+  if (!DATE.test(sale.date) || (sale.stockSince && !DATE.test(sale.stockSince))) return { ok: false, message: "Confira as datas." };
+  const changes = sale.isCar
+    ? {
+        vendedor_id: sale.sellerId,
+        data: sale.date,
+        modelo: sale.model.trim().slice(0, 80) || null,
+        tipo: sale.kind,
+        estoque_desde: sale.stockSince || null,
+        acessorios: Math.max(0, sale.accessories || 0),
+        financiado: sale.isFinanced,
+        retorno: sale.isFinanced ? Math.max(0, sale.financeReturn || 0) : 0,
+        troca: sale.tradeIn,
+      }
+    : { vendedor_id: sale.sellerId, data: sale.date, acessorios: Math.max(0, sale.accessories || 0) };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("vendas").update(changes).eq("id", id).select("id");
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para salvar a venda. Tente de novo.") };
+  if (!data?.length) return { ok: false, message: "Essa venda não existe mais." };
+  refresh();
+  return { ok: true };
+}
+
+/** Apaga uma venda de GP aberto. */
+export async function deleteSale(id: string): Promise<ActionResult> {
+  if (isDemo) return DEMO;
+  if (!ID.test(id)) return { ok: false, message: "Venda inválida." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("vendas").delete().eq("id", id).select("id");
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para apagar a venda. Tente de novo.") };
+  if (!data?.length) return { ok: false, message: "Essa venda não existe mais." };
+  refresh();
+  return { ok: true };
+}
+
+/** Desfaz uma importação inteira: todas as linhas da planilha lançadas juntas (mesma hora). */
+export async function deleteImport(createdAt: string): Promise<ActionResult & { count?: number }> {
+  if (isDemo) return DEMO;
+  if (typeof createdAt !== "string" || Number.isNaN(Date.parse(createdAt))) return { ok: false, message: "Importação inválida." };
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("vendas").delete().eq("origem", "planilha").eq("criado_em", createdAt).select("id");
+  if (error) return { ok: false, message: friendlyError(error, "Não deu para apagar a importação. Nada saiu; tente de novo.") };
+  if (!data?.length) return { ok: false, message: "Essa importação não existe mais." };
+  refresh();
+  return { ok: true, count: data.length };
+}
+
 export type ImportedSale = { sellerId: string; date: string; kind: "car" | "accessory"; value: number };
 
 /** "03/12/2026" ou "2026-12-03" → "2026-12-03". */
@@ -140,6 +192,9 @@ export async function importSales(rows: ImportedSale[]): Promise<ActionResult & 
   if (rows.length === 0 || rows.length > 2000) return { ok: false, message: "A planilha precisa ter de 1 a 2.000 vendas." };
   const storeId = await myStoreId();
   if (!storeId) return { ok: false, message: "Entre de novo para importar." };
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  const { data: me } = await supabase.from("perfis").select("id").eq("user_id", auth?.claims.sub ?? "").maybeSingle();
   const records = [];
   for (const row of rows) {
     const date = isoDate(row.date);
@@ -151,9 +206,9 @@ export async function importSales(rows: ImportedSale[]): Promise<ActionResult & 
       e_veiculo: row.kind === "car",
       acessorios: row.kind === "accessory" ? Math.max(0, row.value) : 0,
       origem: "planilha",
+      criado_por: me?.id ?? null,
     });
   }
-  const supabase = await createClient();
   const { error } = await supabase.from("vendas").insert(records);
   if (error) return { ok: false, message: friendlyError(error, "Não deu para importar. Nada foi lançado; tente de novo.") };
   refresh();

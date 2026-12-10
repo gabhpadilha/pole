@@ -1,6 +1,11 @@
 # Decisões · Corrida
 
-A mais nova em cima. Formato: `### 2026-12-10 · Nota do chefe de equipe: a loja contra a meta da loja
+A mais nova em cima. Formato: `### 2026-12-10 · Histórico de vendas: o gerente acha, corrige e apaga
+- **Decisão:** nova tela `/vendas` (em Gestão, "Histórico de vendas"): vendas do GP agrupadas por dia, com filtro de GP, vendedor e origem (à mão ou planilha) e busca por carro ou vendedor; cada venda mostra quando e como foi lançada. Tocar numa venda abre `/vendas/[id]` para corrigir ou apagar (com confirmação). Cada importação de planilha aparece como um lote, que dá para ver sozinho ou desfazer inteiro. Venda de GP encerrado só aparece para consulta (o banco já bloqueava a mudança). Gestão ficou em três blocos: Vendas, Fim do mês e A loja.
+- **Motivo:** "Coloca a opção de editar e apagar venda pro gerente, além disso organiza a parte da gestão de vendas [...] pra ficar fácil de localizar se precisar".
+- **O que mudou:** `lib/sales.ts`, `app/vendas/`, `updateSale`, `deleteSale` e `deleteImport` em `app/gestao/_actions/manager.ts` (a importação agora grava `criado_por`), `SaleForm` com modo de correção, `app/gestao/page.tsx`.
+
+### 2026-12-10 · Nota do chefe de equipe: a loja contra a meta da loja
 - **Decisão:** a nota do chefe (carta, CAR/ACE/F&I e a nota da equipe em cada GP) deixa de ser a média das notas dos vendedores e passa a ser a loja inteira contra a meta da loja: carros e R$ em acessórios somados contra a soma das metas dos vendedores; recorde = o melhor mês da loja nos GPs encerrados antes (sem histórico, a soma dos recordes). % financiado, % com acessório e R$ por carro usam o percentual da loja e a meta do vendedor. Mesmos pesos e mesma regra da escola (meta 70, recorde 100); cada GP com a regra do mês dele.
 - **Motivo:** "queria que a meta dele fosse a meta de todos os vendedores somadas, que seria tipo a meta da loja"; escolheu a opção 1 para o recorde (o melhor mês da loja).
 - **O que mudou:** `lib/team.ts` (`teamSettings`, `teamMonthNumbers`, `teamNumbers` e `teamSeries` com a nota da loja); textos da página do chefe, do card do Início e de Como funciona.

@@ -1,9 +1,11 @@
 "use client";
 
 import { type ReactNode, useState, useTransition } from "react";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { CheckCircle2, Trash2 } from "lucide-react";
 import { formatMoney, gpName } from "@/lib/format";
-import { addSale } from "@/app/gestao/_actions/manager";
+import { addSale, deleteSale, updateSale } from "@/app/gestao/_actions/manager";
 
 type SellerOption = { id: string; name: string };
 
@@ -24,6 +26,39 @@ function gpForDate(date: string, today: string, isLastClosed: boolean): { gp?: s
   if (month === today.slice(0, 7)) return { gp: gpName(month) };
   if (month === previousMonth(today.slice(0, 7)) && !isLastClosed) return { gp: `${gpName(month)}, que o gerente ainda não encerrou` };
   return { error: `O ${gpName(month)} já foi encerrado: venda com essa data não entra mais.` };
+}
+
+/** A venda que está sendo corrigida (tela Vendas → tocar numa venda). */
+export type EditingSale = {
+  id: string;
+  isCar: boolean;
+  origin: "manual" | "planilha";
+  sellerId: string;
+  date: string;
+  model: string;
+  kind: "0km" | "seminovo";
+  stockSince: string;
+  accessories: number;
+  isFinanced: boolean;
+  financeReturn: number;
+  tradeIn: { model: string; appraisal: number; paid: number } | null;
+};
+
+function draftOf(sale: EditingSale): Draft {
+  return {
+    sellerId: sale.sellerId,
+    date: sale.date,
+    model: sale.model,
+    kind: sale.kind,
+    stockSince: sale.stockSince,
+    accessories: sale.accessories ? String(sale.accessories) : "",
+    isFinanced: sale.isFinanced,
+    financeReturn: sale.financeReturn ? String(sale.financeReturn) : "",
+    hasTradeIn: sale.tradeIn !== null,
+    tradeModel: sale.tradeIn?.model ?? "",
+    appraisal: sale.tradeIn?.appraisal ? String(sale.tradeIn.appraisal) : "",
+    paid: sale.tradeIn?.paid ? String(sale.tradeIn.paid) : "",
+  };
 }
 
 type Draft = {
@@ -113,19 +148,29 @@ function Toggle({ label, value, onChange }: { label: string; value: boolean; onC
   );
 }
 
-/** Formulário da venda, em 4 blocos: quem e o quê, estoque, acessórios e F&I, troca. */
+/**
+ * Formulário da venda, em 4 blocos: quem e o quê, estoque, acessórios e F&I, troca. Com `editing`, corrige uma venda
+ * já lançada (e pode apagá-la); acessório avulso da planilha mostra só vendedor, data e valor.
+ */
 export function SaleForm({
   sellers,
   today,
   isLastClosed,
   isDemo,
+  editing,
+  backHref = "/vendas",
 }: {
   sellers: SellerOption[];
   today: string;
   isLastClosed: boolean;
   isDemo: boolean;
+  editing?: EditingSale;
+  backHref?: string;
 }) {
-  const [draft, setDraft] = useState<Draft>({ ...EMPTY, date: today });
+  const router = useRouter();
+  const isCar = editing ? editing.isCar : true;
+  const [draft, setDraft] = useState<Draft>(editing ? draftOf(editing) : { ...EMPTY, date: today });
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [saveError, setSaveError] = useState("");
   const [isSent, setIsSent] = useState(false);
@@ -145,10 +190,10 @@ export function SaleForm({
 
   const missing = [
     !draft.sellerId && "o vendedor",
-    !draft.model.trim() && "o carro",
+    isCar && !editing && !draft.model.trim() && "o carro",
     !draft.date && "a data",
     dateCheck.error && "uma data de GP aberto",
-    draft.hasTradeIn && score === null && "a avaliação e o valor pago da troca",
+    isCar && draft.hasTradeIn && score === null && "a avaliação e o valor pago da troca",
   ].filter((item): item is string => Boolean(item));
 
   function handleSubmit(event: React.FormEvent) {
@@ -160,7 +205,7 @@ export function SaleForm({
       return;
     }
     startTransition(async () => {
-      const result = await addSale({
+      const input = {
         sellerId: draft.sellerId,
         date: draft.date,
         model: draft.model.trim(),
@@ -172,13 +217,32 @@ export function SaleForm({
         tradeIn: draft.hasTradeIn
           ? { model: draft.tradeModel.trim(), appraisal: Number(draft.appraisal), paid: Number(draft.paid) }
           : null,
-      });
+      };
+      const result = editing ? await updateSale(editing.id, { ...input, isCar }) : await addSale(input);
       if (!result.ok) {
         setSaveError(result.message);
         return;
       }
       setSaveError("");
       setIsSent(true);
+    });
+  }
+
+  function handleDelete() {
+    if (!editing) return;
+    if (isDemo) {
+      setSaveError("No modo demonstração nada é apagado.");
+      setConfirmDelete(false);
+      return;
+    }
+    startTransition(async () => {
+      const result = await deleteSale(editing.id);
+      if (!result.ok) {
+        setSaveError(result.message);
+        setConfirmDelete(false);
+        return;
+      }
+      router.push(backHref);
     });
   }
 
@@ -208,7 +272,7 @@ export function SaleForm({
           <Field label="Data da venda">
             <input type="date" value={draft.date} onChange={(event) => set("date", event.target.value)} className={INPUT} />
           </Field>
-          <Field label="Tipo">
+          {isCar && <Field label="Tipo">
             <select
               value={draft.kind}
               onChange={(event) => set("kind", event.target.value === "seminovo" ? "seminovo" : "0km")}
@@ -217,24 +281,28 @@ export function SaleForm({
               <option value="0km">0km</option>
               <option value="seminovo">Seminovo</option>
             </select>
-          </Field>
+          </Field>}
         </div>
         {dateCheck.error ? (
           <p className="-mt-1 text-sm font-semibold text-danger">{dateCheck.error}</p>
         ) : (
           dateCheck.gp && <p className="-mt-1 text-sm text-muted">Entra no {dateCheck.gp}.</p>
         )}
-        <Field label="Carro" hint="Modelo e versão, como no estoque.">
-          <input
-            value={draft.model}
-            onChange={(event) => set("model", event.target.value)}
-            placeholder="Ex.: HB20 Comfort 1.0"
-            className={INPUT}
-          />
-        </Field>
+        {isCar ? (
+          <Field label="Carro" hint="Modelo e versão, como no estoque.">
+            <input
+              value={draft.model}
+              onChange={(event) => set("model", event.target.value)}
+              placeholder="Ex.: HB20 Comfort 1.0"
+              className={INPUT}
+            />
+          </Field>
+        ) : (
+          <p className="text-sm text-muted">Acessório avulso, lançado pela planilha.</p>
+        )}
       </fieldset>
 
-      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+      {isCar && <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
         <legend className="race float-left mb-1 text-lg uppercase">Estoque</legend>
         <Field label="Entrou no estoque em" hint={`Mais de ${STALE_DAYS} dias parado conta como carro encalhado.`}>
           <input
@@ -246,13 +314,13 @@ export function SaleForm({
         </Field>
         {days !== null && (
           <p className={`text-sm font-semibold ${isStale ? "text-gold" : "text-muted"}`}>
-            {days} dias em estoque{isStale ? ": carro encalhado. Vale ponto extra." : "."}
+            {days} dias em estoque{isStale ? ": carro encalhado." : "."}
           </p>
         )}
-      </fieldset>
+      </fieldset>}
 
       <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
-        <legend className="race float-left mb-1 text-lg uppercase">Acessórios e F&I</legend>
+        <legend className="race float-left mb-1 text-lg uppercase">{isCar ? "Acessórios e F&I" : "Acessórios"}</legend>
         <Field label="Acessórios vendidos (R$)">
           <input
             type="number"
@@ -264,8 +332,8 @@ export function SaleForm({
             className={`${INPUT} tabular-nums`}
           />
         </Field>
-        <Toggle label="Financiado pela loja (F&I)?" value={draft.isFinanced} onChange={(value) => set("isFinanced", value)} />
-        {draft.isFinanced && (
+        {isCar && <Toggle label="Financiado pela loja (F&I)?" value={draft.isFinanced} onChange={(value) => set("isFinanced", value)} />}
+        {isCar && draft.isFinanced && (
           <Field label="Retorno do banco (R$)" hint="Se ainda não sabe, deixe em branco e complete depois.">
             <input
               type="number"
@@ -279,7 +347,7 @@ export function SaleForm({
         )}
       </fieldset>
 
-      <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+      {isCar && <fieldset className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
         <legend className="race float-left mb-1 text-lg uppercase">Troca</legend>
         <Toggle label="Entrou usado na troca?" value={draft.hasTradeIn} onChange={(value) => set("hasTradeIn", value)} />
         {draft.hasTradeIn && (
@@ -322,7 +390,7 @@ export function SaleForm({
             )}
           </>
         )}
-      </fieldset>
+      </fieldset>}
 
       {hasTriedSend && missing.length > 0 && (
         <p role="alert" className="text-sm font-semibold text-danger">
@@ -335,7 +403,17 @@ export function SaleForm({
         </p>
       )}
 
-      {isSent && seller ? (
+      {isSent && seller && editing ? (
+        <section aria-live="polite" className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
+          <p className="flex items-center gap-2 font-semibold">
+            <CheckCircle2 className="size-5 text-gain" strokeWidth={1.5} aria-hidden />
+            {isDemo ? "Demonstração: a correção não foi salva." : "Venda corrigida."}
+          </p>
+          <Link href={backHref} className="flex h-11 items-center justify-center text-sm font-semibold underline underline-offset-4">
+            Voltar às vendas
+          </Link>
+        </section>
+      ) : isSent && seller ? (
         <section aria-live="polite" className="chamfer flex flex-col gap-3 bg-surface-1 p-4">
           <p className="flex items-center gap-2 font-semibold">
             <CheckCircle2 className="size-5 text-gain" strokeWidth={1.5} aria-hidden />
@@ -361,6 +439,9 @@ export function SaleForm({
           >
             Lançar outra venda
           </button>
+          <Link href="/vendas" className="flex h-11 items-center justify-center text-sm text-muted underline-offset-4 hover:underline">
+            Ver todas as vendas
+          </Link>
         </section>
       ) : (
         <div className="sticky bottom-20 bg-night/90 py-2 backdrop-blur">
@@ -369,9 +450,44 @@ export function SaleForm({
             disabled={isPending}
             className="h-11 w-full -skew-x-10 rounded-sm bg-kerb-red font-semibold text-on-red disabled:opacity-60"
           >
-            <span className="inline-block skew-x-10">{isPending ? "Lançando…" : "Lançar venda"}</span>
+            <span className="inline-block skew-x-10">
+              {editing ? (isPending ? "Salvando…" : "Salvar correção") : isPending ? "Lançando…" : "Lançar venda"}
+            </span>
           </button>
         </div>
+      )}
+
+      {editing && (
+        <section className="chamfer flex flex-col gap-2 bg-surface-1 p-4">
+          {confirmDelete ? (
+            <>
+              <p className="font-semibold">Apagar esta venda?</p>
+              <p className="text-sm text-muted">Ela sai da corrida e da nota do vendedor. Não tem volta.</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setConfirmDelete(false)} className="chamfer-sm h-11 flex-1 bg-surface-2 font-semibold">
+                  Não apagar
+                </button>
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={handleDelete}
+                  className="chamfer-sm h-11 flex-1 bg-danger font-semibold text-on-bright disabled:opacity-60"
+                >
+                  {isPending ? "Apagando…" : "Apagar venda"}
+                </button>
+              </div>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(true)}
+              className="flex h-11 items-center justify-center gap-2 text-sm font-semibold text-danger"
+            >
+              <Trash2 className="size-4" strokeWidth={1.75} aria-hidden />
+              Apagar esta venda
+            </button>
+          )}
+        </section>
       )}
     </form>
   );
