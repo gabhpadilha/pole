@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // WASM do MediaPipe copiado no postinstall.
     "public/mediapipe/**",
+    // Projeto do vídeo de apresentação (HyperFrames), fora do app.
+    "docs/negocio/video-hyperframes/**",
   ]),
 ]);
 
