@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-12 · Vídeo de apresentação refeito no HyperFrames
+- **Decisão:** o vídeo foi refeito no HyperFrames (código aberto, da HeyGen), com o mesmo roteiro, animações GSAP e efeitos sonoros gerados no ffmpeg. Essa versão passa a ser a principal.
+- **Motivo:** o dono perguntou "Consegue fazer o vídeo com hyperframes?".
+- **O que mudou:** `docs/negocio/pole-apresentacao-hyperframes.mp4` e o projeto editável em `docs/negocio/video-hyperframes/`, ignorado pelo ESLint.
+
 ### 2026-12-12 · Vídeo de apresentação para a diretoria
 - **Decisão:** um vídeo comercial horizontal, sem som, de 1 min 47 s, com as telas do app em modo demonstração (dados fictícios). A ordem é: o desafio, a ideia, a corrida ao vivo, a nota justa, a carta, a motivação, o gerente, "roda sozinho", o que muda no comercial, por que o Pole e, no fim, a proposta de um GP de teste.
 - **Motivo:** o dono pediu "um vídeo de apresentação pra convencer o diretor da empresa a querer utilizar nosso app no setor comercial", com a premissa, o diferencial, a motivação e as melhorias.

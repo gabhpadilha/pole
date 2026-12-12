@@ -2,7 +2,9 @@
 
 Vídeo comercial para convencer o diretor a usar o Pole no setor comercial. Feito em 2026-12-12.
 
-- **Arquivo:** `docs/negocio/pole-apresentacao.mp4`. É horizontal (1920 × 1080, para reunião ou TV), dura 1 min 47 s e não tem som.
+- **Versão HyperFrames (a principal, desde 2026-12-12):** `docs/negocio/pole-apresentacao-hyperframes.mp4`. Tem animações GSAP: transição com faixa vermelha e quadriculado, logo montado peça por peça, luzes de largada, barras e números que contam, e a pista rodando no celular. Tem efeitos sonoros (passagem, bipes das luzes, batida grave no logo), mas não tem música.
+  - **O projeto:** `docs/negocio/video-hyperframes/`. Para editar, mude o `index.html` (textos e tempos). Rode `npx hyperframes check` e depois `npx hyperframes render -o saida.mp4` dentro da pasta (precisa de Node 22 e ffmpeg). O HyperFrames é de código aberto e não custa nada.
+- **Primeira versão (Playwright e ffmpeg):** `docs/negocio/pole-apresentacao.mp4`. É horizontal (1920 × 1080, para reunião ou TV), dura 1 min 47 s e não tem som.
 - **Quadros:** `docs/negocio/pole-apresentacao-quadros.jpg`.
 - **Telas:** são do app em modo demonstração, com a "Concessionária Exemplo" e pilotos fictícios. Não aparece nome nem venda real.
 - **Sem som de propósito:** o texto na tela se explica sozinho. Para narrar, use o roteiro abaixo; cada fala cabe no tempo da cena. Uma música de fundo sem direitos autorais (biblioteca do YouTube, CapCut) pode entrar no editor de vídeo do celular.
