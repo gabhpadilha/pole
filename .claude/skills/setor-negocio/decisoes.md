@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-12 · Vídeo de apresentação para a diretoria
+- **Decisão:** um vídeo comercial horizontal, sem som, de 1 min 47 s, com as telas do app em modo demonstração (dados fictícios). A ordem é: o desafio, a ideia, a corrida ao vivo, a nota justa, a carta, a motivação, o gerente, "roda sozinho", o que muda no comercial, por que o Pole e, no fim, a proposta de um GP de teste.
+- **Motivo:** o dono pediu "um vídeo de apresentação pra convencer o diretor da empresa a querer utilizar nosso app no setor comercial", com a premissa, o diferencial, a motivação e as melhorias.
+- **O que mudou:** foram criados `docs/negocio/pole-apresentacao.mp4`, o quadro de cenas e o roteiro com a narração sugerida, em `docs/negocio/video-apresentacao.md`. O vídeo não promete números porque ainda não há resultado medido. Ele foi montado com Playwright e ffmpeg, sem serviço pago.
+
 ### 2026-12-09 · Marca do Pole: direção A, "Grade de largada"
 - **Decisão:** a marca é a direção A do manual (`docs/marca/manual-de-marca.html`): o P com a base da haste virando bandeira quadriculada, um quadrado vermelho só; preto, branco e o vermelho largada `#E10600`; Archivo larga (125%) nos títulos e Archivo no texto. A Temporada 90 (direção C) segue só como tema do evento.
 - **Motivo:** pediu um manual de identidade "de nível de grandes empresas" a partir das referências (25 quadriculado, GT, Sunday Money); entre A, B e C, respondeu "A." (achou a melhor identidade).
