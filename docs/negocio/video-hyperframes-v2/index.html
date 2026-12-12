@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/MotionPathPlugin.min.js"></script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("assets/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+      :root { --red: #e10600; --muted: #b9b9b9; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: #fff; font-family: "Archivo", sans-serif; }
+      #cam { position: absolute; inset: 0; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .race { font-stretch: 125%; font-weight: 800; letter-spacing: -0.01em; line-height: 0.98; }
+      .kick { font-size: 28px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: 16px; }
+      .kick i { display: block; width: 22px; height: 22px; background: var(--red); }
+      .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+      .w > span { display: inline-block; }
+      em { font-style: normal; color: var(--red); }
+      .abs { position: absolute; }
+      .glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(225, 6, 0, 0.35), transparent); }
+      .lead { font-size: 36px; line-height: 1.38; color: var(--muted); }
+      .phone { position: absolute; width: 438px; height: 932px; border-radius: 64px; background: #1b1b1b; padding: 14px; box-shadow: 0 0 0 2px #333, 0 40px 120px rgba(0, 0, 0, 0.85); }
+      .scr { position: relative; width: 410px; height: 904px; border-radius: 52px; overflow: hidden; background: #000; }
+      .scr img, .scr video { position: absolute; left: 0; top: 0; width: 410px; height: 887px; display: block; }
+      .lights { display: flex; gap: 26px; }
+      .lights span { width: 76px; height: 76px; border-radius: 50%; background: #1d1d1d; box-shadow: inset 0 0 0 5px #333; }
+      .chip { display: inline-block; border: 2px solid #444; border-radius: 999px; padding: 14px 32px; font-size: 30px; color: #ddd; }
+
+      /* 0 · abertura */
+      .streak { position: absolute; height: 4px; background: linear-gradient(90deg, transparent, #fff, transparent); }
+      #s0-flag { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr); }
+      #s0-flag span { background: #fff; }
+      #car-side { position: absolute; left: 0; top: 390px; width: 1250px; }
+      /* 1 · desafio */
+      .pline { position: absolute; left: 150px; right: 150px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+      .pline .small { font-size: 54px; font-weight: 600; color: var(--muted); }
+      .pline .huge { position: relative; align-self: flex-start; white-space: nowrap; }
+      .pline .strike { position: absolute; left: -20px; right: -20px; top: 52%; height: 18px; background: var(--red); transform-origin: left; }
+      #s1-count { position: absolute; right: 150px; bottom: 90px; font-size: 30px; color: #666; font-variant-numeric: tabular-nums; letter-spacing: 0.1em; }
+      /* 2 · ideia */
+      .beat { position: absolute; inset: 0; }
+      .beat .txt { position: absolute; left: 150px; top: 0; bottom: 0; width: 900px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+      .beat .a { font-size: 70px; color: var(--muted); font-weight: 700; font-stretch: 125%; }
+      .beat .b { font-size: 132px; }
+      /* 3 · pista */
+      #track { position: absolute; inset: 0; transform-origin: 50% 70%; }
+      #car-top { position: absolute; left: 0; top: 0; width: 170px; height: 86px; }
+      #car-top img { position: absolute; width: 86px; height: 170px; left: 42px; top: -42px; transform: rotate(90deg); }
+      /* 4 · nota */
+      #gauge { position: absolute; left: 560px; top: 150px; width: 800px; height: 800px; }
+      #gnum { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-size: 250px; font-variant-numeric: tabular-nums; }
+      .tag { position: absolute; font-size: 40px; font-weight: 800; font-stretch: 125%; padding: 10px 18px; background: #fff; color: #000; white-space: nowrap; }
+      .seg { display: flex; height: 120px; width: 900px; gap: 6px; }
+      .seg > div { position: relative; height: 100%; background: #fff; color: #000; display: flex; align-items: flex-end; padding: 14px 18px; font-size: 30px; font-weight: 800; font-stretch: 125%; }
+      .seg > div.r { background: var(--red); color: #fff; }
+      .seglab { display: flex; width: 900px; gap: 6px; font-size: 28px; color: var(--muted); }
+      /* 5 · carta */
+      #card3d { position: absolute; left: 230px; top: 110px; width: 446px; height: 864px; }
+      #card3d img { width: 100%; height: 100%; display: block; }
+      #card-shine { position: absolute; left: 3%; right: 3%; top: 1%; height: 76%; border-radius: 42px; overflow: hidden; }
+      #card-shine i { position: absolute; top: -30%; left: -70%; width: 45%; height: 160%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: rotate(12deg); }
+      .tier { font-size: 40px; font-weight: 800; font-stretch: 125%; padding: 14px 30px; border: 3px solid #333; color: #555; }
+      .pt { position: absolute; width: 10px; height: 10px; }
+      /* 6 · recompensas */
+      #ring { position: absolute; left: 960px; top: 600px; width: 0; height: 0; }
+      #ring img { position: absolute; width: 560px; left: -280px; top: -160px; backface-visibility: visible; }
+      .ped { position: absolute; bottom: 0; width: 440px; background: linear-gradient(#1c1c1c, #0b0b0b); border-top: 6px solid #fff; display: flex; justify-content: center; padding-top: 24px; font-size: 90px; font-weight: 800; font-stretch: 125%; color: #333; }
+      .troph { position: absolute; }
+      .beam { position: absolute; top: -200px; width: 520px; height: 1500px; background: linear-gradient(rgba(255, 255, 255, 0.22), transparent 80%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); transform-origin: 50% 0; }
+      .conf { position: absolute; width: 14px; height: 22px; }
+      /* 7 · gerente */
+      #fan { position: absolute; inset: 0; perspective: 2400px; }
+      #fan .phone { top: 74px; }
+      ul.list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
+      ul.list li { font-size: 36px; line-height: 1.3; color: #e6e6e6; display: flex; gap: 22px; align-items: flex-start; }
+      ul.list li .dot { flex: none; width: 14px; height: 14px; margin-top: 17px; background: #fff; }
+      /* 8 · calendário */
+      #cal { position: absolute; left: 150px; top: 520px; display: grid; grid-template-columns: repeat(6, 260px); gap: 20px; perspective: 1600px; }
+      #cal div { height: 200px; background: #121212; border: 2px solid #262626; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+      #cal b { font-size: 48px; font-weight: 800; font-stretch: 125%; }
+      #cal span { font-size: 28px; color: #bbb; }
+      #cal i { position: absolute; left: 0; right: 0; top: 0; height: 12px; background: conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 12px 12px; }
+      /* 9 · ganhos */
+      .gain { position: absolute; inset: 0; }
+      .gain .n { position: absolute; right: 80px; top: 60px; font-size: 760px; font-weight: 800; font-stretch: 125%; line-height: 1; color: transparent; -webkit-text-stroke: 4px rgba(255, 255, 255, 0.14); }
+      .gain .txt { position: absolute; left: 150px; top: 0; bottom: 0; width: 1300px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+      .gain .t { font-size: 118px; }
+      .gain .d { font-size: 40px; color: var(--muted); line-height: 1.35; max-width: 1050px; }
+      /* 10 · diferenciais */
+      .row { display: flex; gap: 40px; align-items: baseline; padding: 26px 0; border-bottom: 2px solid #222; }
+      .row b { font-size: 54px; font-weight: 800; font-stretch: 125%; width: 860px; flex: none; }
+      .row span { font-size: 32px; color: var(--muted); line-height: 1.3; }
+      /* 11 · final */
+      #banner { position: absolute; left: 0; top: -560px; width: 1920px; filter: brightness(0.32) saturate(0.9) blur(2px); }
+      /* globais */
+      #wipe { position: absolute; left: -400px; top: -100px; width: 2700px; height: 1300px; z-index: 50; display: flex; }
+      #wipe .a { flex: 1; background: var(--red); }
+      #wipe .b { width: 150px; background: conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0) 0 0 / 50px 50px; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 55; }
+      #grain { position: absolute; inset: -200px; background: url("assets/grain.png"); opacity: 0.07; z-index: 70; mix-blend-mode: overlay; }
+      #vig { position: absolute; inset: 0; z-index: 69; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6)); }
+      #fadeout { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 80; }
+      #gpPhone { position: absolute; left: 1222px; top: 74px; z-index: 6; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="112" data-width="1920" data-height="1080">
+      <div id="cam">
+
+        <!-- 0 · Abertura: o carro cruza, a bandeira cai, o logo bate -->
+        <section id="s0" class="clip" data-start="0" data-duration="8" data-track-index="0">
+          <div id="s0-streaks"></div>
+          <img id="car-side" src="assets/car-side.webp" alt="" />
+          <div id="s0-flag"></div>
+          <div class="glow" style="width: 1600px; height: 1600px; left: 160px; top: -260px; opacity: 0" id="s0-glow"></div>
+          <div class="abs" style="inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px">
+            <svg id="logo" viewBox="0 0 141 40" style="height: 190px; overflow: visible" fill="#fff">
+              <path class="lg" d="M0 0H20A14 14 0 0 1 20 28H0Z M12 10H20A4 4 0 0 1 20 18H12Z M6 28H12V34H6Z M0 34H6V40H0Z" fill-rule="evenodd" />
+              <path class="lg" id="logoO" transform="translate(39 0)" fill-rule="evenodd" d="M14 0H22A14 14 0 0 1 36 14V26A14 14 0 0 1 22 40H14A14 14 0 0 1 0 26V14A14 14 0 0 1 14 0Z M15 10H21A4 4 0 0 1 25 14V26A4 4 0 0 1 21 30H15A4 4 0 0 1 11 26V14A4 4 0 0 1 15 10Z" />
+              <path class="lg" transform="translate(80 0)" d="M0 0H12V30H28V40H0Z" />
+              <path class="lg" transform="translate(113 0)" d="M0 0H28V10H12V15H24V25H12V30H28V40H0Z" />
+              <rect id="logo-red" x="0" y="28" width="6" height="6" fill="#E10600" />
+            </svg>
+            <div class="race split" style="font-size: 72px">Cada mês, um Grande Prêmio.</div>
+            <div id="s0-sub" style="font-size: 32px; color: #aaa; letter-spacing: 0.08em">A GAMIFICAÇÃO DE VENDAS PARA CONCESSIONÁRIAS</div>
+          </div>
+        </section>
+
+        <!-- 1 · O desafio, em tipografia que bate e é riscada -->
+        <section id="s1" class="clip" data-start="8" data-duration="10" data-track-index="0">
+          <div class="pline" id="p1"><div class="small">A meta fica</div><div class="huge race fit">NO QUADRO.<i class="strike"></i></div></div>
+          <div class="pline" id="p2"><div class="small">O ranking, perdido</div><div class="huge race fit">NO WHATSAPP.<i class="strike"></i></div></div>
+          <div class="pline" id="p3"><div class="small">Na segunda quinzena,</div><div class="huge race fit">O TIME DESLIGA.<i class="strike"></i></div></div>
+          <div class="pline" id="p4"><div class="small">Acessório e financiamento?</div><div class="huge race fit">FICAM PARA DEPOIS.<i class="strike"></i></div></div>
+          <div id="s1-count">DIA <span id="s1-day">1</span> DE 31</div>
+        </section>
+
+        <!-- 2 · A ideia -->
+        <section id="s2" class="clip" data-start="18" data-duration="10" data-track-index="0">
+          <div class="glow" style="width: 1700px; height: 1700px; right: -600px; top: -400px"></div>
+          <div class="beat" id="b0"><div class="abs" style="inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; text-align: center">
+            <div class="split" style="font-size: 64px; font-weight: 700; color: #bbb; font-stretch: 125%">E se cada mês fosse um</div>
+            <div class="race split" style="font-size: 170px">GRANDE <em>PRÊMIO?</em></div>
+          </div></div>
+          <div class="beat" id="b1"><div class="txt"><div class="a">Cada mês</div><div class="b race">é um <em>GP</em>.</div></div><img class="abs" src="assets/ouro.webp" style="right: 380px; top: 110px; height: 860px" alt="" /></div>
+          <div class="beat" id="b2"><div class="txt"><div class="a">Cada vendedor</div><div class="b race">é um <em>piloto</em>.</div></div><img class="abs" src="assets/card.png" style="right: 330px; top: 110px; height: 860px" alt="" /></div>
+          <div class="beat" id="b3"><div class="txt" style="width: 1300px"><div class="a">Cada venda</div><div class="b race">faz o carro <em>andar</em>.</div></div><img class="abs" src="assets/c34-stock-90.webp" style="right: 60px; top: 560px; width: 900px" alt="" /></div>
+        </section>
+
+        <!-- 3 · A pista desenhada e a corrida no celular -->
+        <section id="s3" class="clip" data-start="28" data-duration="10" data-track-index="0">
+          <div class="abs" style="inset: 0; perspective: 1800px">
+            <div id="track">
+              <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position: absolute; inset: 0; overflow: visible">
+                <defs>
+                  <mask id="reveal" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2400" height="1500"><path id="maskPath" d="M -150 880 C 350 900, 420 260, 900 300 S 1480 920, 2080 260" fill="none" stroke="#fff" stroke-width="260" /></mask>
+                </defs>
+                <g mask="url(#reveal)">
+                  <path d="M -150 880 C 350 900, 420 260, 900 300 S 1480 920, 2080 260" fill="none" stroke="#fff" stroke-width="170" />
+                  <path d="M -150 880 C 350 900, 420 260, 900 300 S 1480 920, 2080 260" fill="none" stroke="#E10600" stroke-width="170" stroke-dasharray="40 40" />
+                  <path d="M -150 880 C 350 900, 420 260, 900 300 S 1480 920, 2080 260" fill="none" stroke="#2b2b2b" stroke-width="140" />
+                  <path id="trackPath" d="M -150 880 C 350 900, 420 260, 900 300 S 1480 920, 2080 260" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="36 44" opacity="0.7" />
+                </g>
+              </svg>
+              <div id="car-top"><img src="assets/car-top.webp" alt="" /></div>
+            </div>
+          </div>
+          <div class="abs" id="s3-title" style="left: 150px; top: 110px"><div class="kick"><i></i>Ao vivo</div></div>
+          <div class="abs" id="s3-text" style="left: 150px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; gap: 30px">
+            <div class="race split" style="font-size: 96px">A corrida no celular de cada vendedor.</div>
+            <div class="lead">Quem está na frente, quanto falta para a meta e quantos dias faltam para a bandeirada. Todo dia.</div>
+          </div>
+        </section>
+
+        <!-- 4 · A nota de 0 a 100 -->
+        <section id="s4" class="clip" data-start="38" data-duration="10" data-track-index="0">
+          <div class="abs" id="s4-head" style="left: 0; right: 0; top: 64px; text-align: center"><div class="kick" style="justify-content: center"><i></i>Uma nota justa, de 0 a 100</div></div>
+          <div id="gauge">
+            <svg width="800" height="800" viewBox="0 0 800 800">
+              <circle cx="400" cy="400" r="330" fill="none" stroke="#1c1c1c" stroke-width="44" stroke-dasharray="1555 2074" transform="rotate(135 400 400)" />
+              <circle id="garc" cx="400" cy="400" r="330" fill="none" stroke="#fff" stroke-width="44" stroke-dasharray="0 2074" transform="rotate(135 400 400)" />
+              <circle id="gpulse" cx="400" cy="400" r="330" fill="none" stroke="#E10600" stroke-width="6" opacity="0" />
+            </svg>
+            <div id="gnum" class="race">0</div>
+            <div id="tag70" class="tag" style="left: -70px; top: 70px">META = 70</div>
+            <div id="tag100" class="tag" style="right: -30px; top: 650px; background: #E10600; color: #fff">RECORDE DA LOJA = 100</div>
+          </div>
+          <div class="abs" id="s4-right" style="left: 900px; top: 0; bottom: 0; width: 900px; display: flex; flex-direction: column; justify-content: center; gap: 30px">
+            <div class="race split" style="font-size: 84px">Ganha quem vende <em>melhor</em>, não só quem vende mais.</div>
+            <div class="seg"><div class="r" style="width: 65%">65%</div><div style="width: 20%">20%</div><div style="width: 15%">15%</div></div>
+            <div class="seglab"><span style="width: 65%">Carros</span><span style="width: 20%">Acessórios</span><span style="width: 15%">F&amp;I</span></div>
+          </div>
+        </section>
+
+        <!-- 5 · A carta em 3D -->
+        <section id="s5" class="clip" data-start="48" data-duration="8" data-track-index="0">
+          <div class="glow" style="width: 1400px; height: 1400px; left: -260px; top: -160px"></div>
+          <div id="parts"></div>
+          <div class="abs" style="inset: 0; perspective: 1800px">
+            <div id="card3d"><img src="assets/card.png" alt="" /><div id="card-shine"><i></i></div></div>
+          </div>
+          <div class="abs" style="left: 900px; top: 0; bottom: 0; width: 880px; display: flex; flex-direction: column; justify-content: center; gap: 34px">
+            <div class="kick"><i></i>Reconhecimento</div>
+            <div class="race split" style="font-size: 96px">Cada vendedor tem a sua carta.</div>
+            <div style="display: flex; gap: 20px"><span class="tier">RUA</span><span class="tier">PISTA</span><span class="tier">ELITE</span></div>
+            <div class="lead" id="s5-lead">Status não se compra. Se conquista vendendo.</div>
+          </div>
+        </section>
+
+        <!-- 6 · Garagem em carrossel e o pódio -->
+        <section id="s6" class="clip" data-start="56" data-duration="12" data-track-index="0">
+          <div id="s6a" class="abs" style="inset: 0">
+            <div class="glow" style="width: 1800px; height: 900px; left: 60px; top: 420px; border-radius: 50%"></div>
+            <div class="abs" style="left: 0; right: 0; top: 90px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px">
+              <div class="kick"><i></i>Motivação o mês inteiro</div>
+              <div class="race split" style="font-size: 92px">Vender rende fichas. Fichas abrem pacotes.</div>
+            </div>
+            <div class="abs" style="inset: 0; perspective: 2200px; perspective-origin: 50% 30%">
+              <div id="ring">
+                <img src="assets/c34-gt-flecha.webp" alt="" /><img src="assets/c34-stock-90.webp" alt="" /><img src="assets/c34-gt-sol.webp" alt="" /><img src="assets/c34-preto-e-ouro.webp" alt="" /><img src="assets/c34-gt-marinho.webp" alt="" /><img src="assets/c34-turismo-verde.webp" alt="" /><img src="assets/c34-cupe-grupo-a.webp" alt="" />
+              </div>
+            </div>
+            <div class="abs" id="s6-chips" style="z-index: 200; left: 0; right: 0; bottom: 70px; display: flex; justify-content: center; gap: 20px"><span class="chip">Carros e pinturas</span><span class="chip">Missões da semana</span><span class="chip">Pacotes do Box</span></div>
+          </div>
+          <div id="s6b" class="abs" style="inset: 0; opacity: 0">
+            <div class="beam" id="beam1" style="left: 300px"></div>
+            <div class="beam" id="beam2" style="right: 300px"></div>
+            <div id="conf"></div>
+            <div class="abs" style="left: 0; right: 0; top: 80px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
+              <div class="kick"><i></i>O pódio de cada GP</div>
+              <div class="race split" style="font-size: 84px">Troféus para quem chega na frente.</div>
+            </div>
+            <div class="ped" id="ped2" style="left: 270px; height: 250px">2</div>
+            <div class="ped" id="ped1" style="left: 740px; height: 340px; color: #e10600">1</div>
+            <div class="ped" id="ped3" style="left: 1210px; height: 190px">3</div>
+            <img class="troph" id="tr2" src="assets/prata.webp" style="left: 400px; bottom: 250px; height: 420px" alt="" />
+            <img class="troph" id="tr1" src="assets/ouro.webp" style="left: 856px; bottom: 340px; height: 500px" alt="" />
+            <img class="troph" id="tr3" src="assets/bronze.webp" style="left: 1350px; bottom: 190px; height: 380px" alt="" />
+            <div class="abs" id="s6-note" style="left: 0; right: 0; bottom: 36px; text-align: center; font-size: 32px; color: #ddd">Sem dinheiro de verdade: tudo sai das vendas.</div>
+          </div>
+        </section>
+
+        <!-- 7 · O gerente -->
+        <section id="s7" class="clip" data-start="68" data-duration="10" data-track-index="0">
+          <div class="abs" style="left: 150px; top: 0; bottom: 0; width: 760px; display: flex; flex-direction: column; justify-content: center; gap: 34px; z-index: 2">
+            <div class="kick"><i></i>Para o gerente</div>
+            <div class="race split" style="font-size: 84px">O comando da loja, sem planilha.</div>
+            <ul class="list">
+              <li><span class="dot"></span>Lança uma venda em segundos.</li>
+              <li><span class="dot"></span>Define as metas e os pesos da loja.</li>
+              <li><span class="dot"></span>Acompanha a equipe contra a meta da loja.</li>
+              <li><span class="dot"></span>Encerra o mês e revela o pódio.</li>
+            </ul>
+          </div>
+          <div id="fan">
+            <div class="phone fp" style="left: 960px"><div class="scr"><img src="assets/nova-venda.png" alt="" /></div></div>
+            <div class="phone fp" style="left: 1210px"><div class="scr"><img src="assets/gestao.png" alt="" /></div></div>
+            <div class="phone fp" style="left: 1460px"><div class="scr"><img src="assets/chefe-stats.png" alt="" /></div></div>
+          </div>
+        </section>
+
+        <!-- 8 · Calendário: roda sozinho -->
+        <section id="s8" class="clip" data-start="78" data-duration="6" data-track-index="0">
+          <div class="abs" style="left: 150px; top: 120px; display: flex; flex-direction: column; gap: 26px">
+            <div class="kick"><i></i>Roda sozinho</div>
+            <div class="race split" style="font-size: 96px">O gerente cuida da loja.<br />O jogo cuida do resto.</div>
+          </div>
+          <div id="cal"></div>
+        </section>
+
+        <!-- 9 · O que muda -->
+        <section id="s9" class="clip" data-start="84" data-duration="12" data-track-index="0">
+          <div class="abs" style="left: 150px; top: 100px; z-index: 2"><div class="kick"><i></i>O que muda no comercial</div></div>
+          <div class="gain" id="g1"><div class="n race">01</div><div class="txt"><div class="t race">Time ligado do dia 1 ao <em>31</em>.</div><div class="d">Todo mundo sabe quanto falta.</div></div></div>
+          <div class="gain" id="g2"><div class="n race">02</div><div class="txt"><div class="t race">Mais acessório. Mais <em>financiamento</em>.</div><div class="d">A nota premia a venda completa.</div></div></div>
+          <div class="gain" id="g3"><div class="n race">03</div><div class="txt"><div class="t race">Quem entrega, <em>aparece</em>.</div><div class="d">Pódio, troféus e recordes, todo mês.</div></div></div>
+          <div class="gain" id="g4"><div class="n race">04</div><div class="txt"><div class="t race">O comercial num só <em>lugar</em>.</div><div class="d">Vendas, F&amp;I e meta, todo dia.</div></div></div>
+        </section>
+
+        <!-- 10 · Por que o Pole -->
+        <section id="s10" class="clip" data-start="96" data-duration="8" data-track-index="0">
+          <div class="abs" style="left: 150px; right: 150px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+            <div class="kick" style="margin-bottom: 30px"><i></i>Por que o Pole</div>
+            <div class="row"><b>Criado com quem viveu o salão.</b><span>As regras vêm da rotina de vendedor e de gerente de concessionária.</span></div>
+            <div class="row"><b>As regras são da loja.</b><span>O gerente define metas, recordes e pesos.</span></div>
+            <div class="row"><b>No celular, sem instalar nada.</b><span>Abre pelo navegador, com usuário e senha.</span></div>
+            <div class="row"><b>Sem custo de prêmio.</b><span>A motivação vem do jogo, não de dinheiro.</span></div>
+          </div>
+        </section>
+
+        <!-- 11 · Largada final -->
+        <section id="s11" class="clip" data-start="104" data-duration="8" data-track-index="0">
+          <img id="banner" src="assets/banner.webp" alt="" />
+          <div class="abs" style="inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 46px; text-align: center">
+            <div class="lights" id="lights"><span></span><span></span><span></span><span></span><span></span></div>
+            <svg id="logo2" viewBox="0 0 141 40" style="height: 130px" fill="#fff">
+              <path fill-rule="evenodd" d="M0 0H20A14 14 0 0 1 20 28H0Z M12 10H20A4 4 0 0 1 20 18H12Z M6 28H12V34H6Z M0 34H6V40H0Z" />
+              <path fill-rule="evenodd" transform="translate(39 0)" d="M14 0H22A14 14 0 0 1 36 14V26A14 14 0 0 1 22 40H14A14 14 0 0 1 0 26V14A14 14 0 0 1 14 0Z M15 10H21A4 4 0 0 1 25 14V26A4 4 0 0 1 21 30H15A4 4 0 0 1 11 26V14A4 4 0 0 1 15 10Z" />
+              <path transform="translate(80 0)" d="M0 0H12V30H28V40H0Z" />
+              <path transform="translate(113 0)" d="M0 0H28V10H12V15H24V25H12V30H28V40H0Z" />
+              <rect x="0" y="28" width="6" height="6" fill="#E10600" />
+            </svg>
+            <div class="race split" style="font-size: 140px">Vamos largar?</div>
+            <div id="s11-sub" style="font-size: 40px; color: #ddd">Proposta: um GP de teste com o time comercial.</div>
+          </div>
+        </section>
+      </div>
+
+      <div id="gpPhone" class="phone" data-layout-allow-occlusion>
+        <div class="scr">
+          <img src="assets/gp-last.png" alt="" />
+          <img src="assets/gp-first.png" alt="" id="gpFirst" />
+          <video id="gp-video" class="clip" src="assets/gp.mp4" muted playsinline data-start="31.8" data-duration="6.2" data-track-index="1" style="inset: auto; left: 0; top: 0; width: 410px; height: 887px"></video>
+        </div>
+      </div>
+
+      <audio id="trilha" class="clip" src="assets/trilha.m4a" data-start="0" data-duration="112" data-track-index="2"></audio>
+      <div id="wipe" data-layout-allow-occlusion><span class="b"></span><span class="a"></span><span class="b"></span></div>
+      <div id="flash" data-layout-allow-occlusion></div>
+      <div id="vig" data-layout-allow-occlusion></div>
+      <div id="grain" data-layout-allow-occlusion></div>
+      <div id="fadeout" data-layout-allow-occlusion></div>
+    </div>
+
+    <script>
+      gsap.registerPlugin(MotionPathPlugin);
+      // Números pseudoaleatórios fixos: o mesmo vídeo em toda renderização.
+      let seed = 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+      // Montagem de elementos repetidos
+      const flag = document.getElementById("s0-flag");
+      for (let r = 0; r < 9; r++) for (let c = 0; c < 16; c++) { const s = document.createElement("span"); if ((r + c) % 2) s.style.background = "transparent"; flag.appendChild(s); }
+      const streaks = document.getElementById("s0-streaks");
+      for (let i = 0; i < 26; i++) { const s = document.createElement("i"); s.className = "streak"; s.style.top = (200 + rnd() * 700) + "px"; s.style.width = (300 + rnd() * 700) + "px"; s.style.left = "-1000px"; s.style.opacity = 0.3 + rnd() * 0.6; streaks.appendChild(s); }
+      const parts = document.getElementById("parts");
+      for (let i = 0; i < 46; i++) { const p = document.createElement("i"); p.className = "pt"; p.style.left = (rnd() * 1920) + "px"; p.style.top = (300 + rnd() * 900) + "px"; p.style.background = rnd() > 0.6 ? "#E10600" : "#fff"; p.style.opacity = 0.25 + rnd() * 0.5; const sz = 4 + rnd() * 10; p.style.width = p.style.height = sz + "px"; parts.appendChild(p); }
+      const conf = document.getElementById("conf");
+      for (let i = 0; i < 90; i++) { const p = document.createElement("i"); p.className = "conf"; p.style.left = (rnd() * 1920) + "px"; p.style.top = "-60px"; p.style.background = ["#E10600", "#fff", "#d8b04a"][i % 3]; conf.appendChild(p); }
+      const months = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
+      const cal = document.getElementById("cal");
+      months.forEach((m) => { const d = document.createElement("div"); d.innerHTML = `<i></i><span>GP de</span><b>${m}</b>`; cal.appendChild(d); });
+
+      // Títulos em palavras com máscara
+      document.querySelectorAll(".split").forEach((el) => {
+        const walk = (node) => { [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) { const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((part) => { if (!part) return; if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+              const w = document.createElement("span"); w.className = "w"; const i = document.createElement("span"); i.textContent = part; w.appendChild(i); frag.appendChild(w); });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n); }); };
+        walk(el);
+      });
+      // Frases grandes do desafio: cabem na largura da tela
+      document.querySelectorAll(".fit").forEach((el) => { let f = 230; el.style.fontSize = f + "px"; while (el.scrollWidth > 1600 && f > 80) { f -= 4; el.style.fontSize = f + "px"; } });
+
+      const tl = gsap.timeline({ paused: true });
+      const E = "power4.out";
+      const Q = (sel) => document.querySelectorAll(sel);
+      const words = (scope, t, stagger = 0.06) => tl.from(Q(scope + " .split .w > span"), { yPercent: 115, duration: 0.75, ease: E, stagger }, t);
+      const shake = (t, amp = 18, d = 0.4) => { const steps = 8; for (let k = 0; k < steps; k++) tl.to("#cam", { x: (rnd() - 0.5) * amp * (1 - k / steps), y: (rnd() - 0.5) * amp * (1 - k / steps), duration: d / steps, ease: "none" }, t + (k * d) / steps); tl.to("#cam", { x: 0, y: 0, duration: 0.05 }, t + d); };
+      const flash = (t, o = 0.9) => { tl.fromTo("#flash", { opacity: o }, { opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t); };
+      const wipe = (t) => { tl.fromTo("#wipe", { xPercent: -130 }, { xPercent: 0, duration: 0.34, ease: "power3.in", immediateRender: false }, t - 0.34); tl.to("#wipe", { xPercent: 130, duration: 0.42, ease: "power3.out" }, t); };
+
+      // Grão do filme: muda de lugar a cada quadro
+      gsap.set("#wipe", { xPercent: -130, skewX: -12 });
+      tl.set("#s4-right", { autoAlpha: 0 }, 0); tl.set("#s4-right", { autoAlpha: 1 }, 43.95);
+      tl.to("#grain", { x: 180, y: -140, duration: 112, ease: "steps(1120)" }, 0);
+
+      // ===== 0 · Abertura =====
+      tl.fromTo("#s0-streaks .streak", { x: 0 }, { x: 3600, duration: 0.9, ease: "power1.in", stagger: { each: 0.03, from: "random" } }, 0.2);
+      tl.fromTo("#car-side", { x: -1500, skewX: -8, filter: "blur(10px)" }, { x: 2300, duration: 1.15, ease: "power2.in" }, 0.45);
+      tl.fromTo("#car-side", { scale: 1 }, { scale: 1.15, duration: 1.15, ease: "none" }, 0.45);
+      shake(1.15, 26, 0.5);
+      tl.from("#s0-flag span", { scale: 0, duration: 0.35, ease: "back.out(2)", stagger: { each: 0.006, grid: [9, 16], from: "start", axis: null } }, 1.6);
+      tl.to("#s0-flag span", { scale: 0, rotation: 90, duration: 0.4, ease: "power2.in", stagger: { each: 0.004, grid: [9, 16], from: "center" } }, 3.0);
+      tl.from("#logo .lg", { scale: 4, opacity: 0, transformOrigin: "50% 50%", duration: 0.35, ease: "power4.in", stagger: 0.07 }, 3.62);
+      tl.from("#logo-red", { scale: 0, transformOrigin: "50% 50%", duration: 0.4, ease: "back.out(4)" }, 4.15);
+      flash(4.0, 0.6); shake(4.0, 30, 0.45);
+      tl.to("#s0-glow", { opacity: 1, duration: 1.2, ease: "power2.out" }, 4.0);
+      words("#s0", 4.6, 0.06);
+      tl.from("#s0-sub", { opacity: 0, scaleX: 1.4, duration: 1.2, ease: E }, 5.3);
+      tl.to("#logo", { scale: 1.06, duration: 3, ease: "none" }, 4.4);
+      // mergulho dentro do "O"
+      tl.to("#s0 > .abs", { scale: 40, transformOrigin: "46.3% 42%", duration: 0.55, ease: "power3.in" }, 7.45);
+      tl.to("#s0 #s0-sub, #s0 .split", { opacity: 0, duration: 0.2 }, 7.45);
+
+      // ===== 1 · O desafio =====
+      const plines = ["#p1", "#p2", "#p3", "#p4"]; const starts = [8.0, 10.5, 13.0, 15.5];
+      plines.forEach((p, i) => {
+        const t = starts[i];
+        tl.set(p, { autoAlpha: 1 }, t);
+        tl.from(p + " .small", { y: 40, opacity: 0, duration: 0.4, ease: E }, t);
+        tl.from(p + " .huge", { scale: 2.6, opacity: 0, transformOrigin: "0% 50%", duration: 0.32, ease: "power4.in" }, t + 0.05);
+        shake(t + 0.37, 22, 0.35);
+        tl.from(p + " .strike", { scaleX: 0, duration: 0.3, ease: "power3.inOut" }, t + 1.3);
+        tl.to(p + " .huge", { color: "#5a5a5a", duration: 0.3 }, t + 1.35);
+        if (i < 3) tl.to(p, { yPercent: -18, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, starts[i + 1] - 0.3);
+      });
+      tl.set(["#p2", "#p3", "#p4"], { autoAlpha: 0 }, 0);
+      const day = { v: 1 };
+      tl.to(day, { v: 31, duration: 9.5, ease: "none", onUpdate: () => { document.getElementById("s1-day").textContent = Math.round(day.v); } }, 8);
+      // corte com tremida para a ideia
+      tl.to("#s1", { skewX: 10, x: -80, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, 17.6);
+      wipe(18);
+
+      // ===== 2 · A ideia =====
+      words("#b0", 18.25, 0.08);
+      tl.to("#b0", { scale: 1.6, autoAlpha: 0, filter: "blur(12px)", duration: 0.4, ease: "power2.in" }, 20.2);
+      [["#b1", 20.5], ["#b2", 22.7], ["#b3", 24.9]].forEach(([b, t], i) => {
+        tl.set(b, { autoAlpha: 1 }, t);
+        tl.from(b + " .a", { x: -80, opacity: 0, duration: 0.5, ease: E }, t);
+        tl.from(b + " .b", { yPercent: 60, opacity: 0, duration: 0.55, ease: "back.out(1.6)" }, t + 0.12);
+        if (i === 0) tl.from(b + " img", { y: 900, duration: 0.8, ease: "expo.out" }, t + 0.1);
+        if (i === 1) tl.from(b + " img", { rotationY: 180, scale: 0.5, opacity: 0, transformPerspective: 1600, duration: 0.9, ease: "expo.out" }, t + 0.1);
+        if (i === 2) { tl.from(b + " img", { x: 1400, skewX: -10, duration: 0.7, ease: "expo.out" }, t + 0.1); shake(t + 0.6, 14, 0.3); }
+        if (i < 2) tl.to(b, { x: -120, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, t + 1.9);
+      });
+      tl.set(["#b1", "#b2", "#b3"], { autoAlpha: 0 }, 0);
+      tl.to("#b3 img", { x: -60, duration: 3, ease: "none" }, 25.6);
+      wipe(28);
+
+      // ===== 3 · A pista =====
+      const mp = document.getElementById("maskPath"); const len = mp.getTotalLength();
+      tl.fromTo(mp, { attr: { "stroke-dasharray": len + " " + len, "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power2.inOut" }, 28.1);
+      tl.fromTo("#car-top", { opacity: 1 }, { motionPath: { path: "#trackPath", align: "#trackPath", alignOrigin: [0.5, 0.5], autoRotate: true }, duration: 2.6, ease: "power1.in", immediateRender: true }, 28.9);
+      tl.from("#s3-title .kick", { x: -60, opacity: 0, duration: 0.5, ease: E }, 28.6);
+      tl.to("#track", { rotationX: 58, y: 220, scale: 0.9, opacity: 0.35, duration: 1.2, ease: "power3.inOut" }, 31.3);
+      tl.fromTo("#gpPhone", { opacity: 0, y: 900, rotationY: -35, rotationX: 20, transformPerspective: 1800 }, { opacity: 1, y: 0, rotationY: 0, rotationX: 0, duration: 1.2, ease: "expo.out" }, 31.4);
+      tl.set("#gpFirst", { opacity: 0 }, 31.85);
+      tl.to("#s3-title", { opacity: 0, duration: 0.3 }, 31.0);
+      words("#s3-text", 31.9, 0.05);
+      tl.from("#s3-text .lead", { y: 30, opacity: 0, duration: 0.7, ease: E }, 32.8);
+      tl.to("#gpPhone", { y: -16, duration: 4.5, ease: "sine.inOut" }, 33.0);
+      tl.to("#gpPhone", { x: 900, rotationY: 30, opacity: 0, duration: 0.45, ease: "power3.in" }, 37.6);
+      flash(38, 0.85);
+
+      // ===== 4 · A nota =====
+      const arcLen = 1555; const g = { v: 0 };
+      const setG = () => { document.getElementById("gnum").textContent = Math.round(g.v); document.getElementById("garc").setAttribute("stroke-dasharray", (arcLen * g.v) / 100 + " 2074"); };
+      tl.from("#s4-head .kick", { y: -30, opacity: 0, duration: 0.5, ease: E }, 38.1);
+      tl.from("#gauge", { scale: 0.6, opacity: 0, rotation: -40, duration: 0.9, ease: "expo.out" }, 38.1);
+      tl.to(g, { v: 70, duration: 1.9, ease: "power2.out", onUpdate: setG }, 38.4);
+      tl.from("#tag70", { scale: 0, rotation: -12, duration: 0.45, ease: "back.out(3)" }, 40.2);
+      tl.to(g, { v: 100, duration: 1.3, ease: "power3.in", onUpdate: setG }, 41.1);
+      tl.to("#garc", { stroke: "#E10600", duration: 0.2 }, 42.3);
+      tl.to("#gnum", { color: "#E10600", scale: 1.12, duration: 0.2, ease: "power2.out" }, 42.4);
+      tl.to("#gnum", { scale: 1, duration: 0.5, ease: "power2.out" }, 42.6);
+      tl.fromTo("#gpulse", { attr: { r: 330 }, opacity: 0.9 }, { attr: { r: 420 }, opacity: 0, duration: 0.8, ease: "power2.out" }, 42.4);
+      tl.from("#tag100", { scale: 0, rotation: 10, duration: 0.45, ease: "back.out(3)" }, 42.45);
+      shake(42.4, 20, 0.35); flash(42.4, 0.35);
+      tl.to("#gauge", { x: -500, scale: 0.72, duration: 0.9, ease: "power3.inOut" }, 43.5);
+      words("#s4-right", 44.0, 0.05);
+      tl.from("#s4 .seg > div", { scaleX: 0, transformOrigin: "left", duration: 0.45, ease: "power4.out", stagger: 0.35 }, 45.0);
+      tl.from("#s4 .seglab span", { opacity: 0, y: 10, duration: 0.3, stagger: 0.35 }, 45.2);
+      wipe(48);
+
+      // ===== 5 · A carta =====
+      tl.fromTo("#card3d", { rotationY: 540, rotationX: 25, scale: 0.15, z: -800, opacity: 0 }, { rotationY: 0, rotationX: 0, scale: 1, z: 0, opacity: 1, duration: 1.7, ease: "expo.out" }, 48.1);
+      tl.to("#card3d", { rotationY: -14, rotationX: 4, duration: 3, ease: "sine.inOut" }, 49.8);
+      tl.to("#card3d", { rotationY: 10, rotationX: -3, duration: 3, ease: "sine.inOut" }, 52.8);
+      tl.fromTo("#card-shine i", { x: 0 }, { x: 1100, duration: 1.0, ease: "power2.inOut" }, 49.7);
+      tl.fromTo("#card-shine i", { x: 0 }, { x: 1100, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 53.4);
+      tl.fromTo("#parts .pt", { y: 0 }, { y: -500, duration: 8, ease: "none", stagger: { each: 0.02 } }, 48);
+      tl.from("#s5 .kick", { x: -60, opacity: 0, duration: 0.5, ease: E }, 48.9);
+      words("#s5", 49.1, 0.06);
+      [["#s5 .tier:nth-child(1)", "#fff", "#fff"], ["#s5 .tier:nth-child(2)", "#fff", "#fff"], ["#s5 .tier:nth-child(3)", "#E10600", "#fff"]].forEach(([s, bc, c], i) => {
+        tl.from(s, { y: 30, opacity: 0, duration: 0.4, ease: E }, 50.4 + i * 0.12);
+        tl.to(s, { borderColor: bc, color: c, backgroundColor: i === 2 ? "#E10600" : "transparent", scale: 1.08, duration: 0.2 }, 51.4 + i * 0.5);
+        tl.to(s, { scale: 1, duration: 0.3 }, 51.6 + i * 0.5);
+        if (i < 2) tl.to(s, { color: "#777", borderColor: "#444", duration: 0.3 }, 51.9 + i * 0.5);
+      });
+      tl.from("#s5-lead", { y: 30, opacity: 0, duration: 0.7, ease: E }, 53.2);
+      flash(56, 0.8);
+
+      // ===== 6 · Garagem e pódio =====
+      // Carrossel da garagem: os carros giram num círculo e sempre olham para a câmera.
+      const cars = Q("#ring img"); const R = 760; const ring = { a: 1.2 };
+      const placeCars = () => cars.forEach((c, i) => {
+        const th = ring.a + (i / cars.length) * Math.PI * 2; const z = Math.cos(th);
+        gsap.set(c, { x: Math.sin(th) * R, y: z * 90, scale: 0.5 + 0.5 * ((z + 1) / 2), zIndex: Math.round((z + 1) * 50), opacity: 0.35 + 0.65 * ((z + 1) / 2) });
+      });
+      placeCars();
+      tl.fromTo("#ring", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.2, ease: "expo.out" }, 56.1);
+      tl.to(ring, { a: 1.2 - Math.PI * 1.25, duration: 5.4, ease: "power1.inOut", onUpdate: placeCars }, 56.1);
+      words("#s6a", 56.4, 0.05);
+      tl.from("#s6-chips .chip", { y: 40, opacity: 0, duration: 0.5, ease: "back.out(2)", stagger: 0.15 }, 57.6);
+      tl.to("#s6a", { opacity: 0, scale: 1.2, duration: 0.4, ease: "power2.in" }, 61.4);
+      tl.set("#s6b", { opacity: 1 }, 61.6);
+      flash(61.7, 0.7);
+      tl.from(["#ped2", "#ped1", "#ped3"], { yPercent: 100, duration: 0.6, ease: "expo.out", stagger: 0.15 }, 61.7);
+      tl.from("#tr2", { y: -1200, duration: 0.7, ease: "bounce.out" }, 62.2);
+      tl.from("#tr3", { y: -1200, duration: 0.7, ease: "bounce.out" }, 62.45);
+      tl.from("#tr1", { y: -1200, duration: 0.8, ease: "bounce.out" }, 62.75);
+      shake(63.35, 22, 0.35);
+      words("#s6b", 62.0, 0.05);
+      tl.fromTo("#beam1", { rotation: 25 }, { rotation: -20, duration: 6, ease: "sine.inOut" }, 61.6);
+      tl.fromTo("#beam2", { rotation: -25 }, { rotation: 20, duration: 6, ease: "sine.inOut" }, 61.6);
+      Q("#conf .conf").forEach((c, i) => { tl.fromTo(c, { y: 0, rotation: rnd() * 360 }, { y: 1250, x: (rnd() - 0.5) * 300, rotation: rnd() * 900, duration: 2.6 + rnd() * 2, ease: "none" }, 63.3 + rnd() * 1.2); });
+      tl.from("#s6-note", { y: 30, opacity: 0, duration: 0.6, ease: E }, 65.0);
+      wipe(68);
+
+      // ===== 7 · Gerente =====
+      tl.from("#s7 .kick", { x: -60, opacity: 0, duration: 0.5, ease: E }, 68.2);
+      words("#s7", 68.35, 0.05);
+      tl.from("#s7 li", { x: -40, opacity: 0, duration: 0.5, ease: E, stagger: 0.45 }, 69.4);
+      tl.from("#s7 li .dot", { scale: 0, backgroundColor: "#E10600", duration: 0.4, ease: "back.out(3)", stagger: 0.45 }, 69.5);
+      tl.fromTo("#fan .fp", { x: 1300, rotationY: -60, opacity: 0 }, { x: 0, rotationY: -26, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.22 }, 68.3);
+      tl.to("#fan .fp", { rotationY: -14, x: (i) => -40 * i, duration: 8, ease: "sine.inOut" }, 69.6);
+      tl.to("#fan .fp:nth-child(2)", { y: -20, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 69.6);
+      flash(78, 0.8);
+
+      // ===== 8 · Calendário =====
+      tl.from("#s8 .kick", { x: -60, opacity: 0, duration: 0.5, ease: E }, 78.1);
+      words("#s8", 78.2, 0.05);
+      tl.from("#cal div", { rotationX: -95, opacity: 0, transformOrigin: "50% 0%", duration: 0.6, ease: "back.out(1.4)", stagger: 0.08 }, 78.7);
+      Q("#cal div").forEach((d, i) => {
+        tl.to(d, { backgroundColor: "#E10600", borderColor: "#E10600", duration: 0.08 }, 80.6 + i * 0.2);
+        tl.to(d, { backgroundColor: "#121212", borderColor: "#262626", duration: 0.5 }, 80.75 + i * 0.2);
+      });
+      wipe(84);
+
+      // ===== 9 · O que muda =====
+      ["#g1", "#g2", "#g3", "#g4"].forEach((gg, i) => {
+        const t = 84 + i * 3;
+        tl.set(gg, { autoAlpha: 1 }, t);
+        tl.from(gg + " .n", { x: 500, opacity: 0, duration: 0.9, ease: "expo.out" }, t);
+        tl.to(gg + " .n", { x: -80, duration: 3, ease: "none" }, t + 0.1);
+        tl.from(gg + " .t", { x: -200, skewX: -12, opacity: 0, duration: 0.6, ease: E }, t + 0.1);
+        tl.from(gg + " .d", { y: 30, opacity: 0, duration: 0.5, ease: E }, t + 0.3);
+        if (i < 3) tl.to(gg, { x: -400, skewX: 10, autoAlpha: 0, duration: 0.2, ease: "power3.in" }, t + 2.8);
+      });
+      tl.set(["#g2", "#g3", "#g4"], { autoAlpha: 0 }, 0);
+      flash(96, 0.8);
+
+      // ===== 10 · Por que o Pole =====
+      tl.from("#s10 .kick", { x: -60, opacity: 0, duration: 0.5, ease: E }, 96.1);
+      Q("#s10 .row").forEach((r, i) => {
+        const t = 96.4 + i * 1.5;
+        tl.from(r, { x: -80, opacity: 0, duration: 0.55, ease: E }, t);
+        tl.from(r.querySelector("b"), { color: "#E10600", duration: 0.8 }, t);
+      });
+      tl.to("#s10 .row", { opacity: 0.35, duration: 0.3, stagger: 0 }, 103.2);
+      tl.to("#cam", { scale: 1.05, duration: 0.6, ease: "power2.in" }, 103.4);
+      tl.to("#cam", { scale: 1, duration: 0.01 }, 104);
+      tl.fromTo("#flash", { opacity: 0, backgroundColor: "#000" }, { opacity: 1, duration: 0.35, ease: "power2.in" }, 103.65);
+      tl.to("#flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 104.0);
+      tl.set("#flash", { backgroundColor: "#fff" }, 104.6);
+
+      // ===== 11 · Largada =====
+      tl.fromTo("#banner", { scale: 1.25 }, { scale: 1.02, duration: 8, ease: "power1.out" }, 104);
+      tl.from("#lights", { y: -60, opacity: 0, duration: 0.4, ease: E }, 104.05);
+      Q("#lights span").forEach((s, i) => tl.to(s, { backgroundColor: "#E10600", boxShadow: "0 0 50px #E10600, inset 0 0 0 5px #ff5a4f", duration: 0.04 }, 104.4 + i * 0.22));
+      tl.to("#lights span", { backgroundColor: "#1d1d1d", boxShadow: "inset 0 0 0 5px #333", duration: 0.04 }, 105.9);
+      flash(105.9, 0.9); shake(105.9, 34, 0.5);
+      tl.to("#banner", { filter: "brightness(0.45) saturate(1) blur(0px)", duration: 0.6 }, 105.9);
+      tl.from("#logo2", { scale: 3, opacity: 0, duration: 0.35, ease: "power4.in" }, 105.6);
+      words("#s11", 106.05, 0.1);
+      tl.from("#s11-sub", { y: 30, opacity: 0, duration: 0.7, ease: E }, 107.0);
+      tl.to("#fadeout", { opacity: 1, duration: 1.4, ease: "none" }, 110.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -2,7 +2,18 @@
 
 Vídeo comercial para convencer o diretor a usar o Pole no setor comercial. Feito em 2026-12-12.
 
-- **Versão HyperFrames (a principal, desde 2026-12-12):** `docs/negocio/pole-apresentacao-hyperframes.mp4`. Tem animações GSAP: transição com faixa vermelha e quadriculado, logo montado peça por peça, luzes de largada, barras e números que contam, e a pista rodando no celular. Tem efeitos sonoros (passagem, bipes das luzes, batida grave no logo), mas não tem música.
+- **Versão 2, a principal:** `docs/negocio/pole-apresentacao-v2.mp4` (1 min 52 s, com trilha). Foi refeita para ter mais movimento.
+  - **Abertura:** o carro cruza a tela, a bandeira quadriculada cai e o logo bate.
+  - **O desafio:** cada frase bate na tela e é riscada de vermelho.
+  - **A pista:** o traçado é desenhado, um carro percorre e o celular entra em 3D com a corrida.
+  - **A nota:** um medidor sobe de 0 a 70 e depois a 100.
+  - **A carta:** entra girando em 3D.
+  - **Recompensas:** um carrossel da garagem e o pódio com os troféus da Temporada 90 e confete.
+  - **O gerente e o calendário:** os celulares em leque e o calendário de 12 GPs.
+  - **Fim:** a largada com as luzes sobre a arte do evento.
+  - **A trilha:** 120 BPM, sintetizada do zero e sem direitos de terceiros.
+  - **O projeto:** `docs/negocio/video-hyperframes-v2/`, onde a trilha sai do `trilha.py`.
+- **Versão HyperFrames 1:** `docs/negocio/pole-apresentacao-hyperframes.mp4`. Tem animações GSAP: transição com faixa vermelha e quadriculado, logo montado peça por peça, luzes de largada, barras e números que contam, e a pista rodando no celular. Tem efeitos sonoros (passagem, bipes das luzes, batida grave no logo), mas não tem música.
   - **O projeto:** `docs/negocio/video-hyperframes/`. Para editar, mude o `index.html` (textos e tempos). Rode `npx hyperframes check` e depois `npx hyperframes render -o saida.mp4` dentro da pasta (precisa de Node 22 e ffmpeg). O HyperFrames é de código aberto e não custa nada.
 - **Primeira versão (Playwright e ffmpeg):** `docs/negocio/pole-apresentacao.mp4`. É horizontal (1920 × 1080, para reunião ou TV), dura 1 min 47 s e não tem som.
 - **Quadros:** `docs/negocio/pole-apresentacao-quadros.jpg`.

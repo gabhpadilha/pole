@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-12 · Vídeo de apresentação, versão 2 (mais movimento)
+- **Decisão:** a versão 2 virou a principal: mais movimento, com o carro cruzando a tela, frases que batem, a pista desenhada, o medidor da nota, a carta em 3D, a garagem em carrossel, o pódio com troféus, o calendário e a largada. Ganhou também uma trilha própria, sintetizada.
+- **Motivo:** "Queria um pouco mais de Motion, explorando mais a parte visual, queria algo mais impressionante".
+- **O que mudou:** foram criados `docs/negocio/pole-apresentacao-v2.mp4` e o projeto `docs/negocio/video-hyperframes-v2/`, ignorado pelo ESLint. Os textos do "O que muda" ficaram mais curtos, para dar tempo de ler.
+
 ### 2026-12-12 · Vídeo de apresentação refeito no HyperFrames
 - **Decisão:** o vídeo foi refeito no HyperFrames (código aberto, da HeyGen), com o mesmo roteiro, animações GSAP e efeitos sonoros gerados no ffmpeg. Essa versão passa a ser a principal.
 - **Motivo:** o dono perguntou "Consegue fazer o vídeo com hyperframes?".
