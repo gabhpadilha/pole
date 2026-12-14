@@ -13,6 +13,8 @@ Vídeo comercial para convencer o diretor a usar o Pole no setor comercial. Feit
   - **Fim:** a largada com as luzes sobre a arte do evento.
   - **A trilha:** 120 BPM, sintetizada do zero e sem direitos de terceiros.
   - **O projeto:** `docs/negocio/video-hyperframes-v2/`, onde a trilha sai do `trilha.py`.
+- **Versão vertical, para celular:** `docs/negocio/pole-apresentacao-vertical.mp4` (1080 × 1920, mesma duração e mesma trilha da versão 2). Serve para mandar no WhatsApp ou mostrar no celular.
+  - **O projeto:** `docs/negocio/video-hyperframes-vertical/`, uma cópia da versão 2 com as cenas recompostas para a tela em pé.
 - **Versão HyperFrames 1:** `docs/negocio/pole-apresentacao-hyperframes.mp4`. Tem animações GSAP: transição com faixa vermelha e quadriculado, logo montado peça por peça, luzes de largada, barras e números que contam, e a pista rodando no celular. Tem efeitos sonoros (passagem, bipes das luzes, batida grave no logo), mas não tem música.
   - **O projeto:** `docs/negocio/video-hyperframes/`. Para editar, mude o `index.html` (textos e tempos). Rode `npx hyperframes check` e depois `npx hyperframes render -o saida.mp4` dentro da pasta (precisa de Node 22 e ffmpeg). O HyperFrames é de código aberto e não custa nada.
 - **Primeira versão (Playwright e ffmpeg):** `docs/negocio/pole-apresentacao.mp4`. É horizontal (1920 × 1080, para reunião ou TV), dura 1 min 47 s e não tem som.

@@ -2,6 +2,11 @@
 
 A mais nova em cima. Formato: `### AAAA-MM-DD · título`, depois a decisão, o motivo nas palavras do dono e o que mudou.
 
+### 2026-12-14 · Vídeo de apresentação na vertical, para celular
+- **Decisão:** a versão 2 ganhou uma cópia vertical (1080 × 1920), com o mesmo roteiro, a mesma trilha e as cenas recompostas para a tela em pé (pista, carrossel, pódio, calendário e frases do desafio em tamanho que cabe).
+- **Motivo:** "Consegue fazer esse videozinho que você tinha feito aí, só que no formato pra tela de celular?"
+- **O que mudou:** foram criados `docs/negocio/pole-apresentacao-vertical.mp4` e o projeto `docs/negocio/video-hyperframes-vertical/`, ignorado pelo ESLint.
+
 ### 2026-12-12 · Vídeo de apresentação, versão 2 (mais movimento)
 - **Decisão:** a versão 2 virou a principal: mais movimento, com o carro cruzando a tela, frases que batem, a pista desenhada, o medidor da nota, a carta em 3D, a garagem em carrossel, o pódio com troféus, o calendário e a largada. Ganhou também uma trilha própria, sintetizada.
 - **Motivo:** "Queria um pouco mais de Motion, explorando mais a parte visual, queria algo mais impressionante".

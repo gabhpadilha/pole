@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     // Projeto do vídeo de apresentação (HyperFrames), fora do app.
     "docs/negocio/video-hyperframes/**",
     "docs/negocio/video-hyperframes-v2/**",
+    "docs/negocio/video-hyperframes-vertical/**",
   ]),
 ]);
 
